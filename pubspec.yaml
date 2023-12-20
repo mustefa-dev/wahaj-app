@@ -11,6 +11,10 @@ dependencies:
   flutter:
     sdk: flutter
   http: ^1.1.2
+  provider:
+  intl: ^0.18.0
+  easy_localization: ^3.0.3
+  shared_preferences: ^2.2.2
 
 dev_dependencies:
   flutter_test:
@@ -19,3 +23,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/translations/
+  #   - images/a_dot_ham.jpeg
+
+
