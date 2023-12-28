@@ -11,6 +11,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hello => 'مرحبًا وهاج!';
 
   @override
+  String get learnForBetterFuture => 'تعلم لمستقبل أفضل';
+
+  @override
   String get welcome => 'أهلاً بك في التطبيق';
 
   @override
