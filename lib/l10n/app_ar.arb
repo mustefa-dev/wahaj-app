@@ -30,7 +30,7 @@
   "verifyOtpCode": "تاكيد الرقم",
   "backToSignUp": "الرجوع الى إنشاء حساب",
   "welcomeBackPleaseLogin": "مرحبا بك من جدید\n سجل دخولك",
-  "inValidMobileNumber": "يرجى أدخال رقم هاتف صحيح !",
+  "inValidMobileNumber": "يرجى أدخال رقم هاتف صحيح",
   "forgetPassword": "نسيت كلمة المرور ؟",
   "notHaveAccount": "ليس لديك حساب ؟",
   "haveAccount": "هل لديك حساب بالفعل ؟",
