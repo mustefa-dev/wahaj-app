@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:wahaj/View/widget/form/form_container.dart';
+import 'package:wahaj/View/widget/form/formContainer.dart';
 import 'package:wahaj/l10n/app_localizations.dart';
 
 class CustomPasswordField extends StatefulWidget {
   final TextEditingController controller;
   final String hint;
+  final Widget? bottomWidget;
   const CustomPasswordField(
-      {super.key, required this.controller, required this.hint});
+      {super.key, required this.controller, required this.hint, this.bottomWidget});
 
   @override
   State<CustomPasswordField> createState() => _CustomPasswordFieldState();
@@ -65,7 +66,7 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
             ),
             validator: (value) {
               if (value!.isEmpty) {
-                return '${widget.hint} ${AppLocalizations.of(context)!.isRequired}';
+                return '${AppLocalizations.of(context)!.field} ${AppLocalizations.of(context)!.password} ${AppLocalizations.of(context)!.isRequired}';
               }
               // Validate Password length
               if (value.length >= 8) {
@@ -88,6 +89,10 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
                 validation[2]['value'] = false;
               }
 
+              if (value != "password") {
+                return AppLocalizations.of(context)!.passwordIsNotCorrect;
+              }
+
               if (!mounted) return null;
 
               WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -96,6 +101,7 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
 
               return null;
             }),
+        if(widget.bottomWidget != null) Align(alignment: Alignment.bottomLeft ,child: widget.bottomWidget!),
         if(widget.controller.text.isNotEmpty)  ... [Text(
           AppLocalizations.of(context)!.passwordShouldHave,
           style: Theme.of(context).textTheme.displaySmall,

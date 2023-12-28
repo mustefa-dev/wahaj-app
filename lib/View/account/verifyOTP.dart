@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
-import 'package:wahaj/View/account/widget/account_container.dart';
-import 'package:wahaj/View/widget/button/primary_button.dart';
-import 'package:wahaj/View/widget/button/secondary_button.dart';
+import 'package:wahaj/View/account/widget/accountContainer.dart';
+import 'package:wahaj/View/widget/button/primaryButton.dart';
+import 'package:wahaj/View/widget/button/secondaryButton.dart';
 import 'package:wahaj/l10n/app_localizations.dart';
 
 class VerifyOTPCode extends StatefulWidget {

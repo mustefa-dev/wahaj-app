@@ -20,6 +20,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signup => 'Sign Up';
 
   @override
+  String get createAccount => 'Create Account';
+
+  @override
   String get signupDescription => 'Enter your account details below.';
 
   @override
@@ -50,7 +53,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordHint => 'Enter your Password';
 
   @override
-  String get isRequired => 'is Required !';
+  String get isRequired => 'is Required';
 
   @override
   String get approveOn => 'I agree to the terms';
@@ -102,4 +105,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get haveAccount => 'Already have an account ?';
+
+  @override
+  String get registerNow => 'Register Now';
+
+  @override
+  String get field => 'Field';
+
+  @override
+  String get notRegisteredMobileNumber => 'There is no account with this phone number';
+
+  @override
+  String get passwordIsNotCorrect => 'Password is incorrect';
 }

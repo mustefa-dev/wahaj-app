@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:wahaj/View/account/verify_otp.dart';
-import 'package:wahaj/View/account/widget/account_container.dart';
-import 'package:wahaj/View/widget/button/primary_button.dart';
-import 'package:wahaj/View/widget/form/checkbox_field.dart';
-import 'package:wahaj/View/widget/form/mobile_field.dart';
-import 'package:wahaj/View/widget/form/password_field.dart';
-import 'package:wahaj/View/widget/form/text_field.dart';
+import 'package:wahaj/View/account/verifyOTP.dart';
+import 'package:wahaj/View/account/widget/accountContainer.dart';
+import 'package:wahaj/View/widget/button/primaryButton.dart';
+import 'package:wahaj/View/widget/form/checkboxField.dart';
+import 'package:wahaj/View/widget/form/mobileField.dart';
+import 'package:wahaj/View/widget/form/passwordField.dart';
+import 'package:wahaj/View/widget/form/textField.dart';
 import 'package:wahaj/l10n/app_localizations.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -17,13 +17,15 @@ class SignupScreen extends StatefulWidget {
 
 class _SignupScreenState extends State<SignupScreen> {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  TextEditingController controller = TextEditingController();
+  TextEditingController name = TextEditingController();
+  TextEditingController mobile = TextEditingController();
+  TextEditingController password = TextEditingController();
   bool approve = false;
 
   @override
   Widget build(BuildContext context) {
     return AccountContainer(
-        title: AppLocalizations.of(context)!.signup,
+        title: AppLocalizations.of(context)!.createAccount,
         description: AppLocalizations.of(context)!.signupDescription,
         body: Form(
           key: formKey,
@@ -31,17 +33,22 @@ class _SignupScreenState extends State<SignupScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomTextField(
-                controller: controller,
+                controller: name,
                 label: AppLocalizations.of(context)!.fullName,
                 hint: AppLocalizations.of(context)!.fullNameHint,
               ),
-              CustomMobileNumberField(controller: controller),
+              CustomMobileNumberField(controller: mobile),
               CustomPasswordField(
-                  controller: controller,
+                  controller: password,
                   hint: AppLocalizations.of(context)!.passwordHint),
               const SizedBox(height: 80,),
               PrimaryButton(title: AppLocalizations.of(context)!.signup, onTapFun: (){
-                Navigator.push(context, MaterialPageRoute(builder: (builder) => const VerifyOTPCode()));
+                // Just to check validation message
+                if(formKey.currentState!.validate()) {
+                  if(approve) {
+                    Navigator.push(context, MaterialPageRoute(builder: (builder) => const VerifyOTPCode()));
+                  }
+                }
               }),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,

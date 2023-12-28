@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:wahaj/View/intro/slider_screen.dart';
-import 'package:wahaj/View/widget/custom/logo_box.dart';
+import 'package:wahaj/View/intro/sliderScreen.dart';
+import 'package:wahaj/View/widget/custom/logoBox.dart';
 
 class SplashScreen extends StatefulWidget {
   static const String id = "/SplashScreen";
@@ -60,7 +60,14 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
             child: AnimatedOpacity(
               opacity: _animation.isCompleted ? 1 : 0,
               duration: const Duration(milliseconds: 1000),
-              child: const LogoSizedBox()
+              child: Column(
+                children: [
+                  const LogoSizedBox(),
+                  Text("تعلم لمستقبل أفضل", style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                      fontSize: 32
+                  ),)
+                ],
+              )
               )
           ),
 

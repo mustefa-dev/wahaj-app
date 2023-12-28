@@ -3,7 +3,8 @@
   "hello": "مرحبًا وهاج!",
   "welcome": "أهلاً بك في التطبيق",
   "changeLanguage": "تغيير اللغة",
-  "signup": "أنشاء حساب جديد",
+  "signup": "انشاء حساب جديد",
+  "createAccount": "انشاء حساب",
   "signupDescription": "ادخل تفاصيل الحساب ادناه.",
   "login": "تسجيل الدخول",
   "discoverCreateExcellence": "اكتشف-أبدع-تفوق",
@@ -11,10 +12,10 @@
   "fullName": "الاسم الثلاثي",
   "fullNameHint": "مثال: /محمد حسن محمد",
   "mobileNumber": "رقم الهاتف",
-  "mobileNumberHint": "+964 781 555 5555",
+  "mobileNumberHint": "5555 555 781 964+",
   "password": "كلمة المرور",
   "passwordHint": "ادخل كلمة المرور",
-  "isRequired": "مطلوب !",
+  "isRequired": "مطلوب",
   "approveOn": "أوافق على شروط ",
   "serviceAndPrivacy": "الخدمة وسياسة الخصوصية",
   "passwordShouldHave": "كلمة المرور يجب ان تتكون من:",
@@ -29,8 +30,11 @@
   "backToSignUp": "الرجوع الى إنشاء حساب",
   "welcomeBackPleaseLogin": "مرحبا بك من جدید\n سجل دخولك",
   "inValidMobileNumber": "يرجى أدخال رقم هاتف صحيح !",
-  "forgetPassword": "هل نسيت كلمة المرور ؟",
+  "forgetPassword": "نسيت كلمة المرور ؟",
   "notHaveAccount": "ليس لديك حساب ؟",
-  "haveAccount": "هل لديك حساب بالفعل ؟"
-
+  "haveAccount": "هل لديك حساب بالفعل ؟",
+  "registerNow": "سجل الآن",
+  "field": "حقل",
+  "notRegisteredMobileNumber": "لا يوجد حساب بهذا رقم الهاتف",
+  "passwordIsNotCorrect": "كلمة المرور غير صحيحة"
 }

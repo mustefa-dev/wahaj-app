@@ -21,11 +21,13 @@ class RoundedLogoBox extends StatelessWidget {
                 offset: const Offset(0.0, 0.75))
           ]),
       child: Container(
+        width: 56,
+        height: 56,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: Theme.of(context).primaryColor,
         ),
-        child: SvgPicture.asset("assets/svg/logo.svg"),
+        child: SvgPicture.asset("assets/svg/logo.svg", fit: BoxFit.scaleDown,),
       ),
     );
   }

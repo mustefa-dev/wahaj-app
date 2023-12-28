@@ -123,6 +123,12 @@ abstract class AppLocalizations {
   /// **'Sign Up'**
   String get signup;
 
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccount;
+
   /// No description provided for @signupDescription.
   ///
   /// In en, this message translates to:
@@ -186,7 +192,7 @@ abstract class AppLocalizations {
   /// No description provided for @isRequired.
   ///
   /// In en, this message translates to:
-  /// **'is Required !'**
+  /// **'is Required'**
   String get isRequired;
 
   /// No description provided for @approveOn.
@@ -290,6 +296,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Already have an account ?'**
   String get haveAccount;
+
+  /// No description provided for @registerNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Register Now'**
+  String get registerNow;
+
+  /// No description provided for @field.
+  ///
+  /// In en, this message translates to:
+  /// **'Field'**
+  String get field;
+
+  /// No description provided for @notRegisteredMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no account with this phone number'**
+  String get notRegisteredMobileNumber;
+
+  /// No description provided for @passwordIsNotCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is incorrect'**
+  String get passwordIsNotCorrect;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

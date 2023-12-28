@@ -4,6 +4,7 @@
   "welcome": "Welcome to the app",
   "changeLanguage": "Change Language",
   "signup": "Sign Up",
+  "createAccount": "Create Account",
   "signupDescription": "Enter your account details below.",
   "login": "Login",
   "discoverCreateExcellence": "Discover-Create-Excellence",
@@ -14,7 +15,7 @@
   "mobileNumberHint": "+964 781 555 5555",
   "password": "Password",
   "passwordHint": "Enter your Password",
-  "isRequired": "is Required !",
+  "isRequired": "is Required",
   "approveOn": "I agree to the terms",
   "serviceAndPrivacy": "Service and Privacy Policy",
   "passwordShouldHave": "The password must consist of:",
@@ -31,5 +32,9 @@
   "inValidMobileNumber": "Please enter a Valid Mobile Number !",
   "forgetPassword": "Forget Password ? ",
   "notHaveAccount": "Not have an account ?",
-  "haveAccount": "Already have an account ?"
+  "haveAccount": "Already have an account ?",
+  "registerNow": "Register Now",
+  "field": "Field",
+  "notRegisteredMobileNumber": "There is no account with this phone number",
+  "passwordIsNotCorrect": "Password is incorrect"
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:wahaj/View/widget/form/form_container.dart';
+import 'package:wahaj/View/widget/form/formContainer.dart';
 import 'package:wahaj/l10n/app_localizations.dart';
 
 class CustomMobileNumberField extends StatelessWidget {
@@ -19,7 +19,7 @@ class CustomMobileNumberField extends StatelessWidget {
       ],
       validator: (value) {
         if (value!.isEmpty) {
-          return '${AppLocalizations.of(context)!.mobileNumber} ${AppLocalizations.of(context)!.isRequired}';
+          return "${AppLocalizations.of(context)!.field} ${AppLocalizations.of(context)!.mobileNumber} ${AppLocalizations.of(context)!.isRequired}";
         } else if (!(((value.startsWith('07') || value.startsWith('٠٧')) &&
                 value.length == 11) ||
             ((value.startsWith('7') || value.startsWith('٧')) &&
@@ -27,6 +27,8 @@ class CustomMobileNumberField extends StatelessWidget {
             ((value.startsWith('+9647') || value.startsWith('+٩٦٤٧')) &&
                 value.length == 14))) {
           return AppLocalizations.of(context)!.inValidMobileNumber;
+        } else if(value != "07815555555") {
+          return AppLocalizations.of(context)!.notRegisteredMobileNumber;
         }
         return null;
       },

@@ -22,7 +22,7 @@ class AlreadyHaveAnAccountCheck extends StatelessWidget {
           GestureDetector(
             onTap: press,
             child: Text(
-                " ${(login ? AppLocalizations.of(context)!.signup : AppLocalizations.of(context)!.login)}",
+                " ${(login ? AppLocalizations.of(context)!.registerNow : AppLocalizations.of(context)!.login)}",
                 style: Theme.of(context).textTheme.bodyLarge),
           ),
         ],

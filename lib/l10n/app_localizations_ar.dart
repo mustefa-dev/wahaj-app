@@ -17,7 +17,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get changeLanguage => 'تغيير اللغة';
 
   @override
-  String get signup => 'أنشاء حساب جديد';
+  String get signup => 'انشاء حساب جديد';
+
+  @override
+  String get createAccount => 'انشاء حساب';
 
   @override
   String get signupDescription => 'ادخل تفاصيل الحساب ادناه.';
@@ -41,7 +44,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mobileNumber => 'رقم الهاتف';
 
   @override
-  String get mobileNumberHint => '+964 781 555 5555';
+  String get mobileNumberHint => '5555 555 781 964+';
 
   @override
   String get password => 'كلمة المرور';
@@ -50,7 +53,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get passwordHint => 'ادخل كلمة المرور';
 
   @override
-  String get isRequired => 'مطلوب !';
+  String get isRequired => 'مطلوب';
 
   @override
   String get approveOn => 'أوافق على شروط ';
@@ -95,11 +98,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get inValidMobileNumber => 'يرجى أدخال رقم هاتف صحيح !';
 
   @override
-  String get forgetPassword => 'هل نسيت كلمة المرور ؟';
+  String get forgetPassword => 'نسيت كلمة المرور ؟';
 
   @override
   String get notHaveAccount => 'ليس لديك حساب ؟';
 
   @override
   String get haveAccount => 'هل لديك حساب بالفعل ؟';
+
+  @override
+  String get registerNow => 'سجل الآن';
+
+  @override
+  String get field => 'حقل';
+
+  @override
+  String get notRegisteredMobileNumber => 'لا يوجد حساب بهذا رقم الهاتف';
+
+  @override
+  String get passwordIsNotCorrect => 'كلمة المرور غير صحيحة';
 }

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wahaj/Theme/constant.dart';
-import 'package:wahaj/View/account/login_screen.dart';
-import 'package:wahaj/View/account/signup_screen.dart';
-import 'package:wahaj/View/widget/button/primary_button.dart';
-import 'package:wahaj/View/widget/button/secondary_button.dart';
-import 'package:wahaj/View/widget/custom/logo_box.dart';
-import 'package:wahaj/View/widget/custom/logo_rounded_box.dart';
+import 'package:wahaj/View/account/loginScreen.dart';
+import 'package:wahaj/View/account/signupScreen.dart';
+import 'package:wahaj/View/widget/button/primaryButton.dart';
+import 'package:wahaj/View/widget/button/secondaryButton.dart';
+import 'package:wahaj/View/widget/custom/logoBox.dart';
+import 'package:wahaj/View/widget/custom/logoRoundedBox.dart';
 import 'package:wahaj/l10n/app_localizations.dart';
 
 class SliderScreen extends StatelessWidget {
