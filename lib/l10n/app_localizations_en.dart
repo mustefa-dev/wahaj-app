@@ -11,6 +11,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hello => 'Hello Wahaj!';
 
   @override
+  String get learnForBetterFuture => 'Learn for a better future';
+
+  @override
   String get welcome => 'Welcome to the app';
 
   @override

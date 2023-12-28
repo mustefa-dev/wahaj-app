@@ -105,6 +105,12 @@ abstract class AppLocalizations {
   /// **'Hello Wahaj!'**
   String get hello;
 
+  /// No description provided for @learnForBetterFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn for a better future'**
+  String get learnForBetterFuture;
+
   /// No description provided for @welcome.
   ///
   /// In en, this message translates to:
