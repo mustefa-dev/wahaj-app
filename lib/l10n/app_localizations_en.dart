@@ -15,4 +15,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get changeLanguage => 'Change Language';
+
+  @override
+  String get signup => 'Sign Up';
+
+  @override
+  String get signupDescription => 'Enter your account details below.';
+
+  @override
+  String get login => 'Login';
+
+  @override
+  String get discoverCreateExcellence => 'Discover-Create-Excellence';
+
+  @override
+  String get wahajDescription => 'Wahaj platform is your gateway to correct learning and overcoming the difficult and impossible.';
+
+  @override
+  String get fullName => 'Full Name';
+
+  @override
+  String get fullNameHint => 'Example: /Muhammed Hassan Muhammed';
+
+  @override
+  String get mobileNumber => 'Mobile Number';
+
+  @override
+  String get mobileNumberHint => '+964 781 555 5555';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get passwordHint => 'Enter your Password';
+
+  @override
+  String get isRequired => 'is Required !';
+
+  @override
+  String get approveOn => 'I agree to the terms';
+
+  @override
+  String get serviceAndPrivacy => 'Service and Privacy Policy';
+
+  @override
+  String get passwordShouldHave => 'The password must consist of:';
+
+  @override
+  String get passwordLength => 'At least 8 letters';
+
+  @override
+  String get passwordDigit => 'At least one number';
+
+  @override
+  String get passwordCharacter => 'One of the symbols: ^&*!@#\$%&';
 }
