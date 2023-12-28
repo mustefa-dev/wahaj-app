@@ -224,6 +224,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One of the symbols: ^&*!@#\$%&'**
   String get passwordCharacter;
+
+  /// No description provided for @verifyMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify phone number'**
+  String get verifyMobileNumber;
+
+  /// No description provided for @verifyMobileNumberDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the confirmation code sent to create a new account'**
+  String get verifyMobileNumberDescription;
+
+  /// No description provided for @otpCodeHadSend.
+  ///
+  /// In en, this message translates to:
+  /// **'A code has been sent to '**
+  String get otpCodeHadSend;
+
+  /// No description provided for @resendOtpCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend the code'**
+  String get resendOtpCode;
+
+  /// No description provided for @verifyOtpCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify number'**
+  String get verifyOtpCode;
+
+  /// No description provided for @backToSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Sign Up'**
+  String get backToSignUp;
+
+  /// No description provided for @welcomeBackPleaseLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back\n Please Log in'**
+  String get welcomeBackPleaseLogin;
+
+  /// No description provided for @inValidMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a Valid Mobile Number !'**
+  String get inValidMobileNumber;
+
+  /// No description provided for @forgetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget Password ? '**
+  String get forgetPassword;
+
+  /// No description provided for @notHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Not have an account ?'**
+  String get notHaveAccount;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account ?'**
+  String get haveAccount;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

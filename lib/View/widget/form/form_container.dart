@@ -29,7 +29,7 @@ class FieldContainer extends StatelessWidget {
       children: [
         Text(
           label,
-          style: Theme.of(context).textTheme.bodyLarge,
+          style: Theme.of(context).textTheme.displaySmall,
         ),
         const SizedBox(
           height: 8,
@@ -39,7 +39,7 @@ class FieldContainer extends StatelessWidget {
           keyboardType: keyboardType,
           cursorColor: Theme.of(context).primaryColor,
           inputFormatters: inputFormatters,
-          style: Theme.of(context).textTheme.bodyLarge,
+          style: Theme.of(context).textTheme.displaySmall,
           controller: controller,
           validator: validator,
           decoration: InputDecoration(

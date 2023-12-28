@@ -41,7 +41,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mobileNumber => 'رقم الهاتف';
 
   @override
-  String get mobileNumberHint => '+٩٦٤ ٧٨١ ٥٥٥ ٥٥٥٥';
+  String get mobileNumberHint => '+964 781 555 5555';
 
   @override
   String get password => 'كلمة المرور';
@@ -69,4 +69,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get passwordCharacter => 'أحد الرموز: ^&*!@#\$%&';
+
+  @override
+  String get verifyMobileNumber => 'تأكيد رقم الهاتف';
+
+  @override
+  String get verifyMobileNumberDescription => 'إدخل رمز التأكيد المرسل لكي تقوم بإنشاء حساب جديد';
+
+  @override
+  String get otpCodeHadSend => 'تم ارسال رمز الى ';
+
+  @override
+  String get resendOtpCode => 'اعادة ارسال الرمز';
+
+  @override
+  String get verifyOtpCode => 'تاكيد الرقم';
+
+  @override
+  String get backToSignUp => 'الرجوع الى إنشاء حساب';
+
+  @override
+  String get welcomeBackPleaseLogin => 'مرحبا بك من جدید\n سجل دخولك';
+
+  @override
+  String get inValidMobileNumber => 'يرجى أدخال رقم هاتف صحيح !';
+
+  @override
+  String get forgetPassword => 'هل نسيت كلمة المرور ؟';
+
+  @override
+  String get notHaveAccount => 'ليس لديك حساب ؟';
+
+  @override
+  String get haveAccount => 'هل لديك حساب بالفعل ؟';
 }

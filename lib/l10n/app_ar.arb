@@ -11,7 +11,7 @@
   "fullName": "الاسم الثلاثي",
   "fullNameHint": "مثال: /محمد حسن محمد",
   "mobileNumber": "رقم الهاتف",
-  "mobileNumberHint": "+٩٦٤ ٧٨١ ٥٥٥ ٥٥٥٥",
+  "mobileNumberHint": "+964 781 555 5555",
   "password": "كلمة المرور",
   "passwordHint": "ادخل كلمة المرور",
   "isRequired": "مطلوب !",
@@ -20,5 +20,17 @@
   "passwordShouldHave": "كلمة المرور يجب ان تتكون من:",
   "passwordLength": "8 حروف على الأقل",
   "passwordDigit": "رقم واحد على الأقل",
-  "passwordCharacter": "أحد الرموز: ^&*!@#$%&"
+  "passwordCharacter": "أحد الرموز: ^&*!@#$%&",
+  "verifyMobileNumber": "تأكيد رقم الهاتف",
+  "verifyMobileNumberDescription": "إدخل رمز التأكيد المرسل لكي تقوم بإنشاء حساب جديد",
+  "otpCodeHadSend": "تم ارسال رمز الى ",
+  "resendOtpCode": "اعادة ارسال الرمز",
+  "verifyOtpCode": "تاكيد الرقم",
+  "backToSignUp": "الرجوع الى إنشاء حساب",
+  "welcomeBackPleaseLogin": "مرحبا بك من جدید\n سجل دخولك",
+  "inValidMobileNumber": "يرجى أدخال رقم هاتف صحيح !",
+  "forgetPassword": "هل نسيت كلمة المرور ؟",
+  "notHaveAccount": "ليس لديك حساب ؟",
+  "haveAccount": "هل لديك حساب بالفعل ؟"
+
 }

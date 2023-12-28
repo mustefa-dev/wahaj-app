@@ -96,9 +96,9 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
 
               return null;
             }),
-        Text(
+        if(widget.controller.text.isNotEmpty)  ... [Text(
           AppLocalizations.of(context)!.passwordShouldHave,
-          style: Theme.of(context).textTheme.bodyLarge,
+          style: Theme.of(context).textTheme.displaySmall,
         ),
         const SizedBox(
           height: 8,
@@ -134,6 +134,7 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
                     ),
                   ],
                 ))
+    ]
       ],
     );
   }

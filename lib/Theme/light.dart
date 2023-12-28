@@ -56,17 +56,17 @@ ThemeData lightTheme = ThemeData(
       // For Large TEXT
       displayLarge: TextStyle(fontSize: 28.0, color: Color(0xFF27272A), fontWeight: FontWeight.w700),
       displayMedium: TextStyle(fontSize: 24.0, color: Color(0xFF27272A), fontWeight: FontWeight.w400),
-      displaySmall: TextStyle(fontSize: 16.0, color: Color(0xFF27272A), fontWeight: FontWeight.w300),
+      displaySmall: TextStyle(fontSize: 14.0, color: Color(0xFF27272A), fontWeight: FontWeight.w300),
 
       // For Primary Theme Color TEXT
       headlineLarge:
       TextStyle(fontSize: 25.078, color: Color(0xFF38ADAA), fontWeight: FontWeight.w400),
       headlineMedium: TextStyle(fontSize: 18.0, color: Color(0xFF099997), fontWeight: FontWeight.w700),
       headlineSmall:
-      TextStyle(fontSize: 16, color: Color(0xFF099997)),
+      TextStyle(fontSize: 14, color: Color(0xFF099997), fontWeight: FontWeight.w700),
 
       bodyLarge:
-      TextStyle(fontSize: 14.0, color: Color(0xFF27272A)),
+      TextStyle(fontSize: 14.0, color: Color(0xFFF98010), fontWeight: FontWeight.w400), // replaced
       bodyMedium:
       TextStyle(fontSize: 16.0, color: Color(0xFF496563)),
       bodySmall:
@@ -77,10 +77,15 @@ ThemeData lightTheme = ThemeData(
         fontSize: 18,
         color: Colors.white,
         fontWeight: FontWeight.w700,),
-      // For bodySmall
+      labelMedium: TextStyle(
+        fontSize: 12,
+        color: Color(0xFF55555E),
+        fontWeight: FontWeight.w400
+      ),
 
       // For Error
       labelSmall:
       TextStyle(fontSize: 12, color: Color(0xFFF25A50), fontWeight: FontWeight.w400),
+
     )
 );

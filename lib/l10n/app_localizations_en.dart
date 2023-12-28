@@ -69,4 +69,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwordCharacter => 'One of the symbols: ^&*!@#\$%&';
+
+  @override
+  String get verifyMobileNumber => 'Verify phone number';
+
+  @override
+  String get verifyMobileNumberDescription => 'Enter the confirmation code sent to create a new account';
+
+  @override
+  String get otpCodeHadSend => 'A code has been sent to ';
+
+  @override
+  String get resendOtpCode => 'Resend the code';
+
+  @override
+  String get verifyOtpCode => 'Verify number';
+
+  @override
+  String get backToSignUp => 'Back to Sign Up';
+
+  @override
+  String get welcomeBackPleaseLogin => 'Welcome back\n Please Log in';
+
+  @override
+  String get inValidMobileNumber => 'Please enter a Valid Mobile Number !';
+
+  @override
+  String get forgetPassword => 'Forget Password ? ';
+
+  @override
+  String get notHaveAccount => 'Not have an account ?';
+
+  @override
+  String get haveAccount => 'Already have an account ?';
 }

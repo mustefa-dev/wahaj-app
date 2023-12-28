@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wahaj/Theme/constant.dart';
-import 'package:wahaj/View/account/signup/signup_screen.dart';
+import 'package:wahaj/View/account/login_screen.dart';
+import 'package:wahaj/View/account/signup_screen.dart';
 import 'package:wahaj/View/widget/button/primary_button.dart';
 import 'package:wahaj/View/widget/button/secondary_button.dart';
 import 'package:wahaj/View/widget/custom/logo_box.dart';
+import 'package:wahaj/View/widget/custom/logo_rounded_box.dart';
 import 'package:wahaj/l10n/app_localizations.dart';
 
 class SliderScreen extends StatelessWidget {
@@ -54,31 +56,11 @@ class SliderScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                Positioned(
+                const Positioned(
                   top: 388,
                   right: 0,
                   left: 0,
-                  child: Container(
-                    width: 104,
-                    height: 104,
-                    padding: primaryPadding,
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Theme.of(context).cardColor,
-                        boxShadow: [
-                          BoxShadow(
-                              color: Theme.of(context).shadowColor,
-                              blurRadius: 15.0,
-                              offset: const Offset(0.0, 0.75))
-                        ]),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Theme.of(context).primaryColor,
-                      ),
-                      child: SvgPicture.asset("assets/svg/logo.svg"),
-                    ),
-                  ),
+                  child: RoundedLogoBox(),
                 ),
               ],
             ),
@@ -106,7 +88,7 @@ class SliderScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 80,),
                 PrimaryButton(title: AppLocalizations.of(context)!.login, onTapFun: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (builder) => const SignupScreen()));
+                  Navigator.push(context, MaterialPageRoute(builder: (builder) => const LoginScreen()));
                 },),
                 const SizedBox(height: 16,),
                 SecondaryButton(title: AppLocalizations.of(context)!.signup, onTapFun: () {
