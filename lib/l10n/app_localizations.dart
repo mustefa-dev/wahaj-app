@@ -282,7 +282,7 @@ abstract class AppLocalizations {
   /// No description provided for @inValidMobileNumber.
   ///
   /// In en, this message translates to:
-  /// **'Please enter a Valid Mobile Number !'**
+  /// **'Please enter a Valid Mobile Number'**
   String get inValidMobileNumber;
 
   /// No description provided for @forgetPassword.

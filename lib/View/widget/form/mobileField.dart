@@ -29,9 +29,12 @@ class CustomMobileNumberField extends StatelessWidget {
             value.length == 13)
         )) {
           return AppLocalizations.of(context)!.inValidMobileNumber;
-        } else if(value != "07815555555" || value != "7815555555" || value != "+9647815555555" || value != "9647815555555") {
+        }
+        else if(!value.toString().contains("7815555555")) {
           return AppLocalizations.of(context)!.notRegisteredMobileNumber;
         }
+
+        print("transformation value is ${value.substring(value.indexOf('7'), value.length)}");
         return null;
       },
     );

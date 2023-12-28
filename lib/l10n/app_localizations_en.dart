@@ -98,7 +98,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeBackPleaseLogin => 'Welcome back\n Please Log in';
 
   @override
-  String get inValidMobileNumber => 'Please enter a Valid Mobile Number !';
+  String get inValidMobileNumber => 'Please enter a Valid Mobile Number';
 
   @override
   String get forgetPassword => 'Forget Password ? ';
