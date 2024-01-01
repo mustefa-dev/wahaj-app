@@ -15,4 +15,106 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get changeLanguage => 'تغيير اللغة';
+
+  @override
+  String get signup => 'انشاء حساب جديد';
+
+  @override
+  String get createAccount => 'انشاء حساب';
+
+  @override
+  String get signupDescription => 'ادخل تفاصيل الحساب ادناه.';
+
+  @override
+  String get login => 'تسجيل الدخول';
+
+  @override
+  String get discoverCreateExcellence => 'اكتشف-أبدع-تفوق';
+
+  @override
+  String get wahajDescription => 'منصة وهج هي بوابتك للتعلم الصحيح وتجاوز الصعب والمستحيل.';
+
+  @override
+  String get fullName => 'الاسم الثلاثي';
+
+  @override
+  String get fullNameHint => 'مثال: /محمد حسن محمد';
+
+  @override
+  String get mobileNumber => 'رقم الهاتف';
+
+  @override
+  String get mobileNumberHint => '5555 555 781 964+';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get passwordHint => 'ادخل كلمة المرور';
+
+  @override
+  String get isRequired => 'مطلوب';
+
+  @override
+  String get approveOn => 'أوافق على شروط ';
+
+  @override
+  String get serviceAndPrivacy => 'الخدمة وسياسة الخصوصية';
+
+  @override
+  String get passwordShouldHave => 'كلمة المرور يجب ان تتكون من:';
+
+  @override
+  String get passwordLength => '8 حروف على الأقل';
+
+  @override
+  String get passwordDigit => 'رقم واحد على الأقل';
+
+  @override
+  String get passwordCharacter => 'أحد الرموز: ^&*!@#\$%&';
+
+  @override
+  String get verifyMobileNumber => 'تأكيد رقم الهاتف';
+
+  @override
+  String get verifyMobileNumberDescription => 'إدخل رمز التأكيد المرسل لكي تقوم بإنشاء حساب جديد';
+
+  @override
+  String get otpCodeHadSend => 'تم ارسال رمز الى ';
+
+  @override
+  String get resendOtpCode => 'اعادة ارسال الرمز';
+
+  @override
+  String get verifyOtpCode => 'تاكيد الرقم';
+
+  @override
+  String get backToSignUp => 'الرجوع الى إنشاء حساب';
+
+  @override
+  String get welcomeBackPleaseLogin => 'مرحبا بك من جدید\n سجل دخولك';
+
+  @override
+  String get inValidMobileNumber => 'يرجى أدخال رقم هاتف صحيح !';
+
+  @override
+  String get forgetPassword => 'نسيت كلمة المرور ؟';
+
+  @override
+  String get notHaveAccount => 'ليس لديك حساب ؟';
+
+  @override
+  String get haveAccount => 'هل لديك حساب بالفعل ؟';
+
+  @override
+  String get registerNow => 'سجل الآن';
+
+  @override
+  String get field => 'حقل';
+
+  @override
+  String get notRegisteredMobileNumber => 'لا يوجد حساب بهذا رقم الهاتف';
+
+  @override
+  String get passwordIsNotCorrect => 'كلمة المرور غير صحيحة';
 }

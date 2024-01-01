@@ -116,6 +116,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change Language'**
   String get changeLanguage;
+
+  /// No description provided for @signup.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get signup;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccount;
+
+  /// No description provided for @signupDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account details below.'**
+  String get signupDescription;
+
+  /// No description provided for @login.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get login;
+
+  /// No description provided for @discoverCreateExcellence.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover-Create-Excellence'**
+  String get discoverCreateExcellence;
+
+  /// No description provided for @wahajDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Wahaj platform is your gateway to correct learning and overcoming the difficult and impossible.'**
+  String get wahajDescription;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullName;
+
+  /// No description provided for @fullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: /Muhammed Hassan Muhammed'**
+  String get fullNameHint;
+
+  /// No description provided for @mobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Number'**
+  String get mobileNumber;
+
+  /// No description provided for @mobileNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'+964 781 555 5555'**
+  String get mobileNumberHint;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your Password'**
+  String get passwordHint;
+
+  /// No description provided for @isRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'is Required'**
+  String get isRequired;
+
+  /// No description provided for @approveOn.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the terms'**
+  String get approveOn;
+
+  /// No description provided for @serviceAndPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Service and Privacy Policy'**
+  String get serviceAndPrivacy;
+
+  /// No description provided for @passwordShouldHave.
+  ///
+  /// In en, this message translates to:
+  /// **'The password must consist of:'**
+  String get passwordShouldHave;
+
+  /// No description provided for @passwordLength.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 letters'**
+  String get passwordLength;
+
+  /// No description provided for @passwordDigit.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one number'**
+  String get passwordDigit;
+
+  /// No description provided for @passwordCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'One of the symbols: ^&*!@#\$%&'**
+  String get passwordCharacter;
+
+  /// No description provided for @verifyMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify phone number'**
+  String get verifyMobileNumber;
+
+  /// No description provided for @verifyMobileNumberDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the confirmation code sent to create a new account'**
+  String get verifyMobileNumberDescription;
+
+  /// No description provided for @otpCodeHadSend.
+  ///
+  /// In en, this message translates to:
+  /// **'A code has been sent to '**
+  String get otpCodeHadSend;
+
+  /// No description provided for @resendOtpCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend the code'**
+  String get resendOtpCode;
+
+  /// No description provided for @verifyOtpCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify number'**
+  String get verifyOtpCode;
+
+  /// No description provided for @backToSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Sign Up'**
+  String get backToSignUp;
+
+  /// No description provided for @welcomeBackPleaseLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back\n Please Log in'**
+  String get welcomeBackPleaseLogin;
+
+  /// No description provided for @inValidMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a Valid Mobile Number !'**
+  String get inValidMobileNumber;
+
+  /// No description provided for @forgetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget Password ? '**
+  String get forgetPassword;
+
+  /// No description provided for @notHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Not have an account ?'**
+  String get notHaveAccount;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account ?'**
+  String get haveAccount;
+
+  /// No description provided for @registerNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Register Now'**
+  String get registerNow;
+
+  /// No description provided for @field.
+  ///
+  /// In en, this message translates to:
+  /// **'Field'**
+  String get field;
+
+  /// No description provided for @notRegisteredMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no account with this phone number'**
+  String get notRegisteredMobileNumber;
+
+  /// No description provided for @passwordIsNotCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is incorrect'**
+  String get passwordIsNotCorrect;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
