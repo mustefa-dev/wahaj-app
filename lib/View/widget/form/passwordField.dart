@@ -7,8 +7,9 @@ class CustomPasswordField extends StatefulWidget {
   final TextEditingController controller;
   final String hint;
   final Widget? bottomWidget;
+  final bool? confirm;
   const CustomPasswordField(
-      {super.key, required this.controller, required this.hint, this.bottomWidget});
+      {super.key, required this.controller, required this.hint, this.bottomWidget, this.confirm});
 
   @override
   State<CustomPasswordField> createState() => _CustomPasswordFieldState();
@@ -102,7 +103,7 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
               return null;
             }),
         if(widget.bottomWidget != null) Align(alignment: Alignment.bottomLeft ,child: widget.bottomWidget!),
-        if(widget.controller.text.isNotEmpty)  ... [Text(
+        if(widget.controller.text.isNotEmpty && widget.confirm == null)  ... [Text(
           AppLocalizations.of(context)!.passwordShouldHave,
           style: Theme.of(context).textTheme.displaySmall,
         ),

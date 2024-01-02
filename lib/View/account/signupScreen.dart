@@ -7,6 +7,7 @@ import 'package:wahaj/View/widget/form/mobileField.dart';
 import 'package:wahaj/View/widget/form/passwordField.dart';
 import 'package:wahaj/View/widget/form/textField.dart';
 import 'package:wahaj/l10n/app_localizations.dart';
+import 'package:wahaj/modal/enum.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -46,7 +47,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 // Just to check validation message
                 if(formKey.currentState!.validate()) {
                   if(approve) {
-                    Navigator.push(context, MaterialPageRoute(builder: (builder) => const VerifyOTPCode()));
+                    Navigator.push(context, MaterialPageRoute(builder: (builder) => const VerifyOTPCode(status: OTPVerificationStatus.signup,)));
                   }
                 }
               }),

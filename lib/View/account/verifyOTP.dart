@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
+import 'package:wahaj/View/account/setupNewPassword.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
 import 'package:wahaj/l10n/app_localizations.dart';
+import 'package:wahaj/modal/enum.dart';
 
 class VerifyOTPCode extends StatefulWidget {
-  const VerifyOTPCode({super.key});
+  final OTPVerificationStatus status;
+  const VerifyOTPCode({super.key, required this.status});
 
   @override
   State<VerifyOTPCode> createState() => _VerifyOTPCodeState();
@@ -19,7 +22,7 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
   @override
   Widget build(BuildContext context) {
     return AccountContainer(
-      title:AppLocalizations.of(context)!.verifyMobileNumber, description: AppLocalizations.of(context)!.verifyMobileNumberDescription,
+      title:AppLocalizations.of(context)!.verifyMobileNumber, description: widget.status == OTPVerificationStatus.signup ? AppLocalizations.of(context)!.verifyMobileNumberSignupDescription : AppLocalizations.of(context)!.verifyMobileNumberForgetPasswordDescription,
         iconPath: "assets/images/verify.png",
         body:  Form(
       key: formKey,
@@ -71,7 +74,11 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
           const SizedBox(height: 5,),
           Text(AppLocalizations.of(context)!.resendOtpCode, style: Theme.of(context).textTheme.bodyLarge,),
           const SizedBox(height: 80,),
-          PrimaryButton(title: AppLocalizations.of(context)!.verifyOtpCode, onTapFun: (){ }),
+          PrimaryButton(title: AppLocalizations.of(context)!.verifyOtpCode, onTapFun: (){
+            if(widget.status == OTPVerificationStatus.resetPassword) {
+              Navigator.push(context, MaterialPageRoute(builder: (builder) => const SetupNewPassword()));
+            }
+          }),
           const SizedBox(height: 16,),
           SecondaryButton(title: AppLocalizations.of(context)!.backToSignUp, onTapFun: (){
             Navigator.pop(context);

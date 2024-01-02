@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wahaj/Theme/constant.dart';
 
 class AccountContainer extends StatelessWidget {
@@ -37,29 +36,28 @@ class AccountContainer extends StatelessWidget {
           ),
         ),
         child: SafeArea(
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                if(headerWidget != null) ...[
-                  headerWidget!,
-                  const SizedBox(height: 56,)
-                ],
-                if(iconPath != null) ...[
-                  Image.asset(iconPath!, width: 174.163, height: 174.163,),
-                  const SizedBox(height: 57,)
-                ],
-                Align(alignment: Alignment.topRight,child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayLarge,),
-                    if(description != null) Text(description!, style: Theme.of(context).textTheme.bodyMedium,),
-                  ],
-                )),
-                const SizedBox(height: 48,),
-                body,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              if(headerWidget != null) ...[
+                headerWidget!,
+                const SizedBox(height: 56,)
               ],
-            ),
+              if(iconPath != null) ...[
+                Image.asset(iconPath!, width: 174.163, height: 174.163,),
+                const SizedBox(height: 57,)
+              ],
+              Align(alignment: Alignment.topRight,child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayLarge,),
+                  if(description != null) Text(description!, style: Theme.of(context).textTheme.bodyMedium,),
+                ],
+              )),
+              const SizedBox(height: 48,),
+              body,
+            ],
           ),
         ),
       ),

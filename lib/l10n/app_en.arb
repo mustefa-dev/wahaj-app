@@ -24,7 +24,7 @@
   "passwordDigit": "At least one number",
   "passwordCharacter": "One of the symbols: ^&*!@#$%&",
   "verifyMobileNumber": "Verify phone number",
-  "verifyMobileNumberDescription": "Enter the confirmation code sent to create a new account",
+  "verifyMobileNumberSignupDescription": "Enter the confirmation code sent to create a new account",
   "otpCodeHadSend": "A code has been sent to ",
   "resendOtpCode": "Resend the code",
   "verifyOtpCode": "Verify number",
@@ -37,5 +37,14 @@
   "registerNow": "Register Now",
   "field": "Field",
   "notRegisteredMobileNumber": "There is no account with this phone number",
-  "passwordIsNotCorrect": "Password is incorrect"
+  "passwordIsNotCorrect": "Password is incorrect",
+  "forgetYourPassword": "Forget Your Password",
+  "weWillSendYouOTP": "We will send you a secret number to create a new password",
+  "backToPage": "Back to page ",
+  "send": "Send",
+  "verifyMobileNumberForgetPasswordDescription": "Enter the confirmation code sent to change the password",
+  "createNewPassword": "Create a new password",
+  "createNewPasswordDescription": "The new password must be different from the previously used passwords.",
+  "confirmPassword": "Confirm password",
+  "create": "Create"
 }

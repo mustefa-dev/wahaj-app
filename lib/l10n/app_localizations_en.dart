@@ -80,7 +80,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verifyMobileNumber => 'Verify phone number';
 
   @override
-  String get verifyMobileNumberDescription => 'Enter the confirmation code sent to create a new account';
+  String get verifyMobileNumberSignupDescription => 'Enter the confirmation code sent to create a new account';
 
   @override
   String get otpCodeHadSend => 'A code has been sent to ';
@@ -120,4 +120,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwordIsNotCorrect => 'Password is incorrect';
+
+  @override
+  String get forgetYourPassword => 'Forget Your Password';
+
+  @override
+  String get weWillSendYouOTP => 'We will send you a secret number to create a new password';
+
+  @override
+  String get backToPage => 'Back to page ';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get verifyMobileNumberForgetPasswordDescription => 'Enter the confirmation code sent to change the password';
+
+  @override
+  String get createNewPassword => 'Create a new password';
+
+  @override
+  String get createNewPasswordDescription => 'The new password must be different from the previously used passwords.';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get create => 'Create';
 }
