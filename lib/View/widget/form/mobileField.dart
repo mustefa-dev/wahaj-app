@@ -15,7 +15,7 @@ class CustomMobileNumberField extends StatelessWidget {
       hint: AppLocalizations.of(context)!.mobileNumberHint,
       keyboardType: TextInputType.phone,
       inputFormatters: [
-        LengthLimitingTextInputFormatter(11),
+        LengthLimitingTextInputFormatter(14),
       ],
       validator: (value) {
         if (value!.isEmpty) {
@@ -25,11 +25,16 @@ class CustomMobileNumberField extends StatelessWidget {
             ((value.startsWith('7') || value.startsWith('٧')) &&
                 value.length == 10) ||
             ((value.startsWith('+9647') || value.startsWith('+٩٦٤٧')) &&
-                value.length == 14))) {
+                value.length == 14) || ((value.startsWith('9647') || value.startsWith('٩٦٤٧')) &&
+            value.length == 13)
+        )) {
           return AppLocalizations.of(context)!.inValidMobileNumber;
-        } else if(value != "07815555555") {
+        }
+        else if(!value.toString().contains("7815555555")) {
           return AppLocalizations.of(context)!.notRegisteredMobileNumber;
         }
+
+        print("transformation value is ${value.substring(value.indexOf('7'), value.length)}");
         return null;
       },
     );

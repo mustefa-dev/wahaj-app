@@ -1,6 +1,7 @@
 {
   "title": "My App",
   "hello": "Hello Wahaj!",
+  "learnForBetterFuture": "Learn for a better future",
   "welcome": "Welcome to the app",
   "changeLanguage": "Change Language",
   "signup": "Sign Up",
@@ -29,7 +30,7 @@
   "verifyOtpCode": "Verify number",
   "backToSignUp": "Back to Sign Up",
   "welcomeBackPleaseLogin": "Welcome back\n Please Log in",
-  "inValidMobileNumber": "Please enter a Valid Mobile Number !",
+  "inValidMobileNumber": "Please enter a Valid Mobile Number",
   "forgetPassword": "Forget Password ? ",
   "notHaveAccount": "Not have an account ?",
   "haveAccount": "Already have an account ?",

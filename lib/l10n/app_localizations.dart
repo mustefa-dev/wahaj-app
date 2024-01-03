@@ -105,6 +105,12 @@ abstract class AppLocalizations {
   /// **'Hello Wahaj!'**
   String get hello;
 
+  /// No description provided for @learnForBetterFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn for a better future'**
+  String get learnForBetterFuture;
+
   /// No description provided for @welcome.
   ///
   /// In en, this message translates to:
@@ -276,7 +282,7 @@ abstract class AppLocalizations {
   /// No description provided for @inValidMobileNumber.
   ///
   /// In en, this message translates to:
-  /// **'Please enter a Valid Mobile Number !'**
+  /// **'Please enter a Valid Mobile Number'**
   String get inValidMobileNumber;
 
   /// No description provided for @forgetPassword.

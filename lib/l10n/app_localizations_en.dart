@@ -11,6 +11,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hello => 'Hello Wahaj!';
 
   @override
+  String get learnForBetterFuture => 'Learn for a better future';
+
+  @override
   String get welcome => 'Welcome to the app';
 
   @override
@@ -95,7 +98,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeBackPleaseLogin => 'Welcome back\n Please Log in';
 
   @override
-  String get inValidMobileNumber => 'Please enter a Valid Mobile Number !';
+  String get inValidMobileNumber => 'Please enter a Valid Mobile Number';
 
   @override
   String get forgetPassword => 'Forget Password ? ';
