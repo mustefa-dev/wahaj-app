@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:wahaj/View/account/requestReset.dart';
 import 'package:wahaj/View/account/signupScreen.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
-import 'package:wahaj/View/account/widget/alredayHaveAccount.dart';
+import 'package:wahaj/View/account/widget/alreadyHaveAccount.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/logoRoundedBox.dart';
 import 'package:wahaj/View/widget/form/mobileField.dart';
