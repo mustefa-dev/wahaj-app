@@ -95,9 +95,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backToSignUp => 'Back to Sign Up';
 
   @override
-  String get backToSignIn => 'Back to Sign In';
-
-  @override
   String get welcomeBackPleaseLogin => 'Welcome back\n Please Log in';
 
   @override

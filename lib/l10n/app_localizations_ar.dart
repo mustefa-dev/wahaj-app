@@ -95,9 +95,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backToSignUp => 'الرجوع الى إنشاء حساب';
 
   @override
-  String get backToSignIn => 'الرجوع الى تسجيل الدخول';
-
-  @override
   String get welcomeBackPleaseLogin => 'مرحبا بك من جدید\n سجل دخولك';
 
   @override

@@ -38,7 +38,7 @@ class AccountContainer extends StatelessWidget {
         child: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if(headerWidget != null) ...[
                 headerWidget!,
@@ -46,16 +46,16 @@ class AccountContainer extends StatelessWidget {
               ],
               if(iconPath != null) ...[
                 Image.asset(iconPath!, width: 174.163, height: 174.163,),
-                const SizedBox(height: 57,)
+                const SizedBox(height: 56,)
               ],
               Align(alignment: Alignment.topRight,child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayLarge,),
                   if(description != null) Text(description!, style: Theme.of(context).textTheme.bodyMedium,),
+                  const SizedBox(height: 56,),
                 ],
               )),
-              const SizedBox(height: 48,),
               body,
             ],
           ),

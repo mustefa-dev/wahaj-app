@@ -273,12 +273,6 @@ abstract class AppLocalizations {
   /// **'Back to Sign Up'**
   String get backToSignUp;
 
-  /// No description provided for @backToSignIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to Sign In'**
-  String get backToSignIn;
-
   /// No description provided for @welcomeBackPleaseLogin.
   ///
   /// In en, this message translates to:
