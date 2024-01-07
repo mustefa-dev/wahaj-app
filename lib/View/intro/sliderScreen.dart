@@ -22,7 +22,7 @@ class SliderScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            height: 500,
+            height: 450,
             child: Stack(
               fit: StackFit.expand,
               children: [
@@ -31,33 +31,38 @@ class SliderScreen extends StatelessWidget {
                   right: 0,
                   left: 0,
                   child: Container(
-                    height: 450,
+                    height: 420,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                         gradient: RadialGradient(
                           colors: [
                             Theme.of(context).primaryColor,
-                            Theme.of(context).primaryColorLight
+                            Theme.of(context).brightness == Brightness.light
+                                ? Theme.of(context).primaryColorLight
+                                : Theme.of(context).primaryColorDark,
                           ],
                         ),
                         borderRadius: const BorderRadius.vertical(
-                            bottom: Radius.elliptical(200, 80))),
+                            bottom: Radius.elliptical(210, 90))),
                     child: Stack(
                       children: [
                         const Positioned(
-                            top: 34,
+                            top: 60,
                             right: 0,
                             left: 0,
                             child:
-                                Opacity(opacity: 0.6, child: LogoSizedBox())),
+                                Opacity(opacity: 0.2, child: LogoSizedBox())),
                         Positioned(
+                          top: 0,
+                            right: 0,
+                            left: 0,
                             child: SvgPicture.asset("assets/svg/intro.svg")),
                       ],
                     ),
                   ),
                 ),
                 const Positioned(
-                  top: 388,
+                  top: 350,
                   right: 0,
                   left: 0,
                   child: RoundedLogoBox(),
@@ -77,23 +82,41 @@ class SliderScreen extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineLarge,
                 ),
-                const SizedBox(height: 16,),
+                const SizedBox(
+                  height: 16,
+                ),
                 SizedBox(
-                  width: 232,
+                  width: 235,
                   child: Text(
                     AppLocalizations.of(context)!.wahajDescription,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
-                const SizedBox(height: 80,),
-                PrimaryButton(title: AppLocalizations.of(context)!.login, onTapFun: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (builder) => const LoginScreen()));
-                },),
-                const SizedBox(height: 16,),
-                SecondaryButton(title: AppLocalizations.of(context)!.signup, onTapFun: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (builder) => const SignupScreen()));
-                },),
+                const SizedBox(
+                  height: 80,
+                ),
+                PrimaryButton(
+                  title: AppLocalizations.of(context)!.login,
+                  onTapFun: () {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (builder) => const LoginScreen()));
+                  },
+                ),
+                const SizedBox(
+                  height: 16,
+                ),
+                SecondaryButton(
+                  title: AppLocalizations.of(context)!.signup,
+                  onTapFun: () {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (builder) => const SignupScreen()));
+                  },
+                ),
               ],
             ),
           ),

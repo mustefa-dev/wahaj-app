@@ -10,6 +10,7 @@ class FieldContainer extends StatelessWidget {
   final bool? obscureText;
   final List<TextInputFormatter>? inputFormatters;
   final Widget? suffix;
+  final Function(String)? onChange;
   const FieldContainer({
     super.key,
     required this.hint,
@@ -20,6 +21,7 @@ class FieldContainer extends StatelessWidget {
     this.obscureText,
     this.inputFormatters,
     this.suffix,
+    this.onChange
   });
 
   @override
@@ -63,6 +65,7 @@ class FieldContainer extends StatelessWidget {
             floatingLabelBehavior: FloatingLabelBehavior.auto,
           ),
           obscureText: obscureText ?? false,
+          onChanged: onChange,
         ),
         const SizedBox(
           height: 16,

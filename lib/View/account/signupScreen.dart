@@ -33,48 +33,49 @@ class _SignupScreenState extends State<SignupScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CustomTextField(
-                controller: name,
-                label: AppLocalizations.of(context)!.fullName,
-                hint: AppLocalizations.of(context)!.fullNameHint,
-              ),
               CustomMobileNumberField(controller: mobile),
               CustomPasswordField(
                   controller: password,
-                  hint: AppLocalizations.of(context)!.passwordHint),
-              const SizedBox(height: 80,),
-              PrimaryButton(title: AppLocalizations.of(context)!.signup, onTapFun: (){
-                // Just to check validation message
-                if(formKey.currentState!.validate()) {
-                  if(approve) {
-                    Navigator.push(context, MaterialPageRoute(builder: (builder) => const VerifyOTPCode(status: OTPVerificationStatus.signup,)));
-                  }
-                }
-              }),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CustomCheckboxField(
-                    check: approve,
-                    onChanged: (value) {
-                      setState(() {
-                        approve = value ?? false;
-                      });
-                    }
-                  ),
-                  Text.rich(
-                    textAlign: TextAlign.center,
-                    TextSpan(
-                      children: [
-                        TextSpan(text: AppLocalizations.of(context)!.approveOn, style: Theme.of(context).textTheme.labelMedium),
-                        TextSpan(text: AppLocalizations.of(context)!.serviceAndPrivacy, style: Theme.of(context).textTheme.headlineSmall),
-                      ],
-                    ),
-                  ),
-                ],
-              )
+                  hint: AppLocalizations.of(context)!.passwordHint
+              ),
             ],
           ),
-        ));
+        ),
+      bottomWidget: Column(
+        children: [
+          PrimaryButton(title: AppLocalizations.of(context)!.signup, onTapFun: (){
+            // Just to check validation message
+            if(formKey.currentState!.validate()) {
+              if(approve) {
+                Navigator.push(context, MaterialPageRoute(builder: (builder) => const VerifyOTPCode(status: OTPVerificationStatus.signup,)));
+              }
+            }
+          }),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CustomCheckboxField(
+                  check: approve,
+                  onChanged: (value) {
+                    setState(() {
+                      approve = value ?? false;
+                    });
+                  }
+              ),
+              Text.rich(
+                textAlign: TextAlign.center,
+                TextSpan(
+                  children: [
+                    TextSpan(text: AppLocalizations.of(context)!.approveOn, style: Theme.of(context).textTheme.labelMedium),
+                    TextSpan(text: AppLocalizations.of(context)!.serviceAndPrivacy, style: Theme.of(context).textTheme.headlineSmall),
+                  ],
+                ),
+              ),
+            ],
+          )
+        ],
+      ),
+
+    );
   }
 }

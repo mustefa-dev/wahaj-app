@@ -17,7 +17,6 @@ class PrimaryButton extends StatelessWidget {
         padding: primaryPadding,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Theme.of(context).secondaryHeaderColor,
           borderRadius: BorderRadius.circular(46),
           image: const DecorationImage(
             image: AssetImage("assets/images/primary_button_bg.png"),

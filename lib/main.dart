@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:wahaj/Theme/dark.dart';
 import 'package:wahaj/Theme/light.dart';
 import 'package:wahaj/View/splashScreen.dart';
 import 'Provider/LocaleProvider.dart';
@@ -28,7 +29,7 @@ class MainApp extends StatelessWidget {
         locale: locale,
         themeMode: ThemeMode.system,
         theme: lightTheme,
-        // TODO: Add dark theme after implemented
+        darkTheme: darkTheme,
         home: const SplashScreen());
   }
 }

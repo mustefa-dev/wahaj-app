@@ -147,4 +147,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get create => 'Create';
+
+  @override
+  String get completeSignUpDescription => 'Introduce yourself\nComplete this information in order to provide you with an appropriate educational experience';
+
+  @override
+  String get emailAddress => 'Email Address';
+
+  @override
+  String get emailAddressHint => 'Example: /info@mail.com';
+
+  @override
+  String get introduceYourself => 'Introduce yourself';
+
+  @override
+  String get forward => 'Continue';
+
+  @override
+  String get whichGovernorate => 'In which governorate do you live?';
+
+  @override
+  String get chooseSchool => 'Choose your school';
+
+  @override
+  String get governorate => 'Governorate';
+
+  @override
+  String get governorateHint => 'Choose your governorate';
+
+  @override
+  String get district => 'District';
+
+  @override
+  String get districtHint => 'Choose your district';
+
+  @override
+  String get school => 'School';
+
+  @override
+  String get schoolHint => 'Choose your school';
 }

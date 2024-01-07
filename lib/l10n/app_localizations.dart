@@ -380,6 +380,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create'**
   String get create;
+
+  /// No description provided for @completeSignUpDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduce yourself\nComplete this information in order to provide you with an appropriate educational experience'**
+  String get completeSignUpDescription;
+
+  /// No description provided for @emailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get emailAddress;
+
+  /// No description provided for @emailAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: /info@mail.com'**
+  String get emailAddressHint;
+
+  /// No description provided for @introduceYourself.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduce yourself'**
+  String get introduceYourself;
+
+  /// No description provided for @forward.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get forward;
+
+  /// No description provided for @whichGovernorate.
+  ///
+  /// In en, this message translates to:
+  /// **'In which governorate do you live?'**
+  String get whichGovernorate;
+
+  /// No description provided for @chooseSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your school'**
+  String get chooseSchool;
+
+  /// No description provided for @governorate.
+  ///
+  /// In en, this message translates to:
+  /// **'Governorate'**
+  String get governorate;
+
+  /// No description provided for @governorateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your governorate'**
+  String get governorateHint;
+
+  /// No description provided for @district.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get district;
+
+  /// No description provided for @districtHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your district'**
+  String get districtHint;
+
+  /// No description provided for @school.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get school;
+
+  /// No description provided for @schoolHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your school'**
+  String get schoolHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

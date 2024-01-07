@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
+import 'package:wahaj/View/account/completeSignUpStepper.dart';
 import 'package:wahaj/View/account/setupNewPassword.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
@@ -23,7 +24,7 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
   Widget build(BuildContext context) {
     return AccountContainer(
       title:AppLocalizations.of(context)!.verifyMobileNumber, description: widget.status == OTPVerificationStatus.signup ? AppLocalizations.of(context)!.verifyMobileNumberSignupDescription : AppLocalizations.of(context)!.verifyMobileNumberForgetPasswordDescription,
-        iconPath: "assets/images/verify.png",
+        iconPath: "assets/svg/verify.svg",
         body:  Form(
       key: formKey,
       child: Column(crossAxisAlignment: CrossAxisAlignment.center,
@@ -44,6 +45,7 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
                   pinBoxColor: Colors.transparent,
                   highlightColor: Theme.of(context).primaryColor,
                   defaultBorderColor: Theme.of(context).colorScheme.outline,
+                  hasTextBorderColor: Theme.of(context).colorScheme.outline,
                   errorBorderColor: Theme.of(context).colorScheme.error,
                   highlightAnimationBeginColor: Theme.of(context).primaryColor,
                   highlightAnimationEndColor: Theme.of(context).secondaryHeaderColor,
@@ -73,18 +75,23 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
           ),
           const SizedBox(height: 5,),
           Text(AppLocalizations.of(context)!.resendOtpCode, style: Theme.of(context).textTheme.bodyLarge,),
-          const SizedBox(height: 80,),
-          PrimaryButton(title: AppLocalizations.of(context)!.verifyOtpCode, onTapFun: (){
-            if(widget.status == OTPVerificationStatus.resetPassword) {
-              Navigator.push(context, MaterialPageRoute(builder: (builder) => const SetupNewPassword()));
-            }
-          }),
-          const SizedBox(height: 16,),
-          SecondaryButton(title: AppLocalizations.of(context)!.backToSignUp, onTapFun: (){
-            Navigator.pop(context);
-          }),
         ],
       ),
-    ));
+    ),
+    bottomWidget: Column(
+      children: [
+        PrimaryButton(title: AppLocalizations.of(context)!.verifyOtpCode, onTapFun: (){
+          if(widget.status == OTPVerificationStatus.resetPassword) {
+            Navigator.push(context, MaterialPageRoute(builder: (builder) => const SetupNewPassword()));
+          } else if (widget.status == OTPVerificationStatus.signup) {
+            Navigator.push(context, MaterialPageRoute(builder: (builder) => const CompleteSignUpStepper()));
+          }
+        }),
+        const SizedBox(height: 16,),
+        SecondaryButton(title: AppLocalizations.of(context)!.backToSignUp, onTapFun: (){
+          Navigator.pop(context);
+        }),
+      ],
+    ),);
   }
 }

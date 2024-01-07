@@ -28,6 +28,10 @@
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Allow Wahaj to access your Camera and Galley to get a better experience</string>
+	<key>NSCameraUsageDescription</key>
+    <string>Allow Wahaj to access your Camera and Galley to get a better experience</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

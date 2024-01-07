@@ -29,18 +29,17 @@ class _SetupNewPasswordState extends State<SetupNewPassword> {
                 controller: password,
                 hint: AppLocalizations.of(context)!.password),
             CustomPasswordField(
-                controller: password,
+                controller: confirm,
                 confirm: true,
                 hint: AppLocalizations.of(context)!.confirmPassword),
-
-            PrimaryButton(title: AppLocalizations.of(context)!.create, onTapFun: () {
-              if(formKey.currentState!.validate()) {
-              }
-              // Navigator.push(context, (route) =>)
-            })
           ],
         ),
       ),
+      bottomWidget: PrimaryButton(title: AppLocalizations.of(context)!.create, onTapFun: () {
+        if(formKey.currentState!.validate()) {
+        }
+        // Navigator.push(context, (route) =>)
+      }),
     );
   }
 }

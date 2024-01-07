@@ -147,4 +147,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get create => 'إنشاء';
+
+  @override
+  String get completeSignUpDescription => 'أكمل هذه المعلومات من اجل توفير تجربة تعليمية مناسبة لك';
+
+  @override
+  String get emailAddress => 'البريد الالكتروني';
+
+  @override
+  String get emailAddressHint => 'مثال: /info@mail.com';
+
+  @override
+  String get introduceYourself => 'عرفنا عن نفسك';
+
+  @override
+  String get forward => 'المتابعة';
+
+  @override
+  String get whichGovernorate => 'في اي محافظة انت ساكن؟';
+
+  @override
+  String get chooseSchool => 'اختار مدرستك';
+
+  @override
+  String get governorate => 'المحافظة';
+
+  @override
+  String get governorateHint => 'اختر محافظة سكنك';
+
+  @override
+  String get district => 'القضاء';
+
+  @override
+  String get districtHint => 'اختر القضاء سكنك';
+
+  @override
+  String get school => 'المدرسة';
+
+  @override
+  String get schoolHint => 'اختر مدرستك';
 }

@@ -46,5 +46,19 @@
   "createNewPassword": "إنشاء كلمة مرور جديدة",
   "createNewPasswordDescription": "يجب أن تكون كلمة مرورك الجديدة مختلفة عن كلمات المرور المستخدمة سابقًا.",
   "confirmPassword": "تأكيد كلمة المرور",
-  "create": "إنشاء"
+  "create": "إنشاء",
+  "completeSignUpDescription": "أكمل هذه المعلومات من اجل توفير تجربة تعليمية مناسبة لك",
+  "emailAddress": "البريد الالكتروني",
+  "emailAddressHint": "مثال: /info@mail.com",
+"introduceYourself": "عرفنا عن نفسك",
+  "forward": "المتابعة",
+  "whichGovernorate": "في اي محافظة انت ساكن؟",
+  "chooseSchool": "اختار مدرستك",
+  "governorate": "المحافظة",
+  "governorateHint": "اختر محافظة سكنك",
+  "district": "القضاء",
+  "districtHint": "اختر القضاء سكنك",
+  "school": "المدرسة",
+  "schoolHint": "اختر مدرستك"
+
 }

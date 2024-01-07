@@ -20,7 +20,7 @@ class _RequestResetPasswordState extends State<RequestResetPassword> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).primaryColorLight,
+      backgroundColor: Theme.of(context).brightness == Brightness.light ? Theme.of(context).primaryColorLight : Theme.of(context).primaryColorDark,
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(

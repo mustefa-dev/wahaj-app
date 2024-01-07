@@ -46,5 +46,19 @@
   "createNewPassword": "Create a new password",
   "createNewPasswordDescription": "The new password must be different from the previously used passwords.",
   "confirmPassword": "Confirm password",
-  "create": "Create"
+  "create": "Create",
+  "completeSignUpDescription": "Introduce yourself\nComplete this information in order to provide you with an appropriate educational experience",
+  "emailAddress": "Email Address",
+  "emailAddressHint": "Example: /info@mail.com",
+  "introduceYourself":  "Introduce yourself",
+  "forward": "Continue",
+  "whichGovernorate": "In which governorate do you live?",
+  "chooseSchool": "Choose your school",
+  "governorate": "Governorate",
+  "governorateHint": "Choose your governorate",
+  "district": "District",
+  "districtHint": "Choose your district",
+  "school": "School",
+  "schoolHint": "Choose your school"
+
 }
