@@ -22,7 +22,6 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const SignupScreen());
       case '/verifyOTP':
         return MaterialPageRoute(builder: (_) => const VerifyOTPCode(status: OTPVerificationStatus.noAction,));
-
       default:
         return _errorRoute();
     }
