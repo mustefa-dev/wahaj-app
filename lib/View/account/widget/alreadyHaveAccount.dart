@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wahaj/l10n/app_localizations.dart';
-import 'package:wahaj/modal/enum.dart';
+import 'package:wahaj/models/enum.dart';
 
 class AlreadyHaveAnAccountCheck extends StatelessWidget {
   final AccountBackRoute status;

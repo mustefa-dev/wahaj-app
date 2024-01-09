@@ -6,7 +6,7 @@ import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
 import 'package:wahaj/l10n/app_localizations.dart';
-import 'package:wahaj/modal/enum.dart';
+import 'package:wahaj/models/enum.dart';
 
 class VerifyOTPCode extends StatefulWidget {
   final OTPVerificationStatus status;

@@ -6,5 +6,6 @@ enum AccountBackRoute {
 
 enum OTPVerificationStatus {
   signup,
-  resetPassword
+  resetPassword,
+  noAction,
 }

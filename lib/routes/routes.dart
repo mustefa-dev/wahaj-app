@@ -5,6 +5,7 @@ import 'package:wahaj/View/account/verifyOTP.dart';
 import 'package:wahaj/View/home/home.dart';
 import 'package:wahaj/View/intro/sliderScreen.dart';
 import 'package:wahaj/View/splashScreen.dart';
+import 'package:wahaj/models/enum.dart';
 
 class AppRoutes {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -20,7 +21,7 @@ class AppRoutes {
       case '/signup':
         return MaterialPageRoute(builder: (_) => const SignupScreen());
       case '/verifyOTP':
-        return MaterialPageRoute(builder: (_) => const VerifyOTPCode());
+        return MaterialPageRoute(builder: (_) => const VerifyOTPCode(status: OTPVerificationStatus.noAction,));
 
       default:
         return _errorRoute();

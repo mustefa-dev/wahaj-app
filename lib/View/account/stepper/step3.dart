@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:wahaj/View/widget/form/selectField.dart';
 import 'package:wahaj/l10n/app_localizations.dart';
-import 'package:wahaj/modal/informationModal.dart';
+import 'package:wahaj/models/informationModal.dart';
 
 class ThirdStep extends StatefulWidget {
   const ThirdStep({super.key});

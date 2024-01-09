@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:wahaj/View/account/loginScreen.dart';
 import 'package:wahaj/View/account/verifyOTP.dart';
-import 'package:wahaj/View/account/widget/alredayHaveAccount.dart';
+import 'package:wahaj/View/account/widget/alreadyHaveAccount.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/form/mobileField.dart';
 import 'package:wahaj/l10n/app_localizations.dart';
-import 'package:wahaj/modal/enum.dart';
+import 'package:wahaj/models/enum.dart';
 
 class RequestResetPassword extends StatefulWidget {
   const RequestResetPassword({super.key});
