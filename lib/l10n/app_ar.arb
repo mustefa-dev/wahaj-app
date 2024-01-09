@@ -24,7 +24,7 @@
   "passwordDigit": "رقم واحد على الأقل",
   "passwordCharacter": "أحد الرموز: ^&*!@#$%&",
   "verifyMobileNumber": "تأكيد رقم الهاتف",
-  "verifyMobileNumberDescription": "إدخل رمز التأكيد المرسل لكي تقوم بإنشاء حساب جديد",
+  "verifyMobileNumberSignupDescription": "إدخل رمز التأكيد المرسل لكي تقوم بإنشاء حساب جديد",
   "otpCodeHadSend": "تم ارسال رمز الى ",
   "resendOtpCode": "اعادة ارسال الرمز",
   "verifyOtpCode": "تاكيد الرقم",
@@ -37,5 +37,32 @@
   "registerNow": "سجل الآن",
   "field": "حقل",
   "notRegisteredMobileNumber": "لا يوجد حساب بهذا رقم الهاتف",
-  "passwordIsNotCorrect": "كلمة المرور غير صحيحة"
+  "passwordIsNotCorrect": "كلمة المرور غير صحيحة",
+  "forgetYourPassword": "نسيت كلمة المرور",
+  "weWillSendYouOTP": "سوف نرسل لك رقم سري  لأنشاء كلمة مرور جديدة",
+  "backToPage": "رجوع الى صفحة ",
+  "send": "إرسل",
+  "verifyMobileNumberForgetPasswordDescription": "إدخل رمز التأكيد المرسل لكي تقوم بتغير كلمة المرور",
+  "createNewPassword": "إنشاء كلمة مرور جديدة",
+  "createNewPasswordDescription": "يجب أن تكون كلمة مرورك الجديدة مختلفة عن كلمات المرور المستخدمة سابقًا.",
+  "confirmPassword": "تأكيد كلمة المرور",
+<<<<<<< HEAD
+  "create": "إنشاء",
+  "completeSignUpDescription": "أكمل هذه المعلومات من اجل توفير تجربة تعليمية مناسبة لك",
+  "emailAddress": "البريد الالكتروني",
+  "emailAddressHint": "مثال: /info@mail.com",
+"introduceYourself": "عرفنا عن نفسك",
+  "forward": "المتابعة",
+  "whichGovernorate": "في اي محافظة انت ساكن؟",
+  "chooseSchool": "اختار مدرستك",
+  "governorate": "المحافظة",
+  "governorateHint": "اختر محافظة سكنك",
+  "district": "القضاء",
+  "districtHint": "اختر القضاء سكنك",
+  "school": "المدرسة",
+  "schoolHint": "اختر مدرستك"
+
+=======
+  "create": "إنشاء"
+>>>>>>> 467ab2e (initial implementation)
 }

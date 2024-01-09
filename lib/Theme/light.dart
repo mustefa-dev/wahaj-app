@@ -78,7 +78,7 @@ ThemeData lightTheme = ThemeData(
         color: Colors.white,
         fontWeight: FontWeight.w700,),
       labelMedium: TextStyle(
-        fontSize: 12,
+        fontSize: 14,
         color: Color(0xFF55555E),
         fontWeight: FontWeight.w400
       ),

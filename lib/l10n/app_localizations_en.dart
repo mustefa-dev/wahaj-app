@@ -80,7 +80,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verifyMobileNumber => 'Verify phone number';
 
   @override
-  String get verifyMobileNumberDescription => 'Enter the confirmation code sent to create a new account';
+  String get verifyMobileNumberSignupDescription => 'Enter the confirmation code sent to create a new account';
 
   @override
   String get otpCodeHadSend => 'A code has been sent to ';
@@ -120,4 +120,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwordIsNotCorrect => 'Password is incorrect';
+
+  @override
+  String get forgetYourPassword => 'Forget Your Password';
+
+  @override
+  String get weWillSendYouOTP => 'We will send you a secret number to create a new password';
+
+  @override
+  String get backToPage => 'Back to page ';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get verifyMobileNumberForgetPasswordDescription => 'Enter the confirmation code sent to change the password';
+
+  @override
+  String get createNewPassword => 'Create a new password';
+
+  @override
+  String get createNewPasswordDescription => 'The new password must be different from the previously used passwords.';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get create => 'Create';
+
+  @override
+  String get completeSignUpDescription => 'Introduce yourself\nComplete this information in order to provide you with an appropriate educational experience';
+
+  @override
+  String get emailAddress => 'Email Address';
+
+  @override
+  String get emailAddressHint => 'Example: /info@mail.com';
+
+  @override
+  String get introduceYourself => 'Introduce yourself';
+
+  @override
+  String get forward => 'Continue';
+
+  @override
+  String get whichGovernorate => 'In which governorate do you live?';
+
+  @override
+  String get chooseSchool => 'Choose your school';
+
+  @override
+  String get governorate => 'Governorate';
+
+  @override
+  String get governorateHint => 'Choose your governorate';
+
+  @override
+  String get district => 'District';
+
+  @override
+  String get districtHint => 'Choose your district';
+
+  @override
+  String get school => 'School';
+
+  @override
+  String get schoolHint => 'Choose your school';
 }
