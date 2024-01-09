@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wahaj/Theme/constant.dart';
-import 'package:wahaj/View/account/loginScreen.dart';
-import 'package:wahaj/View/account/signupScreen.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
 import 'package:wahaj/View/widget/custom/logoBox.dart';
@@ -99,10 +97,8 @@ class SliderScreen extends StatelessWidget {
                 PrimaryButton(
                   title: AppLocalizations.of(context)!.login,
                   onTapFun: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (builder) => const LoginScreen()));
+                    Navigator.of(context, rootNavigator: true)
+                        .pushNamed("/login");
                   },
                 ),
                 const SizedBox(
@@ -111,10 +107,8 @@ class SliderScreen extends StatelessWidget {
                 SecondaryButton(
                   title: AppLocalizations.of(context)!.signup,
                   onTapFun: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (builder) => const SignupScreen()));
+                    Navigator.of(context, rootNavigator: true)
+                        .pushNamed("/signup");
                   },
                 ),
               ],

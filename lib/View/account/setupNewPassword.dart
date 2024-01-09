@@ -38,7 +38,6 @@ class _SetupNewPasswordState extends State<SetupNewPassword> {
       bottomWidget: PrimaryButton(title: AppLocalizations.of(context)!.create, onTapFun: () {
         if(formKey.currentState!.validate()) {
         }
-        // Navigator.push(context, (route) =>)
       }),
     );
   }

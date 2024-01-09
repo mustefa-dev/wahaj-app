@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:wahaj/View/account/loginScreen.dart';
-import 'package:wahaj/View/account/verifyOTP.dart';
 import 'package:wahaj/View/account/widget/alreadyHaveAccount.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/form/mobileField.dart';
@@ -60,15 +58,13 @@ class _RequestResetPasswordState extends State<RequestResetPassword> {
                       children: [
                         PrimaryButton(title: AppLocalizations.of(context)!.send, onTapFun: () {
                           if(formKey.currentState!.validate()) {
-                            Navigator.push(context, MaterialPageRoute(builder: (builder) => const VerifyOTPCode(
-                              status: OTPVerificationStatus.resetPassword,
-                            )));
+                            Navigator.of(context, rootNavigator: true).pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.resetPassword});
                           }
                         }),
                         AlreadyHaveAnAccountCheck(
                           status: AccountBackRoute.forgetPassword,
                             press: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (builder) => const LoginScreen()));
+                            Navigator.of(context, rootNavigator: true).pushNamed("/login");
                         })
                       ],
                     )

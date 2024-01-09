@@ -46,7 +46,6 @@
   "createNewPassword": "Create a new password",
   "createNewPasswordDescription": "The new password must be different from the previously used passwords.",
   "confirmPassword": "Confirm password",
-<<<<<<< HEAD
   "create": "Create",
   "completeSignUpDescription": "Introduce yourself\nComplete this information in order to provide you with an appropriate educational experience",
   "emailAddress": "Email Address",
@@ -61,8 +60,4 @@
   "districtHint": "Choose your district",
   "school": "School",
   "schoolHint": "Choose your school"
-
-=======
-  "create": "Create"
->>>>>>> 467ab2e (initial implementation)
 }

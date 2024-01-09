@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:wahaj/Theme/dark.dart';
 import 'package:wahaj/Theme/light.dart';
 import 'package:wahaj/View/splashScreen.dart';
+import 'package:wahaj/routes/routes.dart';
 import 'Provider/LocaleProvider.dart';
 import 'l10n/app_localizations.dart';
 
@@ -27,6 +28,7 @@ class MainApp extends StatelessWidget {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: locale,
+        onGenerateRoute: AppRoutes.generateRoute,
         themeMode: ThemeMode.system,
         theme: lightTheme,
         darkTheme: darkTheme,

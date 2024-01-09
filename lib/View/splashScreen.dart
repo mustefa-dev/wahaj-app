@@ -24,10 +24,8 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     await Future.delayed(const Duration(milliseconds: 2000));
 
     if(!mounted) return;
-    Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (builder) => const SliderScreen()),
-            (route) => false);
+     Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/slider", (r)=> false);
+
   }
 
   @override

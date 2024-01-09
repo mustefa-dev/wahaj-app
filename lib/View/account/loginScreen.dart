@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:wahaj/View/account/requestReset.dart';
-import 'package:wahaj/View/account/signupScreen.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/account/widget/alreadyHaveAccount.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
@@ -36,7 +34,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 hint: AppLocalizations.of(context)!.passwordHint,
               bottomWidget: GestureDetector(
                 onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (builder) => const RequestResetPassword()));
+                  Navigator.of(context, rootNavigator: true).pushNamed("/forgetPassword");
                 },
                 child: Text(
                   AppLocalizations.of(context)!.forgetPassword,
@@ -52,7 +50,7 @@ class _LoginScreenState extends State<LoginScreen> {
           PrimaryButton(title: AppLocalizations.of(context)!.login, onTapFun: () {
           }),
           AlreadyHaveAnAccountCheck(press: () {
-            Navigator.push(context, MaterialPageRoute(builder: (builder) => const SignupScreen()));
+            Navigator.of(context, rootNavigator: true).pushNamed("/signup");
           })
         ],
       ),
