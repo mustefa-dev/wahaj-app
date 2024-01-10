@@ -7,6 +7,7 @@ import 'package:wahaj/View/account/signupScreen.dart';
 import 'package:wahaj/View/account/verifyOTP.dart';
 import 'package:wahaj/View/home/home.dart';
 import 'package:wahaj/View/intro/sliderScreen.dart';
+import 'package:wahaj/View/layout/layoutScreen.dart';
 import 'package:wahaj/View/splashScreen.dart';
 
 class AppRoutes {
@@ -30,6 +31,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const RequestResetPassword());
       case '/setupNewPassword':
         return MaterialPageRoute(builder: (_) => const SetupNewPassword());
+      case '/layout':
+        return MaterialPageRoute(builder: (_) => const LayoutScreen());
       default:
         return _errorRoute();
     }

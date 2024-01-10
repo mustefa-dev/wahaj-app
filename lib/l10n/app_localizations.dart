@@ -114,7 +114,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcome.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to the app'**
+  /// **'Welcome !'**
   String get welcome;
 
   /// No description provided for @changeLanguage.
@@ -458,6 +458,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose your school'**
   String get schoolHint;
+
+  /// No description provided for @goToExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Exam'**
+  String get goToExam;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @information.
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
+  String get information;
+
+  /// No description provided for @exam.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam'**
+  String get exam;
+
+  /// No description provided for @bag.
+  ///
+  /// In en, this message translates to:
+  /// **'Bag'**
+  String get bag;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
