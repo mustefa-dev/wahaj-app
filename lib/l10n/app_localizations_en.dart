@@ -14,7 +14,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get learnForBetterFuture => 'Learn for a better future';
 
   @override
-  String get welcome => 'Welcome to the app';
+  String get welcome => 'Welcome !';
 
   @override
   String get changeLanguage => 'Change Language';
@@ -186,4 +186,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schoolHint => 'Choose your school';
+
+  @override
+  String get goToExam => 'Go to Exam';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get information => 'Information';
+
+  @override
+  String get exam => 'Exam';
+
+  @override
+  String get bag => 'Bag';
+
+  @override
+  String get profile => 'Profile';
 }

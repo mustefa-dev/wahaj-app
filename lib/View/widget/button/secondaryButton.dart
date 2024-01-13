@@ -4,7 +4,8 @@ import 'package:wahaj/Theme/constant.dart';
 class SecondaryButton extends StatelessWidget {
   final String title;
   final VoidCallback onTapFun;
-  const SecondaryButton({super.key, required this.title, required this.onTapFun});
+  final EdgeInsets? padding;
+  const SecondaryButton({super.key, required this.title, required this.onTapFun, this.padding});
 
   @override
   Widget build(BuildContext context) {
@@ -14,14 +15,14 @@ class SecondaryButton extends StatelessWidget {
       },
       child: Container(
         width: MediaQuery.of(context).size.width,
-        padding: buttonPadding,
+        padding: padding ?? buttonPadding,
         alignment: Alignment.center,
         decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             border: Border.all(width: 1, color: Theme.of(context).disabledColor),
             borderRadius: BorderRadius.circular(46)
         ),
-        child: Text(title, style: Theme.of(context).textTheme.headlineMedium,),
+        child: Text(title, style: padding != null ? Theme.of(context).textTheme.headlineSmall : Theme.of(context).textTheme.headlineMedium,),
       ),
     );
   }

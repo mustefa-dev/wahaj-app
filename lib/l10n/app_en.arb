@@ -2,7 +2,7 @@
   "title": "My App",
   "hello": "Hello Wahaj!",
   "learnForBetterFuture": "Learn for a better future",
-  "welcome": "Welcome to the app",
+  "welcome": "Welcome !",
   "changeLanguage": "Change Language",
   "signup": "Sign Up",
   "createAccount": "Create Account",
@@ -59,5 +59,11 @@
   "district": "District",
   "districtHint": "Choose your district",
   "school": "School",
-  "schoolHint": "Choose your school"
+  "schoolHint": "Choose your school",
+  "goToExam": "Go to Exam",
+  "home": "Home",
+  "information": "Information",
+  "exam": "Exam",
+  "bag": "Bag",
+  "profile": "Profile"
 }

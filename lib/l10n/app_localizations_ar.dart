@@ -14,7 +14,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get learnForBetterFuture => 'تعلم لمستقبل أفضل';
 
   @override
-  String get welcome => 'أهلاً بك في التطبيق';
+  String get welcome => 'أهلاً بك !';
 
   @override
   String get changeLanguage => 'تغيير اللغة';
@@ -186,4 +186,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get schoolHint => 'اختر مدرستك';
+
+  @override
+  String get goToExam => 'اذهب الی الاختبار';
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get information => 'معلومات';
+
+  @override
+  String get exam => 'اختباراتي';
+
+  @override
+  String get bag => 'حقيبتي';
+
+  @override
+  String get profile => 'بروفايل';
 }

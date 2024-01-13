@@ -48,6 +48,7 @@ class _LoginScreenState extends State<LoginScreen> {
       bottomWidget: Column(
         children: [
           PrimaryButton(title: AppLocalizations.of(context)!.login, onTapFun: () {
+            Navigator.of(context, rootNavigator: true).pushNamed("/layout");
           }),
           AlreadyHaveAnAccountCheck(press: () {
             Navigator.of(context, rootNavigator: true).pushNamed("/signup");
