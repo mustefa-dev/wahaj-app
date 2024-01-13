@@ -7,8 +7,9 @@ class CustomPasswordField extends StatefulWidget {
   final TextEditingController controller;
   final String hint;
   final Widget? bottomWidget;
+  final bool? confirm;
   const CustomPasswordField(
-      {super.key, required this.controller, required this.hint, this.bottomWidget});
+      {super.key, required this.controller, required this.hint, this.bottomWidget, this.confirm});
 
   @override
   State<CustomPasswordField> createState() => _CustomPasswordFieldState();
@@ -56,6 +57,7 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
                 "assets/svg/eye.svg",
                 width: 24,
                 height: 24,
+                color: Theme.of(context).colorScheme.outline,
                 fit: BoxFit.scaleDown,
               ),
               onTap: () {
@@ -89,20 +91,24 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
                 validation[2]['value'] = false;
               }
 
-              if (value != "password") {
+              if (value != "password@123") {
                 return AppLocalizations.of(context)!.passwordIsNotCorrect;
               }
 
               if (!mounted) return null;
 
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                setState(() {});
-              });
-
               return null;
-            }),
+            },
+          onChange: (v){
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              setState(() {
+
+              });
+            });
+          },
+        ),
         if(widget.bottomWidget != null) Align(alignment: Alignment.bottomLeft ,child: widget.bottomWidget!),
-        if(widget.controller.text.isNotEmpty)  ... [Text(
+        if(widget.controller.text.isNotEmpty && widget.confirm == null)  ... [Text(
           AppLocalizations.of(context)!.passwordShouldHave,
           style: Theme.of(context).textTheme.displaySmall,
         ),
@@ -139,7 +145,10 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ],
-                ))
+                )),
+          const SizedBox(
+            height: 16,
+          )
     ]
       ],
     );

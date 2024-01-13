@@ -243,11 +243,11 @@ abstract class AppLocalizations {
   /// **'Verify phone number'**
   String get verifyMobileNumber;
 
-  /// No description provided for @verifyMobileNumberDescription.
+  /// No description provided for @verifyMobileNumberSignupDescription.
   ///
   /// In en, this message translates to:
   /// **'Enter the confirmation code sent to create a new account'**
-  String get verifyMobileNumberDescription;
+  String get verifyMobileNumberSignupDescription;
 
   /// No description provided for @otpCodeHadSend.
   ///
@@ -326,6 +326,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password is incorrect'**
   String get passwordIsNotCorrect;
+
+  /// No description provided for @forgetYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget Your Password'**
+  String get forgetYourPassword;
+
+  /// No description provided for @weWillSendYouOTP.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send you a secret number to create a new password'**
+  String get weWillSendYouOTP;
+
+  /// No description provided for @backToPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to page '**
+  String get backToPage;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @verifyMobileNumberForgetPasswordDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the confirmation code sent to change the password'**
+  String get verifyMobileNumberForgetPasswordDescription;
+
+  /// No description provided for @createNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new password'**
+  String get createNewPassword;
+
+  /// No description provided for @createNewPasswordDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The new password must be different from the previously used passwords.'**
+  String get createNewPasswordDescription;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get create;
+
+  /// No description provided for @completeSignUpDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduce yourself\nComplete this information in order to provide you with an appropriate educational experience'**
+  String get completeSignUpDescription;
+
+  /// No description provided for @emailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get emailAddress;
+
+  /// No description provided for @emailAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: /info@mail.com'**
+  String get emailAddressHint;
+
+  /// No description provided for @introduceYourself.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduce yourself'**
+  String get introduceYourself;
+
+  /// No description provided for @forward.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get forward;
+
+  /// No description provided for @whichGovernorate.
+  ///
+  /// In en, this message translates to:
+  /// **'In which governorate do you live?'**
+  String get whichGovernorate;
+
+  /// No description provided for @chooseSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your school'**
+  String get chooseSchool;
+
+  /// No description provided for @governorate.
+  ///
+  /// In en, this message translates to:
+  /// **'Governorate'**
+  String get governorate;
+
+  /// No description provided for @governorateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your governorate'**
+  String get governorateHint;
+
+  /// No description provided for @district.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get district;
+
+  /// No description provided for @districtHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your district'**
+  String get districtHint;
+
+  /// No description provided for @school.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get school;
+
+  /// No description provided for @schoolHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your school'**
+  String get schoolHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

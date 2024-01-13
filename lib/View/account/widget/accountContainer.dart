@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wahaj/Theme/constant.dart';
 
 class AccountContainer extends StatelessWidget {
@@ -7,7 +8,8 @@ class AccountContainer extends StatelessWidget {
   final Widget body;
   final String? iconPath;
   final Widget? headerWidget;
-  const AccountContainer({super.key, required this.body, required this.title, this.description, this.iconPath, this.headerWidget});
+  final Widget bottomWidget;
+  const AccountContainer({super.key, required this.title, this.description, required this.body, required this.bottomWidget, this.iconPath, this.headerWidget});
 
   @override
   Widget build(BuildContext context) {
@@ -27,38 +29,47 @@ class AccountContainer extends StatelessWidget {
               0.7,
               0.9,
             ],
-            colors: [
+            colors: Theme.of(context).brightness == Brightness.light ? [
               const Color(0xFF92CECD).withOpacity(0.2),
               const Color(0xFF92CECD).withOpacity(0.5),
               const Color(0xFFFFD396).withOpacity(0.5),
               const Color(0xFFFFD396).withOpacity(0.2),
+            ] : [
+              const Color.fromRGBO(146, 206, 205, 0.14),
+              const Color.fromRGBO(146, 206, 205, 0.18),
+              const Color.fromRGBO(255, 211, 150, 0.18),
+              const Color.fromRGBO(255, 211, 150, 0.14)
             ],
           ),
         ),
         child: SafeArea(
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                if(headerWidget != null) ...[
-                  headerWidget!,
-                  const SizedBox(height: 56,)
-                ],
-                if(iconPath != null) ...[
-                  Image.asset(iconPath!, width: 174.163, height: 174.163,),
-                  const SizedBox(height: 57,)
-                ],
-                Align(alignment: Alignment.topRight,child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayLarge,),
-                    if(description != null) Text(description!, style: Theme.of(context).textTheme.bodyMedium,),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                children: [
+                  if(headerWidget != null) ...[
+                    headerWidget!,
+                    const SizedBox(height: 30,),
                   ],
-                )),
-                const SizedBox(height: 48,),
-                body,
-              ],
-            ),
+                  if(iconPath != null) ...[
+                    SvgPicture.asset(iconPath!, width: 275, height: 221,),
+                    const SizedBox(height: 30,),
+                  ],
+                  Align(alignment: Alignment.topRight,child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayLarge,),
+                      if(description != null) Text(description!, style: Theme.of(context).textTheme.bodyMedium,),
+                      const SizedBox(height: 70,),
+                    ],
+                  )),
+                  body,
+                ],
+              ),
+              bottomWidget,
+            ],
           ),
         ),
       ),
