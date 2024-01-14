@@ -4,7 +4,7 @@ import 'package:wahaj/Services/API/DIO/interceptor.dart';
 import 'package:wahaj/utils/secrets.dart';
 
 class DioClient  {
-  static const String baseURL = '${Secrets.PROD_SERVER_URL}/api/v1/';
+  static const String baseURL = '${Secrets.SERVER_BASE_URL}/api/';
   Dio dio = Dio();
 
 
