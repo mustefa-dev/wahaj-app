@@ -21,6 +21,9 @@ dependencies:
   dotted_border: ^2.1.0
   dropdown_search: ^5.0.6
   persistent_bottom_nav_bar: ^5.0.2
+  dio: ^5.4.0
+  streaming_shared_preferences: ^2.0.0
+  internet_connection_checker: ^1.0.0+1
 
 dev_dependencies:
   flutter_test:
