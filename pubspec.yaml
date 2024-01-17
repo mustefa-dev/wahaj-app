@@ -24,6 +24,7 @@ dependencies:
   dio: ^5.4.0
   streaming_shared_preferences: ^2.0.0
   internet_connection_checker: ^1.0.0+1
+  get: ^4.6.6
 
 dev_dependencies:
   flutter_test:

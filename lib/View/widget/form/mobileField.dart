@@ -30,11 +30,6 @@ class CustomMobileNumberField extends StatelessWidget {
         )) {
           return AppLocalizations.of(context)!.inValidMobileNumber;
         }
-        else if(!value.toString().contains("7815555555")) {
-          return AppLocalizations.of(context)!.notRegisteredMobileNumber;
-        }
-
-        print("transformation value is ${value.substring(value.indexOf('7'), value.length)}");
         return null;
       },
     );

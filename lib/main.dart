@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:provider/provider.dart';
+import 'package:wahaj/Provider/AuthorizationProvider.dart';
+import 'package:wahaj/Services/Localization/service.dart';
 import 'package:wahaj/Theme/dark.dart';
 import 'package:wahaj/Theme/light.dart';
 import 'package:wahaj/View/splashScreen.dart';
@@ -8,12 +11,7 @@ import 'Provider/LocaleProvider.dart';
 import 'l10n/app_localizations.dart';
 
 void main() {
-  runApp(
-    ChangeNotifierProvider(
-      create: (context) => LocaleProvider(),
-      child: const MainApp(),
-    ),
-  );
+  runApp(const MainApp());
 }
 
 class MainApp extends StatelessWidget {
@@ -21,17 +19,29 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var provider = Provider.of<LocaleProvider>(context, listen: true);
-    var locale = provider.locale;
-    return MaterialApp(
-        debugShowCheckedModeBanner: false,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: locale,
-        onGenerateRoute: AppRoutes.generateRoute,
-        themeMode: ThemeMode.system,
-        theme: lightTheme,
-        darkTheme: darkTheme,
-        home: const SplashScreen());
+    return MultiProvider(
+        providers: [
+          ChangeNotifierProvider(create: (_) => AuthorizationProvider()),
+        ],
+        child: GestureDetector(
+          onTap: () {
+            FocusManager.instance.primaryFocus?.unfocus();
+            },
+          child: Consumer<LocaleProvider>(builder: (_, provider, __) {
+            return GetMaterialApp(
+              debugShowCheckedModeBanner: false,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              translationsKeys: AppTranslation.translationsKeys,
+              locale: provider.locale,
+              fallbackLocale: const Locale('en', 'US'),
+              onGenerateRoute: AppRoutes.generateRoute,
+              themeMode: ThemeMode.system,
+              theme: lightTheme,
+              darkTheme: darkTheme,
+              home: const SplashScreen(),
+            );
+          }),
+    ));
   }
 }

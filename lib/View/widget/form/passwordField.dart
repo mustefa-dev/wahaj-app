@@ -91,10 +91,6 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
                 validation[2]['value'] = false;
               }
 
-              if (value != "password@123") {
-                return AppLocalizations.of(context)!.passwordIsNotCorrect;
-              }
-
               if (!mounted) return null;
 
               return null;
