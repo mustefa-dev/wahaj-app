@@ -1,26 +1,43 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 
 class LocaleProvider with ChangeNotifier {
-  Locale locale = const Locale('ar');
+  String? _language;
 
-  void getLang(BuildContext context) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    bool isEng = prefs.getBool('isEng') ?? false;
-    isEng ? locale = const Locale('en') : locale = const Locale('ar');
+  String? get language => _language != null && _language!.isNotEmpty
+      ? _language
+      : Get.deviceLocale!.languageCode;
+  Locale get locale => (_language != null && _language!.isNotEmpty)
+      ? Locale(_language!)
+      : Get.deviceLocale!;
 
-    print('languageCode loaded isEng = $isEng');
-    notifyListeners();
+  LocaleProvider() {
+    getSavedLanguage();
   }
 
-  Future<void> _saveLocale(bool isEng) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('isEng', isEng);
+  getSavedLanguage() async {
+    await StreamingSharedPreferences.instance.then((prefs) {
+      _language = prefs.getString('language', defaultValue: '').getValue();
+      _language = _language != null && _language!.isNotEmpty
+          ? _language!
+          : Get.deviceLocale!.languageCode;
+      Locale locale = Locale(_language!);
+      Get.updateLocale(locale);
+      notifyListeners();
+    });
   }
 
-  void toggleLocale() async {
-    locale = locale == const Locale('en') ? const Locale('ar') : const Locale('en');
-    notifyListeners();
-    _saveLocale(locale == const Locale('en') ? true : false);
+  changeLanguage() async {
+    Locale locale = Locale(Get.locale!.languageCode == 'en' ? 'ar' : 'en');
+    Get.updateLocale(locale);
+    _language = Get.locale!.languageCode;
+    await StreamingSharedPreferences.instance.then((prefs) {
+      prefs.setString('language', Get.locale!.languageCode);
+      notifyListeners();
+    });
   }
+
 }

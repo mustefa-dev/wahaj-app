@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/Theme/constant.dart';
 
 class AccountContainer extends StatelessWidget {
@@ -57,7 +59,7 @@ class AccountContainer extends StatelessWidget {
                     SvgPicture.asset(iconPath!, width: 275, height: 221,),
                     const SizedBox(height: 30,),
                   ],
-                  Align(alignment: Alignment.topRight,child: Column(
+                  Align(alignment: Get.locale!.languageCode == 'ar' ? Alignment.topRight : Alignment.topLeft,child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(title, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayLarge,),

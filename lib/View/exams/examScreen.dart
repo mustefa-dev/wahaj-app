@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
+import 'package:get/get_utils/get_utils.dart';
 
 class ExamsScreen extends StatelessWidget {
   const ExamsScreen({super.key});
@@ -9,7 +9,7 @@ class ExamsScreen extends StatelessWidget {
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
       alignment: Alignment.center,
-      child: Text(AppLocalizations.of(context)!.exam),
+      child: Text("exam".tr),
     );
   }
 }

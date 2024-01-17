@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:wahaj/Provider/AuthorizationProvider.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
@@ -7,7 +8,6 @@ import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/logoRoundedBox.dart';
 import 'package:wahaj/View/widget/form/mobileField.dart';
 import 'package:wahaj/View/widget/form/passwordField.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -25,7 +25,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final provider = Provider.of<AuthorizationProvider>(context, listen: false);
     return AccountContainer(
-      title: AppLocalizations.of(context)!.welcomeBackPleaseLogin,
+      title: "welcomeBackPleaseLogin".tr,
       headerWidget: const RoundedLogoBox(),
       body: Form(
         key: formKey,
@@ -34,13 +34,13 @@ class _LoginScreenState extends State<LoginScreen> {
             CustomMobileNumberField(controller: provider.phone),
             CustomPasswordField(
                 controller: provider.password,
-                hint: AppLocalizations.of(context)!.passwordHint,
+                hint: "passwordHint".tr,
               bottomWidget: GestureDetector(
                 onTap: () {
                   Navigator.of(context, rootNavigator: true).pushNamed("/forgetPassword");
                 },
                 child: Text(
-                  AppLocalizations.of(context)!.forgetPassword,
+                  "forgetPassword".tr,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
               ),
@@ -58,7 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       bottomWidget: Column(
         children: [
-          loading ? const Center(child: CircularProgressIndicator(),) : PrimaryButton(title: AppLocalizations.of(context)!.login, onTapFun: () async {
+          loading ? const Center(child: CircularProgressIndicator(),) : PrimaryButton(title: "login".tr, onTapFun: () async {
             Navigator.of(context, rootNavigator: true).pushNamed("/layout");
 
             // if (formKey.currentState!.validate()) {

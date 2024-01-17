@@ -8,7 +8,6 @@ import 'package:wahaj/Theme/light.dart';
 import 'package:wahaj/View/splashScreen.dart';
 import 'package:wahaj/routes/routes.dart';
 import 'Provider/LocaleProvider.dart';
-import 'l10n/app_localizations.dart';
 
 void main() {
   runApp(const MainApp());
@@ -22,6 +21,7 @@ class MainApp extends StatelessWidget {
     return MultiProvider(
         providers: [
           ChangeNotifierProvider(create: (_) => AuthorizationProvider()),
+          ChangeNotifierProvider(create: (_) => LocaleProvider()),
         ],
         child: GestureDetector(
           onTap: () {
@@ -30,8 +30,6 @@ class MainApp extends StatelessWidget {
           child: Consumer<LocaleProvider>(builder: (_, provider, __) {
             return GetMaterialApp(
               debugShowCheckedModeBanner: false,
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
-              supportedLocales: AppLocalizations.supportedLocales,
               translationsKeys: AppTranslation.translationsKeys,
               locale: provider.locale,
               fallbackLocale: const Locale('en', 'US'),

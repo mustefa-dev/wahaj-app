@@ -1,6 +1,6 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/models/informationModal.dart';
 
 class CustomSelectField extends StatelessWidget {
@@ -79,7 +79,7 @@ class CustomSelectField extends StatelessWidget {
             },
             validator: (item) {
               if (item == null || item.title.isEmpty) {
-                return "${AppLocalizations.of(context)!.field} $label ${AppLocalizations.of(context)!.isRequired}";
+                return "${"field".tr} $label ${"isRequired".tr}";
               }
               return null;
             },

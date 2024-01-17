@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/View/widget/form/selectField.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 import 'package:wahaj/models/informationModal.dart';
 
 class SecondStep extends StatefulWidget {
-  const SecondStep({Key? key}) : super(key: key);
+  const SecondStep({super.key});
 
   @override
   State<SecondStep> createState() => _SecondStepState();
@@ -22,14 +22,10 @@ class _SecondStepState extends State<SecondStep> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // "governorate": "Governorate",
-          // "governorateHint": "Choose your governorate",
-          // "school": "School",
-          // "schoolHint": "Choose your school"
           CustomSelectField(
             controller: gouvernante,
-            label: AppLocalizations.of(context)!.governorate,
-            hint:  AppLocalizations.of(context)!.governorateHint,
+            label: "governorate".tr,
+            hint: "governorateHint".tr,
             list: [
               InformationModal(id: "0", title: "title1"),
               InformationModal(id: "0", title: "title1"),
@@ -41,8 +37,8 @@ class _SecondStepState extends State<SecondStep> {
           ),
           CustomSelectField(
             controller: district,
-            label: AppLocalizations.of(context)!.district,
-            hint:  AppLocalizations.of(context)!.districtHint,
+            label: "district".tr,
+            hint: "districtHint".tr,
             list: [
               InformationModal(id: "0", title: "title1"),
               InformationModal(id: "0", title: "title1"),

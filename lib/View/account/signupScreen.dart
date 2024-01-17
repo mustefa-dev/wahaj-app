@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/form/checkboxField.dart';
 import 'package:wahaj/View/widget/form/mobileField.dart';
 import 'package:wahaj/View/widget/form/passwordField.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 import 'package:wahaj/models/enum.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -24,8 +24,8 @@ class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     return AccountContainer(
-        title: AppLocalizations.of(context)!.createAccount,
-        description: AppLocalizations.of(context)!.signupDescription,
+        title: "createAccount".tr,
+        description: "signupDescription".tr,
         body: Form(
           key: formKey,
           child: Column(
@@ -34,14 +34,14 @@ class _SignupScreenState extends State<SignupScreen> {
               CustomMobileNumberField(controller: mobile),
               CustomPasswordField(
                   controller: password,
-                  hint: AppLocalizations.of(context)!.passwordHint
+                  hint: "passwordHint".tr
               ),
             ],
           ),
         ),
       bottomWidget: Column(
         children: [
-          PrimaryButton(title: AppLocalizations.of(context)!.signup, onTapFun: (){
+          PrimaryButton(title: "signup".tr, onTapFun: (){
             // Just to check validation message
             if(formKey.currentState!.validate()) {
               if(approve) {
@@ -65,8 +65,8 @@ class _SignupScreenState extends State<SignupScreen> {
                 textAlign: TextAlign.center,
                 TextSpan(
                   children: [
-                    TextSpan(text: AppLocalizations.of(context)!.approveOn, style: Theme.of(context).textTheme.labelMedium),
-                    TextSpan(text: AppLocalizations.of(context)!.serviceAndPrivacy, style: Theme.of(context).textTheme.headlineSmall),
+                    TextSpan(text: "approveOn".tr, style: Theme.of(context).textTheme.labelMedium),
+                    TextSpan(text: "serviceAndPrivacy".tr, style: Theme.of(context).textTheme.headlineSmall),
                   ],
                 ),
               ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
+import 'package:get/get_utils/get_utils.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -9,7 +9,7 @@ class ProfileScreen extends StatelessWidget {
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
       alignment: Alignment.center,
-      child: Text(AppLocalizations.of(context)!.profile),
+      child: Text("profile".tr),
     );
   }
 }

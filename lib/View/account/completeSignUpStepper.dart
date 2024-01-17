@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/View/account/stepper/step1.dart';
 import 'package:wahaj/View/account/stepper/step2.dart';
 import 'package:wahaj/View/account/stepper/step3.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 import 'package:wahaj/models/stepper.dart';
 
 class CompleteSignUpStepper extends StatefulWidget {
@@ -24,13 +24,13 @@ class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
       setState(() {
         steps = [
           StepModal(
-              title: AppLocalizations.of(context)!.introduceYourself,
+              title: "introduceYourself".tr,
               body: const FirstStep()),
           StepModal(
-              title: AppLocalizations.of(context)!.whichGovernorate,
+              title: "whichGovernorate".tr,
               body: const SecondStep()),
           StepModal(
-              title: AppLocalizations.of(context)!.chooseSchool,
+              title: "chooseSchool".tr,
               body: const ThirdStep()),
         ];
       });
@@ -42,7 +42,7 @@ class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
   Widget build(BuildContext context) {
     return AccountContainer(
       title: steps.isNotEmpty ? steps[currentStep].title : "",
-      description: AppLocalizations.of(context)!.completeSignUpDescription,
+      description: "completeSignUpDescription".tr,
       headerWidget: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: List.generate(
@@ -114,7 +114,7 @@ class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
       ),
       body: steps.isNotEmpty ? steps[currentStep].body : const SizedBox(),
       bottomWidget: PrimaryButton(
-          title: AppLocalizations.of(context)!.forward,
+          title: "forward".tr,
           onTapFun: () {
             if (currentStep == 2) {
             } else {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/View/widget/form/selectField.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 import 'package:wahaj/models/informationModal.dart';
 
 class ThirdStep extends StatefulWidget {
@@ -23,8 +23,8 @@ class _ThirdStepState extends State<ThirdStep> {
         children: [
           CustomSelectField(
             controller: school,
-            label: AppLocalizations.of(context)!.school,
-            hint:  AppLocalizations.of(context)!.schoolHint,
+            label: "school".tr,
+            hint: "schoolHint".tr,
             list: [
               InformationModal(id: "0", title: "title1"),
               InformationModal(id: "0", title: "title1"),

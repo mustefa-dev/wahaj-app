@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 import 'package:wahaj/models/enum.dart';
 
 class VerifyOTPCode extends StatefulWidget {
@@ -22,7 +22,7 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
     final arguments = (ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map;
     final OTPVerificationStatus status = arguments['status'];
     return AccountContainer(
-      title:AppLocalizations.of(context)!.verifyMobileNumber, description: status == OTPVerificationStatus.signup ? AppLocalizations.of(context)!.verifyMobileNumberSignupDescription : AppLocalizations.of(context)!.verifyMobileNumberForgetPasswordDescription,
+      title: "verifyMobileNumber".tr, description: status == OTPVerificationStatus.signup ? "verifyMobileNumberSignupDescription".tr : "verifyMobileNumberForgetPasswordDescription".tr,
         iconPath: "assets/svg/verify.svg",
         body:  Form(
       key: formKey,
@@ -67,19 +67,19 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
             textAlign: TextAlign.center,
             TextSpan(
               children: [
-                TextSpan(text: AppLocalizations.of(context)!.otpCodeHadSend, style: Theme.of(context).textTheme.bodySmall),
+                TextSpan(text: "otpCodeHadSend".tr, style: Theme.of(context).textTheme.bodySmall),
                 TextSpan(text: "0771234567", style: Theme.of(context).textTheme.bodySmall),
               ],
             ),
           ),
           const SizedBox(height: 5,),
-          Text(AppLocalizations.of(context)!.resendOtpCode, style: Theme.of(context).textTheme.bodyLarge,),
+          Text("resendOtpCode".tr, style: Theme.of(context).textTheme.bodyLarge,),
         ],
       ),
     ),
     bottomWidget: Column(
       children: [
-        PrimaryButton(title: AppLocalizations.of(context)!.verifyOtpCode, onTapFun: (){
+        PrimaryButton(title: "verifyOtpCode".tr, onTapFun: (){
           if(status == OTPVerificationStatus.resetPassword) {
             Navigator.of(context, rootNavigator: true)
                     .pushNamed("/setupNewPassword");
@@ -89,7 +89,7 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
           }
         }),
         const SizedBox(height: 16,),
-        SecondaryButton(title: AppLocalizations.of(context)!.backToSignUp, onTapFun: (){
+        SecondaryButton(title: "backToSignUp".tr, onTapFun: (){
           Navigator.pop(context);
         }),
       ],

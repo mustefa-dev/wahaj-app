@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/View/widget/form/formContainer.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 
 class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
@@ -18,7 +18,7 @@ class CustomTextField extends StatelessWidget {
       keyboardType: keyboard,
       validator: (value) {
         if (value!.isEmpty) {
-          return "${AppLocalizations.of(context)!.field} $label ${AppLocalizations.of(context)!.isRequired}";
+          return "${"field".tr} $label ${"isRequired".tr}";
         }
         return null;
       },

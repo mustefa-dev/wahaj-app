@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/Theme/constant.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
 import 'package:wahaj/View/widget/custom/logoBox.dart';
 import 'package:wahaj/View/widget/custom/logoRoundedBox.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 
 class SliderScreen extends StatelessWidget {
   static const String id = "/SliderScreen";
@@ -76,7 +76,7 @@ class SliderScreen extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  AppLocalizations.of(context)!.discoverCreateExcellence,
+                  "discoverCreateExcellence".tr,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineLarge,
                 ),
@@ -86,7 +86,7 @@ class SliderScreen extends StatelessWidget {
                 SizedBox(
                   width: 235,
                   child: Text(
-                    AppLocalizations.of(context)!.wahajDescription,
+                    "wahajDescription".tr,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
@@ -95,7 +95,7 @@ class SliderScreen extends StatelessWidget {
                   height: 80,
                 ),
                 PrimaryButton(
-                  title: AppLocalizations.of(context)!.login,
+                  title: "login".tr,
                   onTapFun: () {
                     Navigator.of(context, rootNavigator: true)
                         .pushNamed("/login");
@@ -105,7 +105,7 @@ class SliderScreen extends StatelessWidget {
                   height: 16,
                 ),
                 SecondaryButton(
-                  title: AppLocalizations.of(context)!.signup,
+                  title: "signup".tr,
                   onTapFun: () {
                     Navigator.of(context, rootNavigator: true)
                         .pushNamed("/signup");

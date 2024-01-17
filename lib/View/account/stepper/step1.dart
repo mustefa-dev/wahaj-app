@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/View/widget/form/imagePicker.dart';
 import 'package:wahaj/View/widget/form/textField.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 
 class FirstStep extends StatefulWidget {
   const FirstStep({super.key});
@@ -26,14 +26,14 @@ class _FirstStepState extends State<FirstStep> {
           const SizedBox(height: 25,),
           CustomTextField(
             controller: name,
-            label: AppLocalizations.of(context)!.fullName,
-            hint: AppLocalizations.of(context)!.fullNameHint,
+            label: "fullName".tr,
+            hint: "fullNameHint".tr,
           ),
           CustomTextField(
             controller: email,
             keyboard: TextInputType.emailAddress,
-            label: AppLocalizations.of(context)!.emailAddress,
-            hint: AppLocalizations.of(context)!.emailAddressHint,
+            label: "emailAddress".tr,
+            hint: "emailAddressHint".tr,
           ),
         ],
       ),
