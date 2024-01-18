@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/get_utils.dart';
-import 'package:provider/provider.dart';
-import 'package:wahaj/Provider/AuthorizationProvider.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/account/widget/alreadyHaveAccount.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
@@ -23,7 +22,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<AuthorizationProvider>(context, listen: false);
+    final AuthorizationController authorizationController = Get.find();
     return AccountContainer(
       title: "welcomeBackPleaseLogin".tr,
       headerWidget: const RoundedLogoBox(),
@@ -31,9 +30,9 @@ class _LoginScreenState extends State<LoginScreen> {
         key: formKey,
         child: Column(
           children: [
-            CustomMobileNumberField(controller: provider.phone),
+            CustomMobileNumberField(controller: authorizationController.phone),
             CustomPasswordField(
-                controller: provider.password,
+                controller: authorizationController.password,
                 hint: "passwordHint".tr,
               bottomWidget: GestureDetector(
                 onTap: () {
@@ -45,39 +44,38 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
             ),
-            if (message != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 5.0),
-                child: Text(
-                  message!,
-                  style: Theme.of(context).textTheme.labelSmall,
-                ),
-              ),
           ],
         ),
       ),
       bottomWidget: Column(
         children: [
+          if (message != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 15.0),
+              child: Text(
+                message!.tr,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
+            ),
           loading ? const Center(child: CircularProgressIndicator(),) : PrimaryButton(title: "login".tr, onTapFun: () async {
-            Navigator.of(context, rootNavigator: true).pushNamed("/layout");
-
-            // if (formKey.currentState!.validate()) {
-            //   setState(() {
-            //     loading = true;
-            //     message = null;
-            //   });
-            //   await provider.login().then((value) {
-            //     Navigator.of(context, rootNavigator: true).pushNamed("/layout");
-            //   }).catchError((error) {
-            //     setState(() {
-            //       message = error;
-            //     });
-            //   }).whenComplete(() {
-            //     setState(() {
-            //       loading = false;
-            //     });
-            //   });
-            // }
+            if (formKey.currentState!.validate()) {
+              setState(() {
+                loading = true;
+                message = null;
+              });
+              await authorizationController.login().then((value) {
+                Navigator.of(context, rootNavigator: true).pushNamed("/layout");
+              }).catchError((error) {
+                setState(() {
+                  message = error;
+                });
+              }).whenComplete(() {
+                setState(() {
+                  loading = false;
+                });
+              });
+            }
           }),
           AlreadyHaveAnAccountCheck(press: () {
             Navigator.of(context, rootNavigator: true).pushNamed("/signup");

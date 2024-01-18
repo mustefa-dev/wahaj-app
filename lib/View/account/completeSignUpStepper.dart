@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/get_utils.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Controller/StudentController.dart';
 import 'package:wahaj/View/account/stepper/step1.dart';
 import 'package:wahaj/View/account/stepper/step2.dart';
 import 'package:wahaj/View/account/stepper/step3.dart';
@@ -15,8 +16,11 @@ class CompleteSignUpStepper extends StatefulWidget {
 }
 
 class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
-  int currentStep = 0;
+  GlobalKey<FormState> formKey = GlobalKey<FormState>();
   List<StepModal> steps = [];
+  int currentStep = 0;
+  bool loading = false;
+  String? message;
 
   @override
   void initState() {
@@ -25,13 +29,14 @@ class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
         steps = [
           StepModal(
               title: "introduceYourself".tr,
-              body: const FirstStep()),
+              body: FirstStep(form: formKey),
+          ),
           StepModal(
               title: "whichGovernorate".tr,
-              body: const SecondStep()),
+              body: SecondStep(form: formKey)),
           StepModal(
               title: "chooseSchool".tr,
-              body: const ThirdStep()),
+              body: ThirdStep(form: formKey)),
         ];
       });
     });
@@ -113,14 +118,55 @@ class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
                 )),
       ),
       body: steps.isNotEmpty ? steps[currentStep].body : const SizedBox(),
-      bottomWidget: PrimaryButton(
-          title: "forward".tr,
-          onTapFun: () {
-            if (currentStep == 2) {
-            } else {
-              setState(() => currentStep += 1);
-            }
-          }),
+      bottomWidget: Column(
+        children: [
+          if (message != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 15.0),
+              child: Text(
+                message!.tr,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
+            ),
+          loading ? const Center(child: CircularProgressIndicator(),) : PrimaryButton(
+              title: "forward".tr,
+              onTapFun: () async {
+                if(formKey.currentState!.validate()) {
+                  if (currentStep == 2) {
+                    final StudentsController studentsController = Get.find();
+                    setState(() {
+                      loading = true;
+                      message = null;
+                    });
+
+                    await studentsController.register().then((value) {
+                      Navigator.of(context, rootNavigator: true).pushNamed("/layout");
+                    }).catchError((error) {
+                      setState(() {
+                        message = error;
+                      });
+                    }).whenComplete(() {
+                      setState(() {
+                        loading = false;
+                      });
+                    });
+                  } else {
+                    setState(() => currentStep += 1);
+                  }
+                }
+              }),
+          if(currentStep > 0) Padding(
+            padding: const EdgeInsets.only(top: 10.0),
+            child: GestureDetector(onTap: (){
+              if(currentStep > 0) {
+                setState(() => currentStep -= 1);
+              }
+            },child: Text("backToPreviousStep".tr, textAlign: TextAlign.start, style: Theme.of(context).textTheme.labelMedium,)),
+          ),
+
+        ],
+      ),
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/get_utils.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/form/checkboxField.dart';
@@ -16,13 +17,13 @@ class SignupScreen extends StatefulWidget {
 
 class _SignupScreenState extends State<SignupScreen> {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  TextEditingController name = TextEditingController();
-  TextEditingController mobile = TextEditingController();
-  TextEditingController password = TextEditingController();
   bool approve = false;
+  bool loading = false;
+  String? message;
 
   @override
   Widget build(BuildContext context) {
+    final AuthorizationController authorizationController = Get.find();
     return AccountContainer(
         title: "createAccount".tr,
         description: "signupDescription".tr,
@@ -31,9 +32,9 @@ class _SignupScreenState extends State<SignupScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CustomMobileNumberField(controller: mobile),
+              CustomMobileNumberField(controller: authorizationController.phone),
               CustomPasswordField(
-                  controller: password,
+                  controller: authorizationController.password,
                   hint: "passwordHint".tr
               ),
             ],
@@ -41,12 +42,40 @@ class _SignupScreenState extends State<SignupScreen> {
         ),
       bottomWidget: Column(
         children: [
-          PrimaryButton(title: "signup".tr, onTapFun: (){
-            // Just to check validation message
+          if (message != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 15.0),
+              child: Text(
+                message!.tr,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
+            ),
+          loading ? const Center(child: CircularProgressIndicator(),) : PrimaryButton(title: "signup".tr, onTapFun: () async {
             if(formKey.currentState!.validate()) {
               if(approve) {
-                Navigator.of(context, rootNavigator: true)
-                    .pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.signup},);
+                setState(() {
+                  loading = true;
+                  message = null;
+                });
+                await authorizationController.send_whatsapp_otp().then((value) {
+                  Navigator.of(context, rootNavigator: true)
+                      .pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.signup},);
+                }).catchError((error) {
+                  // setState(() {
+                  //   message = error;
+                  // });
+                  Navigator.of(context, rootNavigator: true)
+                      .pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.signup},);
+                }).whenComplete(() {
+                  setState(() {
+                    loading = false;
+                  });
+                });
+              } else {
+                setState(() {
+                  message = "approveOnPrivacyPolicy";
+                });
               }
             }
           }),

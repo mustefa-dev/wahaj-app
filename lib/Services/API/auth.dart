@@ -30,7 +30,7 @@ class AuthorizationAPI {
   }
 
   Future send_whatsapp_otp(String phone) async {
-    return await dioClient.dio.post('send-whatsapp-otp', data: {
+    return await dioClient.dio.get('send-whatsapp-otp', data: {
       "phone_number": phone,
     });
   }

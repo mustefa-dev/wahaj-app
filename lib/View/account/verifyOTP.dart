@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/get_utils.dart';
+import 'package:get/get.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
+import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
@@ -15,12 +16,14 @@ class VerifyOTPCode extends StatefulWidget {
 
 class _VerifyOTPCodeState extends State<VerifyOTPCode> {
   GlobalKey<FormState> formKey = GlobalKey();
-  TextEditingController code = TextEditingController();
+  bool loading = false;
+  String? message;
 
   @override
   Widget build(BuildContext context) {
     final arguments = (ModalRoute.of(context)?.settings.arguments ?? <String, dynamic>{}) as Map;
     final OTPVerificationStatus status = arguments['status'];
+    final AuthorizationController authorizationController = Get.find();
     return AccountContainer(
       title: "verifyMobileNumber".tr, description: status == OTPVerificationStatus.signup ? "verifyMobileNumberSignupDescription".tr : "verifyMobileNumberForgetPasswordDescription".tr,
         iconPath: "assets/svg/verify.svg",
@@ -35,10 +38,10 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
               child: Directionality(
                 textDirection: TextDirection.ltr,
                 child: PinCodeTextField(
-                  controller: code,
+                  controller: authorizationController.otp,
                   autofocus: false,
                   isCupertino: false,
-                  maxLength: 4,
+                  maxLength: 5,
                   pinBoxRadius: 20,
                   pinBoxBorderWidth: 1,
                   pinBoxColor: Colors.transparent,
@@ -68,7 +71,7 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
             TextSpan(
               children: [
                 TextSpan(text: "otpCodeHadSend".tr, style: Theme.of(context).textTheme.bodySmall),
-                TextSpan(text: "0771234567", style: Theme.of(context).textTheme.bodySmall),
+                TextSpan(text: authorizationController.mobile, style: Theme.of(context).textTheme.bodySmall),
               ],
             ),
           ),
@@ -79,13 +82,38 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
     ),
     bottomWidget: Column(
       children: [
-        PrimaryButton(title: "verifyOtpCode".tr, onTapFun: (){
+        if (message != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 15.0),
+            child: Text(
+              message!.tr,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.labelSmall,
+            ),
+          ),
+        loading ? const Center(child: CircularProgressIndicator(),) : PrimaryButton(title: "verifyOtpCode".tr, onTapFun: () async {
           if(status == OTPVerificationStatus.resetPassword) {
             Navigator.of(context, rootNavigator: true)
                     .pushNamed("/setupNewPassword");
           } else if (status == OTPVerificationStatus.signup) {
-            Navigator.of(context, rootNavigator: true)
-                    .pushNamed("/signupStepper");
+            if(formKey.currentState!.validate()) {
+                setState(() {
+                  loading = true;
+                  message = null;
+                });
+                await authorizationController.pre_register().then((value) {
+                  Navigator.of(context, rootNavigator: true)
+                      .pushNamed("/signupStepper");
+                }).catchError((error) {
+                  setState(() {
+                    message = error;
+                  });
+                }).whenComplete(() {
+                  setState(() {
+                    loading = false;
+                  });
+                });
+              }
           }
         }),
         const SizedBox(height: 16,),
@@ -96,3 +124,4 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
     ),);
   }
 }
+

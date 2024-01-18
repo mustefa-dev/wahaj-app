@@ -1,41 +1,72 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/get_utils.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Controller/SchoolsController.dart';
+import 'package:wahaj/Controller/StagesController.dart';
+import 'package:wahaj/Controller/StudentController.dart';
 import 'package:wahaj/View/widget/form/selectField.dart';
-import 'package:wahaj/models/informationModal.dart';
 
 class ThirdStep extends StatefulWidget {
-  const ThirdStep({super.key});
+  final GlobalKey<FormState> form;
+  const ThirdStep({super.key, required this.form});
 
   @override
   State<ThirdStep> createState() => _ThirdStepState();
 }
 
 class _ThirdStepState extends State<ThirdStep> {
-  GlobalKey<FormState> key = GlobalKey<FormState>();
-  TextEditingController school = TextEditingController();
+  final SchoolsController schoolsController = Get.find();
+  final StagesController stagesController = Get.find();
+  Future? _future;
+
+  getSchoolList() async => await schoolsController.schoolsList().whenComplete(() async {
+    await stagesController.stageList();
+  });
+
+  @override
+  void initState() {
+    _future = getSchoolList();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Form(
-      key: key,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          CustomSelectField(
-            controller: school,
-            label: "school".tr,
-            hint: "schoolHint".tr,
-            list: [
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-            ],
-          ),
-        ],
-      ),
-    );
+    final StudentsController studentsController = Get.find();
+    return FutureBuilder(future: _future, builder: (context, snapshot){
+      if(snapshot.connectionState == ConnectionState.waiting) {
+        return const Center(child: CircularProgressIndicator(),);
+      } else if(snapshot.hasError) {
+        return Center(child: Text(snapshot.error!.toString()),);
+      }
+      return Form(
+        key: widget.form,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CustomSelectField(
+              controller: studentsController.school,
+              label: "school".tr,
+              hint: "schoolHint".tr,
+              list: schoolsController.schools,
+              onChanged: (item) {
+                setState(() {
+                  studentsController.school = item;
+                });
+              },
+            ),
+            CustomSelectField(
+              controller: studentsController.stage,
+              label: "stage".tr,
+              hint: "stageHint".tr,
+              list: stagesController.stages,
+              onChanged: (item) {
+                setState(() {
+                  studentsController.stage = item;
+                });
+              },
+            ),
+          ],
+        ),
+      );
+    });
   }
 }

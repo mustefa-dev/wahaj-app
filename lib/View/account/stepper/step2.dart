@@ -1,52 +1,50 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/get_utils.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Controller/GovernoratesController.dart';
+import 'package:wahaj/Controller/StudentController.dart';
 import 'package:wahaj/View/widget/form/selectField.dart';
 import 'package:wahaj/models/informationModal.dart';
 
 class SecondStep extends StatefulWidget {
-  const SecondStep({super.key});
+  final GlobalKey<FormState> form;
+  const SecondStep({super.key, required this.form});
 
   @override
   State<SecondStep> createState() => _SecondStepState();
 }
 
 class _SecondStepState extends State<SecondStep> {
-  GlobalKey<FormState> key = GlobalKey<FormState>();
-  TextEditingController gouvernante = TextEditingController();
-  TextEditingController district = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
+    final StudentsController studentsController = Get.find();
+    final GovernoratesController governoratesController = Get.find();
     return Form(
-      key: key,
+      key: widget.form,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomSelectField(
-            controller: gouvernante,
+            controller: studentsController.gouvernante,
             label: "governorate".tr,
             hint: "governorateHint".tr,
-            list: [
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-            ],
+            list: governoratesController.governorates.map((e) => InformationModal(id: e.id, title: Get.locale!.languageCode == "ar" ? e.name_ar : e.name_en)).toList(),
+            onChanged: (item) {
+              setState(() {
+                studentsController.gouvernante = item;
+              });
+            },
           ),
-          CustomSelectField(
-            controller: district,
+          if(studentsController.gouvernante != null) CustomSelectField(
+            controller: studentsController.district,
             label: "district".tr,
             hint: "districtHint".tr,
-            list: [
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-              InformationModal(id: "0", title: "title1"),
-            ],
+            list: governoratesController.governorates.firstWhere((element) => element.id == studentsController.gouvernante!.id).cities!.map((e) => InformationModal(id: e.id, title: Get.locale!.languageCode == "ar" ? e.name_ar : e.name_en)).toList(),
+            onChanged: (item) {
+              setState(() {
+                studentsController.district = item;
+              });
+            },
           )
         ],
       ),

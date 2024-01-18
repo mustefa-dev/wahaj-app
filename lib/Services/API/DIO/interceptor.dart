@@ -6,7 +6,6 @@ class DioInterceptor extends Interceptor {
   @override
   void onRequest(
       RequestOptions options, RequestInterceptorHandler handler) async {
-    // TODO: Add token to the request
     await StreamingSharedPreferences.instance.then((prefs) {
       String token = prefs.getString('token', defaultValue: '').getValue();
       if(token.isNotEmpty) {

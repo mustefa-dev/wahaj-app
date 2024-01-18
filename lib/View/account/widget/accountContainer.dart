@@ -17,61 +17,63 @@ class AccountContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Scaffold(
-      body: Container(
-        height: size.height,
-        width: size.width,
-        padding: pageContentPadding,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            stops: const [
-              0.2,
-              0.4,
-              0.7,
-              0.9,
-            ],
-            colors: Theme.of(context).brightness == Brightness.light ? [
-              const Color(0xFF92CECD).withOpacity(0.2),
-              const Color(0xFF92CECD).withOpacity(0.5),
-              const Color(0xFFFFD396).withOpacity(0.5),
-              const Color(0xFFFFD396).withOpacity(0.2),
-            ] : [
-              const Color.fromRGBO(146, 206, 205, 0.14),
-              const Color.fromRGBO(146, 206, 205, 0.18),
-              const Color.fromRGBO(255, 211, 150, 0.18),
-              const Color.fromRGBO(255, 211, 150, 0.14)
-            ],
+      body: SingleChildScrollView(
+        child: Container(
+          height: size.height,
+          width: size.width,
+          padding: pageContentPadding,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              stops: const [
+                0.2,
+                0.4,
+                0.7,
+                0.9,
+              ],
+              colors: Theme.of(context).brightness == Brightness.light ? [
+                const Color(0xFF92CECD).withOpacity(0.2),
+                const Color(0xFF92CECD).withOpacity(0.5),
+                const Color(0xFFFFD396).withOpacity(0.5),
+                const Color(0xFFFFD396).withOpacity(0.2),
+              ] : [
+                const Color.fromRGBO(146, 206, 205, 0.14),
+                const Color.fromRGBO(146, 206, 205, 0.18),
+                const Color.fromRGBO(255, 211, 150, 0.18),
+                const Color.fromRGBO(255, 211, 150, 0.14)
+              ],
+            ),
           ),
-        ),
-        child: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                children: [
-                  if(headerWidget != null) ...[
-                    headerWidget!,
-                    const SizedBox(height: 30,),
-                  ],
-                  if(iconPath != null) ...[
-                    SvgPicture.asset(iconPath!, width: 275, height: 221,),
-                    const SizedBox(height: 30,),
-                  ],
-                  Align(alignment: Get.locale!.languageCode == 'ar' ? Alignment.topRight : Alignment.topLeft,child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayLarge,),
-                      if(description != null) Text(description!, style: Theme.of(context).textTheme.bodyMedium,),
-                      const SizedBox(height: 70,),
+          child: SafeArea(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  children: [
+                    if(headerWidget != null) ...[
+                      headerWidget!,
+                      const SizedBox(height: 30,),
                     ],
-                  )),
-                  body,
-                ],
-              ),
-              bottomWidget,
-            ],
+                    if(iconPath != null) ...[
+                      SvgPicture.asset(iconPath!, width: 275, height: 221,),
+                      const SizedBox(height: 30,),
+                    ],
+                    Align(alignment: Get.locale!.languageCode == 'ar' ? Alignment.topRight : Alignment.topLeft,child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayLarge,),
+                        if(description != null) Text(description!, style: Theme.of(context).textTheme.bodyMedium,),
+                        const SizedBox(height: 70,),
+                      ],
+                    )),
+                    body,
+                  ],
+                ),
+                bottomWidget,
+              ],
+            ),
           ),
         ),
       ),

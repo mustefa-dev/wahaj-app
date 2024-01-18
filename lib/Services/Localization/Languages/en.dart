@@ -65,5 +65,9 @@ final Map<String, String> enUS = {
   "information": "Information",
   "exam": "Exam",
   "bag": "Bag",
-  "profile": "Profile"
+  "profile": "Profile",
+  "approveOnPrivacyPolicy": "Please approve on Wahaj Service and Privacy Policy to be able to create an account",
+  "backToPreviousStep": "Back to Previous Step",
+  "stage": "Stage",
+  "stageHint": "Choose your stage"
 };

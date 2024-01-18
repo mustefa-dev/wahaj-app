@@ -1,10 +1,12 @@
+import 'dart:io';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 
 class FormImagePicker extends StatefulWidget {
-  const FormImagePicker({super.key});
+  final Function(File) onChange;
+  FormImagePicker({super.key, required this.onChange});
 
   @override
   State<FormImagePicker> createState() => _FormImagePickerState();
@@ -12,10 +14,10 @@ class FormImagePicker extends StatefulWidget {
 
 class _FormImagePickerState extends State<FormImagePicker> {
   final ImagePicker _picker = ImagePicker();
+  File? file;
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
     return GestureDetector(
       onTap: () async {
         await _picker
@@ -23,6 +25,10 @@ class _FormImagePickerState extends State<FormImagePicker> {
             source: ImageSource.gallery)
             .then((image) async {
           if (image != null) {
+            setState(() {
+              file = File(image.path);
+              widget.onChange(File(image.path));
+            });
           }
         });
       },
@@ -32,16 +38,17 @@ class _FormImagePickerState extends State<FormImagePicker> {
             color: Colors.grey.shade400,
             strokeWidth: 1.2,
             dashPattern: const [12],
-
             borderType: BorderType.Circle,
-            // padding: const EdgeInsets.all(6),
             child: Container(
               padding: const EdgeInsets.all(30),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Theme.of(context).cardColor
+                color: Theme.of(context).cardColor,
+                  image: file != null ? DecorationImage(
+                      image: FileImage(file!),
+                      fit: BoxFit.fill) : null
               ),
-              child: SvgPicture.asset("assets/svg/profile.svg", width: 56, height: 56,),
+              child: file == null ? SvgPicture.asset("assets/svg/profile.svg", width: 56, height: 56,) : const SizedBox(width: 56, height: 56,),
             ),
           ),
           Positioned(
