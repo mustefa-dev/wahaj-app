@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/account/widget/alreadyHaveAccount.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/logoRoundedBox.dart';
 import 'package:wahaj/View/widget/form/mobileField.dart';
 import 'package:wahaj/View/widget/form/passwordField.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -16,28 +17,29 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   GlobalKey<FormState> formKey = GlobalKey();
-  TextEditingController mobile = TextEditingController();
-  TextEditingController password = TextEditingController();
+  bool loading = false;
+  String? message;
 
   @override
   Widget build(BuildContext context) {
+    final AuthorizationController authorizationController = Get.find();
     return AccountContainer(
-      title: AppLocalizations.of(context)!.welcomeBackPleaseLogin,
+      title: "welcomeBackPleaseLogin".tr,
       headerWidget: const RoundedLogoBox(),
       body: Form(
         key: formKey,
         child: Column(
           children: [
-            CustomMobileNumberField(controller: mobile),
+            CustomMobileNumberField(controller: authorizationController.phone),
             CustomPasswordField(
-                controller: password,
-                hint: AppLocalizations.of(context)!.passwordHint,
+                controller: authorizationController.password,
+                hint: "passwordHint".tr,
               bottomWidget: GestureDetector(
                 onTap: () {
                   Navigator.of(context, rootNavigator: true).pushNamed("/forgetPassword");
                 },
                 child: Text(
-                  AppLocalizations.of(context)!.forgetPassword,
+                  "forgetPassword".tr,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
               ),
@@ -47,8 +49,33 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       bottomWidget: Column(
         children: [
-          PrimaryButton(title: AppLocalizations.of(context)!.login, onTapFun: () {
-            Navigator.of(context, rootNavigator: true).pushNamed("/layout");
+          if (message != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 15.0),
+              child: Text(
+                message!.tr,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
+            ),
+          loading ? const Center(child: CircularProgressIndicator(),) : PrimaryButton(title: "login".tr, onTapFun: () async {
+            if (formKey.currentState!.validate()) {
+              setState(() {
+                loading = true;
+                message = null;
+              });
+              await authorizationController.login().then((value) {
+                Navigator.of(context, rootNavigator: true).pushNamed("/layout");
+              }).catchError((error) {
+                setState(() {
+                  message = error;
+                });
+              }).whenComplete(() {
+                setState(() {
+                  loading = false;
+                });
+              });
+            }
           }),
           AlreadyHaveAnAccountCheck(press: () {
             Navigator.of(context, rootNavigator: true).pushNamed("/signup");

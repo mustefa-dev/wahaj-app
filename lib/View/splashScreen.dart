@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:wahaj/View/intro/sliderScreen.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/View/widget/custom/logoBox.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 
 class SplashScreen extends StatefulWidget {
   static const String id = "/SplashScreen";
@@ -62,7 +61,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               child: Column(
                 children: [
                   const LogoSizedBox(),
-                  Text(AppLocalizations.of(context)!.learnForBetterFuture, style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                  Text("learnForBetterFuture".tr, style: Theme.of(context).textTheme.labelLarge!.copyWith(
                       fontSize: 32
                   ),)
                 ],

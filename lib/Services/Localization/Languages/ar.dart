@@ -1,4 +1,4 @@
-{
+final Map<String, String> arIQ = {
   "title": "تطبيقي",
   "hello": "مرحبًا وهاج!",
   "learnForBetterFuture": "تعلم لمستقبل أفضل",
@@ -22,7 +22,7 @@
   "passwordShouldHave": "كلمة المرور يجب ان تتكون من:",
   "passwordLength": "8 حروف على الأقل",
   "passwordDigit": "رقم واحد على الأقل",
-  "passwordCharacter": "أحد الرموز: ^&*!@#$%&",
+  "passwordCharacter": "أحد الرموز: ^&*!@#\$%&",
   "verifyMobileNumber": "تأكيد رقم الهاتف",
   "verifyMobileNumberSignupDescription": "إدخل رمز التأكيد المرسل لكي تقوم بإنشاء حساب جديد",
   "otpCodeHadSend": "تم ارسال رمز الى ",
@@ -50,7 +50,7 @@
   "completeSignUpDescription": "أكمل هذه المعلومات من اجل توفير تجربة تعليمية مناسبة لك",
   "emailAddress": "البريد الالكتروني",
   "emailAddressHint": "مثال: /info@mail.com",
-"introduceYourself": "عرفنا عن نفسك",
+  "introduceYourself": "عرفنا عن نفسك",
   "forward": "المتابعة",
   "whichGovernorate": "في اي محافظة انت ساكن؟",
   "chooseSchool": "اختار مدرستك",
@@ -65,5 +65,9 @@
   "information": "معلومات",
   "exam": "اختباراتي",
   "bag": "حقيبتي",
-  "profile": "بروفايل"
-}
+  "profile": "بروفايل",
+  "approveOnPrivacyPolicy": "يرجى الموافقة على خدمة وهج وسياسة الخصوصية لتتمكن من إنشاء حساب",
+  "backToPreviousStep": "العودة الى الخطوة السابقة",
+  "stage": "المرحلة",
+  "stageHint": "اختر مرحلتك"
+};

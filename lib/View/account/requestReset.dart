@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/View/account/widget/alreadyHaveAccount.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/form/mobileField.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 import 'package:wahaj/models/enum.dart';
 
 class RequestResetPassword extends StatefulWidget {
@@ -46,9 +46,9 @@ class _RequestResetPasswordState extends State<RequestResetPassword> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(AppLocalizations.of(context)!.forgetYourPassword, style: Theme.of(context).textTheme.displayLarge,),
+                        Text("forgetYourPassword".tr, style: Theme.of(context).textTheme.displayLarge,),
                         const SizedBox(height: 8,),
-                        Text(AppLocalizations.of(context)!.weWillSendYouOTP, style: Theme.of(context).textTheme.bodyMedium,),
+                        Text("weWillSendYouOTP".tr, style: Theme.of(context).textTheme.bodyMedium,),
                         const SizedBox(height: 53,),
                         CustomMobileNumberField(controller: TextEditingController())
                       ],
@@ -56,7 +56,7 @@ class _RequestResetPasswordState extends State<RequestResetPassword> {
 
                     Column(
                       children: [
-                        PrimaryButton(title: AppLocalizations.of(context)!.send, onTapFun: () {
+                        PrimaryButton(title: "send".tr, onTapFun: () {
                           if(formKey.currentState!.validate()) {
                             Navigator.of(context, rootNavigator: true).pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.resetPassword});
                           }

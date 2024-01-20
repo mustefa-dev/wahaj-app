@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/models/enum.dart';
 
 class AlreadyHaveAnAccountCheck extends StatelessWidget {
@@ -18,11 +18,11 @@ class AlreadyHaveAnAccountCheck extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          Text((status == AccountBackRoute.login) ? AppLocalizations.of(context)!.notHaveAccount : (status == AccountBackRoute.forgetPassword) ? AppLocalizations.of(context)!.backToPage : AppLocalizations.of(context)!.haveAccount,
+          Text((status == AccountBackRoute.login) ? "notHaveAccount".tr : (status == AccountBackRoute.forgetPassword) ? "backToPage".tr : "haveAccount".tr,
               style: Theme.of(context).textTheme.labelMedium),
           GestureDetector(
             onTap: press,
-            child: Text((status == AccountBackRoute.login ? AppLocalizations.of(context)!.registerNow : (status == AccountBackRoute.forgetPassword) ? AppLocalizations.of(context)!.login : AppLocalizations.of(context)!.login),
+            child: Text((status == AccountBackRoute.login ? "registerNow".tr : (status == AccountBackRoute.forgetPassword) ? "login".tr : "login".tr),
                 style: Theme.of(context).textTheme.bodyLarge),
           ),
         ],

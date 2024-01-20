@@ -1,4 +1,4 @@
-{
+final Map<String, String> enUS = {
   "title": "My App",
   "hello": "Hello Wahaj!",
   "learnForBetterFuture": "Learn for a better future",
@@ -22,7 +22,7 @@
   "passwordShouldHave": "The password must consist of:",
   "passwordLength": "At least 8 letters",
   "passwordDigit": "At least one number",
-  "passwordCharacter": "One of the symbols: ^&*!@#$%&",
+  "passwordCharacter": "One of the symbols: ^&*!@#\$%&",
   "verifyMobileNumber": "Verify phone number",
   "verifyMobileNumberSignupDescription": "Enter the confirmation code sent to create a new account",
   "otpCodeHadSend": "A code has been sent to ",
@@ -65,5 +65,9 @@
   "information": "Information",
   "exam": "Exam",
   "bag": "Bag",
-  "profile": "Profile"
-}
+  "profile": "Profile",
+  "approveOnPrivacyPolicy": "Please approve on Wahaj Service and Privacy Policy to be able to create an account",
+  "backToPreviousStep": "Back to Previous Step",
+  "stage": "Stage",
+  "stageHint": "Choose your stage"
+};

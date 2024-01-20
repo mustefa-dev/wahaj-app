@@ -1,39 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Controller/StudentController.dart';
 import 'package:wahaj/View/widget/form/imagePicker.dart';
 import 'package:wahaj/View/widget/form/textField.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 
-class FirstStep extends StatefulWidget {
-  const FirstStep({super.key});
-
-  @override
-  State<FirstStep> createState() => _FirstStepState();
-}
-
-class _FirstStepState extends State<FirstStep> {
-  GlobalKey<FormState> key = GlobalKey<FormState>();
-  TextEditingController name = TextEditingController();
-  TextEditingController email = TextEditingController();
+class FirstStep extends StatelessWidget {
+  final GlobalKey<FormState> form;
+  const FirstStep({super.key, required this.form});
 
   @override
   Widget build(BuildContext context) {
+    final StudentsController studentsController = Get.find();
     return Form(
-      key: key,
+      key: form,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Align(alignment: Alignment.center,child: FormImagePicker()),
+          Align(alignment: Alignment.center,child: FormImagePicker(onChange: (image) {
+            studentsController.select = image;
+          })),
           const SizedBox(height: 25,),
           CustomTextField(
-            controller: name,
-            label: AppLocalizations.of(context)!.fullName,
-            hint: AppLocalizations.of(context)!.fullNameHint,
+            controller: studentsController.name,
+            label: "fullName".tr,
+            hint: "fullNameHint".tr,
           ),
           CustomTextField(
-            controller: email,
+            controller: studentsController.email,
             keyboard: TextInputType.emailAddress,
-            label: AppLocalizations.of(context)!.emailAddress,
-            hint: AppLocalizations.of(context)!.emailAddressHint,
+            label: "emailAddress".tr,
+            hint: "emailAddressHint".tr,
           ),
         ],
       ),

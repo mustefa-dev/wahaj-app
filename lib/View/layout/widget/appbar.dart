@@ -1,8 +1,9 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 
 class LayoutHeaderWidget extends StatefulWidget {
   const LayoutHeaderWidget({super.key});
@@ -49,7 +50,7 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                           Column(
                             children: [
                               Text(
-                                AppLocalizations.of(context)!.welcome,
+                                "welcome".tr,
                                 style: Theme.of(context).textTheme.labelMedium,
                               ),
                               Text(
@@ -157,13 +158,19 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                                 Expanded(
                                   child: Stack(
                                     children: [
-                                      SvgPicture.asset(
-                                          "assets/svg/slider1.svg"),
-                                      SvgPicture.asset(
-                                          "assets/svg/slider2.svg"),
+                                      Transform.flip(
+                                        flipX: (Get.locale!.languageCode == 'en'),
+                                        child: SvgPicture.asset(
+                                            "assets/svg/slider1.svg"),
+                                      ),
+                                      Transform.flip(
+                                        flipX: (Get.locale!.languageCode == 'en'),
+                                        child: SvgPicture.asset(
+                                            "assets/svg/slider2.svg"),
+                                      ),
                                       Positioned(
-                                        right: 20,
-                                        left: 0,
+                                        right: Get.locale!.languageCode == 'ar' ? 20 : 0,
+                                        left: 20,
                                         bottom: 0,
                                         top: 10,
                                         child: Column(
@@ -211,7 +218,7 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                                 SizedBox(
                                   width: size.width * 0.7,
                                   child: SecondaryButton(
-                                      title: AppLocalizations.of(context)!.goToExam,
+                                      title: "goToExam".tr,
                                       padding:
                                       const EdgeInsets.symmetric(vertical: 5),
                                       onTapFun: () {}),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/View/widget/form/formContainer.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 
 class CustomPasswordField extends StatefulWidget {
   final TextEditingController controller;
@@ -25,15 +25,15 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
       setState(() {
         validation = [
           {
-            "title": AppLocalizations.of(context)!.passwordLength,
+            "title": "passwordLength".tr,
             "value": false
           },
           {
-            "title": AppLocalizations.of(context)!.passwordDigit,
+            "title": "passwordDigit".tr,
             "value": false
           },
           {
-            "title": AppLocalizations.of(context)!.passwordCharacter,
+            "title": "passwordCharacter".tr,
             "value": false
           }
         ];
@@ -50,7 +50,7 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
         FieldContainer(
             controller: widget.controller,
             obscureText: _obscure,
-            label: AppLocalizations.of(context)!.password,
+            label: "password".tr,
             hint: widget.hint,
             suffix: GestureDetector(
               child: SvgPicture.asset(
@@ -68,7 +68,7 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
             ),
             validator: (value) {
               if (value!.isEmpty) {
-                return '${AppLocalizations.of(context)!.field} ${AppLocalizations.of(context)!.password} ${AppLocalizations.of(context)!.isRequired}';
+                return "${"field".tr} ${"password".tr} ${"isRequired".tr}";
               }
               // Validate Password length
               if (value.length >= 8) {
@@ -91,10 +91,6 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
                 validation[2]['value'] = false;
               }
 
-              if (value != "password@123") {
-                return AppLocalizations.of(context)!.passwordIsNotCorrect;
-              }
-
               if (!mounted) return null;
 
               return null;
@@ -109,7 +105,7 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
         ),
         if(widget.bottomWidget != null) Align(alignment: Alignment.bottomLeft ,child: widget.bottomWidget!),
         if(widget.controller.text.isNotEmpty && widget.confirm == null)  ... [Text(
-          AppLocalizations.of(context)!.passwordShouldHave,
+          "passwordShouldHave".tr,
           style: Theme.of(context).textTheme.displaySmall,
         ),
         const SizedBox(

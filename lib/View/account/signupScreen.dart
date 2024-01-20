@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/form/checkboxField.dart';
 import 'package:wahaj/View/widget/form/mobileField.dart';
 import 'package:wahaj/View/widget/form/passwordField.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 import 'package:wahaj/models/enum.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -16,37 +17,65 @@ class SignupScreen extends StatefulWidget {
 
 class _SignupScreenState extends State<SignupScreen> {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  TextEditingController name = TextEditingController();
-  TextEditingController mobile = TextEditingController();
-  TextEditingController password = TextEditingController();
   bool approve = false;
+  bool loading = false;
+  String? message;
 
   @override
   Widget build(BuildContext context) {
+    final AuthorizationController authorizationController = Get.find();
     return AccountContainer(
-        title: AppLocalizations.of(context)!.createAccount,
-        description: AppLocalizations.of(context)!.signupDescription,
+        title: "createAccount".tr,
+        description: "signupDescription".tr,
         body: Form(
           key: formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CustomMobileNumberField(controller: mobile),
+              CustomMobileNumberField(controller: authorizationController.phone),
               CustomPasswordField(
-                  controller: password,
-                  hint: AppLocalizations.of(context)!.passwordHint
+                  controller: authorizationController.password,
+                  hint: "passwordHint".tr
               ),
             ],
           ),
         ),
       bottomWidget: Column(
         children: [
-          PrimaryButton(title: AppLocalizations.of(context)!.signup, onTapFun: (){
-            // Just to check validation message
+          if (message != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 15.0),
+              child: Text(
+                message!.tr,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
+            ),
+          loading ? const Center(child: CircularProgressIndicator(),) : PrimaryButton(title: "signup".tr, onTapFun: () async {
             if(formKey.currentState!.validate()) {
               if(approve) {
-                Navigator.of(context, rootNavigator: true)
-                    .pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.signup},);
+                setState(() {
+                  loading = true;
+                  message = null;
+                });
+                await authorizationController.send_whatsapp_otp().then((value) {
+                  Navigator.of(context, rootNavigator: true)
+                      .pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.signup},);
+                }).catchError((error) {
+                  // setState(() {
+                  //   message = error;
+                  // });
+                  Navigator.of(context, rootNavigator: true)
+                      .pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.signup},);
+                }).whenComplete(() {
+                  setState(() {
+                    loading = false;
+                  });
+                });
+              } else {
+                setState(() {
+                  message = "approveOnPrivacyPolicy";
+                });
               }
             }
           }),
@@ -65,8 +94,8 @@ class _SignupScreenState extends State<SignupScreen> {
                 textAlign: TextAlign.center,
                 TextSpan(
                   children: [
-                    TextSpan(text: AppLocalizations.of(context)!.approveOn, style: Theme.of(context).textTheme.labelMedium),
-                    TextSpan(text: AppLocalizations.of(context)!.serviceAndPrivacy, style: Theme.of(context).textTheme.headlineSmall),
+                    TextSpan(text: "approveOn".tr, style: Theme.of(context).textTheme.labelMedium),
+                    TextSpan(text: "serviceAndPrivacy".tr, style: Theme.of(context).textTheme.headlineSmall),
                   ],
                 ),
               ),

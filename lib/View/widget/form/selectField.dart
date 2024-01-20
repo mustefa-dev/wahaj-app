@@ -1,14 +1,14 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/models/informationModal.dart';
 
 class CustomSelectField extends StatelessWidget {
-  final TextEditingController controller;
+  final InformationModal? controller;
   final String label;
   final String? hint;
   final List<InformationModal> list;
-  final Function()? onChanged;
+  final Function(InformationModal)? onChanged;
   const CustomSelectField(
       {super.key,
       required this.controller,
@@ -34,10 +34,7 @@ class CustomSelectField extends StatelessWidget {
             canvasColor: Theme.of(context).cardColor,
           ),
           child: DropdownSearch<InformationModal>(
-            selectedItem: (controller.text.isNotEmpty && list.isNotEmpty)
-                ? list.firstWhere(
-                    (element) => element.title == controller.text)
-                : null,
+            selectedItem: controller,
             popupProps: const PopupProps.menu(
                 showSelectedItems: true, showSearchBox: false),
             compareFn: (item1, item2) => (item1 == item2),
@@ -74,12 +71,11 @@ class CustomSelectField extends StatelessWidget {
             items: list,
             onChanged: (value) {
               if (value == null) return;
-              controller.text = value.title;
-              if (onChanged != null) onChanged!();
+              if (onChanged != null) onChanged!(value);
             },
             validator: (item) {
               if (item == null || item.title.isEmpty) {
-                return "${AppLocalizations.of(context)!.field} $label ${AppLocalizations.of(context)!.isRequired}";
+                return "${"field".tr} $label ${"isRequired".tr}";
               }
               return null;
             },

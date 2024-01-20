@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/form/passwordField.dart';
-import 'package:wahaj/l10n/app_localizations.dart';
 
 class SetupNewPassword extends StatefulWidget {
   const SetupNewPassword({super.key});
@@ -19,23 +19,23 @@ class _SetupNewPasswordState extends State<SetupNewPassword> {
   @override
   Widget build(BuildContext context) {
     return AccountContainer(
-      title: AppLocalizations.of(context)!.createNewPassword,
-      description: AppLocalizations.of(context)!.createNewPasswordDescription,
+      title: "createNewPassword".tr,
+      description: "createNewPasswordDescription".tr,
       body: Form(
         key: formKey,
         child: Column(
           children: [
             CustomPasswordField(
                 controller: password,
-                hint: AppLocalizations.of(context)!.password),
+                hint: "password".tr),
             CustomPasswordField(
                 controller: confirm,
                 confirm: true,
-                hint: AppLocalizations.of(context)!.confirmPassword),
+                hint: "confirmPassword".tr),
           ],
         ),
       ),
-      bottomWidget: PrimaryButton(title: AppLocalizations.of(context)!.create, onTapFun: () {
+      bottomWidget: PrimaryButton(title: "create".tr, onTapFun: () {
         if(formKey.currentState!.validate()) {
         }
       }),
