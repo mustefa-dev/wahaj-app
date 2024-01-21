@@ -69,5 +69,11 @@ final Map<String, String> arIQ = {
   "approveOnPrivacyPolicy": "يرجى الموافقة على خدمة وهج وسياسة الخصوصية لتتمكن من إنشاء حساب",
   "backToPreviousStep": "العودة الى الخطوة السابقة",
   "stage": "المرحلة",
-  "stageHint": "اختر مرحلتك"
+  "stageHint": "اختر مرحلتك",
+  "provideProfileImage": "يرجى اضافة صورة الملف الشخصي",
+  "ourTeacher": "اساتذتنا",
+  "viewAll": "عرض الکل",
+  "lectureTeacher": "مدرس المادة",
+  "subscribe": "اشتراك",
+  "higherRate": "اعلى تقيماً"
 };

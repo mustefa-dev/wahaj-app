@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/GovernoratesController.dart';
-import 'package:wahaj/Controller/StudentController.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/widget/form/selectField.dart';
-import 'package:wahaj/models/informationModal.dart';
+import 'package:wahaj/models/Information.dart';
 
 class SecondStep extends StatefulWidget {
   final GlobalKey<FormState> form;
@@ -25,21 +25,21 @@ class _SecondStepState extends State<SecondStep> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomSelectField(
-            controller: studentsController.gouvernante,
+            controller: studentsController.governorate,
             label: "governorate".tr,
             hint: "governorateHint".tr,
-            list: governoratesController.governorates.map((e) => InformationModal(id: e.id, title: Get.locale!.languageCode == "ar" ? e.name_ar : e.name_en)).toList(),
+            list: governoratesController.governorates.map((e) => Information(id: e.id, title: Get.locale!.languageCode == "ar" ? e.name_ar : e.name_en)).toList(),
             onChanged: (item) {
               setState(() {
-                studentsController.gouvernante = item;
+                studentsController.governorate = item;
               });
             },
           ),
-          if(studentsController.gouvernante != null) CustomSelectField(
+          if(studentsController.governorate != null) CustomSelectField(
             controller: studentsController.district,
             label: "district".tr,
             hint: "districtHint".tr,
-            list: governoratesController.governorates.firstWhere((element) => element.id == studentsController.gouvernante!.id).cities!.map((e) => InformationModal(id: e.id, title: Get.locale!.languageCode == "ar" ? e.name_ar : e.name_en)).toList(),
+            list: governoratesController.governorates.firstWhere((element) => element.id == studentsController.governorate!.id).cities!.map((e) => Information(id: e.id, title: Get.locale!.languageCode == "ar" ? e.name_ar : e.name_en)).toList(),
             onChanged: (item) {
               setState(() {
                 studentsController.district = item;

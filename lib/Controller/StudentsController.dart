@@ -5,17 +5,17 @@ import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Services/API/students.dart';
 import 'package:wahaj/models/CustomErrorException.dart';
-import 'package:wahaj/models/informationModal.dart';
+import 'package:wahaj/models/Information.dart';
 
 class StudentsController extends GetxController {
   StudentsAPI studentsAPI = StudentsAPI();
   final AuthorizationController authorizationController = Get.find();
   TextEditingController name = TextEditingController();
   TextEditingController email = TextEditingController();
-  InformationModal? gouvernante;
-  InformationModal? district;
-  InformationModal? school;
-  InformationModal? stage;
+  Information? governorate;
+  Information? district;
+  Information? school;
+  Information? stage;
   File? image;
 
   set select(File i) {
@@ -29,7 +29,7 @@ class StudentsController extends GetxController {
         email.text,
         authorizationController.password.text,
         image!,
-        gouvernante!.id.toString(),
+        governorate!.id.toString(),
         district!.id.toString(),
         school!.id.toString(),
         stage!.id.toString())
@@ -57,7 +57,7 @@ class StudentsController extends GetxController {
   clearAccount() {
     name.clear();
     email.clear();
-    gouvernante = null;
+    governorate = null;
     district = null;
     school = null;
     image = null;

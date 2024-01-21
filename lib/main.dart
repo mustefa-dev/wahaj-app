@@ -6,7 +6,7 @@ import 'package:wahaj/Controller/GovernoratesController.dart';
 import 'package:wahaj/Controller/LocaleProvider.dart';
 import 'package:wahaj/Controller/SchoolsController.dart';
 import 'package:wahaj/Controller/StagesController.dart';
-import 'package:wahaj/Controller/StudentController.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Services/Localization/service.dart';
 import 'package:wahaj/Theme/dark.dart';
 import 'package:wahaj/Theme/light.dart';

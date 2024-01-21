@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:wahaj/Controller/StudentController.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/account/stepper/step1.dart';
 import 'package:wahaj/View/account/stepper/step2.dart';
 import 'package:wahaj/View/account/stepper/step3.dart';
@@ -135,6 +135,13 @@ class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
                 if(formKey.currentState!.validate()) {
                   if (currentStep == 2) {
                     final StudentsController studentsController = Get.find();
+
+                    if(studentsController.image == null) {
+                      setState(() {
+                        message = "provideProfileImage";
+                      });
+                      return;
+                    }
                     setState(() {
                       loading = true;
                       message = null;

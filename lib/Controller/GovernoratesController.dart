@@ -4,11 +4,11 @@ import 'package:get/get.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 import 'package:wahaj/Services/API/governorates.dart';
 import 'package:wahaj/models/CustomErrorException.dart';
-import 'package:wahaj/models/governorateModal.dart';
+import 'package:wahaj/models/Governorate.dart';
 
 class GovernoratesController extends GetxController {
   GovernoratesAPI governoratesAPI = GovernoratesAPI();
-  List<GovernorateModal> governorates = [];
+  List<Governorate> governorates = [];
 
   GovernoratesController() {
     if(governorates.isNotEmpty) return;
@@ -21,7 +21,7 @@ class GovernoratesController extends GetxController {
       if(data.isNotEmpty) {
         var govList = jsonDecode(data);
         govList.forEach((item) {
-          governorates.add(GovernorateModal.fromJson(item));
+          governorates.add(Governorate.fromJson(item));
         });
       } else {
         await governorate();
@@ -35,7 +35,7 @@ class GovernoratesController extends GetxController {
         prefs.setString('governorates', jsonEncode(response.data));
       });
       response.data.forEach((item) {
-        governorates.add(GovernorateModal.fromJson(item));
+        governorates.add(Governorate.fromJson(item));
       });
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
