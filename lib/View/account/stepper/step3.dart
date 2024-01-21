@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/SchoolsController.dart';
 import 'package:wahaj/Controller/StagesController.dart';
-import 'package:wahaj/Controller/StudentController.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/widget/form/selectField.dart';
 
 class ThirdStep extends StatefulWidget {

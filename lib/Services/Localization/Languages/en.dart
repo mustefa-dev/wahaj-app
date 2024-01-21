@@ -69,5 +69,6 @@ final Map<String, String> enUS = {
   "approveOnPrivacyPolicy": "Please approve on Wahaj Service and Privacy Policy to be able to create an account",
   "backToPreviousStep": "Back to Previous Step",
   "stage": "Stage",
-  "stageHint": "Choose your stage"
+  "stageHint": "Choose your stage",
+  "provideProfileImage": "Please provide personal profile image"
 };

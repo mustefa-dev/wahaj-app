@@ -1,14 +1,14 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_utils/get_utils.dart';
-import 'package:wahaj/models/informationModal.dart';
+import 'package:wahaj/models/Information.dart';
 
 class CustomSelectField extends StatelessWidget {
-  final InformationModal? controller;
+  final Information? controller;
   final String label;
   final String? hint;
-  final List<InformationModal> list;
-  final Function(InformationModal)? onChanged;
+  final List<Information> list;
+  final Function(Information)? onChanged;
   const CustomSelectField(
       {super.key,
       required this.controller,
@@ -33,7 +33,7 @@ class CustomSelectField extends StatelessWidget {
           data: Theme.of(context).copyWith(
             canvasColor: Theme.of(context).cardColor,
           ),
-          child: DropdownSearch<InformationModal>(
+          child: DropdownSearch<Information>(
             selectedItem: controller,
             popupProps: const PopupProps.menu(
                 showSelectedItems: true, showSearchBox: false),
@@ -67,7 +67,7 @@ class CustomSelectField extends StatelessWidget {
                 color: Theme.of(context).colorScheme.outline,
               ),
             ),
-            itemAsString: (InformationModal? u) => u!.title,
+            itemAsString: (Information? u) => u!.title,
             items: list,
             onChanged: (value) {
               if (value == null) return;

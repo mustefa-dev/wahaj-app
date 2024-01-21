@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:wahaj/Controller/StudentController.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/widget/form/imagePicker.dart';
 import 'package:wahaj/View/widget/form/textField.dart';
 
