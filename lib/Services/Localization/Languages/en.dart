@@ -70,5 +70,10 @@ final Map<String, String> enUS = {
   "backToPreviousStep": "Back to Previous Step",
   "stage": "Stage",
   "stageHint": "Choose your stage",
-  "provideProfileImage": "Please provide personal profile image"
+  "provideProfileImage": "Please provide personal profile image",
+  "ourTeacher": "Our Teacher",
+  "viewAll": "View All",
+  "lectureTeacher": "Lecture Teacher",
+  "subscribe": "Subscribe",
+  "higherRate": "Higher Rate"
 };

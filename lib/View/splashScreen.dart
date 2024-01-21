@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:get/get_utils/get_utils.dart';
+import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/View/widget/custom/logoBox.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -18,13 +20,17 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   computeTheNextRoute() async {
     if (!_controller.isCompleted) return;
 
-    // TODO: If the user is not authorized -> route to login/signup page
-    // TODO: If the user is not activated -> route to verification page
+    final AuthorizationController authorizationController = Get.find();
+    await authorizationController.initialPreferencesValue();
+
     await Future.delayed(const Duration(milliseconds: 2000));
 
     if(!mounted) return;
-     Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/slider", (r)=> false);
-
+    if(authorizationController.logged) {
+      Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/layout", (r)=> false);
+    } else {
+      Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/slider", (r)=> false);
+    }
   }
 
   @override

@@ -43,7 +43,7 @@ ThemeData lightTheme = ThemeData(
 
         // For Error TEXT/ICON Color
         error: Color(0xFFF25A50),
-        onError: Color(0xFFF25A50),
+        onError: Color(0xFFD13306),
         
         
         outline: Color(0xFFA6B9B8),
