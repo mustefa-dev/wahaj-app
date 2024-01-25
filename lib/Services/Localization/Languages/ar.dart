@@ -75,5 +75,15 @@ final Map<String, String> arIQ = {
   "viewAll": "عرض الکل",
   "lectureTeacher": "مدرس المادة",
   "subscribe": "اشتراك",
-  "higherRate": "اعلى تقيماً"
+  "higherRate": "اعلى تقيماً",
+  "experienceYears": "سنوات الخبرة",
+  "lectureNumber": "عدد المحاضرات",
+  "subscribeWithTeacher": "اشترك مع الاستاذ",
+  "lectures": "المحاظرات",
+  "folders": "الملفات",
+  "syllabic": "المنهاج",
+  "brief": "نبذة عن الاستاذ",
+  "specialDiscount": "عرض خصم",
+  "subscribeNow": "اشترك الان (100الف دينار)"
+
 };
