@@ -63,84 +63,90 @@ class ExpandedTabBody extends StatelessWidget {
             "القطوع المخروطية)/القطع المكافئ",
             style: Theme.of(context).textTheme.bodySmall,
           ),
-          children: List.generate(3, (index) => Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Column(
-                    children: [
-                      Container(
-                        width: 32,
-                        height: 32,
-                        padding: const EdgeInsets.all(5),
-                        decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: index == 0 ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
-                        child: SvgPicture.asset(index == 0 ? "assets/svg/checkmark.svg" : "assets/svg/lock.svg"),
-                      ),
-                      SizedBox(
-                        width: 20,
-                        height: 31,
-                        child: VerticalDivider(
-                          width: 10,
-                          thickness: 1,
-                          color: Theme.of(context).disabledColor,
-                        ),
-                      )
-                    ],
-                  ),
-                  const SizedBox(
-                    width: 16,
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "نبذة سريعة عن الفصول",
-                        style: Theme.of(context).textTheme.displaySmall,
-                      ),
-                      Text(
-                        "سوف تتعلمها معي",
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
-                  )
-                ],
-              ),
-              Container(
-                alignment: Alignment.center,
-                padding:
-                const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(
-                        width: 1, color: Theme.of(context).disabledColor)),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+          children: List.generate(3, (index) => GestureDetector(
+            onTap: () {
+              Navigator.of(context, rootNavigator: true)
+                  .pushNamed("/lecture");
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 3.0),
-                      child: SvgPicture.asset(
-                        "assets/svg/clock.svg",
-                        width: 18,
-                      ),
+                    Column(
+                      children: [
+                        Container(
+                          width: 32,
+                          height: 32,
+                          padding: const EdgeInsets.all(5),
+                          decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: index == 0 ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
+                          child: SvgPicture.asset(index == 0 ? "assets/svg/checkmark.svg" : "assets/svg/lock.svg"),
+                        ),
+                        SizedBox(
+                          width: 20,
+                          height: 31,
+                          child: VerticalDivider(
+                            width: 10,
+                            thickness: 1,
+                            color: Theme.of(context).disabledColor,
+                          ),
+                        )
+                      ],
                     ),
                     const SizedBox(
-                      width: 8,
+                      width: 16,
                     ),
-                    Text(
-                      "30:10 د",
-                      style: Theme.of(context)
-                          .textTheme
-                          .headlineSmall!
-                          .copyWith(fontWeight: FontWeight.normal),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "نبذة سريعة عن الفصول",
+                          style: Theme.of(context).textTheme.displaySmall,
+                        ),
+                        Text(
+                          "سوف تتعلمها معي",
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
                     )
                   ],
                 ),
-              )
-            ],
+                Container(
+                  alignment: Alignment.center,
+                  padding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(
+                          width: 1, color: Theme.of(context).disabledColor)),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 3.0),
+                        child: SvgPicture.asset(
+                          "assets/svg/clock.svg",
+                          width: 18,
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 8,
+                      ),
+                      Text(
+                        "30:10 د",
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineSmall!
+                            .copyWith(fontWeight: FontWeight.normal),
+                      )
+                    ],
+                  ),
+                )
+              ],
+            ),
           )).toList(),
         ),
         Padding(

@@ -84,6 +84,13 @@ final Map<String, String> arIQ = {
   "syllabic": "المنهاج",
   "brief": "نبذة عن الاستاذ",
   "specialDiscount": "عرض خصم",
-  "subscribeNow": "اشترك الان (100الف دينار)"
+  "subscribeNow": "اشترك الان (100الف دينار)",
+  "more": "المزید",
+  "download": "تحميل",
+  "description": "الوصف",
+"comments": "التعليقات",
+"attachment": "الملزمة",
+"downloaded": "تم تنزيلها من قبل",
+"subscribeToDownload": "اشنرك لتنزيل"
 
 };

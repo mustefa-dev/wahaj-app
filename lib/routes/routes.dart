@@ -8,6 +8,7 @@ import 'package:wahaj/View/account/verifyOTP.dart';
 import 'package:wahaj/View/home/home.dart';
 import 'package:wahaj/View/intro/sliderScreen.dart';
 import 'package:wahaj/View/layout/layoutScreen.dart';
+import 'package:wahaj/View/lecturer/lecturerPage.dart';
 import 'package:wahaj/View/splashScreen.dart';
 import 'package:wahaj/View/teacher/teacherProfile.dart';
 
@@ -36,6 +37,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const LayoutScreen());
       case '/teacher':
         return MaterialPageRoute(builder: (_) => const TeacherProfile());
+      case '/lecture':
+        return MaterialPageRoute(builder: (_) => const LecturerPage());
       default:
         return _errorRoute();
     }

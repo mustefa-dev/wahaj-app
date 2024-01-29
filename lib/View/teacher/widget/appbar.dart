@@ -26,25 +26,32 @@ class TeacherProfileAppBar extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Container(
-                  width: 46,
-                  height: 46,
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.transparent,
-                      border: Border.all(
-                          width: 0.7, color: Theme.of(context).cardColor)),
-                  child: SvgPicture.asset("assets/svg/arrow2.svg"),
+                GestureDetector(
+                  onTap: () {
+                    if(Navigator.canPop(context)) {
+                      Navigator.pop(context);
+                    }
+                  },
+                  child: Container(
+                    width: 44,
+                    height: 44,
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.transparent,
+                        border: Border.all(
+                            width: 0.7, color: Theme.of(context).cardColor)),
+                    child: SvgPicture.asset("assets/svg/arrow2.svg"),
+                  ),
                 ),
                 Text(
                   "ست مريم ال علي",
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
                 Container(
-                  width: 46,
-                  height: 46,
-                  padding: const EdgeInsets.all(12),
+                  width: 44,
+                  height: 44,
+                  padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: Colors.transparent,

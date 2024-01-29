@@ -84,5 +84,13 @@ final Map<String, String> enUS = {
   "syllabic": "Syllabic",
   "brief": "Brief about the teacher",
   "specialDiscount": "Discount offer",
-  "subscribeNow": "Subscribe now (100 thousand dinars)"
+  "subscribeNow": "Subscribe now (100 thousand dinars)",
+  "more": "More",
+  "description": "Description",
+  "download": "Download",
+  "comments": "Comments",
+  "attachment": "Lecturer",
+  "downloaded": "Downloaded before",
+  "subscribeToDownload": "Subscribe to Download"
+
 };
