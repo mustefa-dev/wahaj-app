@@ -75,5 +75,22 @@ final Map<String, String> enUS = {
   "viewAll": "View All",
   "lectureTeacher": "Lecture Teacher",
   "subscribe": "Subscribe",
-  "higherRate": "Higher Rate"
+  "higherRate": "Higher Rate",
+  "experienceYears": "Experience Years",
+  "lectureNumber": "Lecture Number",
+  "subscribeWithTeacher": "Subscribe with teacher",
+  "lectures": "Lectures",
+  "folders": "Folders",
+  "syllabic": "Syllabic",
+  "brief": "Brief about the teacher",
+  "specialDiscount": "Discount offer",
+  "subscribeNow": "Subscribe now (100 thousand dinars)",
+  "more": "More",
+  "description": "Description",
+  "download": "Download",
+  "comments": "Comments",
+  "attachment": "Lecturer",
+  "downloaded": "Downloaded before",
+  "subscribeToDownload": "Subscribe to Download"
+
 };

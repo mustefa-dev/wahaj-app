@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:wahaj/Theme/constant.dart';
 
 class PrimaryButton extends StatelessWidget {
@@ -24,7 +25,7 @@ class PrimaryButton extends StatelessWidget {
             alignment: Alignment.center
           )
         ),
-        child: Text(title, style: Theme.of(context).textTheme.labelLarge,)
+        child: Text(title.tr, style: Theme.of(context).textTheme.labelLarge,)
       ),
     );
   }
