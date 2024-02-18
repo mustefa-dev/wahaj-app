@@ -8,4 +8,5 @@ enum OTPVerificationStatus {
   signup,
   resetPassword,
   noAction,
+  update
 }
