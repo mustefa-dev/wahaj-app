@@ -58,7 +58,7 @@ class _RequestResetPasswordState extends State<RequestResetPassword> {
                       children: [
                         PrimaryButton(title: "send".tr, onTapFun: () {
                           if(formKey.currentState!.validate()) {
-                            Navigator.of(context, rootNavigator: true).pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.resetPassword});
+                            Navigator.of(context, rootNavigator: false).pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.signup});
                           }
                         }),
                         AlreadyHaveAnAccountCheck(

@@ -117,7 +117,7 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
           }
         }),
         const SizedBox(height: 16,),
-        SecondaryButton(title: "backToSignUp".tr, onTapFun: (){
+        if(status == OTPVerificationStatus.update) SecondaryButton(title: "backToSignUp".tr, onTapFun: (){
           Navigator.pop(context);
         }),
       ],

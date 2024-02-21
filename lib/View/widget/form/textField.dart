@@ -18,7 +18,7 @@ class CustomTextField extends StatelessWidget {
       keyboardType: keyboard,
       validator: (value) {
         if (value!.isEmpty) {
-          return "${"field".tr} $label ${"isRequired".tr}";
+          return "${"field".tr} ${label.tr} ${"isRequired".tr}";
         }
         return null;
       },

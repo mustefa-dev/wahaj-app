@@ -6,10 +6,11 @@ import 'package:wahaj/View/widget/form/formContainer.dart';
 class CustomPasswordField extends StatefulWidget {
   final TextEditingController controller;
   final String hint;
+  final String? label;
   final Widget? bottomWidget;
   final bool? confirm;
   const CustomPasswordField(
-      {super.key, required this.controller, required this.hint, this.bottomWidget, this.confirm});
+      {super.key, required this.controller, required this.hint, this.label, this.bottomWidget, this.confirm});
 
   @override
   State<CustomPasswordField> createState() => _CustomPasswordFieldState();
@@ -50,8 +51,8 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
         FieldContainer(
             controller: widget.controller,
             obscureText: _obscure,
-            label: "password".tr,
-            hint: widget.hint,
+            label: (widget.label ?? "password").tr,
+            hint: widget.hint.tr,
             suffix: GestureDetector(
               child: SvgPicture.asset(
                 "assets/svg/eye.svg",

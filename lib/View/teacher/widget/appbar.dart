@@ -14,7 +14,7 @@ class TeacherProfileAppBar extends StatelessWidget {
         Positioned(
           top: 0,
           child: Container(
-            height: 150,
+            height: 160,
             width: size.width,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: const BoxDecoration(
@@ -64,7 +64,7 @@ class TeacherProfileAppBar extends StatelessWidget {
           ),
         ),
         Positioned(
-          bottom: 10,
+          bottom: 0,
           right: 0,
           left: 0,
           child: Row(

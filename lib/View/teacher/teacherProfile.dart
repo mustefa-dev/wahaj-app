@@ -34,7 +34,7 @@ class _TeacherProfileState extends State<TeacherProfile>
           preferredSize: Size.fromHeight(160), // Set this height
           child: TeacherProfileAppBar()),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
         child: Column(
           children: [
             GestureDetector(

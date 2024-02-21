@@ -1,0 +1,87 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+
+class SettingProfileAppBar extends StatelessWidget {
+  final String title;
+  const SettingProfileAppBar({super.key, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Positioned(
+          top: 0,
+          child: Container(
+            height: 180,
+            width: size.width,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            decoration: const BoxDecoration(
+              color: Color(0xFF0A9997),
+              image: DecorationImage(
+                  image: AssetImage("assets/images/teacher_bg.png")),
+            ),
+            child: SafeArea(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      if (Navigator.canPop(context)) {
+                        Navigator.pop(context);
+                      }
+                    },
+                    child: Container(
+                      width: 44,
+                      height: 44,
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.transparent,
+                          border: Border.all(
+                              width: 0.7, color: Theme.of(context).cardColor)),
+                      child: SvgPicture.asset("assets/svg/arrow2.svg"),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10.0),
+                    child: Text(
+                      title.tr,
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                  ),
+                  Container(
+                    width: 44,
+                    height: 44,
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.transparent,
+                        border: Border.all(
+                            width: 0.7, color: Theme.of(context).cardColor)),
+                    child: SvgPicture.asset("assets/svg/menu.svg"),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          top: 160,
+          bottom: 0,
+          right: 0,
+          left: 0,
+          child: Container(
+              decoration: BoxDecoration(
+                  color: Theme.of(context).cardColor,
+                  borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(22)))
+          ),
+        ),
+      ],
+    );
+  }
+}

@@ -9,6 +9,11 @@ import 'package:wahaj/View/home/home.dart';
 import 'package:wahaj/View/intro/sliderScreen.dart';
 import 'package:wahaj/View/layout/layoutScreen.dart';
 import 'package:wahaj/View/lecturer/lecturerPage.dart';
+import 'package:wahaj/View/profile/pages/account/information.dart';
+import 'package:wahaj/View/profile/pages/setting/language.dart';
+import 'package:wahaj/View/profile/pages/setting/safety.dart';
+import 'package:wahaj/View/profile/pages/setting/updatePassword.dart';
+import 'package:wahaj/View/profile/pages/setting/video.dart';
 import 'package:wahaj/View/splashScreen.dart';
 import 'package:wahaj/View/teacher/teacherProfile.dart';
 
@@ -39,6 +44,16 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const TeacherProfile());
       case '/lecture':
         return MaterialPageRoute(builder: (_) => const LecturerPage());
+      case '/personalInformation':
+        return MaterialPageRoute(builder: (_) => const PersonalInformationPage());
+      case '/language':
+        return MaterialPageRoute(builder: (_) => const LanguagePage());
+      case '/video':
+        return MaterialPageRoute(builder: (_) => const VideoPage());
+      case '/safety':
+        return MaterialPageRoute(builder: (_) => const SafetyPage());
+      case '/updatePassword':
+        return MaterialPageRoute(builder: (_) => const UpdatePasswordPage());
       default:
         return _errorRoute();
     }
