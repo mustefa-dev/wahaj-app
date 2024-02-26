@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:get/get.dart';
 import 'package:provider/provider.dart';
+import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/Controller/LocaleProvider.dart';
 import 'package:wahaj/Theme/constant.dart';
 import 'package:wahaj/View/home/widget/teacherWidget.dart';
@@ -15,6 +16,17 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final CoursesController coursesController = Get.find();
+  Future? _future;
+
+  getTopRatedCourses() async => await coursesController.topRatedCoursesList();
+
+  @override
+  void initState() {
+    _future = getTopRatedCourses();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -56,14 +68,21 @@ class _HomePageState extends State<HomePage> {
             ),
 
             // Section Body
-            SizedBox(
-              width: MediaQuery.of(context).size.width,
-              height: 327,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                children: List.generate(4, (index) => const TeacherWidget()),
-              ),
-            )
+            FutureBuilder(future: _future, builder: (builder, snapshot) {
+              if(snapshot.connectionState == ConnectionState.waiting) {
+                return const CircularProgressIndicator.adaptive();
+              } else if (snapshot.hasError) {
+                return const SizedBox();
+              }
+              return SizedBox(
+                width: MediaQuery.of(context).size.width,
+                height: 327,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: coursesController.courses.map((e) => TeacherWidget(item: e)).toList(),
+                ),
+              );
+            })
           ],
         ),
       ),

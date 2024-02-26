@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
+import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/Controller/GovernoratesController.dart';
 import 'package:wahaj/Controller/LocaleProvider.dart';
 import 'package:wahaj/Controller/SchoolsController.dart';
@@ -42,6 +43,7 @@ class MainApp extends StatelessWidget {
         Get.lazyPut(() => StudentsController());
         Get.lazyPut(() => SettingController());
         Get.lazyPut(() => StagesController());
+        Get.lazyPut(() => CoursesController());
       }),
       themeMode: ThemeMode.system,
       theme: lightTheme,
