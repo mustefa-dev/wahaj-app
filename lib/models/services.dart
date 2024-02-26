@@ -1,7 +1,22 @@
 import 'package:wahaj/models/Chapter.dart';
+import 'package:wahaj/models/Course.dart';
+import 'package:wahaj/models/SubjectCourse.dart';
 import 'package:wahaj/models/Topic.dart';
 import 'package:wahaj/models/Video.dart';
 import 'package:wahaj/models/file.dart';
+
+List<SubjectCourse> getCoursesList(List<dynamic> items) {
+  List<SubjectCourse> list = [];
+  for (var element in items) {
+    try {
+      SubjectCourse modal = SubjectCourse.fromJson(element);
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
+  return list;
+}
 
 List<Chapter> getChaptersList(List<dynamic> items) {
   List<Chapter> list = [];

@@ -1,0 +1,212 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:jiffy/jiffy.dart';
+import 'package:wahaj/Controller/SubjectController.dart';
+import 'package:wahaj/Services/utils.dart';
+import 'package:wahaj/View/home/widget/course_statistics.dart';
+
+class SubjectWidget extends StatefulWidget {
+  const SubjectWidget({super.key});
+
+  @override
+  State<SubjectWidget> createState() => _SubjectWidgetState();
+}
+
+class _SubjectWidgetState extends State<SubjectWidget> {
+  final SubjectController subjectController = Get.find();
+  Future? _future;
+
+  getSubjects() async => await subjectController.getSubjectsList();
+
+  @override
+  void initState() {
+    _future = getSubjects();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder(
+        future: _future,
+        builder: (builder, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const CircularProgressIndicator.adaptive();
+          } else if (snapshot.hasError) {
+            return const SizedBox();
+          }
+          return Column(
+            children: [
+              Container(
+                width: MediaQuery.of(context).size.width,
+                height: 50,
+                margin: EdgeInsets.only(
+                    left: Get.locale!.languageCode == "en" ? 15 : 0,
+                    right: Get.locale!.languageCode == "ar" ? 15 : 0),
+                decoration: BoxDecoration(
+                    color: Theme.of(context).disabledColor,
+                    borderRadius: BorderRadius.horizontal(
+                      left: Get.locale!.languageCode == "en"
+                          ? const Radius.circular(20)
+                          : Radius.zero,
+                      right: Get.locale!.languageCode == "ar"
+                          ? const Radius.circular(20)
+                          : Radius.zero,
+                    )),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Row(
+                    children: subjectController.subjects
+                        .map((e) => GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  subjectController.selected = e.id;
+                                });
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 10),
+                                margin: const EdgeInsets.only(right: 10),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(15),
+                                    color: subjectController.selected == e.id
+                                        ? Theme.of(context)
+                                            .primaryColor
+                                            .withOpacity(0.1)
+                                        : Colors.transparent),
+                                child: Row(
+                                  children: [
+                                    SvgPicture.asset(
+                                      "assets/svg/clipboard.svg",
+                                      width: 15,
+                                      color: subjectController.selected == e.id
+                                          ? Theme.of(context).primaryColor
+                                          : Colors.grey.shade600,
+                                    ),
+                                    const SizedBox(
+                                      width: 5,
+                                    ),
+                                    Text(
+                                      Get.locale!.languageCode == "ar"
+                                          ? e.nameAR
+                                          : e.nameEN,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headlineSmall!
+                                          .copyWith(
+                                              fontWeight: FontWeight.normal,
+                                              color:
+                                                  subjectController.selected ==
+                                                          e.id
+                                                      ? Theme.of(context)
+                                                          .primaryColor
+                                                      : Colors.grey.shade600),
+                                    )
+                                  ],
+                                ),
+                              ),
+                            ))
+                        .toList(),
+                  ),
+                ),
+              ),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: subjectController.subjects
+                      .firstWhere(
+                          (element) => element.id == subjectController.selected)
+                      .courses
+                      .map((course) => GestureDetector(
+                    onTap: () {
+                      Navigator.of(context, rootNavigator: true)
+                          .pushNamed("/teacher", arguments: {'id': course.id});
+                    },
+                        child: Container(
+                              width: 247,
+                              margin: const EdgeInsets.only(left: 16, top: 10),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(32),
+                                  border: Border.all(
+                                      width: 1, color: const Color(0xFFF4F4F4))),
+                              child: Stack(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 12, vertical: 45),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        // Teacher information
+                                        Text(course.teacherName,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall!
+                                                .copyWith(
+                                                    fontWeight: FontWeight.w600)),
+
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              vertical: 8.0),
+                                          child: Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              SvgPicture.asset(
+                                                  "assets/svg/graduated.svg"),
+                                              const SizedBox(
+                                                width: 5,
+                                              ),
+                                              Text("lectureTeacher".tr,
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .bodySmall),
+                                            ],
+                                          ),
+                                        ),
+
+                                        Text("    ${course.teacherName}",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall!
+                                                .copyWith(
+                                                    fontWeight: FontWeight.w600)),
+
+                                        const SizedBox(
+                                          height: 30,
+                                        ),
+
+                                        // Lecture information
+                                        CourseStatistics(
+                                          favoriteCount: course.favoriteCount,
+                                          duration: course.duration,
+                                          lastUpdateDate: course.lastUpdateDate,
+                                        )
+                                      ],
+                                    ),
+                                  ),
+
+                                  // Highest rate container
+                                  Positioned(
+                                    top: 0,
+                                    left: 30,
+                                    child: SvgPicture.asset(
+                                      "assets/svg/achievement.svg",
+                                      height: 25,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                      ))
+                      .toList(),
+                ),
+              )
+            ],
+          );
+        });
+  }
+}

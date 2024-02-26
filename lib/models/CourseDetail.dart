@@ -1,4 +1,4 @@
-import 'package:wahaj/models/Subject.dart';
+import 'package:wahaj/models/CourseSubject.dart';
 
 class CourseDetails {
   final String teacherName;
@@ -7,7 +7,7 @@ class CourseDetails {
   final String courseDuration;
   final String courseDescription;
   final String videoCount;
-  final Subject subject;
+  final CourseSubject subject;
 
   CourseDetails({
     required this.teacherName,
@@ -28,7 +28,7 @@ class CourseDetails {
         courseDuration: json['course_duration'],
         courseDescription: json['course_description'],
         videoCount: json['videos_count'].toString(),
-        subject: Subject.fromJson(json['subject'])
+        subject: CourseSubject.fromJson(json['subject'])
     );
   }
 }

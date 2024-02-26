@@ -1,20 +1,36 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:jiffy/jiffy.dart';
-import 'package:wahaj/Services/utils.dart';
+import 'package:wahaj/Controller/CoursesController.dart';
+import 'package:wahaj/View/home/widget/course_statistics.dart';
 import 'package:wahaj/models/Course.dart';
 
-class TeacherWidget extends StatelessWidget {
+class TeacherWidget extends StatefulWidget {
   final Course item;
   const TeacherWidget({super.key, required this.item});
+
+  @override
+  State<TeacherWidget> createState() => _TeacherWidgetState();
+}
+
+class _TeacherWidgetState extends State<TeacherWidget> {
+  final CoursesController coursesController = Get.find();
+  Future? _courseFuture;
+
+  getTopRatedCourses() async => await coursesController.topRatedCoursesList();
+
+
+  @override
+  void initState() {
+    _courseFuture = getTopRatedCourses();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
         Navigator.of(context, rootNavigator: true)
-            .pushNamed("/teacher", arguments: {'id': item.id});
+            .pushNamed("/teacher", arguments: {'id': widget.item.id});
       },
       child: Container(
         width: 247,
@@ -37,7 +53,7 @@ class TeacherWidget extends StatelessWidget {
                       decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(32),
                           image: DecorationImage(
-                              image: NetworkImage(item.teacherImage),
+                              image: NetworkImage(widget.item.teacherImage),
                               alignment: Alignment.center,
                               fit: BoxFit.fill)),
                       child: const SizedBox()),
@@ -56,7 +72,7 @@ class TeacherWidget extends StatelessWidget {
                                 style: Theme.of(context).textTheme.bodySmall!.copyWith(
                                   fontSize: 11
                                 )),
-                            Text(item.teacherName,
+                            Text(widget.item.teacherName,
                                 style: Theme.of(context).textTheme.displaySmall!.copyWith(
                                     fontSize: 11
                                 ))
@@ -69,7 +85,7 @@ class TeacherWidget extends StatelessWidget {
                               borderRadius: BorderRadius.circular(32),
                               color: const Color.fromRGBO(253, 138, 2, 0.08)),
                           child: Text(
-                            Get.locale!.languageCode == "ar" ? item.subjectNameAR : item.subjectNameEN,
+                            Get.locale!.languageCode == "ar" ? widget.item.subjectNameAR : widget.item.subjectNameEN,
                             textAlign: TextAlign.center,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -83,65 +99,10 @@ class TeacherWidget extends StatelessWidget {
                   ),
 
                   // Lecture information
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Text(item.favoriteCount,
-                              style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                                  fontSize: 11
-                              )),
-                          const SizedBox(
-                            width: 4,
-                          ),
-                          SvgPicture.asset(
-                            "assets/svg/heart.svg",
-                            width: 15,
-                            height: 15,
-                          ),
-                        ],
-                      ),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Text(getLocalizeDuration(item.duration),
-                              style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                                  fontSize: 11
-                              )),
-                          const SizedBox(
-                            width: 4,
-                          ),
-                          SvgPicture.asset(
-                            "assets/svg/clock.svg",
-                            width: 15,
-                            height: 15,
-                          ),
-                        ],
-                      ),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Text(getLocalizeLastDate(Jiffy.parse(item.lastUpdateDate).fromNow()),
-                              style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                                fontSize: 11
-                              )),
-                          const SizedBox(
-                            width: 4,
-                          ),
-                          SvgPicture.asset(
-                            "assets/svg/calendar.svg",
-                            width: 15,
-                            height: 15,
-                          ),
-                        ],
-                      ),
-                    ],
+                  CourseStatistics(
+                    favoriteCount: widget.item.favoriteCount,
+                    duration: widget.item.duration,
+                    lastUpdateDate: widget.item.lastUpdateDate,
                   ),
 
                   // Subscribe Button

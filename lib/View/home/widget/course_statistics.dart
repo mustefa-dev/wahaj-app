@@ -1,0 +1,75 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jiffy/jiffy.dart';
+import 'package:wahaj/Services/utils.dart';
+
+class CourseStatistics extends StatelessWidget {
+  final String favoriteCount;
+  final String duration;
+  final String lastUpdateDate;
+  const CourseStatistics({super.key, required this.favoriteCount, required this.duration, required this.lastUpdateDate});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Text(favoriteCount,
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    fontSize: 12
+                )),
+            const SizedBox(
+              width: 4,
+            ),
+            SvgPicture.asset(
+              "assets/svg/heart.svg",
+              width: 15,
+              height: 15,
+            ),
+          ],
+        ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Text(getLocalizeDuration(duration),
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    fontSize: 12
+                )),
+            const SizedBox(
+              width: 4,
+            ),
+            SvgPicture.asset(
+              "assets/svg/clock.svg",
+              width: 15,
+              height: 15,
+            ),
+          ],
+        ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Text(getLocalizeLastDate(Jiffy.parse(lastUpdateDate).fromNow()),
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    fontSize: 12
+                )),
+            const SizedBox(
+              width: 4,
+            ),
+            SvgPicture.asset(
+              "assets/svg/calendar.svg",
+              width: 15,
+              height: 15,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
