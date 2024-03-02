@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:jiffy/jiffy.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
-import 'package:wahaj/Services/utils.dart';
 import 'package:wahaj/View/home/widget/course_statistics.dart';
 
 class SubjectWidget extends StatefulWidget {
@@ -113,7 +111,10 @@ class _SubjectWidgetState extends State<SubjectWidget> {
               ),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
-                child: Row(
+                child: (subjectController.subjects
+              .firstWhere(
+          (element) => element.id == subjectController.selected)
+              .courses.isEmpty) ? const SizedBox(height: 400,) : Row(
                   children: subjectController.subjects
                       .firstWhere(
                           (element) => element.id == subjectController.selected)
