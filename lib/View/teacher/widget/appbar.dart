@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 class TeacherProfileAppBar extends StatelessWidget {
-  const TeacherProfileAppBar({super.key});
+  final String name;
+  final String lectureNumber;
+  final String experiences;
+  const TeacherProfileAppBar({super.key, required this.name, required this.lectureNumber, required this.experiences});
 
   @override
   Widget build(BuildContext context) {
@@ -41,11 +45,11 @@ class TeacherProfileAppBar extends StatelessWidget {
                         color: Colors.transparent,
                         border: Border.all(
                             width: 0.7, color: Theme.of(context).cardColor)),
-                    child: SvgPicture.asset("assets/svg/arrow2.svg"),
+                    child: Transform.flip(flipX: (Get.locale!.languageCode == "en"), child: SvgPicture.asset("assets/svg/arrow2.svg")),
                   ),
                 ),
                 Text(
-                  "ست مريم ال علي",
+                  name,
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
                 Container(
@@ -67,68 +71,79 @@ class TeacherProfileAppBar extends StatelessWidget {
           bottom: 0,
           right: 0,
           left: 0,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Row(
-                children: [
-                  SvgPicture.asset("assets/svg/watch.svg"),
-                  const SizedBox(
-                    width: 8,
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "experienceYears".tr,
-                        style: Theme.of(context).textTheme.labelMedium,
-                      ),
-                      Text(
-                        "5 سنوات",
-                        style: Theme.of(context).textTheme.displaySmall,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              Container(
-                width: 106,
-                height: 106,
-                padding: const EdgeInsets.all(5),
-                margin: const EdgeInsets.symmetric(horizontal: 18),
-                decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: const Color(0xFF559467),
-                    border: Border.all(
-                        width: 8, color: Theme.of(context).cardColor)),
-                child: Image.asset(
-                  "assets/images/teacher.png",
-                  alignment: Alignment.center,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Row(
+                  children: [
+                    SvgPicture.asset("assets/svg/watch.svg"),
+                    const SizedBox(
+                      width: 8,
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "experienceYears".tr,
+                          style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                            fontSize: 12
+                          ),
+                        ),
+                        Text(
+                          "$experiences ${"years".tr}",
+                          style: Theme.of(context).textTheme.displaySmall!.copyWith(
+                              fontSize: 12
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-              ),
-              Row(
-                children: [
-                  SvgPicture.asset("assets/svg/eye.svg"),
-                  const SizedBox(
-                    width: 8,
+                Container(
+                  width: 106,
+                  height: 106,
+                  padding: const EdgeInsets.all(5),
+                  margin: const EdgeInsets.symmetric(horizontal: 18),
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: const Color(0xFF559467),
+                      border: Border.all(
+                          width: 8, color: Theme.of(context).cardColor)),
+                  child: Image.asset(
+                    "assets/images/teacher.png",
+                    alignment: Alignment.center,
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "lectureNumber".tr,
-                        style: Theme.of(context).textTheme.labelMedium,
-                      ),
-                      Text(
-                        "+20",
-                        style: Theme.of(context).textTheme.displaySmall,
-                      ),
-                    ],
-                  ),
-                ],
-              )
-            ],
+                ),
+                Row(
+                  children: [
+                    SvgPicture.asset("assets/svg/eye.svg"),
+                    const SizedBox(
+                      width: 8,
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "lectureNumber".tr,
+                          style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                              fontSize: 12
+                          ),
+                        ),
+                        Text(
+                          "+20",
+                          style: Theme.of(context).textTheme.displaySmall!.copyWith(
+                              fontSize: 12
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                )
+              ],
+            ),
           ),
         ),
       ],

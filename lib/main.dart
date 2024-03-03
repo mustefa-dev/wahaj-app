@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
+import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/Controller/GovernoratesController.dart';
 import 'package:wahaj/Controller/LocaleProvider.dart';
 import 'package:wahaj/Controller/SchoolsController.dart';
 import 'package:wahaj/Controller/SettingController.dart';
 import 'package:wahaj/Controller/StagesController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
+import 'package:wahaj/Controller/SubjectController.dart';
 import 'package:wahaj/Services/Localization/service.dart';
 import 'package:wahaj/Theme/dark.dart';
 import 'package:wahaj/Theme/light.dart';
@@ -42,6 +44,8 @@ class MainApp extends StatelessWidget {
         Get.lazyPut(() => StudentsController());
         Get.lazyPut(() => SettingController());
         Get.lazyPut(() => StagesController());
+        Get.lazyPut(() => CoursesController());
+        Get.lazyPut(() => SubjectController());
       }),
       themeMode: ThemeMode.system,
       theme: lightTheme,

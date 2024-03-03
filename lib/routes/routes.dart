@@ -41,7 +41,7 @@ class AppRoutes {
       case '/layout':
         return MaterialPageRoute(builder: (_) => const LayoutScreen());
       case '/teacher':
-        return MaterialPageRoute(builder: (_) => const TeacherProfile());
+        return MaterialPageRoute(builder: (_) => const TeacherProfile(item: null,), settings: settings);
       case '/lecture':
         return MaterialPageRoute(builder: (_) => const LecturerPage());
       case '/personalInformation':

@@ -134,5 +134,17 @@ final Map<String, String> arIQ = {
   "changePasswordNote": "سوف يتم تسجيل الخروج بعد تغير كلمة السر",
   "doYouForgetYourPassword": "هل نسيت كلمة المرور؟",
   "passwordHasBeenChanged": "تم تغير كلمة السر",
-  "loginUsingNewPassword": "قم بتسجيل الدخول بإستخدام كلمة السر الجديدة"
+  "loginUsingNewPassword": "قم بتسجيل الدخول بإستخدام كلمة السر الجديدة",
+  "ago": "منذ",
+  "few": "عدة",
+  "in": "في",
+  "seconds": "ثواني",
+  "second": "ثانية",
+  "days": "أيام",
+  "day": "يوم",
+  "hours": "ساعات",
+  "hour": "ساعة",
+  "mins": "دقائق",
+  "min": "دقيقة",
+  "years": "سنين"
 };

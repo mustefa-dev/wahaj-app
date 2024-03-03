@@ -134,5 +134,17 @@ final Map<String, String> enUS = {
   "changePasswordNote": "You will be logged out after the password is changed",
   "doYouForgetYourPassword": "Forgot your password?",
   "passwordHasBeenChanged": "The password has been changed",
-  "loginUsingNewPassword": "Login using the new password"
+  "loginUsingNewPassword": "Login using the new password",
+  "ago": "ago",
+  "few": "few",
+  "days": "days",
+  "day": "day",
+  "hours": "hours",
+  "hour": "hour",
+  "mins": "minutes",
+  "min": "minute",
+  "in": "in",
+  "seconds": "seconds",
+  "second": "second",
+  "years": "Years"
 };
