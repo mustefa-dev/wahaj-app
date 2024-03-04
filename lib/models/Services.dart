@@ -3,7 +3,7 @@ import 'package:wahaj/models/Course.dart';
 import 'package:wahaj/models/SubjectCourse.dart';
 import 'package:wahaj/models/Topic.dart';
 import 'package:wahaj/models/Video.dart';
-import 'package:wahaj/models/file.dart';
+import 'package:wahaj/models/File.dart';
 
 List<SubjectCourse> getCoursesList(List<dynamic> items) {
   List<SubjectCourse> list = [];

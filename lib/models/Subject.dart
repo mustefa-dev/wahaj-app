@@ -1,5 +1,5 @@
 import 'package:wahaj/models/SubjectCourse.dart';
-import 'package:wahaj/models/services.dart';
+import 'package:wahaj/models/Services.dart';
 
 class Subject {
   final int id;
@@ -15,7 +15,6 @@ class Subject {
   });
 
   factory Subject.fromJson(Map<String, dynamic> json) {
-    print(getCoursesList(json['courses']));
     return Subject(
       id: json['subject_id'],
       nameEN: json['name_en'],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:wahaj/Theme/constant.dart';
 
 class RoundedLogoBox extends StatelessWidget {
   const RoundedLogoBox({super.key});
@@ -18,10 +19,7 @@ class RoundedLogoBox extends StatelessWidget {
             shape: BoxShape.circle,
               color: Theme.of(context).cardColor,
               boxShadow: Theme.of(context).brightness == Brightness.light ? [
-                BoxShadow(
-                    color: Theme.of(context).shadowColor,
-                    blurRadius: 15.0,
-                    offset: const Offset(0.0, 0.75))
+                kBoxShadow
               ] : []),
           child: Container(
             decoration: BoxDecoration(
