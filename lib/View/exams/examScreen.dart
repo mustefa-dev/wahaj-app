@@ -248,7 +248,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
                           Container(
                             width: 72,
                             height: 72,
-                            margin: const EdgeInsets.only(bottom: 10),
+                            margin: const EdgeInsets.only(bottom: 18),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(26),
                               color: colors[index],

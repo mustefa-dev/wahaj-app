@@ -5,6 +5,7 @@ import 'package:wahaj/View/account/requestReset.dart';
 import 'package:wahaj/View/account/setupNewPassword.dart';
 import 'package:wahaj/View/account/signupScreen.dart';
 import 'package:wahaj/View/account/verifyOTP.dart';
+import 'package:wahaj/View/exams/pages/exam.dart';
 import 'package:wahaj/View/exams/pages/examResult.dart';
 import 'package:wahaj/View/home/home.dart';
 import 'package:wahaj/View/intro/sliderScreen.dart';
@@ -57,6 +58,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const UpdatePasswordPage());
       case '/subjectExamResult':
         return MaterialPageRoute(builder: (_) => const SubjectExamResult());
+      case '/examQuestion':
+        return MaterialPageRoute(builder: (_) => const ExamQuestions());
       default:
         return _errorRoute();
     }

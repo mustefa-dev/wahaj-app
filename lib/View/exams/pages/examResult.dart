@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:wahaj/Theme/constant.dart';
+import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/customTabBar.dart';
 import 'package:wahaj/View/widget/custom/record.dart';
 
@@ -11,6 +12,10 @@ class SubjectExamResult extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: const PreferredSize(
+        preferredSize: Size.fromHeight(50),
+        child: CustomAppBar(title: 'اختباراتي',),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
@@ -152,7 +157,9 @@ class SubjectExamResult extends StatelessWidget {
                 ),
               ),
               CustomTabBar(tabs: const ["daily", "monthly", "all"], children: List.generate(3, (index) => Column(
-                children: List.generate(4, (index) => const TabRecord(title: "الإستفهام", description: "۴ اسئلة", icon: Icon(Icons.arrow_forward_ios, color: Colors.grey,), initiallyExpanded: false, children: [])),
+                children: List.generate(4, (index) => TabRecord(title: "الإستفهام", description: "۴ اسئلة", icon: const Icon(Icons.arrow_forward_ios, color: Colors.grey,), initiallyExpanded: false, children: [], onPressed: () {
+                Navigator.of(context, rootNavigator: true).pushNamed("/examQuestion");
+                },)),
               )).toList()),
             ],
           ),

@@ -70,7 +70,6 @@ class _HomePageState extends State<HomePage> {
                   ],
                 ),
               ),
-
               // Section Body
               const TeacherWidget(),
               const SizedBox(height: 25,),
