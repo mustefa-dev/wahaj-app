@@ -181,5 +181,15 @@ final Map<String, String> enUS = {
   "report": "Report",
   "save": "Save",
   "displayAnswer": "Display Answer",
-  "nextQuestion": "Next Question"
+  "nextQuestion": "Next Question",
+  "exitFromExam": """Exit the test?
+You will not be able to complete the test later""",
+  "exit": "Exit",
+  "resumeExam": "Resume Exam",
+  "correctAnswer": "correct answers",
+  "wrongAnswer": "wrong answers",
+  "reviewYourLesson": "Review your lessons carefully",
+  "increaseEffort": "Double your efforts in this subject to achieve noticeable progress.",
+  "viewAnswer": "View answers",
+  "restartExam": "Restart Exam"
 };

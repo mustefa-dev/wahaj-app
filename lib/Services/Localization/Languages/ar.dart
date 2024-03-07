@@ -170,5 +170,15 @@ final Map<String, String> arIQ = {
   "report": "ابلاغ",
   "save": "حفظ",
   "displayAnswer": "عرض الاجابة",
-  "nextQuestion": "السوال التالي"
+  "nextQuestion": "السوال التالي",
+  "exitFromExam": """الخروج من الاختبار؟
+لن يمكنك اكمال الاختبار لاحقا""",
+  "exit": "خروج",
+  "resumeExam": "اكمل الاختبار",
+  "correctAnswer": "الأجابات الصحيحة",
+  "wrongAnswer": "الأجابات الخاطئة",
+  "reviewYourLesson": "راجع دروسك جيدا",
+  "increaseEffort": "ضاعف مجهودك في هذه المادرة لتحرز تقدما ملحوظاَ",
+  "viewAnswer": "مشاهدة الإجابات",
+  "restartExam": "إعادة الاختبار"
 };

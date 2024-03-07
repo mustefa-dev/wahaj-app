@@ -1,7 +1,10 @@
 import 'package:dotted_border/dotted_border.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:wahaj/View/exams/widget/exit.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 
 class ExamQuestions extends StatefulWidget {
@@ -42,7 +45,33 @@ class _ExamQuestionsState extends State<ExamQuestions> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Text("فصل الاول (درس کیمیاء)", textAlign: TextAlign.center, style: Theme.of(context).textTheme.displayMedium),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              showDialog(context: context, builder: (builder) {
+                                return const ExitExamDialog();
+                              });
+                            },
+                            child: Container(
+                              width: 44,
+                              height: 44,
+                              margin: const EdgeInsets.symmetric(horizontal: 16),
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.transparent,
+                                  border: Border.all(
+                                      width: 0.7,
+                                      color: Theme.of(context).colorScheme.secondaryContainer)),
+                              child: const Icon(Icons.clear, color: Colors.grey,)
+                            ),
+                          ),
+                          Text("فصل الاول (درس کیمیاء)", textAlign: TextAlign.center, style: Theme.of(context).textTheme.displayMedium),
+                          const SizedBox()
+                        ],
+                      ),
                       const SizedBox(height: 40,),
                       Container(
                         width: MediaQuery.of(context).size.width,
@@ -200,7 +229,7 @@ class _ExamQuestionsState extends State<ExamQuestions> {
                       currentStep++;
                     });
                   } else {
-
+                    Navigator.of(context, rootNavigator: true).pushNamed("/examResult");
                   }
                 })
               ],

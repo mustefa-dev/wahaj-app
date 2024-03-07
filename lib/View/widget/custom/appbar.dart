@@ -3,16 +3,20 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomAppBar extends StatelessWidget {
   final String title;
-  const CustomAppBar({super.key, required this.title});
+  final bool? bgDefault;
+  final bool? showMenu;
+  const CustomAppBar({super.key, required this.title, this.bgDefault, this.showMenu});
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
       elevation: 0,
-      backgroundColor: Theme.of(context).cardColor,
+      backgroundColor: bgDefault != null ? Colors.transparent : Theme.of(context).cardColor,
       title: Text(
         title,
-        style: Theme.of(context).textTheme.displaySmall,
+        style: bgDefault != null ? Theme.of(context).textTheme.labelLarge!.copyWith(
+          color: Colors.white
+        ) : Theme.of(context).textTheme.displaySmall,
       ),
       leading: GestureDetector(
         onTap: () {
@@ -39,7 +43,7 @@ class CustomAppBar extends StatelessWidget {
       ),
       leadingWidth: 74,
       actions: [
-        Container(
+        if(showMenu == null) Container(
           width: 44,
           height: 44,
           padding: const EdgeInsets.all(10),

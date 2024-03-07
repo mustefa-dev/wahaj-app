@@ -8,6 +8,7 @@ import 'package:wahaj/View/account/verifyOTP.dart';
 import 'package:wahaj/View/exams/pages/notes.dart';
 import 'package:wahaj/View/exams/pages/history.dart';
 import 'package:wahaj/View/exams/pages/questions.dart';
+import 'package:wahaj/View/exams/pages/result.dart';
 import 'package:wahaj/View/home/home.dart';
 import 'package:wahaj/View/intro/sliderScreen.dart';
 import 'package:wahaj/View/layout/layoutScreen.dart';
@@ -63,6 +64,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const ExamNotes());
       case '/examQuestions':
         return MaterialPageRoute(builder: (_) => const ExamQuestions());
+      case '/examResult':
+        return MaterialPageRoute(builder: (_) => const ExamResult());
       default:
         return _errorRoute();
     }
