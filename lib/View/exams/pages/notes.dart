@@ -3,14 +3,8 @@ import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 
-class ExamQuestions extends StatefulWidget {
-  const ExamQuestions({super.key});
-
-  @override
-  State<ExamQuestions> createState() => _ExamQuestionsState();
-}
-
-class _ExamQuestionsState extends State<ExamQuestions> {
+class ExamNotes extends StatelessWidget {
+  const ExamNotes({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +63,9 @@ class _ExamQuestionsState extends State<ExamQuestions> {
                   ),
                 ],
               ),
-              PrimaryButton(title: "examStart", onTapFun: () {})
+              PrimaryButton(title: "examStart", onTapFun: () {
+                Navigator.of(context, rootNavigator: true).pushNamed("/examQuestions");
+              })
             ],
           ),
         ),
