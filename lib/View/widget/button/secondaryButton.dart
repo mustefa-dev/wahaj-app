@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:wahaj/Theme/constant.dart';
 
 class SecondaryButton extends StatelessWidget {
@@ -22,7 +23,7 @@ class SecondaryButton extends StatelessWidget {
             border: Border.all(width: 1, color: Theme.of(context).disabledColor),
             borderRadius: BorderRadius.circular(46)
         ),
-        child: Text(title, style: padding != null ? Theme.of(context).textTheme.headlineSmall : Theme.of(context).textTheme.headlineMedium,),
+        child: Text(title.tr, style: padding != null ? Theme.of(context).textTheme.headlineSmall : Theme.of(context).textTheme.headlineMedium,),
       ),
     );
   }

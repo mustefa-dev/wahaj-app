@@ -4,76 +4,18 @@ import 'package:get/get.dart';
 import 'package:wahaj/View/lecturer/widget/attachments.dart';
 import 'package:wahaj/View/lecturer/widget/comments.dart';
 import 'package:wahaj/View/lecturer/widget/videoPlayer.dart';
+import 'package:wahaj/View/widget/custom/appbar.dart';
+import 'package:wahaj/View/widget/custom/customTabBar.dart';
 
-class LecturerPage extends StatefulWidget {
+class LecturerPage extends StatelessWidget {
   const LecturerPage({super.key});
-
-  @override
-  State<LecturerPage> createState() => _LecturerPageState();
-}
-
-class _LecturerPageState extends State<LecturerPage> with SingleTickerProviderStateMixin {
-  TabController? _tabController;
-  List<String> tabs = ["comments", "attachment"];
-
-  @override
-  void initState() {
-  _tabController = TabController(length: 2, vsync: this);
-  super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: Theme.of(context).cardColor,
-        title: Text(
-          "ست مريم ال علي",
-          style: Theme.of(context).textTheme.displaySmall,
-        ),
-        leading: GestureDetector(
-          onTap: () {
-            if (Navigator.canPop(context)) {
-              Navigator.pop(context);
-            }
-          },
-          child: Container(
-            width: 44,
-            height: 44,
-            margin: const EdgeInsets.symmetric(horizontal: 16),
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.transparent,
-                border: Border.all(
-                    width: 0.7,
-                    color: Theme.of(context).colorScheme.secondaryContainer)),
-            child: SvgPicture.asset(
-              "assets/svg/arrow2.svg",
-              color: Theme.of(context).colorScheme.secondaryContainer,
-            ),
-          ),
-        ),
-        leadingWidth: 74,
-        actions: [
-          Container(
-            width: 44,
-            height: 44,
-            padding: const EdgeInsets.all(10),
-            margin: const EdgeInsets.symmetric(horizontal: 16),
-            decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.transparent,
-                border: Border.all(
-                    width: 0.7,
-                    color: Theme.of(context).colorScheme.secondaryContainer)),
-            child: SvgPicture.asset(
-              "assets/svg/menu.svg",
-              color: Theme.of(context).colorScheme.secondaryContainer,
-            ),
-          ),
-        ],
+      appBar: const PreferredSize(
+        preferredSize: Size.fromHeight(50),
+        child: CustomAppBar(title: 'ست مريم محمد',),
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -177,59 +119,10 @@ class _LecturerPageState extends State<LecturerPage> with SingleTickerProviderSt
                     ),
                   ),
                   const SizedBox(height: 18,),
-                  Container(
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        color: Theme.of(context).disabledColor),
-                    child: TabBar(
-                      controller: _tabController,
-                      labelPadding: EdgeInsets.zero,
-                      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
-                      indicatorWeight: 0,
-                      dividerHeight: 0,
-                      indicatorSize: TabBarIndicatorSize.tab,
-                      indicator: BoxDecoration(
-                          borderRadius: BorderRadius.circular(
-                            16.0,
-                          ),
-                          color: Theme.of(context).cardColor,
-                          boxShadow: [
-                            BoxShadow(
-                                color: Colors.black.withOpacity(0.25),
-                                blurRadius: 15.0,
-                                offset: const Offset(0.0, 0.75))
-                          ]),
-                      labelStyle: Theme.of(context)
-                          .textTheme
-                          .headlineSmall!
-                          .copyWith(fontWeight: FontWeight.normal, fontSize: 13),
-                      unselectedLabelStyle:
-                      Theme.of(context).textTheme.labelMedium!.copyWith(
-                        fontWeight: FontWeight.normal,
-                        fontSize: 13,
-                      ),
-                      tabs: tabs
-                          .map(
-                            (e) => Tab(
-                          text: e.tr,
-                        ),
-                      )
-                          .toList(),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 800,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 24.0),
-                      child: TabBarView(
-                        controller: _tabController,
-                        children: const [
-                          LecturerCommentsWidget(),
-                          LecturerAttachmentsWidget()
-                        ],
-                      ),
-                    ),
-                  ),
+                  const CustomTabBar(tabs: ["comments", "attachment"], children: [
+                    LecturerCommentsWidget(),
+                    LecturerAttachmentsWidget()
+                  ],)
                 ],
               ),
             )
@@ -239,11 +132,3 @@ class _LecturerPageState extends State<LecturerPage> with SingleTickerProviderSt
     );
   }
 }
-
-//
-// "more": "More",
-// "description": "Description",
-// "comments": "Comments",
-// "attachment": "Attachment",
-// "downloaded": "Downloaded before",
-// "subscribeToDownload": "Subscribe to Download"

@@ -22,7 +22,7 @@ class AlreadyHaveAnAccountCheck extends StatelessWidget {
               style: Theme.of(context).textTheme.labelMedium),
           GestureDetector(
             onTap: press,
-            child: Text((status == AccountBackRoute.login ? "registerNow".tr : (status == AccountBackRoute.forgetPassword) ? "login".tr : "login".tr),
+            child: Text((status == AccountBackRoute.login ? " ${"registerNow".tr}" : (status == AccountBackRoute.forgetPassword) ? "${"login".tr}" : "${"login".tr}"),
                 style: Theme.of(context).textTheme.bodyLarge),
           ),
         ],

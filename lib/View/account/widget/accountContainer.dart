@@ -46,33 +46,35 @@ class AccountContainer extends StatelessWidget {
             ),
           ),
           child: SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  children: [
-                    if(headerWidget != null) ...[
-                      headerWidget!,
-                      const SizedBox(height: 30,),
-                    ],
-                    if(iconPath != null) ...[
-                      SvgPicture.asset(iconPath!, width: 275, height: 221,),
-                      const SizedBox(height: 30,),
-                    ],
-                    Align(alignment: Get.locale!.languageCode == 'ar' ? Alignment.topRight : Alignment.topLeft,child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(title, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayLarge,),
-                        if(description != null) Text(description!, style: Theme.of(context).textTheme.bodyMedium,),
-                        const SizedBox(height: 70,),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    children: [
+                      if(headerWidget != null) ...[
+                        headerWidget!,
+                        const SizedBox(height: 30,),
                       ],
-                    )),
-                    body,
-                  ],
-                ),
-                bottomWidget,
-              ],
+                      if(iconPath != null) ...[
+                        SvgPicture.asset(iconPath!, width: 275, height: 221,),
+                        const SizedBox(height: 30,),
+                      ],
+                      Align(alignment: Get.locale!.languageCode == 'ar' ? Alignment.topRight : Alignment.topLeft,child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(title, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayLarge,),
+                          if(description != null) Text(description!, style: Theme.of(context).textTheme.bodyMedium,),
+                          const SizedBox(height: 70,),
+                        ],
+                      )),
+                      body,
+                    ],
+                  ),
+                  bottomWidget,
+                ],
+              ),
             ),
           ),
         ),

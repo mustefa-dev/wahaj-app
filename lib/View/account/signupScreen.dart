@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
@@ -90,13 +91,17 @@ class _SignupScreenState extends State<SignupScreen> {
                     });
                   }
               ),
-              Text.rich(
-                textAlign: TextAlign.center,
-                TextSpan(
-                  children: [
-                    TextSpan(text: "approveOn".tr, style: Theme.of(context).textTheme.labelMedium),
-                    TextSpan(text: "serviceAndPrivacy".tr, style: Theme.of(context).textTheme.headlineSmall),
-                  ],
+              Expanded(
+                child: Text.rich(
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 2,
+                  TextSpan(
+                    children: [
+                      TextSpan(text: "approveOn".tr, style: Theme.of(context).textTheme.labelMedium),
+                      TextSpan(text: " ${"serviceAndPrivacy".tr}", style: Theme.of(context).textTheme.headlineSmall),
+                    ],
+                  ),
                 ),
               ),
             ],

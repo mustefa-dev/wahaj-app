@@ -1,7 +1,7 @@
 import 'package:wahaj/models/Chapter.dart';
 import 'package:wahaj/models/Video.dart';
-import 'package:wahaj/models/file.dart';
-import 'package:wahaj/models/services.dart';
+import 'package:wahaj/models/File.dart';
+import 'package:wahaj/models/Services.dart';
 
 class CourseSubject {
   final String nameEN;

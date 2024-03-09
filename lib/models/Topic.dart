@@ -1,6 +1,6 @@
 import 'package:wahaj/models/Video.dart';
-import 'package:wahaj/models/file.dart';
-import 'package:wahaj/models/services.dart';
+import 'package:wahaj/models/File.dart';
+import 'package:wahaj/models/Services.dart';
 
 class Topic {
   final String nameEN;

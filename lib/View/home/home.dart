@@ -70,25 +70,11 @@ class _HomePageState extends State<HomePage> {
                   ],
                 ),
               ),
-
               // Section Body
-              FutureBuilder(future: _courseFuture, builder: (builder, snapshot) {
-                if(snapshot.connectionState == ConnectionState.waiting) {
-                  return const CircularProgressIndicator.adaptive();
-                } else if (snapshot.hasError) {
-                  return const SizedBox();
-                }
-                return SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  height: 327,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    children: coursesController.courses.map((e) => TeacherWidget(item: e)).toList(),
-                  ),
-                );
-              }),
+              const TeacherWidget(),
               const SizedBox(height: 25,),
               const SubjectWidget(),
+              const SizedBox(height: 200,),
             ],
           ),
         ),

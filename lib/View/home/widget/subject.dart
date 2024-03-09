@@ -53,7 +53,7 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                     )),
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: Row(
                     children: subjectController.subjects
                         .map((e) => GestureDetector(
@@ -126,7 +126,7 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                     },
                         child: Container(
                               width: 247,
-                              margin: const EdgeInsets.only(left: 16, top: 10),
+                              margin: const EdgeInsets.only(left: 16, top: 20),
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(32),
                                   border: Border.all(
