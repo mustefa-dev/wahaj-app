@@ -177,129 +177,29 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                             ...oapsController.list.map((item) {
                               return Builder(
                                 builder: (BuildContext context) {
-                                  return Container(
-                                      margin: (current !=
-                                              oapsController.list.indexOf(item))
-                                          ? const EdgeInsets.symmetric(
-                                              vertical: 15, horizontal: 16)
-                                          : EdgeInsets.zero,
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xFFFFF5E8),
-                                        borderRadius: BorderRadius.circular(32),
-                                      ),
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Row(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Expanded(
-                                                child: Stack(
-                                                  children: [
-                                                    Transform.flip(
-                                                      flipX: (Get.locale!
-                                                              .languageCode ==
-                                                          'en'),
-                                                      child: SvgPicture.asset(
-                                                          "assets/svg/slider1.svg"),
-                                                    ),
-                                                    Transform.flip(
-                                                      flipX: (Get.locale!
-                                                              .languageCode ==
-                                                          'en'),
-                                                      child: SvgPicture.asset(
-                                                          "assets/svg/slider2.svg"),
-                                                    ),
-                                                    Positioned(
-                                                      right: Get.locale!
-                                                                  .languageCode ==
-                                                              'ar'
-                                                          ? 20
-                                                          : 0,
-                                                      left: 20,
-                                                      bottom: 0,
-                                                      top: 10,
-                                                      child: Column(
-                                                        mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .center,
-                                                        children: [
-                                                          Text(
-                                                            'حان وقت الامتحان فستعد الان',
-                                                            style: Theme.of(
-                                                                    context)
-                                                                .textTheme
-                                                                .displaySmall!
-                                                                .copyWith(
-                                                                  color: const Color(
-                                                                      0xFF27272A),
-                                                                ),
-                                                            overflow:
-                                                                TextOverflow
-                                                                    .ellipsis,
-                                                            maxLines: 2,
-                                                          ),
-                                                          const SizedBox(
-                                                            height: 7,
-                                                          ),
-                                                          Text(
-                                                            'جرب نفس بالاختبارات و شوف شنو مستواك',
-                                                            style: Theme.of(
-                                                                    context)
-                                                                .textTheme
-                                                                .labelMedium!
-                                                                .copyWith(
-                                                                  color: const Color(
-                                                                      0xFF55555E),
-                                                                ),
-                                                            overflow:
-                                                                TextOverflow
-                                                                    .ellipsis,
-                                                            maxLines: 2,
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    )
-                                                  ],
-                                                ),
-                                              ),
-                                              SizedBox(
-                                                  width: 110,
-                                                  height: 110,
-                                                  child:
-                                                      Image.network(item.image))
-                                            ],
-                                          ),
-                                          Column(
-                                            children: [
-                                              SizedBox(
-                                                width: size.width * 0.7,
-                                                child: SecondaryButton(
-                                                    title: Get.locale!
-                                                                .languageCode ==
-                                                            "en"
-                                                        ? item.buttonTextEN
-                                                        : item.buttonTextAR,
-                                                    padding: const EdgeInsets
-                                                        .symmetric(vertical: 5),
-                                                    onTapFun: () async {
-                                                      await launchUrl(
-                                                          Uri.parse(item.url),
-                                                          mode: LaunchMode
-                                                              .externalApplication);
-                                                    }),
-                                              ),
-                                              const SizedBox(
-                                                height: 20,
-                                              )
-                                            ],
+                                  return GestureDetector(
+                                    onTap: () async {
+                                      await launchUrl(
+                                          Uri.parse(item.url),
+                                          mode: LaunchMode
+                                          .externalApplication);
+                                    },
+                                    child: Container(
+                                        width: size.width * 0.7,
+                                        margin: (current !=
+                                                oapsController.list.indexOf(item))
+                                            ? const EdgeInsets.symmetric(
+                                                vertical: 15, horizontal: 16)
+                                            : EdgeInsets.zero,
+                                        decoration: BoxDecoration(
+                                          color: const Color(0xFFFFF5E8),
+                                          borderRadius: BorderRadius.circular(32),
+                                          image: DecorationImage(
+                                            image: NetworkImage(item.image)
                                           )
-                                        ],
-                                      ));
+                                        ),
+                                    )
+                                  );
                                 },
                               );
                             }),
