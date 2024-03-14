@@ -191,5 +191,7 @@ You will not be able to complete the test later""",
   "reviewYourLesson": "Review your lessons carefully",
   "increaseEffort": "Double your efforts in this subject to achieve noticeable progress.",
   "viewAnswer": "View answers",
-  "restartExam": "Restart Exam"
+  "restartExam": "Restart Exam",
+  "viewMore": "Do you want to view more ads ?",
+  "loadMore": "Load More"
 };

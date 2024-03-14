@@ -180,5 +180,7 @@ final Map<String, String> arIQ = {
   "reviewYourLesson": "راجع دروسك جيدا",
   "increaseEffort": "ضاعف مجهودك في هذه المادرة لتحرز تقدما ملحوظاَ",
   "viewAnswer": "مشاهدة الإجابات",
-  "restartExam": "إعادة الاختبار"
+  "restartExam": "إعادة الاختبار",
+  "viewMore": "هل ترغب بعرض المزيد من الاعلانات ؟",
+  "loadMore": "تحميل المزيد"
 };

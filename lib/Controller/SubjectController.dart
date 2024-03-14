@@ -13,12 +13,10 @@ class SubjectController extends GetxController {
 
     await subjectsAPI.subjectsWithCourses().then((response) {
       response.data.forEach((item) {
-        print(item);
         subjects.add(Subject.fromJson(item));
       });
       selected = subjects.isNotEmpty ? subjects[0].id : 0;
     }).catchError((onError) {
-      print("onERRROR IS $onError");
       throw CustomErrorException(onError).toString();
     });
   }
