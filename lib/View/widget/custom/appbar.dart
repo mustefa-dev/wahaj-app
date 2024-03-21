@@ -18,7 +18,8 @@ class CustomAppBar extends StatelessWidget {
           color: Colors.white
         ) : Theme.of(context).textTheme.displaySmall,
       ),
-      leading: GestureDetector(
+      actions: [
+         GestureDetector(
         onTap: () {
           if (Navigator.canPop(context)) {
             Navigator.pop(context);
@@ -41,9 +42,7 @@ class CustomAppBar extends StatelessWidget {
           ),
         ),
       ),
-      leadingWidth: 74,
-      actions: [
-        if(showMenu == null) Container(
+        (showMenu == null) ? const SizedBox(width: 40,) : Container(
           width: 44,
           height: 44,
           padding: const EdgeInsets.all(10),

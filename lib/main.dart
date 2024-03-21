@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
+import 'package:showcaseview/showcaseview.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/Controller/GovernoratesController.dart';
@@ -32,27 +33,31 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var provider = Provider.of<LocaleProvider>(context, listen: true);
-    return GetMaterialApp(
-      debugShowCheckedModeBanner: false,
-      translationsKeys: AppTranslation.translationsKeys,
-      locale: provider.locale,
-      fallbackLocale: const Locale('en', 'US'),
-      onGenerateRoute: AppRoutes.generateRoute,
-      initialBinding: BindingsBuilder(() {
-        Get.lazyPut(() => AuthorizationController());
-        Get.put(GovernoratesController());
-        Get.lazyPut(() => SchoolsController());
-        Get.lazyPut(() => StudentsController());
-        Get.lazyPut(() => SettingController());
-        Get.lazyPut(() => StagesController());
-        Get.lazyPut(() => CoursesController());
-        Get.lazyPut(() => SubjectController());
-        Get.lazyPut(() => OAPSController());
-      }),
-      themeMode: ThemeMode.system,
-      theme: lightTheme,
-      darkTheme: darkTheme,
-      home: const SplashScreen(),
+    return ShowCaseWidget(
+      builder: Builder(
+          builder : (context)=> GetMaterialApp(
+            debugShowCheckedModeBanner: false,
+            translationsKeys: AppTranslation.translationsKeys,
+            locale: provider.locale,
+            fallbackLocale: const Locale('en', 'US'),
+            onGenerateRoute: AppRoutes.generateRoute,
+            initialBinding: BindingsBuilder(() {
+              Get.lazyPut(() => AuthorizationController());
+              Get.put(GovernoratesController());
+              Get.lazyPut(() => SchoolsController());
+              Get.lazyPut(() => StudentsController());
+              Get.lazyPut(() => SettingController());
+              Get.lazyPut(() => StagesController());
+              Get.lazyPut(() => CoursesController());
+              Get.lazyPut(() => SubjectController());
+              Get.lazyPut(() => OAPSController());
+            }),
+            themeMode: ThemeMode.system,
+            theme: lightTheme,
+            darkTheme: darkTheme,
+            home: const SplashScreen(),
+          )
+      ),
     );
   }
 }

@@ -195,7 +195,8 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                                           color: const Color(0xFFFFF5E8),
                                           borderRadius: BorderRadius.circular(32),
                                           image: DecorationImage(
-                                            image: NetworkImage(item.image)
+                                            image: NetworkImage(item.image),
+                                            fit: BoxFit.fill
                                           )
                                         ),
                                     )

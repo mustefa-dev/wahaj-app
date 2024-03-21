@@ -117,16 +117,19 @@ class _TeacherProfileState extends State<TeacherProfile> {
                                         ),
                                         Expanded(
                                             child: Text(
-                                          "عرض خصم علی الاشتراك الکلي لمدة یومین لیفوتك عرض خصم علی الاشتراك الکلي لمدة یومین لیفوتك",
+                                          "discountDesc".tr,
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall,
-                                        ))
+                                        )),
+                                        const SizedBox(height: 50,)
                                       ],
                                     ),
                                   ),
                                   PrimaryButton(
-                                      title: "subscribeNow", onTapFun: () {})
+                                      title: "subscribeNow", onTapFun: () {
+                                        Navigator.of(context, rootNavigator: true).pushNamed("/paymentMethods");
+                                  })
                                 ],
                               ),
                             )),
