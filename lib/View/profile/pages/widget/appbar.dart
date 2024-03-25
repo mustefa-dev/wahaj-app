@@ -4,7 +4,8 @@ import 'package:get/get.dart';
 
 class SettingProfileAppBar extends StatelessWidget {
   final String title;
-  const SettingProfileAppBar({super.key, required this.title});
+  final bool? showMenu;
+  const SettingProfileAppBar({super.key, required this.title, this.showMenu});
 
   @override
   Widget build(BuildContext context) {
@@ -28,32 +29,7 @@ class SettingProfileAppBar extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  GestureDetector(
-                    onTap: () {
-                      if (Navigator.canPop(context)) {
-                        Navigator.pop(context);
-                      }
-                    },
-                    child: Container(
-                      width: 44,
-                      height: 44,
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.transparent,
-                          border: Border.all(
-                              width: 0.7, color: Theme.of(context).cardColor)),
-                      child: SvgPicture.asset("assets/svg/arrow2.svg"),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10.0),
-                    child: Text(
-                      title.tr,
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                  ),
-                  Container(
+                  (showMenu == null) ? Container(
                     width: 44,
                     height: 44,
                     padding: const EdgeInsets.all(10),
@@ -63,7 +39,37 @@ class SettingProfileAppBar extends StatelessWidget {
                         border: Border.all(
                             width: 0.7, color: Theme.of(context).cardColor)),
                     child: SvgPicture.asset("assets/svg/menu.svg"),
+                  ) : const SizedBox(width: 30,),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10.0),
+                    child: Text(
+                      title.tr,
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
                   ),
+                    GestureDetector(
+                      onTap: () {
+                        if (Navigator.canPop(context)) {
+                          Navigator.pop(context);
+                        }
+                      },
+                      child: Container(
+                        width: 44,
+                        height: 44,
+                        margin: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.transparent,
+                            border: Border.all(
+                                width: 0.7,
+                                color: Theme.of(context).cardColor)),
+                        child: SvgPicture.asset(
+                          "assets/svg/arrow2.svg",
+                          color: Theme.of(context).cardColor,
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ),

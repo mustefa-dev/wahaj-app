@@ -10,3 +10,9 @@ enum OTPVerificationStatus {
   noAction,
   update
 }
+
+enum PaymentProcessStatus {
+  inProgress,
+  success,
+  fail,
+}

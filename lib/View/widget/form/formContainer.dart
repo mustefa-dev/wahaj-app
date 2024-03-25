@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 
 class FieldContainer extends StatelessWidget {
   final TextEditingController controller;
@@ -10,6 +11,7 @@ class FieldContainer extends StatelessWidget {
   final bool? obscureText;
   final List<TextInputFormatter>? inputFormatters;
   final Widget? suffix;
+  final Widget? icon;
   final Function(String)? onChange;
   const FieldContainer({
     super.key,
@@ -21,7 +23,8 @@ class FieldContainer extends StatelessWidget {
     this.obscureText,
     this.inputFormatters,
     this.suffix,
-    this.onChange
+    this.onChange,
+    this.icon
   });
 
   @override
@@ -30,7 +33,7 @@ class FieldContainer extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label,
+          label.tr,
           style: Theme.of(context).textTheme.displaySmall,
         ),
         const SizedBox(
@@ -57,8 +60,9 @@ class FieldContainer extends StatelessWidget {
                   BorderSide(color: Theme.of(context).primaryColor, width: 1),
               borderRadius: BorderRadius.circular(40),
             ),
-            hintText: hint,
+            hintText: hint.tr,
             suffixIcon: suffix,
+            prefixIcon: icon,
             hintStyle: Theme.of(context).textTheme.bodySmall,
             errorStyle: Theme.of(context).textTheme.labelSmall,
             floatingLabelAlignment: FloatingLabelAlignment.start,

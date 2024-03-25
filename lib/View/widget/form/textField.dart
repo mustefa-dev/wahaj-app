@@ -7,7 +7,9 @@ class CustomTextField extends StatelessWidget {
   final String hint;
   final String label;
   final TextInputType? keyboard;
-  const CustomTextField({super.key, required this.controller, required this.label, required this.hint, this.keyboard});
+  final Widget? icon;
+  final Widget? suffix;
+  const CustomTextField({super.key, required this.controller, required this.label, required this.hint, this.keyboard, this.icon, this.suffix});
 
   @override
   Widget build(BuildContext context) {
@@ -15,6 +17,8 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       hint: hint,
       label: label,
+      icon: icon,
+      suffix: suffix,
       keyboardType: keyboard,
       validator: (value) {
         if (value!.isEmpty) {

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 
 class StudentProfileAppBar extends StatelessWidget {
   const StudentProfileAppBar({super.key});
@@ -41,7 +43,7 @@ class StudentProfileAppBar extends StatelessWidget {
                           color: Colors.transparent,
                           border: Border.all(
                               width: 0.7, color: Theme.of(context).cardColor)),
-                      child: SvgPicture.asset("assets/svg/arrow2.svg"),
+                      child: Transform.flip(flipX: (Get.locale!.languageCode == "en"), child: SvgPicture.asset("assets/svg/arrow2.svg")),
                     ),
                   ),
                   Text(
