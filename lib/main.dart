@@ -5,6 +5,7 @@ import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/Controller/GovernoratesController.dart';
 import 'package:wahaj/Controller/LocaleProvider.dart';
+import 'package:wahaj/Controller/OAPSController.dart';
 import 'package:wahaj/Controller/SchoolsController.dart';
 import 'package:wahaj/Controller/SettingController.dart';
 import 'package:wahaj/Controller/StagesController.dart';
@@ -46,6 +47,7 @@ class MainApp extends StatelessWidget {
         Get.lazyPut(() => StagesController());
         Get.lazyPut(() => CoursesController());
         Get.lazyPut(() => SubjectController());
+        Get.lazyPut(() => OAPSController());
       }),
       themeMode: ThemeMode.system,
       theme: lightTheme,

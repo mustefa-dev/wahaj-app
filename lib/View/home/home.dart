@@ -2,32 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
-import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/Controller/LocaleProvider.dart';
 import 'package:wahaj/Theme/constant.dart';
 import 'package:wahaj/View/home/widget/subject.dart';
 import 'package:wahaj/View/home/widget/teacherWidget.dart';
 import 'package:wahaj/View/home/widget/appbar.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
-
-  @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  final CoursesController coursesController = Get.find();
-  Future? _courseFuture;
-
-  getTopRatedCourses() async => await coursesController.topRatedCoursesList();
-
-
-  @override
-  void initState() {
-    _courseFuture = getTopRatedCourses();
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
