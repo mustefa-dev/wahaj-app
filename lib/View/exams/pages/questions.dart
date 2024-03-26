@@ -1,9 +1,6 @@
 import 'package:dotted_border/dotted_border.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:wahaj/View/exams/widget/questions/matching.dart';
 import 'package:wahaj/View/exams/widget/exit.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 
@@ -16,7 +13,6 @@ class ExamQuestions extends StatefulWidget {
 
 class _ExamQuestionsState extends State<ExamQuestions> {
   int currentStep = 0;
-  int? answer;
 
   @override
   Widget build(BuildContext context) {
@@ -144,94 +140,34 @@ class _ExamQuestionsState extends State<ExamQuestions> {
             width: MediaQuery.of(context).size.width,
             height: size.height - 200,
             padding:
-                const EdgeInsets.symmetric(vertical: 40.0, horizontal: 16.0),
+                const EdgeInsets.symmetric(horizontal: 16.0),
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
+                const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor,
-                          borderRadius: BorderRadius.circular(36),
-                          border: Border.all(width: 1, color: Theme.of(context).disabledColor)
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SvgPicture.asset("assets/svg/report.svg"),
-                            const SizedBox(width: 10,),
-                            Text("report".tr, style: Theme.of(context).textTheme.labelSmall!.copyWith(fontWeight: FontWeight.w600, fontSize: 14),)
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10,),
-                    Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
-                        decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(36),
-                            border: Border.all(width: 1, color: Theme.of(context).disabledColor)
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SvgPicture.asset("assets/svg/archive.svg"),
-                            const SizedBox(width: 10,),
-                            Text("save".tr, style: Theme.of(context).textTheme.headlineSmall!.copyWith(fontWeight: FontWeight.w600),)
-                          ],
-                        ),
-                      ),
-                    )
+                    // const SingleChoiceQuestion(),
+                    // const MultiChoiceQuestion(),
+                    // const CompleteSentenceQuestion(),
+                    MatchingQuestion()
                   ],
                 ),
-
-                Column(
-                  children: [
-                    Text("الأستفهام هو التسائل عن شيء ما", style: Theme.of(context).textTheme.displayMedium,),
-                    const SizedBox(height: 20,),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: List.generate(3, (index) => GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            answer = index;
-                          });
-                        },
-                        child: Container(
-                          alignment: Alignment.center,
-                          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
-                          margin: const EdgeInsets.only(bottom: 10),
-                          decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(26),
-                              border: Border.all(width: 1, color: answer == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)
-                          ),
-                          child: Text("OPTION", style: Theme.of(context).textTheme.displaySmall,),
-                        ),
-                      )),
-                    ),
-                    const SizedBox(height: 20,),
-                    Text("displayAnswer".tr, style: Theme.of(context).textTheme.headlineSmall!.copyWith(fontWeight: FontWeight.w600)),
-                  ],
-                ),
-
-                PrimaryButton(title: "nextQuestion", onTapFun: () {
-                  if(currentStep != 4) {
-                    setState(() {
-                      currentStep++;
-                    });
-                  } else {
-                    Navigator.of(context, rootNavigator: true).pushNamed("/examResult");
-                  }
-                })
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 24.0),
+                  child: PrimaryButton(title: "nextQuestion", onTapFun: () {
+                    if(currentStep != 4) {
+                      setState(() {
+                        currentStep++;
+                      });
+                    } else {
+                      Navigator.of(context, rootNavigator: true).pushNamed("/examResult");
+                    }
+                  }),
+                )
               ],
             ),
           )

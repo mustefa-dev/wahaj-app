@@ -6,6 +6,7 @@ class CustomErrorException implements Exception {
 
   @override
   String toString() {
+    print("error $error");
     if (error == null || error.response == null) {
       return 'حدثت مشكله يرجى المحاولة في وقت لاحق';
     }
