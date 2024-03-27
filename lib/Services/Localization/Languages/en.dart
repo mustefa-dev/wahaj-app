@@ -226,5 +226,9 @@ You will not be able to complete the test later""",
   "fail": "The payment was not successful",
   "failDesc": "The subscription has been activated. Please return to the main page",
   "backToPayment": "Back to the payment process",
-  "discountDesc": "Offer a discount on the total subscription for two days, so you can't miss it. Offer a discount on the total subscription, for two days, so you can miss it"
+  "discountDesc": "Offer a discount on the total subscription for two days, so you can't miss it. Offer a discount on the total subscription, for two days, so you can miss it",
+  "selectCorrectAnswers": "Choose the correct answers",
+  "fillBlank": "Fill in the following blank",
+"selectCorrectAnswer": "Choose the correct answer",
+
 };

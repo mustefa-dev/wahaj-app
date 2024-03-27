@@ -16,3 +16,10 @@ enum PaymentProcessStatus {
   success,
   fail,
 }
+
+enum ExamQuestionType {
+  choose,
+  complete,
+  multiChoose,
+  matching
+}

@@ -133,15 +133,18 @@ class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
               title: "forward".tr,
               onTapFun: () async {
                 if(formKey.currentState!.validate()) {
-                  if (currentStep == 2) {
-                    final StudentsController studentsController = Get.find();
+                  final StudentsController studentsController = Get.find();
 
+                  if(currentStep == 0) {
                     if(studentsController.image == null) {
                       setState(() {
                         message = "provideProfileImage";
                       });
                       return;
                     }
+                  }
+
+                  if (currentStep == 2) {
                     setState(() {
                       loading = true;
                       message = null;
