@@ -27,10 +27,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
     ]),
 
     SettingModal(name: "support", list: [
-      SettingItem(item: "supportCenter", navigate: "/personalInformation"),
+      SettingItem(item: "supportCenter", navigate: "/supportCenter"),
       SettingItem(item: "contactWithUs", navigate: "/personalInformation"),
-      SettingItem(item: "whoWeAre", navigate: "/personalInformation"),
-      SettingItem(item: "license", navigate: "/personalInformation"),
+      SettingItem(item: "whoWeAre", navigate: "/whoWeAre"),
+      SettingItem(item: "license", navigate: "/license"),
     ])
   ];
 

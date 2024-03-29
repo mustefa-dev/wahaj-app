@@ -22,6 +22,9 @@ import 'package:wahaj/View/profile/pages/setting/language.dart';
 import 'package:wahaj/View/profile/pages/setting/safety.dart';
 import 'package:wahaj/View/profile/pages/setting/updatePassword.dart';
 import 'package:wahaj/View/profile/pages/setting/video.dart';
+import 'package:wahaj/View/profile/pages/support/licences.dart';
+import 'package:wahaj/View/profile/pages/support/supportCenter.dart';
+import 'package:wahaj/View/profile/pages/support/whoWeAre.dart';
 import 'package:wahaj/View/splashScreen.dart';
 import 'package:wahaj/View/teacher/teacherProfile.dart';
 
@@ -76,6 +79,12 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const QRCodeMethod());
       case '/creditCardPayment':
         return MaterialPageRoute(builder: (_) => const CreditCardPayment());
+      case '/supportCenter':
+        return MaterialPageRoute(builder: (_) => const SupportCenter());
+      case '/whoWeAre':
+        return MaterialPageRoute(builder: (_) => const WhoWeAre());
+      case '/license':
+        return MaterialPageRoute(builder: (_) => const WahajLicences());
       default:
         return _errorRoute();
     }
