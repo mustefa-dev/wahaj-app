@@ -5,7 +5,8 @@ import 'package:get/get.dart';
 class SettingProfileAppBar extends StatelessWidget {
   final String title;
   final bool? showMenu;
-  const SettingProfileAppBar({super.key, required this.title, this.showMenu});
+  final bool? showLogo;
+  const SettingProfileAppBar({super.key, required this.title, this.showMenu, this.showLogo});
 
   @override
   Widget build(BuildContext context) {
@@ -85,6 +86,27 @@ class SettingProfileAppBar extends StatelessWidget {
                   color: Theme.of(context).cardColor,
                   borderRadius:
                   const BorderRadius.vertical(top: Radius.circular(22)))
+          ),
+        ),
+
+        if(showLogo != null)  Positioned(
+          right: 0,
+          left: 0,
+          bottom: 0,
+          child: Container(
+            width: 106,
+            height: 106,
+            padding: const EdgeInsets.all(5),
+            margin: const EdgeInsets.symmetric(horizontal: 18),
+            decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Theme.of(context).primaryColor,
+                border: Border.all(
+                    width: 8, color: Theme.of(context).cardColor)),
+            child: SvgPicture.asset(
+              "assets/svg/logo.svg",
+              alignment: Alignment.center,
+            ),
           ),
         ),
       ],
