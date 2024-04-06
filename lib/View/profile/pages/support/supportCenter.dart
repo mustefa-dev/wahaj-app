@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:wahaj/Theme/constant.dart';
-import 'package:wahaj/View/profile/pages/widget/appbar.dart';
+import 'package:wahaj/View/profile/widget/appbar.dart';
 import 'package:wahaj/View/widget/form/textField.dart';
 import 'package:wahaj/models/Question.dart';
 

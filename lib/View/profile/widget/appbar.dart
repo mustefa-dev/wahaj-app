@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
-class StudentProfileAppBar extends StatelessWidget {
-  const StudentProfileAppBar({super.key});
+class SettingProfileAppBar extends StatelessWidget {
+  final String title;
+  final bool? showMenu;
+  final bool? showLogo;
+  final Widget? bottom;
+  const SettingProfileAppBar({super.key, required this.title, this.showMenu, this.showLogo, this.bottom});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +31,7 @@ class StudentProfileAppBar extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  GestureDetector(
+                  (Navigator.canPop(context)) ? GestureDetector(
                     onTap: () {
                       if (Navigator.canPop(context)) {
                         Navigator.pop(context);
@@ -42,15 +45,19 @@ class StudentProfileAppBar extends StatelessWidget {
                           shape: BoxShape.circle,
                           color: Colors.transparent,
                           border: Border.all(
-                              width: 0.7, color: Theme.of(context).cardColor)),
+                              width: 0.7,
+                              color: Theme.of(context).cardColor)),
                       child: Transform.flip(flipX: (Get.locale!.languageCode == "en"), child: SvgPicture.asset("assets/svg/arrow2.svg")),
                     ),
+                  ) : const SizedBox(),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10.0),
+                    child: Text(
+                      title.tr,
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
                   ),
-                  Text(
-                    "ست مريم ال علي",
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
-                  Container(
+                  (showMenu == null) ? Container(
                     width: 44,
                     height: 44,
                     padding: const EdgeInsets.all(10),
@@ -60,7 +67,7 @@ class StudentProfileAppBar extends StatelessWidget {
                         border: Border.all(
                             width: 0.7, color: Theme.of(context).cardColor)),
                     child: SvgPicture.asset("assets/svg/menu.svg"),
-                  ),
+                  ) : const SizedBox(width: 30,),
                 ],
               ),
             ),
@@ -72,31 +79,36 @@ class StudentProfileAppBar extends StatelessWidget {
           right: 0,
           left: 0,
           child: Container(
-            decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                borderRadius:
-                    const BorderRadius.vertical(top: Radius.circular(22)))
+              decoration: BoxDecoration(
+                  color: Theme.of(context).cardColor,
+                  borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(22)))
           ),
         ),
 
-        Positioned(
-          top: 120,
+        if(showLogo != null)  Positioned(
           right: 0,
           left: 0,
+          bottom: 0,
           child: Container(
-          width: 106,
-          height: 106,
-          padding: const EdgeInsets.all(5),
-          decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: const Color(0xFF559467),
-              border: Border.all(
-                  width: 8, color: Theme.of(context).cardColor)),
-          child: Image.asset(
-            "assets/images/teacher.png",
-            alignment: Alignment.center,
+            width: 106,
+            height: 106,
+            padding: const EdgeInsets.all(5),
+            margin: const EdgeInsets.symmetric(horizontal: 18),
+            decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Theme.of(context).primaryColor,
+                border: Border.all(
+                    width: 8, color: Theme.of(context).cardColor)),
+            child: SvgPicture.asset(
+              "assets/svg/logo.svg",
+              alignment: Alignment.center,
+            ),
           ),
-        ),)
+        ),
+
+        if(bottom != null) bottom!
+
       ],
     );
   }

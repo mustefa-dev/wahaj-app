@@ -21,16 +21,12 @@ class AuthorizationAPI {
     return await dioClient.dio.post('login', data: form);
   }
 
-  Future logout(String phone, String otp) async {
-    FormData form = FormData();
-    form.fields.add(MapEntry('phone_number', phone));
-    form.fields.add(MapEntry('otp', otp));
-
-    return await dioClient.dio.post('logout', data: form);
+  Future logout() async {
+    return await dioClient.dio.post('logout', data: {});
   }
 
   Future send_whatsapp_otp(String phone) async {
-    return await dioClient.dio.get('send-whatsapp-otp', data: {
+    return await dioClient.dio.post('send-whatsapp-otp-register', data: {
       "phone_number": phone,
     });
   }
@@ -38,6 +34,31 @@ class AuthorizationAPI {
   Future send_sms_otp(String phone) async {
     return await dioClient.dio.post('send-sms-otp', data: {
       "phone_number": phone,
+    });
+  }
+
+  Future password_send_sms_otp(String phone) async {
+    return await dioClient.dio.post('password-reset/send-otp-sms', data: {
+      "phone_number": phone,
+    });
+  }
+
+  Future password_send_whatsapp_otp(String phone) async {
+    return await dioClient.dio.post('password-reset/send-otp-whatsapp', data: {
+      "phone_number": phone,
+    });
+  }
+
+  Future password_reset_pre(String phone, String otp) async {
+    return await dioClient.dio.post('password-reset/pre', data: {
+      "phone_number": phone,
+      "otp": otp
+    });
+  }
+
+  Future update_password(String password) async {
+    return await dioClient.dio.post('password-reset/update', data: {
+      "password": password,
     });
   }
 

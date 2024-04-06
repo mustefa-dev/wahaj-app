@@ -1,10 +1,10 @@
 import 'package:wahaj/models/SettingItem.dart';
 
-class SettingModal {
+class Setting {
   final String name;
   final List<SettingItem> list;
 
-  SettingModal({
+  Setting({
     required this.name,
     required this.list
 });

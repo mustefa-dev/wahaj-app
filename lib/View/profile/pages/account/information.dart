@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Controller/SettingController.dart';
 import 'package:wahaj/View/profile/form/mobileField.dart';
-import 'package:wahaj/View/profile/pages/widget/appbar.dart';
+import 'package:wahaj/View/profile/widget/appbar.dart';
 import 'package:wahaj/View/profile/form/textField.dart';
 import 'package:wahaj/View/profile/widget/dialog.dart';
 import 'package:wahaj/models/enum.dart';

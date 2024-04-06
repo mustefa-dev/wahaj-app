@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:wahaj/View/profile/pages/widget/appbar.dart';
+import 'package:wahaj/View/profile/widget/appbar.dart';
 
 class VideoPage extends StatefulWidget {
   const VideoPage({super.key});

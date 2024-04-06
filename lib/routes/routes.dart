@@ -16,7 +16,6 @@ import 'package:wahaj/View/lecturer/lecturerPage.dart';
 import 'package:wahaj/View/payment/card.dart';
 import 'package:wahaj/View/payment/methods.dart';
 import 'package:wahaj/View/payment/qr_code.dart';
-import 'package:wahaj/View/payment/status.dart';
 import 'package:wahaj/View/profile/pages/account/information.dart';
 import 'package:wahaj/View/profile/pages/setting/language.dart';
 import 'package:wahaj/View/profile/pages/setting/safety.dart';

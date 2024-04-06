@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/get_utils.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/View/account/widget/alreadyHaveAccount.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/form/mobileField.dart';
@@ -13,7 +14,10 @@ class RequestResetPassword extends StatefulWidget {
 }
 
 class _RequestResetPasswordState extends State<RequestResetPassword> {
+  final AuthorizationController authorizationController = Get.find();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  bool loading = false;
+  String? message;
 
   @override
   Widget build(BuildContext context) {
@@ -50,15 +54,31 @@ class _RequestResetPasswordState extends State<RequestResetPassword> {
                         const SizedBox(height: 8,),
                         Text("weWillSendYouOTP".tr, style: Theme.of(context).textTheme.bodyMedium,),
                         const SizedBox(height: 53,),
-                        CustomMobileNumberField(controller: TextEditingController())
+                        CustomMobileNumberField(controller: authorizationController.phone)
                       ],
                     ),
 
                     Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        PrimaryButton(title: "send".tr, onTapFun: () {
+                        loading ? const CircularProgressIndicator.adaptive() : PrimaryButton(title: "send".tr, onTapFun: () async {
                           if(formKey.currentState!.validate()) {
-                            Navigator.of(context, rootNavigator: false).pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.signup});
+                            setState(() {
+                              message = null;
+                              loading = true;
+                            });
+
+                            await authorizationController.requestWhatsappPasswordReset().then((value) {
+                              Navigator.of(context, rootNavigator: false).pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.resetPassword});
+                            }).catchError((error) {
+                              setState(() {
+                                message = error;
+                              });
+                            }).whenComplete(() {
+                              setState(() {
+                                loading = false;
+                              });
+                            });
                           }
                         }),
                         AlreadyHaveAnAccountCheck(

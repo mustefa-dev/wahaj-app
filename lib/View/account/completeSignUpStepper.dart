@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/account/stepper/step1.dart';
 import 'package:wahaj/View/account/stepper/step2.dart';
@@ -100,11 +101,11 @@ class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
                       else
                         Row(
                           children: List.generate(
-                            5,
+                            3,
                             (i) => Container(
-                              width: (i != 0 || i != 4) ? 12 : 3,
+                              width: (i != 0 || i != 3) ? 12 : 3,
                               height: 2,
-                              margin: (i != 4)
+                              margin: (i != 3)
                                   ? const EdgeInsets.only(left: 3)
                                   : EdgeInsets.zero,
                               decoration: BoxDecoration(
@@ -129,7 +130,7 @@ class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
                 style: Theme.of(context).textTheme.labelSmall,
               ),
             ),
-          loading ? const Center(child: CircularProgressIndicator(),) : PrimaryButton(
+          loading ? const Center(child: CircularProgressIndicator.adaptive(),) : PrimaryButton(
               title: "forward".tr,
               onTapFun: () async {
                 if(formKey.currentState!.validate()) {
@@ -150,8 +151,11 @@ class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
                       message = null;
                     });
 
-                    await studentsController.register().then((value) {
-                      Navigator.of(context, rootNavigator: true).pushNamed("/layout");
+                    await studentsController.register().then((value) async {
+                      final AuthorizationController authorizationController = Get.find();
+                      await authorizationController.initialPreferencesValue().then((v) {
+                        Navigator.of(context, rootNavigator: true).pushNamed("/layout");
+                      });
                     }).catchError((error) {
                       setState(() {
                         message = error;
@@ -162,7 +166,10 @@ class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
                       });
                     });
                   } else {
-                    setState(() => currentStep += 1);
+                    setState(() {
+                      currentStep += 1;
+                      message = null;
+                    });
                   }
                 }
               }),

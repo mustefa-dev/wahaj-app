@@ -258,5 +258,7 @@ You will not be able to complete the test later""",
   "condition6": "End subscription",
   "condition6Desc": "We reserve the right to terminate access to the application if you violate any of the terms of use.",
   "condition7": "Contact us",
-  "condition7Desc": "If you have any inquiries or problems, please contact the technical support team through the designated channels in the application."
+  "condition7Desc": "If you have any inquiries or problems, please contact the technical support team through the designated channels in the application.",
+  "logout": "Logout",
+  "passwordNotMatch": "Password is not match"
 };

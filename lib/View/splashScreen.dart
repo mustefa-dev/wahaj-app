@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/widget/custom/logoBox.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -15,6 +15,10 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
+  final StudentsController studentsController = Get.find();
+
+  getStudentInformation() async => await studentsController.fullDetails();
+
   late Animation _animation;
 
   computeTheNextRoute() async {
@@ -22,12 +26,13 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
     final AuthorizationController authorizationController = Get.find();
     await authorizationController.initialPreferencesValue();
-
     await Future.delayed(const Duration(milliseconds: 2000));
 
     if(!mounted) return;
     if(authorizationController.logged) {
-      Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/layout", (r)=> false);
+      await getStudentInformation().then((value) {
+        Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/layout", (r)=> false);
+      });
     } else {
       Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/slider", (r)=> false);
     }

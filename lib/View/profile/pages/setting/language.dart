@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:provider/provider.dart';
+import 'package:wahaj/Controller/LocaleProvider.dart';
 import 'package:wahaj/View/profile/form/checkbox.dart';
-import 'package:wahaj/View/profile/pages/widget/appbar.dart';
+import 'package:wahaj/View/profile/widget/appbar.dart';
 
 class LanguagePage extends StatefulWidget {
   const LanguagePage({super.key});
@@ -23,7 +25,7 @@ class _LanguagePageState extends State<LanguagePage> {
           preferredSize: Size.fromHeight(140), // Set this height
           child: SettingProfileAppBar(title: "language",)),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: List.generate(list.length, (index) => Container(
@@ -43,6 +45,8 @@ class _LanguagePageState extends State<LanguagePage> {
                     setState(() {
                       language = value;
                     });
+                    Provider.of<LocaleProvider>(context, listen: false)
+                        .changeLanguage();
                   },
                 ),
                 Text(list[index].tr, style: Theme.of(context).textTheme.displaySmall,)
