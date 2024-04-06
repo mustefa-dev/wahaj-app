@@ -86,7 +86,6 @@ class _UpdatePasswordPageState extends State<UpdatePasswordPage> {
                         showDialog(
                             context: context,
                             builder: (BuildContext context) => const CustomUpdateDialog(description: "passwordHasBeenChanged", update: "loginUsingNewPassword")).whenComplete(() {
-                              usersController.clear();
                               Navigator.pop(context);
                         });
                       }).catchError((error) {

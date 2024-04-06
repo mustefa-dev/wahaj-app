@@ -8,10 +8,27 @@ class UsersController extends GetxController {
   TextEditingController previous = TextEditingController();
   TextEditingController password = TextEditingController();
   TextEditingController confirm = TextEditingController();
+  TextEditingController email = TextEditingController();
+  TextEditingController name = TextEditingController();
+  TextEditingController mobile = TextEditingController();
 
   changePassword() async {
     await usersAPI.changePassword(previous.text, password.text).then((response) {
+      clear();
+    }).catchError((onError) {
+      throw CustomErrorException(onError).toString();
+    });
+  }
 
+  changeEmail() async {
+    await usersAPI.changeEmail(email.text).then((response) {
+    }).catchError((onError) {
+      throw CustomErrorException(onError).toString();
+    });
+  }
+
+  changeMobile() async {
+    await usersAPI.changePhoneNumber(mobile.text).then((response) {
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });
@@ -21,5 +38,6 @@ class UsersController extends GetxController {
     previous.clear();
     password.clear();
     confirm.clear();
+    email.clear();
   }
 }
