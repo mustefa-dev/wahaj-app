@@ -3,7 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:wahaj/View/payment/widget/question.dart';
-import 'package:wahaj/View/profile/pages/widget/appbar.dart';
+import 'package:wahaj/View/profile/widget/appbar.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
 import 'package:wahaj/View/widget/form/checkboxField.dart';

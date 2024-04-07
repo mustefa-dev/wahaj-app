@@ -241,7 +241,7 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
                 ],
               ),
             )
-          : const Center(child: CircularProgressIndicator()),
+          : const Center(child: CircularProgressIndicator.adaptive()),
     );
   }
 

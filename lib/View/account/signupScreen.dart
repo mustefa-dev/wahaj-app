@@ -52,7 +52,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 style: Theme.of(context).textTheme.labelSmall,
               ),
             ),
-          loading ? const Center(child: CircularProgressIndicator(),) : PrimaryButton(title: "signup".tr, onTapFun: () async {
+          loading ? const Center(child: CircularProgressIndicator.adaptive(),) : PrimaryButton(title: "signup".tr, onTapFun: () async {
             if(formKey.currentState!.validate()) {
               if(approve) {
                 setState(() {

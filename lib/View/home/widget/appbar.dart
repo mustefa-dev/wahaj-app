@@ -7,6 +7,7 @@ import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_utils/get_utils.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:wahaj/Controller/OAPSController.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
 
 class LayoutHeaderWidget extends StatefulWidget {
@@ -18,16 +19,17 @@ class LayoutHeaderWidget extends StatefulWidget {
 
 class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
   final OAPSController oapsController = Get.find();
+  final StudentsController studentFullDetails = Get.find();
   Future? _future;
   int current = 0;
   List<int> items = [1, 2, 3, 4];
   bool loading = false;
 
   getActiveAds() async => await oapsController.getAdsData().whenComplete(() {
-    setState(() {
-      loading = false;
-    });
-  });
+        setState(() {
+          loading = false;
+        });
+      });
 
   @override
   void initState() {
@@ -42,7 +44,10 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
       future: _future,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const CircularProgressIndicator.adaptive();
+          return const Center(child: Padding(
+            padding: EdgeInsets.only(top: 100.0, bottom: 25),
+            child: CircularProgressIndicator.adaptive(),
+          ));
         }
         return oapsController.list.isEmpty
             ? const SizedBox()
@@ -60,21 +65,24 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Row(
+                                if(studentFullDetails.student != null) Row(
                                   children: [
                                     Container(
                                       width: 50,
                                       height: 50,
-                                      decoration: const BoxDecoration(
+                                      decoration: BoxDecoration(
                                           shape: BoxShape.circle,
                                           image: DecorationImage(
-                                              image: AssetImage(
-                                                  "assets/images/avatar.png"))),
+                                              image: NetworkImage(
+                                                  studentFullDetails.student!.image),
+                                            fit: BoxFit.fill
+                                          )),
                                     ),
                                     const SizedBox(
                                       width: 7,
                                     ),
                                     Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           "welcome".tr,
@@ -82,12 +90,14 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                                               .textTheme
                                               .labelMedium,
                                         ),
-                                        Text(
-                                          'انور محمد',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .labelLarge,
-                                        ),
+                                        if (studentFullDetails.student !=
+                                            null)
+                                          Text(
+                                            studentFullDetails.student!.name,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .labelLarge,
+                                          ),
                                       ],
                                     )
                                   ],
@@ -178,60 +188,68 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                               return Builder(
                                 builder: (BuildContext context) {
                                   return GestureDetector(
-                                    onTap: () async {
-                                      await launchUrl(
-                                          Uri.parse(item.url),
-                                          mode: LaunchMode
-                                          .externalApplication);
-                                    },
-                                    child: Container(
+                                      onTap: () async {
+                                        await launchUrl(Uri.parse(item.url),
+                                            mode:
+                                                LaunchMode.externalApplication);
+                                      },
+                                      child: Container(
                                         width: size.width * 0.7,
                                         margin: (current !=
-                                                oapsController.list.indexOf(item))
+                                                oapsController.list
+                                                    .indexOf(item))
                                             ? const EdgeInsets.symmetric(
                                                 vertical: 15, horizontal: 16)
                                             : EdgeInsets.zero,
                                         decoration: BoxDecoration(
-                                          color: const Color(0xFFFFF5E8),
-                                          borderRadius: BorderRadius.circular(32),
-                                          image: DecorationImage(
-                                            image: NetworkImage(item.image),
-                                            fit: BoxFit.fill
-                                          )
-                                        ),
-                                    )
-                                  );
+                                            color: const Color(0xFFFFF5E8),
+                                            borderRadius:
+                                                BorderRadius.circular(32),
+                                            image: DecorationImage(
+                                                image: NetworkImage(item.image),
+                                                fit: BoxFit.fill)),
+                                      ));
                                 },
                               );
                             }),
-                            if(oapsController.paginagtion != null && (oapsController.paginagtion!.perPage < oapsController.paginagtion!.totalPage)) Container(
-                                margin: const EdgeInsets.symmetric(
-                                    vertical: 15, horizontal: 16),
-                                padding: const EdgeInsets.symmetric(
-                                    vertical: 15, horizontal: 16),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFFFF5E8),
-                                  borderRadius: BorderRadius.circular(32),
-                                ),
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text("viewMore".tr, textAlign: TextAlign.center),
-                                    const SizedBox(height: 20,),
-                                    loading ? const CircularProgressIndicator.adaptive() : SecondaryButton(
-                                        title: "loadMore".tr,
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 5),
-                                        onTapFun: () async {
-                                          setState(() {
-                                            loading = true;
-                                            getActiveAds();
-                                          });
-                                        }),
-                                  ],
-                                ))
+                            if (oapsController.paginagtion != null &&
+                                (oapsController.paginagtion!.perPage <
+                                    oapsController.paginagtion!.totalPage))
+                              Container(
+                                  margin: const EdgeInsets.symmetric(
+                                      vertical: 15, horizontal: 16),
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 15, horizontal: 16),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFFFF5E8),
+                                    borderRadius: BorderRadius.circular(32),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text("viewMore".tr,
+                                          textAlign: TextAlign.center),
+                                      const SizedBox(
+                                        height: 20,
+                                      ),
+                                      loading
+                                          ? const CircularProgressIndicator
+                                              .adaptive()
+                                          : SecondaryButton(
+                                              title: "loadMore".tr,
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      vertical: 5),
+                                              onTapFun: () async {
+                                                setState(() {
+                                                  loading = true;
+                                                  getActiveAds();
+                                                });
+                                              }),
+                                    ],
+                                  ))
                           ]),
                     )
                   ],

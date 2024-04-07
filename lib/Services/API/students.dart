@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:wahaj/Services/API/DIO/client.dart';
 
@@ -22,4 +21,10 @@ class StudentsAPI {
 
     return await dioClient.dio.post('students', data: form);
   }
+
+
+  Future details() async {
+    return await dioClient.dio.get('students/full-details');
+  }
+
 }

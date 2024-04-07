@@ -29,7 +29,10 @@ class _SubjectWidgetState extends State<SubjectWidget> {
         future: _future,
         builder: (builder, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const CircularProgressIndicator.adaptive();
+            return const Center(child: Padding(
+              padding: EdgeInsets.only(top: 20.0),
+              child: CircularProgressIndicator.adaptive(),
+            ));
           } else if (snapshot.hasError) {
             return const SizedBox();
           }

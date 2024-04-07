@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
+import 'package:wahaj/Controller/ExamsController.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
 import 'package:wahaj/Theme/constant.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
@@ -15,7 +16,10 @@ class ExamsScreen extends StatefulWidget {
 
 class _ExamsScreenState extends State<ExamsScreen> {
   final StudentExamController studentExamController = Get.find();
+  final ExamsController examsController = Get.find();
+
   Future? _future;
+  Future? _exam;
   List<Color> colors = [
     const Color(0xFFE6624E),
     const Color(0xFF99B6FF),
@@ -24,10 +28,12 @@ class _ExamsScreenState extends State<ExamsScreen> {
   ];
 
   getLastExam() async => await studentExamController.lastExam();
+  getExams() async => await examsController.exams();
 
   @override
   void initState() {
     _future = getLastExam();
+    _exam = getExams();
     super.initState();
   }
 
@@ -151,71 +157,84 @@ class _ExamsScreenState extends State<ExamsScreen> {
                 }
                 return const SizedBox();
               }),
-              Padding(
-                padding: const EdgeInsets.only(top: 15.0, bottom: 10),
-                child: Text(
-                  "subjects".tr,
-                  style: Theme.of(context).textTheme.displaySmall,
-                ),
-              ),
-              SizedBox(
-                height: 156 * 2 + 16,
-                child: GridView.count(
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 10,
-                  crossAxisCount: 2,
-                  childAspectRatio: 190/156,
-                  children: List.generate(4, (index) => GestureDetector(
-                    onTap: () {
-                      Navigator.of(context, rootNavigator: true).pushNamed("/subjectExamResult");
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.all(24),
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
-                        borderRadius: BorderRadius.circular(34),
-                        border: Border.all(width: 1, color: Theme.of(context).disabledColor)
-                      ),
-                      child: Column(
-                        children: [
-                          Container(
-                            width: 72,
-                            height: 72,
-                            margin: const EdgeInsets.only(bottom: 18),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(26),
-                              color: colors[index],
-                              image: const DecorationImage(
-                                image: AssetImage("assets/images/subject-vector.png"),
-                                alignment: Alignment.bottomRight
-                              )
-                            ),
-                            child: SvgPicture.asset("assets/svg/test2.svg", width: 20, height: 20, fit: BoxFit.scaleDown, color: Colors.white,),
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                "درس جغرافیا",
-                                style: Theme.of(context).textTheme.displaySmall!.copyWith(
-                                  fontSize: 12
-                                ),
-                              ),
-                              Text(
-                                "4 ${"chapters".tr}",
-                                style:
-                                Theme.of(context).textTheme.bodySmall!.copyWith(
-                                    fontSize: 12
-                                ),
-                              ),
-                            ],
-                          )
-                        ],
+
+              FutureBuilder(future: _exam, builder: (ctx, snapshot) {
+                if(snapshot.connectionState ==  ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator.adaptive());
+                } else if(snapshot.hasError) {
+                  return Text(snapshot.error.toString());
+                }
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 15.0, bottom: 10),
+                      child: Text(
+                        "subjects".tr,
+                        style: Theme.of(context).textTheme.displaySmall,
                       ),
                     ),
-                  ),),
-                ),
-              )
+                    SizedBox(
+                      height: 156 * 2 + 16,
+                      child: GridView.count(
+                        crossAxisSpacing: 16,
+                        mainAxisSpacing: 10,
+                        crossAxisCount: 2,
+                        childAspectRatio: 190/156,
+                        children: List.generate(4, (index) => GestureDetector(
+                          onTap: () {
+                            Navigator.of(context, rootNavigator: true).pushNamed("/subjectExamResult");
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.all(24),
+                            decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor,
+                                borderRadius: BorderRadius.circular(34),
+                                border: Border.all(width: 1, color: Theme.of(context).disabledColor)
+                            ),
+                            child: Column(
+                              children: [
+                                Container(
+                                  width: 72,
+                                  height: 72,
+                                  margin: const EdgeInsets.only(bottom: 18),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(26),
+                                      color: colors[index],
+                                      image: const DecorationImage(
+                                          image: AssetImage("assets/images/subject-vector.png"),
+                                          alignment: Alignment.bottomRight
+                                      )
+                                  ),
+                                  child: SvgPicture.asset("assets/svg/test2.svg", width: 20, height: 20, fit: BoxFit.scaleDown, color: Colors.white,),
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      "درس جغرافیا",
+                                      style: Theme.of(context).textTheme.displaySmall!.copyWith(
+                                          fontSize: 12
+                                      ),
+                                    ),
+                                    Text(
+                                      "4 ${"chapters".tr}",
+                                      style:
+                                      Theme.of(context).textTheme.bodySmall!.copyWith(
+                                          fontSize: 12
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              ],
+                            ),
+                          ),
+                        ),),
+                      ),
+                    )
+                  ],
+                );
+              }),
+
             ],
           ),
         ),

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Controller/CoursesController.dart';
+import 'package:wahaj/Controller/ExamsController.dart';
 import 'package:wahaj/Controller/GovernoratesController.dart';
 import 'package:wahaj/Controller/LocaleProvider.dart';
 import 'package:wahaj/Controller/OAPSController.dart';
@@ -13,6 +14,8 @@ import 'package:wahaj/Controller/StagesController.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
+import 'package:wahaj/Controller/UserSessionController.dart';
+import 'package:wahaj/Controller/UsersController.dart';
 import 'package:wahaj/Services/Localization/service.dart';
 import 'package:wahaj/Theme/dark.dart';
 import 'package:wahaj/Theme/light.dart';
@@ -50,9 +53,12 @@ class MainApp extends StatelessWidget {
               Get.lazyPut(() => SettingController());
               Get.lazyPut(() => StagesController());
               Get.lazyPut(() => CoursesController());
+              Get.lazyPut(() => UsersController());
               Get.lazyPut(() => SubjectController());
               Get.lazyPut(() => OAPSController());
               Get.lazyPut(() => StudentExamController());
+              Get.lazyPut(() => UserSessionController());
+              Get.lazyPut(() => ExamsController());
             }),
             themeMode: ThemeMode.system,
             theme: lightTheme,

@@ -28,7 +28,7 @@ class _SecondStepState extends State<SecondStep> {
             controller: studentsController.governorate,
             label: "governorate".tr,
             hint: "governorateHint".tr,
-            list: governoratesController.governorates.map((e) => Information(id: e.id, title: Get.locale!.languageCode == "ar" ? e.name_ar : e.name_en)).toList(),
+            list: governoratesController.governorates.map((e) => Information(id: e.id, title: Get.locale!.languageCode == "ar" ? e.nameAR : e.nameEN)).toList(),
             onChanged: (item) {
               setState(() {
                 studentsController.governorate = item;
@@ -39,7 +39,7 @@ class _SecondStepState extends State<SecondStep> {
             controller: studentsController.district,
             label: "district".tr,
             hint: "districtHint".tr,
-            list: governoratesController.governorates.firstWhere((element) => element.id == studentsController.governorate!.id).cities!.map((e) => Information(id: e.id, title: Get.locale!.languageCode == "ar" ? e.name_ar : e.name_en)).toList(),
+            list: governoratesController.governorates.firstWhere((element) => element.id == studentsController.governorate!.id).cities!.map((e) => Information(id: e.id, title: Get.locale!.languageCode == "ar" ? e.nameAR : e.nameEN)).toList(),
             onChanged: (item) {
               setState(() {
                 studentsController.district = item;

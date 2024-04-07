@@ -16,13 +16,13 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final AuthorizationController authorizationController = Get.find();
   GlobalKey<FormState> formKey = GlobalKey();
   bool loading = false;
   String? message;
 
   @override
   Widget build(BuildContext context) {
-    final AuthorizationController authorizationController = Get.find();
     return AccountContainer(
       title: "welcomeBackPleaseLogin".tr,
       headerWidget: const RoundedLogoBox(),
@@ -58,7 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 style: Theme.of(context).textTheme.labelSmall,
               ),
             ),
-          loading ? const Center(child: CircularProgressIndicator(),) : PrimaryButton(title: "login".tr, onTapFun: () async {
+          loading ? const Center(child: CircularProgressIndicator.adaptive(),) : PrimaryButton(title: "login".tr, onTapFun: () async {
             if (formKey.currentState!.validate()) {
               setState(() {
                 loading = true;

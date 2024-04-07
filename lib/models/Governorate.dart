@@ -1,23 +1,31 @@
 class Governorate {
   final int id;
-  final String name_ar;
-  final String name_en;
+  final String nameAR;
+  final String nameEN;
   final List<Governorate>? cities;
 
   Governorate({
     required this.id,
-    required this.name_ar,
-    required this.name_en,
+    required this.nameAR,
+    required this.nameEN,
     required this.cities
 });
 
   factory Governorate.fromJson(Map<String, dynamic> json) {
     return Governorate(
         id: json['id'],
-        name_en: json['name_en'],
-        name_ar: json['name_ar'],
+        nameEN: json['name_en'],
+        nameAR: json['name_ar'],
         cities: json['cities'] != null ? getCitiesList(json['cities']) : null
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name_ar': nameAR,
+      'name_en': nameEN,
+    };
   }
 
   static getCitiesList(List<dynamic> items) {

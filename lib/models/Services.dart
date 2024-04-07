@@ -1,5 +1,4 @@
 import 'package:wahaj/models/Chapter.dart';
-import 'package:wahaj/models/Course.dart';
 import 'package:wahaj/models/SubjectCourse.dart';
 import 'package:wahaj/models/Topic.dart';
 import 'package:wahaj/models/Video.dart';
