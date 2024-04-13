@@ -19,7 +19,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   List<Setting> setting = [
     Setting(name: "account", list: [
       SettingItem(item: "personalAccount", navigate: "/personalInformation"),
-      SettingItem(item: "subscription", navigate: "/personalInformation"),
+      SettingItem(item: "subscription", navigate: "/subscriptions"),
       SettingItem(item: "favorite", navigate: "/personalInformation"),
     ]),
     Setting(name: "setting", list: [

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/View/payment/widget/method.dart';
+import 'package:wahaj/View/profile/widget/appbar.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/models/PaymentMethod.dart';
 import 'package:showcaseview/showcaseview.dart';
@@ -41,35 +42,9 @@ class _PaymentMethodsState extends State<PaymentMethods> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.white,
-        leading: const SizedBox(),
-        actions: [
-          GestureDetector(
-            onTap: () {
-              if (Navigator.canPop(context)) {
-                Navigator.pop(context);
-              }
-            },
-            child: Container(
-              width: 44,
-              height: 44,
-              margin: const EdgeInsets.symmetric(horizontal: 16),
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.transparent,
-                  border: Border.all(
-                      width: 0.7,
-                      color: Theme.of(context).colorScheme.secondaryContainer)),
-              child: SvgPicture.asset(
-                "assets/svg/arrow2.svg",
-                color: Theme.of(context).colorScheme.secondaryContainer,
-              ),
-            ),
-          ),
-        ],
+      appBar: const PreferredSize(
+        preferredSize: Size.fromHeight(50),
+        child: SettingProfileAppBar(title: '', showMenu: false,),
       ),
       body: SafeArea(
         child: Padding(
@@ -128,7 +103,7 @@ class _PaymentMethodsState extends State<PaymentMethods> {
                                               .textTheme
                                               .displaySmall),
                                       TextSpan(
-                                          text: 'IQ',
+                                          text: 'IQD',
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodyLarge),

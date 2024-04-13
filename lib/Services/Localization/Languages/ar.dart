@@ -84,7 +84,8 @@ final Map<String, String> arIQ = {
   "syllabic": "المنهاج",
   "brief": "نبذة عن الاستاذ",
   "specialDiscount": "عرض خصم",
-  "subscribeNow": "اشترك الان (100الف دينار)",
+  "subscribeNow100": "اشترك الان (100الف دينار)",
+  "subscribeNow": "اشترك الان",
   "more": "المزید",
   "download": "تحميل",
   "description": "الوصف",
@@ -249,5 +250,14 @@ final Map<String, String> arIQ = {
   "condition7": "تواصل معنا",
   "condition7Desc": "في حالة وجود أي استفسارات أو مشاكل، يُرجى الاتصال بفريق الدعم الفني عبر القنوات المخصصة في التطبيق.",
   "logout": "تسجيل خروج",
-  "passwordNotMatch": "كلمة المرور غير متطابقة"
+  "passwordNotMatch": "كلمة المرور غير متطابقة",
+  "superiorityWahaj": "تفوقك مضمون مع وهج",
+  "distinctive":    "وهج مميز",
+  "superiorityWahajDesc":    "اشتراك واضمن تفوقك الاكاديمي باختيار  الحزمة المناسبة.",
+  "whatYouWillGet": "على ماذا تحصل ؟",
+  "premiumSubscription": "اشتراك مميز",
+  "subscriptionEnd": "نهاية الاشتراك",
+  "remainingDays":  "الايام المتبقة",
+  "subscribed": "مشترك"
+
 };
