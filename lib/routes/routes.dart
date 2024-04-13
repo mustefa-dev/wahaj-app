@@ -25,6 +25,7 @@ import 'package:wahaj/View/profile/pages/support/licences.dart';
 import 'package:wahaj/View/profile/pages/support/supportCenter.dart';
 import 'package:wahaj/View/profile/pages/support/whoWeAre.dart';
 import 'package:wahaj/View/splashScreen.dart';
+import 'package:wahaj/View/subscription/subscriptions.dart';
 import 'package:wahaj/View/teacher/teacherProfile.dart';
 
 class AppRoutes {
@@ -84,6 +85,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const WhoWeAre());
       case '/license':
         return MaterialPageRoute(builder: (_) => const WahajLicences());
+      case '/subscriptions':
+        return MaterialPageRoute(builder: (_) => const SubscriptionPage());
       default:
         return _errorRoute();
     }

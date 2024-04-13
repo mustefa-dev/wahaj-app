@@ -14,7 +14,7 @@ class LanguagePage extends StatefulWidget {
 
 class _LanguagePageState extends State<LanguagePage> {
   List<String> list = ["arabic", "english"];
-  String? language = "arabic";
+  String? language = Get.locale!.languageCode == "ar" ? "arabic" : "english";
 
   @override
   Widget build(BuildContext context) {
