@@ -7,9 +7,10 @@ class TabRecord extends StatelessWidget {
   final String description;
   final List<Widget> children;
   final bool? initiallyExpanded;
-  final Icon? icon;
+  final Widget? icon;
+  final Widget? leading;
   final VoidCallback? onPressed;
-  const TabRecord({super.key, required this.title, required this.description, required this.children, this.icon, this.onPressed, this.initiallyExpanded});
+  const TabRecord({super.key, required this.title, required this.description, required this.children, this.icon, this.leading, this.onPressed, this.initiallyExpanded});
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +34,7 @@ class TabRecord extends StatelessWidget {
             onPressed!();
           }
         },
-        leading: Container(
+        leading: leading ?? Container(
           width: 35,
           height: 35,
           padding: const EdgeInsets.all(8),
