@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Controller/SettingController.dart';
 import 'package:wahaj/View/profile/widget/appbar.dart';
-import 'package:wahaj/models/SupportInformation.dart';
 
 class WhoWeAre extends StatefulWidget {
   const WhoWeAre({super.key});
@@ -11,17 +11,7 @@ class WhoWeAre extends StatefulWidget {
 }
 
 class _WhoWeAreState extends State<WhoWeAre> {
-  List<SupportInformation> list = [
-    SupportInformation(
-        title: "feature1",
-        description: "feature1Desc"),
-    SupportInformation(
-        title: "feature2",
-        description: "feature2Desc"),
-    SupportInformation(
-        title: "feature3",
-        description: "feature3Desc"),
-  ];
+  final SettingController settingController = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -48,41 +38,11 @@ class _WhoWeAreState extends State<WhoWeAre> {
                 ),
               ),
             ),
-            Text(
-              "appDesc".tr,
+            if(settingController.list.firstWhereOrNull((element) => element['key'] == 'about_us_en') != null) Text(
+              settingController.list.firstWhereOrNull((element) => element['key'] == 'about_us_en')['value'],
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodySmall,
             ),
-            const SizedBox(
-              height: 40,
-            ),
-            Text(
-              "appFeatures".tr,
-              style: Theme.of(context)
-                  .textTheme
-                  .displaySmall!
-                  .copyWith(fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            ...List.generate(
-                list.length,
-                (index) => Padding(
-                      padding: const EdgeInsets.only(bottom: 5.0),
-                      child: RichText(
-                          text: TextSpan(children: [
-                        TextSpan(
-                            text: "${index + 1}. ${list[index].title.tr} : ",
-                            style: Theme.of(context)
-                                .textTheme
-                                .displaySmall!
-                                .copyWith(fontWeight: FontWeight.w400)),
-                        TextSpan(
-                            text: list[index].description.tr,
-                            style: Theme.of(context).textTheme.bodySmall)
-                      ])),
-                    ))
           ],
         ),
       ),

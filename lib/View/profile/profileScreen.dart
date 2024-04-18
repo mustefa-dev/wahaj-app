@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
+import 'package:wahaj/Controller/SettingController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/profile/widget/appbar.dart';
 import 'package:wahaj/models/SettingItem.dart';
@@ -16,6 +17,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   final StudentsController studentFullDetails = Get.find();
   final AuthorizationController authorizationController = Get.find();
+  final SettingController settingController = Get.find();
   List<Setting> setting = [
     Setting(name: "account", list: [
       SettingItem(item: "personalAccount", navigate: "/personalInformation"),
@@ -38,6 +40,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
       SettingItem(item: "logout", navigate: "/login"),
     ]),
   ];
+
+  getSettingList() async => settingController.getSetting();
+
+  @override
+  void initState() {
+    getSettingList();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {

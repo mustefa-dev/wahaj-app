@@ -5,7 +5,7 @@ import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:wahaj/View/bag/bagScreen.dart';
 import 'package:wahaj/View/exams/examScreen.dart';
 import 'package:wahaj/View/home/home.dart';
-import 'package:wahaj/View/information/informationScreen.dart';
+import 'package:wahaj/View/information/challenges.dart';
 import 'package:wahaj/View/profile/profileScreen.dart';
 
 class LayoutScreen extends StatefulWidget {
@@ -47,7 +47,6 @@ class _LayoutScreenState extends State<LayoutScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
     return list.isEmpty
         ? const Center(child: CircularProgressIndicator.adaptive())
         : PersistentTabView(context,
@@ -57,7 +56,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
         navBarHeight: 80,
         screens: const [
           HomePage(),
-          InformationScreen(),
+          ChallengesScreen(),
           ExamsScreen(),
           BagScreen(),
           ProfileScreen(),

@@ -23,3 +23,9 @@ enum ExamQuestionType {
   multiChoose,
   matching
 }
+
+enum ChallengeTypes {
+  informationBank,
+  storiesChallenge,
+  sciExperiments,
+}

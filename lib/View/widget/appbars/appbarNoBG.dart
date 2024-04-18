@@ -4,13 +4,14 @@ import 'package:get/get.dart';
 
 class CustomAppBarWithNoBackground extends StatelessWidget {
   final String title;
-  const CustomAppBarWithNoBackground({super.key, required this.title});
+  final Widget? trailing;
+  const CustomAppBarWithNoBackground({super.key, required this.title, this.trailing});
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Container(
-      height: 180,
+      height: 140,
       width: size.width,
       padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
@@ -18,7 +19,7 @@ class CustomAppBarWithNoBackground extends StatelessWidget {
       ),
       child: SafeArea(
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             (Navigator.canPop(context)) ? GestureDetector(
@@ -39,15 +40,17 @@ class CustomAppBarWithNoBackground extends StatelessWidget {
                         color: Theme.of(context).cardColor)),
                 child: Transform.flip(flipX: (Get.locale!.languageCode == "en"), child: SvgPicture.asset("assets/svg/arrow2.svg")),
               ),
-            ) : const SizedBox(),
+            ) : const SizedBox(width: 80,),
             Padding(
               padding: const EdgeInsets.only(top: 10.0),
               child: Text(
                 title.tr,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.labelLarge,
               ),
             ),
-            const SizedBox()
+            trailing != null ? trailing! : const SizedBox()
           ],
         ),
       ),
