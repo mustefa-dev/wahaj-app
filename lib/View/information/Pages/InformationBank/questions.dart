@@ -1,18 +1,32 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Controller/IBCategoryQuestions.dart';
 import 'package:wahaj/View/exams/widget/exit.dart';
 import 'package:wahaj/View/widget/appbars/appbarNoBG.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 
 class ChallengeQuestions extends StatefulWidget {
-  const ChallengeQuestions({super.key});
+  final int id;
+  final String level;
+  final int? count;
+  const ChallengeQuestions({super.key, required this.id, required this.level, required this.count});
 
   @override
   State<ChallengeQuestions> createState() => _ChallengeQuestionsState();
 }
 
 class _ChallengeQuestionsState extends State<ChallengeQuestions> {
+  final IBQuestionsController ibQuestionsController = Get.find();
+  Future? _future;
   int answer = 0;
+
+  getQuestionList() async => ibQuestionsController.categoryAndLevelQuestion(widget.id, widget.level, widget.count);
+
+  @override
+  void initState() {
+    _future = getQuestionList();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {

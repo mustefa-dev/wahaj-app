@@ -63,11 +63,9 @@ class _SignupScreenState extends State<SignupScreen> {
                   Navigator.of(context, rootNavigator: true)
                       .pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.signup},);
                 }).catchError((error) {
-                  // setState(() {
-                  //   message = error;
-                  // });
-                  Navigator.of(context, rootNavigator: true)
-                      .pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.signup},);
+                  setState(() {
+                    message = error;
+                  });
                 }).whenComplete(() {
                   setState(() {
                     loading = false;

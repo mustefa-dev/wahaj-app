@@ -159,7 +159,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                               Divider(
                                                 thickness: 1,
                                                 height: 25,
-                                                color: Colors.grey.shade200,
+                                                color: Colors.grey.shade300,
                                               )
                                           ],
                                         ),
@@ -170,6 +170,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ],
                       ))
                   .toList(),
+            ),
+            GestureDetector(
+              onTap: () {
+                Navigator.of(context,
+                    rootNavigator: true)
+                    .pushNamed('/deleteAccount');
+              },
+              child: Container(
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(
+                    vertical: 14, horizontal: 12),
+                margin: const EdgeInsets.only(top: 25),
+                decoration: BoxDecoration(
+                    border: Border.all(width: 1, color: Colors.grey.shade400),
+                    borderRadius: BorderRadius.circular(18)),
+                child: Text("deleteAccount".tr, style: Theme.of(context).textTheme.labelSmall!.copyWith(fontSize: 16, fontWeight: FontWeight.w600),),
+              ),
             ),
             const SizedBox(
               height: 150,

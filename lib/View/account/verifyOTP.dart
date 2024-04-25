@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
+import 'package:provider/provider.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
+import 'package:wahaj/Controller/TimerProvider.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
@@ -21,6 +24,14 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
   String? message;
 
   @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Provider.of<TimerProvider>(context, listen: false).startTimer();
+    });
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final arguments = (ModalRoute.of(context)?.settings.arguments ??
         <String, dynamic>{}) as Map;
@@ -33,68 +44,168 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
       iconPath: "assets/svg/verify.svg",
       body: Form(
         key: formKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16.0),
-              child: Align(
-                alignment: Alignment.center,
-                child: Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: PinCodeTextField(
-                    controller: authorizationController.otp,
-                    autofocus: false,
-                    isCupertino: false,
-                    maxLength: 6,
-                    pinBoxRadius: 20,
-                    pinBoxBorderWidth: 1,
-                    pinBoxColor: Colors.transparent,
-                    highlightColor: Theme.of(context).primaryColor,
-                    defaultBorderColor: Theme.of(context).colorScheme.outline,
-                    hasTextBorderColor: Theme.of(context).colorScheme.outline,
-                    errorBorderColor: Theme.of(context).colorScheme.error,
-                    highlightAnimationBeginColor:
+        child: Consumer<TimerProvider>(
+          builder: (ctx, provider, child) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(
+                      "${provider.minutes} : ${(provider.seconds % 60)}",
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 16.0),
+                  child: Align(
+                    alignment: Alignment.center,
+                    child: Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: PinCodeTextField(
+                        controller: authorizationController.otp,
+                        autofocus: false,
+                        isCupertino: false,
+                        maxLength: 6,
+                        pinBoxRadius: 20,
+                        pinBoxBorderWidth: 1,
+                        pinBoxColor: Colors.transparent,
+                        highlightColor: Theme.of(context).primaryColor,
+                        defaultBorderColor: Theme.of(context).colorScheme.outline,
+                        hasTextBorderColor: Theme.of(context).colorScheme.outline,
+                        errorBorderColor: Theme.of(context).colorScheme.error,
+                        highlightAnimationBeginColor:
                         Theme.of(context).primaryColor,
-                    highlightAnimationEndColor:
+                        highlightAnimationEndColor:
                         Theme.of(context).secondaryHeaderColor,
-                    pinTextStyle: Theme.of(context).textTheme.displayMedium,
-                    onTextChanged: (text) {
-                      // TODO: Implement on text change function
-                    },
-                    wrapAlignment: WrapAlignment.center,
-                    pinBoxDecoration:
+                        pinTextStyle: Theme.of(context).textTheme.displayMedium,
+                        onTextChanged: (text) {
+                          // TODO: Implement on text change function
+                        },
+                        wrapAlignment: WrapAlignment.center,
+                        pinBoxDecoration:
                         ProvidedPinBoxDecoration.defaultPinBoxDecoration,
-                    highlightAnimation: true,
-                    pinTextAnimatedSwitcherTransition:
+                        highlightAnimation: true,
+                        pinTextAnimatedSwitcherTransition:
                         ProvidedPinBoxTextAnimation.scalingTransition,
-                    pinTextAnimatedSwitcherDuration:
+                        pinTextAnimatedSwitcherDuration:
                         const Duration(milliseconds: 300),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-            Text.rich(
-              textAlign: TextAlign.center,
-              TextSpan(
-                children: [
+                Text.rich(
+                  textAlign: TextAlign.center,
                   TextSpan(
-                      text: "otpCodeHadSend".tr,
-                      style: Theme.of(context).textTheme.bodySmall),
-                  TextSpan(
-                      text: authorizationController.mobile,
-                      style: Theme.of(context).textTheme.bodySmall),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
-              "resendOtpCode".tr,
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
-          ],
+                    children: [
+                      TextSpan(
+                          text: "otpCodeHadSend".tr,
+                          style: Theme.of(context).textTheme.bodySmall),
+                      TextSpan(
+                          text: authorizationController.mobile,
+                          style: Theme.of(context).textTheme.bodySmall),
+                    ],
+                  ),
+                ),
+                const SizedBox(
+                  height: 5,
+                ),
+                if(provider.ifTimerComplete()) ...[
+                  Text(
+                    "resendOtpCode".tr,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      GestureDetector(
+                        onTap: () async {
+                          setState(() {
+                            message = null;
+                            loading = true;
+                          });
+                          Future? resend;
+
+                          if(status == OTPVerificationStatus.resetPassword) {
+                            resend = authorizationController.requestSMSPasswordReset();
+
+                          } else if(status == OTPVerificationStatus.signup) {
+                            resend = authorizationController.send_sms_otp();
+                          }
+                          await resend!.then((value) {
+                            Provider.of<TimerProvider>(context, listen: false).startTimer();
+                          }).catchError((error) {
+                            setState(() {
+                              message = error;
+                            });
+                          }).whenComplete(() {
+                            setState(() {
+                              loading = false;
+                            });
+                          });
+                        },
+                        child: Column(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(width: 1, color: Colors.grey.shade300)
+                              ),
+                              child: SvgPicture.asset("assets/svg/chat.svg", width: 25, color: Theme.of(context).primaryColor,),
+                            ),
+                            Text("sms".tr, style: Theme.of(context).textTheme.headlineSmall,)
+                          ],
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () async {
+                          setState(() {
+                            message = null;
+                            loading = true;
+                          });
+                          Future? resend;
+
+                          if(status == OTPVerificationStatus.resetPassword) {
+                            resend = authorizationController.requestWhatsappPasswordReset();
+
+                          } else if(status == OTPVerificationStatus.signup) {
+                            resend = authorizationController.send_whatsapp_otp();
+                          }
+                          await resend!.then((value) {
+                            Provider.of<TimerProvider>(context, listen: false).startTimer();
+                          }).catchError((error) {
+                            setState(() {
+                              message = error;
+                            });
+                          }).whenComplete(() {
+                            setState(() {
+                              loading = false;
+                            });
+                          });
+                        },
+                        child: Column(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(width: 1, color: Colors.grey.shade300)
+                              ),
+                              child: SvgPicture.asset("assets/svg/whatsapp2.svg", width: 25, color: Theme.of(context).primaryColor,),
+                            ),
+                            Text("whatsapp".tr, style: Theme.of(context).textTheme.headlineSmall,)
+                          ],
+                        ),
+                      )
+                    ],
+                  )
+                ]
+              ],
+            );
+          },
         ),
       ),
       bottomWidget: Column(

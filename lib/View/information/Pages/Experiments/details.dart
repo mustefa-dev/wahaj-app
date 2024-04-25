@@ -8,7 +8,8 @@ import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/record.dart';
 
 class ExperimentalDetails extends StatefulWidget {
-  const ExperimentalDetails({super.key});
+  final int id;
+  const ExperimentalDetails({super.key, required this.id});
 
   @override
   State<ExperimentalDetails> createState() => _ExperimentalDetailsState();

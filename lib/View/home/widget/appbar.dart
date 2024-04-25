@@ -104,45 +104,51 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                                 ),
                                 Row(
                                   children: [
-                                    Stack(
-                                      children: [
-                                        Container(
-                                          width: 50,
-                                          height: 50,
-                                          padding: const EdgeInsets.all(10),
-                                          decoration: const BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: Color.fromRGBO(
-                                                255, 255, 255, 0.15),
-                                          ),
-                                          child: SvgPicture.asset(
-                                              "assets/svg/notification.svg"),
-                                        ),
-                                        Positioned(
-                                          top: 0,
-                                          child: Container(
-                                            width: 20,
-                                            height: 20,
-                                            alignment: Alignment.center,
-                                            padding:
-                                                const EdgeInsets.only(top: 2),
+                                    GestureDetector(
+                                      onTap: () {
+                                        Navigator.of(context, rootNavigator: true)
+                                            .pushNamed("/notificationScreen");
+                                      },
+                                      child: Stack(
+                                        children: [
+                                          Container(
+                                            width: 50,
+                                            height: 50,
+                                            padding: const EdgeInsets.all(10),
                                             decoration: const BoxDecoration(
                                               shape: BoxShape.circle,
-                                              color: Color(0xFFFCDAD7),
+                                              color: Color.fromRGBO(
+                                                  255, 255, 255, 0.15),
                                             ),
-                                            child: Text(
-                                              '1',
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .labelSmall!
-                                                  .copyWith(
-                                                      fontWeight:
-                                                          FontWeight.w800,
-                                                      fontSize: 14),
+                                            child: SvgPicture.asset(
+                                                "assets/svg/notification.svg"),
+                                          ),
+                                          Positioned(
+                                            top: 0,
+                                            child: Container(
+                                              width: 20,
+                                              height: 20,
+                                              alignment: Alignment.center,
+                                              padding:
+                                                  const EdgeInsets.only(top: 2),
+                                              decoration: const BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: Color(0xFFFCDAD7),
+                                              ),
+                                              child: Text(
+                                                '1',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .labelSmall!
+                                                    .copyWith(
+                                                        fontWeight:
+                                                            FontWeight.w800,
+                                                        fontSize: 14),
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                     const SizedBox(
                                       width: 7,

@@ -28,7 +28,7 @@ final Map<String, String> enUS = {
   "verifyMobileNumberSignupDescription":
       "Enter the confirmation code sent to create a new account",
   "otpCodeHadSend": "A code has been sent to ",
-  "resendOtpCode": "Resend the code",
+  "resendOtpCode": "Resend the code by",
   "verifyOtpCode": "Verify number",
   "backToSignUp": "Back to Sign Up",
   "welcomeBackPleaseLogin": "Welcome back\n Please Log in",
@@ -325,5 +325,12 @@ You will not be able to complete the test later""",
   "playAgain": "Play again",
   "views": "Views",
   "collectedPoints": "Collected Points",
-  "experiments": "Experiments"
+  "experiments": "Experiments",
+  "deleteAccount": "Delete Account",
+  "whyYouWantToDeleteAccount": "Why you want to delete your account ?",
+"logoutInsteadOfDelete": "Log out instead of deleting ?",
+"logoutInsteadOfDeleteDesc": "You can take a break without losing all your data by logging out of the application.",
+  "sms": "SMS",
+  "whatsapp": "Whatsapp",
+  "notifications": "Notifications"
 };

@@ -10,19 +10,17 @@ import 'package:wahaj/View/exams/pages/history.dart';
 import 'package:wahaj/View/exams/pages/questions.dart';
 import 'package:wahaj/View/exams/pages/result.dart';
 import 'package:wahaj/View/home/home.dart';
-import 'package:wahaj/View/information/Pages/Experiments/details.dart';
 import 'package:wahaj/View/information/Pages/InformationBank/chooseChallenge.dart';
-import 'package:wahaj/View/information/Pages/information.dart';
-import 'package:wahaj/View/information/Pages/InformationBank/questions.dart';
 import 'package:wahaj/View/information/Pages/result.dart';
-import 'package:wahaj/View/information/Pages/Stories/details.dart';
 import 'package:wahaj/View/intro/sliderScreen.dart';
 import 'package:wahaj/View/layout/layoutScreen.dart';
 import 'package:wahaj/View/lecturer/lecturerPage.dart';
+import 'package:wahaj/View/notification/notifications.dart';
 import 'package:wahaj/View/payment/card.dart';
 import 'package:wahaj/View/payment/methods.dart';
 import 'package:wahaj/View/payment/qr_code.dart';
 import 'package:wahaj/View/profile/pages/account/information.dart';
+import 'package:wahaj/View/profile/pages/deleteAccount.dart';
 import 'package:wahaj/View/profile/pages/setting/language.dart';
 import 'package:wahaj/View/profile/pages/setting/safety.dart';
 import 'package:wahaj/View/profile/pages/setting/updatePassword.dart';
@@ -93,18 +91,14 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const WahajLicences());
       case '/subscriptions':
         return MaterialPageRoute(builder: (_) => const SubscriptionPage());
-      case '/informationScreen':
-        return MaterialPageRoute(builder: (_) => const InformationScreen(), settings: settings );
       case '/chooseChallenge':
-        return MaterialPageRoute(builder: (_) => const ChooseYourChallenge());
-      case '/challengeQuestions':
-        return MaterialPageRoute(builder: (_) => const ChallengeQuestions());
+        return MaterialPageRoute(builder: (_) => const ChooseYourChallenge(), settings: settings);
       case '/challengeResult':
         return MaterialPageRoute(builder: (_) => const ChallengeResult());
-      case '/storiesDetails':
-        return MaterialPageRoute(builder: (_) => const StoriesDetails());
-      case '/experimentalDetails':
-        return MaterialPageRoute(builder: (_) => const ExperimentalDetails());
+      case '/deleteAccount':
+        return MaterialPageRoute(builder: (_) => const DeleteAccount());
+      case '/notificationScreen':
+        return MaterialPageRoute(builder: (_) => const NotificationScreen());
       default:
         return _errorRoute();
     }

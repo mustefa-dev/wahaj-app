@@ -10,7 +10,7 @@ class AuthorizationAPI {
       "otp": otp
     });
   }
-
+  ///auth-user/delete
   Future login(
       String phone,
       String password,) async {
@@ -60,6 +60,10 @@ class AuthorizationAPI {
     return await dioClient.dio.post('password-reset/update', data: {
       "password": password,
     });
+  }
+
+  Future delete() async {
+    return await dioClient.dio.delete('auth-user/delete');
   }
 
 }

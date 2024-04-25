@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/UsersController.dart';
 import 'package:wahaj/View/profile/widget/appbar.dart';
-import 'package:wahaj/View/profile/widget/dialog.dart';
+import 'package:wahaj/View/profile/widget/updateDialog.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/form/passwordField.dart';
 

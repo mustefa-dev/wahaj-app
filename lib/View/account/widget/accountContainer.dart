@@ -57,7 +57,7 @@ class AccountContainer extends StatelessWidget {
                       const SizedBox(height: 30,),
                     ],
                     if(iconPath != null) ...[
-                      SvgPicture.asset(iconPath!, width: 275, height: 221,),
+                      SvgPicture.asset(iconPath!, width: 250, height: 200,),
                       const SizedBox(height: 30,),
                     ],
                     Align(alignment: Get.locale!.languageCode == 'ar' ? Alignment.topRight : Alignment.topLeft,child: Column(

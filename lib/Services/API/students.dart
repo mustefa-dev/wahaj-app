@@ -27,4 +27,8 @@ class StudentsAPI {
     return await dioClient.dio.get('students/full-details');
   }
 
+  Future topThree() async {
+    return await dioClient.dio.get('students/top-three-by-ib-points');
+  }
+
 }
