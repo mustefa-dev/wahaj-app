@@ -10,6 +10,7 @@ import 'package:wahaj/Controller/IBCategoriyController.dart';
 import 'package:wahaj/Controller/IBCategoryQuestions.dart';
 import 'package:wahaj/Controller/IBStoryController.dart';
 import 'package:wahaj/Controller/LocaleProvider.dart';
+import 'package:wahaj/Controller/NotificationsController.dart';
 import 'package:wahaj/Controller/OAPSController.dart';
 import 'package:wahaj/Controller/SchoolsController.dart';
 import 'package:wahaj/Controller/SettingController.dart';
@@ -73,6 +74,7 @@ class MainApp extends StatelessWidget {
               Get.lazyPut(() => IBCategoryController());
               Get.lazyPut(() => IBQuestionsController());
               Get.lazyPut(() => IBStoryController());
+              Get.lazyPut(() => NotificationsController());
             }),
             themeMode: ThemeMode.system,
             theme: lightTheme,
