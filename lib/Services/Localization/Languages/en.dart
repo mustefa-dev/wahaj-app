@@ -332,5 +332,14 @@ You will not be able to complete the test later""",
 "logoutInsteadOfDeleteDesc": "You can take a break without losing all your data by logging out of the application.",
   "sms": "SMS",
   "whatsapp": "Whatsapp",
-  "notifications": "Notifications"
+  "notifications": "Notifications",
+  "myCourse": "My courses",
+  "learnMore": "Learn More",
+  "plans": "Study plans",
+  "plansDesc": "A study plan that helps you manage your time effectively",
+  "ministries": "Ministries",
+  "ministriesDesc": "Comprehensive ministerial questions from 2013 to 2024 and for all roles",
+  "downloads": "Downloads",
+  "favorites": "Favorites",
+  "reviews": "Reviews"
 };

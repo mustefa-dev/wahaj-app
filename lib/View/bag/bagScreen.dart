@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get_utils/get_utils.dart';
-import 'package:wahaj/View/widget/custom/appbar.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Models/Information.dart';
 
 class BagScreen extends StatefulWidget {
   const BagScreen({super.key});
@@ -12,181 +12,155 @@ class BagScreen extends StatefulWidget {
 
 class _BagScreenState extends State<BagScreen> {
   final TextEditingController controller = TextEditingController();
+  List<Information> list = [
+    Information(id: 1, title: 'plans', description: 'plansDesc'),
+    Information(id: 2, title: 'ministries', description: 'ministriesDesc'),
+  ];
+  List<String> sections = ["downloads", "favorites", "reviews"];
+
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(50),
-        child: CustomAppBar(
-          title: "bag".tr,
-          showMenu: true,
-        ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12.0),
-        child: Column(children: [
-          Container(
-            width: size.width,
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-            margin: const EdgeInsets.only(bottom: 12),
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(width: 0.8, color: Colors.grey.shade300)),
-            child: Row(
-              children: [
-                SizedBox(
-                    width: size.width * 0.4,
-                    child: Text(
-                      "${'subject'.tr} : ",
-                      textAlign: TextAlign.end,
-                      style: Theme.of(context).textTheme.displaySmall,
-                    )),
-                Expanded(
-                  child: DropdownMenu<String>(
-                    initialSelection: 'العربي',
-                    width: size.width * 0.4,
-                    expandedInsets: EdgeInsets.zero,
-                    controller: controller,
-                    textStyle: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                      fontSize: 16
-                    ),
-                    requestFocusOnTap: true,
-                    inputDecorationTheme: const InputDecorationTheme(
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.zero),
-                    onSelected: (String? title) {
-                      setState(() {
-                        controller.text = title!;
-                      });
-                    },
-                    dropdownMenuEntries: ['العربي', 'الرياضيات']
-                        .map((String item) {
-                      return DropdownMenuEntry<String>(
-                        value: item,
-                        label: item,
-                      );
-                    }).toList(),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          ...List.generate(
-              3,
-              (index) => Container(
-                    padding: const EdgeInsets.symmetric(
-                        vertical: 10, horizontal: 12),
-                    margin: const EdgeInsets.only(bottom: 12),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                            width: 0.8, color: Colors.grey.shade300)),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          children: [
-                            Image.asset(
-                              "assets/images/avatar.png",
-                              width: 75,
-                            ),
-                            const SizedBox(
-                              width: 10,
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "احمد علي محمد",
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
-                                ),
-                                const SizedBox(
-                                  height: 8,
-                                ),
-                                Row(
-                                  children: [
-                                    Text(
-                                      "${"subject".tr}: ",
-                                      style:
-                                          Theme.of(context).textTheme.bodySmall,
-                                    ),
-                                    const SizedBox(
-                                      height: 10,
-                                    ),
-                                    Text(
-                                      controller.text,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .headlineSmall,
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  vertical: 3, horizontal: 15),
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(16),
-                                  border: Border.all(
-                                      width: 1, color: Colors.grey.shade400)),
-                              child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: [
-                                    Text(
-                                      "subscribed".tr,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .headlineSmall,
-                                    ),
-                                    const SizedBox(
-                                      width: 5,
-                                    ),
-                                    SvgPicture.asset(
-                                      "assets/svg/checkmark.svg",
-                                      color: Theme.of(context).primaryColor,
-                                    ),
-                                  ]),
-                            ),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 8.0),
-                              child: Text(
-                                "subscriptionEnd".tr,
-                                style: Theme.of(context).textTheme.bodySmall,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12.0),
+          child: Column(children: [
+            Container(
+              width: size.width,
+              padding: const EdgeInsets.all(24),
+              margin: const EdgeInsets.only(bottom: 12),
+              decoration: BoxDecoration(
+                  color: Theme.of(context).primaryColor.withOpacity(0.07),
+                  borderRadius: BorderRadius.circular(34),
+                  border: Border.all(width: 1, color: Theme.of(context).disabledColor)
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text("myCourse".tr, style: Theme.of(context).textTheme.displaySmall,),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8.0),
+                        child: Text("مشترك في 5 مواد وباقي يومان  \nعلى انتهاء اشتراك مادة الكيمياء  ",
+                          softWrap: true,
+                          maxLines: 2,
+                          style: Theme.of(context).textTheme.bodySmall,),
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.of(context, rootNavigator: true).pushNamed("/bagSubscriptions");
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(23),
+                            border: Border.all(width: 1, color: Theme.of(context).primaryColor)
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                  "learnMore".tr,
+                                  style: Theme.of(context).textTheme.headlineSmall
                               ),
-                            ),
-                            Row(
-                              children: [
-                                Text(
-                                  "remainingDays".tr,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                                const SizedBox(
-                                  width: 8,
-                                ),
-                                Text(
-                                  "16",
-                                  style:
-                                      Theme.of(context).textTheme.headlineSmall,
-                                ),
-                              ],
-                            ),
-                          ],
-                        )
+                              const SizedBox(width: 5,),
+                              Icon(Icons.arrow_forward, color: Theme.of(context).primaryColor, size: 15,)
+                            ],
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                  SizedBox(
+                    width: size.width * 0.3,
+                      child: Image.asset("assets/images/courses.png"))
+
+                ],
+              ),
+            ),
+
+            Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: list.map((item) => Expanded(
+                child: GestureDetector(
+                  onTap: () {
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(24),
+                    margin: EdgeInsets.only(bottom: 8, right: item.id == 1 ? 8 : 0),
+                    decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        borderRadius: BorderRadius.circular(34),
+                        border: Border.all(width: 1, color: Theme.of(context).disabledColor)
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 72,
+                          height: 72,
+                          margin: const EdgeInsets.only(bottom: 12),
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(26),
+                              color: const Color(0xFF99B6FF),
+                              image: const DecorationImage(
+                                  image: AssetImage("assets/images/subject-vector.png"),
+                                  alignment: Alignment.bottomRight
+                              )
+                          ),
+                          child: SvgPicture.asset("assets/svg/test2.svg", width: 20, height: 20, fit: BoxFit.scaleDown, color: Colors.white,),
+                        ),
+                        Text(
+                            item.title.tr,
+                            style: Theme.of(context).textTheme.displaySmall
+                        ),
+                        const SizedBox(height: 12,),
+                        Text(
+                            item.description!.tr,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            style:
+                            Theme.of(context).textTheme.bodySmall
+                        ),
                       ],
                     ),
-                  )),
-        ]),
+                  ),
+                ),
+              )).toList(),
+            ),
+
+            Row(
+              children: sections.map((e) => Expanded(
+                child: Container(
+                  padding: const EdgeInsets.all(24),
+                  margin: const EdgeInsets.only(bottom: 8, right: 5),
+                  decoration: BoxDecoration(
+                      color: Theme.of(context).cardColor,
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(width: 1, color: Theme.of(context).disabledColor)
+                  ),
+                  child: Column(
+                    children: [
+                      SvgPicture.asset("assets/svg/$e.svg"),
+                      const SizedBox(height: 15,),
+                      Text(e.tr, style: Theme.of(context).textTheme.bodySmall,)
+                    ],
+                  ),
+                ),
+              )).toList(),
+            )
+
+          ]),
+        ),
       ),
     );
   }

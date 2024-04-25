@@ -325,7 +325,17 @@ final Map<String, String> arIQ = {
   "logoutInsteadOfDeleteDesc": "يمكنك اخذ استراحة بدون ان تخسر جميع بيناتك عن طريق تسجيل خروجك من التطبيق.",
   "sms": "رسالة نصية",
   "whatsapp": "واتساب",
-  "notifications": "الاشعارات"
+  "notifications": "الاشعارات",
+  "myCourse": "كورساتي",
+  "learnMore": "معرفة المزيد",
+  "plans": "خطط دراسية",
+  "plansDesc": "خطة دراسية تساعدك على ادارة وقتك بفعالية",
+  "ministries": "وزاريات",
+  "ministriesDesc": "اسئلة وزارية شاملة من سنة 2013 الى 2024 ولجميع الادوار",
+  "downloads": "تحميلات",
+  "favorites": "المفضلات",
+  "reviews": "مراجعات"
+
 };
 
 

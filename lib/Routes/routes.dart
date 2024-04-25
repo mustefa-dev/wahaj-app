@@ -5,6 +5,7 @@ import 'package:wahaj/View/account/requestReset.dart';
 import 'package:wahaj/View/account/setupNewPassword.dart';
 import 'package:wahaj/View/account/signupScreen.dart';
 import 'package:wahaj/View/account/verifyOTP.dart';
+import 'package:wahaj/View/bag/subscription.dart';
 import 'package:wahaj/View/exams/pages/notes.dart';
 import 'package:wahaj/View/exams/pages/history.dart';
 import 'package:wahaj/View/exams/pages/questions.dart';
@@ -99,6 +100,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const DeleteAccount());
       case '/notificationScreen':
         return MaterialPageRoute(builder: (_) => const NotificationScreen());
+      case '/bagSubscriptions':
+        return MaterialPageRoute(builder: (_) => const BagSubscriptions());
       default:
         return _errorRoute();
     }
