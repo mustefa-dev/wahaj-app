@@ -28,7 +28,7 @@ final Map<String, String> arIQ = {
   "verifyMobileNumberSignupDescription":
       "إدخل رمز التأكيد المرسل لكي تقوم بإنشاء حساب جديد",
   "otpCodeHadSend": "تم ارسال رمز الى ",
-  "resendOtpCode": "اعادة ارسال الرمز",
+  "resendOtpCode": "اعادة ارسال الرمز عن طريق",
   "verifyOtpCode": "تاكيد الرقم",
   "backToSignUp": "الرجوع الى إنشاء حساب",
   "welcomeBackPleaseLogin": "مرحبا بك من جدید\n سجل دخولك",
@@ -318,6 +318,26 @@ final Map<String, String> arIQ = {
   "playAgain": "العب مرة اخرى",
   "views": "عدد المشاهدات",
   "collectedPoints": "النقاط المجموعة",
-  "experiments": "التجارب"
+  "experiments": "التجارب",
+  "deleteAccount": "حذف الحساب",
+  "whyYouWantToDeleteAccount": "لماذا تريد حذف حسابك ؟",
+  "logoutInsteadOfDelete": "سجل خروج بدل الحذف ؟",
+  "logoutInsteadOfDeleteDesc": "يمكنك اخذ استراحة بدون ان تخسر جميع بيناتك عن طريق تسجيل خروجك من التطبيق.",
+  "sms": "رسالة نصية",
+  "whatsapp": "واتساب",
+  "notifications": "الاشعارات",
+  "myCourse": "كورساتي",
+  "learnMore": "معرفة المزيد",
+  "plans": "خطط دراسية",
+  "plansDesc": "خطة دراسية تساعدك على ادارة وقتك بفعالية",
+  "ministries": "وزاريات",
+  "ministriesDesc": "اسئلة وزارية شاملة من سنة 2013 الى 2024 ولجميع الادوار",
+  "downloads": "تحميلات",
+  "favorites": "المفضلات",
+  "reviews": "مراجعات"
 
 };
+
+
+
+

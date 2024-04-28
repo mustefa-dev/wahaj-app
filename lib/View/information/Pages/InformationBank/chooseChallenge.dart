@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:wahaj/View/information/Pages/InformationBank/questions.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 
@@ -29,6 +30,9 @@ class _ChooseYourChallengeState extends State<ChooseYourChallenge> {
 
   @override
   Widget build(BuildContext context) {
+    final arguments = (ModalRoute.of(context)?.settings.arguments ??
+        <String, dynamic>{}) as Map;
+    final int id = arguments['id'];
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: const PreferredSize(
@@ -220,7 +224,7 @@ class _ChooseYourChallengeState extends State<ChooseYourChallenge> {
                 ],
               ),
               PrimaryButton(title: "startChallenge", onTapFun: () {
-                Navigator.of(context, rootNavigator: true).pushNamed("/challengeQuestions");
+                Navigator.push(context, MaterialPageRoute(builder: (builder) => ChallengeQuestions(id: id, level: difficulty, count: step)));
               })
             ]
         ),

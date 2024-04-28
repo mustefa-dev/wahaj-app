@@ -6,7 +6,11 @@ import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/Controller/ExamsController.dart';
 import 'package:wahaj/Controller/GovernoratesController.dart';
+import 'package:wahaj/Controller/IBCategoriyController.dart';
+import 'package:wahaj/Controller/IBCategoryQuestions.dart';
+import 'package:wahaj/Controller/IBStoryController.dart';
 import 'package:wahaj/Controller/LocaleProvider.dart';
+import 'package:wahaj/Controller/NotificationsController.dart';
 import 'package:wahaj/Controller/OAPSController.dart';
 import 'package:wahaj/Controller/SchoolsController.dart';
 import 'package:wahaj/Controller/SettingController.dart';
@@ -14,6 +18,7 @@ import 'package:wahaj/Controller/StagesController.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
+import 'package:wahaj/Controller/TimerProvider.dart';
 import 'package:wahaj/Controller/UserSessionController.dart';
 import 'package:wahaj/Controller/UsersController.dart';
 import 'package:wahaj/Services/Localization/service.dart';
@@ -24,10 +29,17 @@ import 'package:wahaj/routes/routes.dart';
 
 void main() {
   runApp(
-    ChangeNotifierProvider(
-      create: (context) => LocaleProvider(),
-      child: const MainApp(),
-    ),
+    MultiProvider(providers: [
+      ChangeNotifierProvider(
+        create: (_) => TimerProvider(),
+        lazy: true,
+      ),
+      ChangeNotifierProvider(
+        create: (_) => LocaleProvider(),
+        lazy: true,
+      ),
+    ],
+    child: const MainApp(),)
   );
 }
 
@@ -59,6 +71,10 @@ class MainApp extends StatelessWidget {
               Get.lazyPut(() => StudentExamController());
               Get.lazyPut(() => UserSessionController());
               Get.lazyPut(() => ExamsController());
+              Get.lazyPut(() => IBCategoryController());
+              Get.lazyPut(() => IBQuestionsController());
+              Get.lazyPut(() => IBStoryController());
+              Get.lazyPut(() => NotificationsController());
             }),
             themeMode: ThemeMode.system,
             theme: lightTheme,

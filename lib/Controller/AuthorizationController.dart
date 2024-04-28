@@ -139,6 +139,14 @@ class AuthorizationController extends GetxController {
     });
   }
 
+  delete() async {
+    await authorizationAPI.delete().then((response) async {
+    }).catchError((onError) {
+      throw CustomErrorException(onError).toString();
+    }).whenComplete(() {
+    });
+  }
+
   clearAccount() {
     phone.clear();
     password.clear();

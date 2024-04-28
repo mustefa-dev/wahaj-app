@@ -6,7 +6,7 @@ import 'package:wahaj/Controller/UsersController.dart';
 import 'package:wahaj/View/profile/form/mobileField.dart';
 import 'package:wahaj/View/profile/widget/appbar.dart';
 import 'package:wahaj/View/profile/form/textField.dart';
-import 'package:wahaj/View/profile/widget/dialog.dart';
+import 'package:wahaj/View/profile/widget/updateDialog.dart';
 import 'package:wahaj/models/enum.dart';
 
 class PersonalInformationPage extends StatefulWidget {

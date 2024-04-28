@@ -52,8 +52,7 @@ class _SupportCenterState extends State<SupportCenter> {
                     color: const Color(0xFF099997).withOpacity(0.07)),
                 child: ExpansionPanelList(
                   elevation: 0,
-                  dividerColor: Theme.of(context).disabledColor,
-                  expandIconColor: Colors.grey,
+                  dividerColor: Colors.grey.shade300,
                   expansionCallback: (int index, bool isExpanded) {
                     setState(() {
                       _data[index].isExpanded = isExpanded;
@@ -63,11 +62,24 @@ class _SupportCenterState extends State<SupportCenter> {
                     return ExpansionPanel(
                       backgroundColor: Colors.transparent,
                       headerBuilder: (BuildContext context, bool isExpanded) {
-                        return ListTile(
-                          title: Text(item.headerValue),
+                        return GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              item.isExpanded = !item.isExpanded;
+                            });
+                          },
+                          child: ListTile(
+                            title: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(item.headerValue, style: Theme.of(context).textTheme.displaySmall,),
+                                const Icon(Icons.keyboard_arrow_down, color: Colors.grey,)
+                              ],
+                            ),
+                          ),
                         );
                       },
-                      body: Text(item.expandedValue),
+                      body: Text(item.expandedValue, style: Theme.of(context).textTheme.bodySmall,),
                       isExpanded: item.isExpanded,
                     );
                   }).toList(),
