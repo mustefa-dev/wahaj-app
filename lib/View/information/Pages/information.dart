@@ -124,100 +124,109 @@ class _InformationScreenState extends State<InformationScreen> {
                       height: 20,
                     ),
                     FutureBuilder(
-                      future: _future,
-                      builder: (ctx, snapshot) {
-                        if (snapshot.connectionState ==
-                            ConnectionState.waiting) {
-                          return const Center(
-                              child: CircularProgressIndicator.adaptive());
-                        }
-                        if (snapshot.hasError) {
-                          return Text(snapshot.error.toString());
-                        }
-                        return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: ibCategoryController.list
-                                .map((e) => GestureDetector(
-                                      onTap: () {
-                                        setState(() {
-                                          id = e.id;
-                                        });
-                                      },
-                                      child: Container(
-                                        width: size.width,
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 12, vertical: 14),
-                                        margin:
-                                            const EdgeInsets.only(bottom: 10),
-                                        decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(20),
-                                            border: Border.all(
-                                                width: 1,
-                                                color: id == e.id
-                                                    ? Theme.of(context)
-                                                        .primaryColor
-                                                    : Colors.grey.shade200)),
-                                        child: Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Container(
-                                              width: 52,
-                                              height: 52,
-                                              decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(12),
-                                                  color:
-                                                      const Color(0xFF6ECED5),
-                                                  image: const DecorationImage(
-                                                      image: AssetImage(
-                                                          "assets/images/subject-vector.png"),
-                                                      alignment: Alignment
-                                                          .bottomRight)),
-                                              child: SvgPicture.asset(
-                                                "assets/svg/test2.svg",
-                                                width: 20,
-                                                height: 20,
-                                                fit: BoxFit.scaleDown,
-                                                color: Colors.white,
+                        future: _future,
+                        builder: (ctx, snapshot) {
+                          if (snapshot.connectionState ==
+                              ConnectionState.waiting) {
+                            return const Center(
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(vertical: 15.0),
+                                child: CircularProgressIndicator.adaptive(),
+                              ),
+                            );
+                          } else if (snapshot.hasError) {
+                            return Center(
+                              child: Text(
+                                snapshot.error.toString(),
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context).textTheme.labelSmall,
+                              ),
+                            );
+                          }
+                          return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: ibCategoryController.list
+                                  .map((e) => GestureDetector(
+                                        onTap: () {
+                                          setState(() {
+                                            id = e.id;
+                                          });
+                                        },
+                                        child: Container(
+                                          width: size.width,
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 12, vertical: 14),
+                                          margin:
+                                              const EdgeInsets.only(bottom: 10),
+                                          decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(20),
+                                              border: Border.all(
+                                                  width: 1,
+                                                  color: id == e.id
+                                                      ? Theme.of(context)
+                                                          .primaryColor
+                                                      : Colors.grey.shade200)),
+                                          child: Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              Container(
+                                                width: 52,
+                                                height: 52,
+                                                decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            12),
+                                                    color:
+                                                        const Color(0xFF6ECED5),
+                                                    image: const DecorationImage(
+                                                        image: AssetImage(
+                                                            "assets/images/subject-vector.png"),
+                                                        alignment: Alignment
+                                                            .bottomRight)),
+                                                child: SvgPicture.asset(
+                                                  "assets/svg/test2.svg",
+                                                  width: 20,
+                                                  height: 20,
+                                                  fit: BoxFit.scaleDown,
+                                                  color: Colors.white,
+                                                ),
                                               ),
-                                            ),
-                                            const SizedBox(
-                                              width: 15,
-                                            ),
-                                            Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Text(
-                                                  Get.locale!.languageCode ==
-                                                          'ar'
-                                                      ? e.nameAR
-                                                      : e.nameEN,
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .displaySmall,
-                                                ),
-                                                const SizedBox(
-                                                  height: 5,
-                                                ),
-                                                Text(
-                                                  "DESCRIPTION",
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .bodySmall,
-                                                ),
-                                              ],
-                                            )
-                                          ],
+                                              const SizedBox(
+                                                width: 15,
+                                              ),
+                                              Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    Get.locale!.languageCode ==
+                                                            'ar'
+                                                        ? e.nameAR
+                                                        : e.nameEN,
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .displaySmall,
+                                                  ),
+                                                  const SizedBox(
+                                                    height: 5,
+                                                  ),
+                                                  Text(
+                                                    "DESCRIPTION",
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .bodySmall,
+                                                  ),
+                                                ],
+                                              )
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                    ))
-                                .toList());
-                      },
-                    ),
+                                      ))
+                                  .toList());
+                        }),
                   ],
                 ),
               ),
@@ -232,10 +241,18 @@ class _InformationScreenState extends State<InformationScreen> {
                         Navigator.of(context, rootNavigator: true).pushNamed(
                             "/chooseChallenge",
                             arguments: {'id': id!});
-                      } else if(widget.type == ChallengeTypes.storiesChallenge) {
-                        Navigator.push(context, MaterialPageRoute(builder: (builder) => StoriesDetails(id: id!)));
+                      } else if (widget.type ==
+                          ChallengeTypes.storiesChallenge) {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (builder) => StoriesDetails(id: id!)));
                       } else {
-                        Navigator.push(context, MaterialPageRoute(builder: (builder) => ExperimentalDetails(id: id!)));
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (builder) =>
+                                    ExperimentalDetails(id: id!)));
                       }
                     }),
               )

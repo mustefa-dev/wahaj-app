@@ -25,9 +25,10 @@ class _CustomTabBarState extends State<CustomTabBar> with SingleTickerProviderSt
     return Column(
       children: [
         Container(
+          margin: const EdgeInsets.only(bottom: 20),
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
-              color: Theme.of(context).disabledColor),
+              color: Theme.of(context).disabledColor.withOpacity(0.7)),
           child: TabBar(
             controller: _tabController,
             labelPadding: EdgeInsets.zero,
@@ -40,10 +41,7 @@ class _CustomTabBarState extends State<CustomTabBar> with SingleTickerProviderSt
                 borderRadius: BorderRadius.circular(
                   16.0,
                 ),
-                color: Theme.of(context).cardColor,
-                boxShadow: [
-                  kBoxShadow
-                ]),
+                color: Theme.of(context).cardColor,),
             labelStyle: Theme.of(context)
                 .textTheme
                 .headlineSmall!

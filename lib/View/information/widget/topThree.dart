@@ -26,11 +26,15 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    return FutureBuilder(future: _future, builder: (ctx, snapshot) {
+    return FutureBuilder(future: _future,
+        builder: (ctx, snapshot) {
       if(snapshot.connectionState == ConnectionState.waiting) {
-        return const CircularProgressIndicator.adaptive();
-      } else if (snapshot.hasError) {
-        return Text(snapshot.error!.toString());
+        return const Center(child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 15.0),
+          child: CircularProgressIndicator.adaptive(),
+        ),);
+      } else if(snapshot.hasError) {
+        return Center(child: Text(snapshot.error.toString(), textAlign: TextAlign.center, style: Theme.of(context).textTheme.labelSmall,),);
       }
       return Stack(
         fit: StackFit.expand,
@@ -127,9 +131,9 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                             right: 0,
                             left: 0,
                             child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: studentsController.topThree.map((e) => SvgPicture.asset("assets/svg/${e.degree}.svg")).toList()
+                                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: studentsController.topThree.map((e) => SvgPicture.asset("assets/svg/${e.degree}.svg")).toList()
                             ),
                           )
                         ],

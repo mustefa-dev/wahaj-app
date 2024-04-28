@@ -52,8 +52,8 @@ class ExamNotes extends StatelessWidget {
                                   color: Color(0xFF099997)
                               ),
                               ),),
-                            if(index != 3) const Divider(
-                              color: Colors.grey,
+                            if(index != 3) Divider(
+                              color: Colors.grey.shade300,
                               thickness: 0.3,
                               height: 0,
                             )

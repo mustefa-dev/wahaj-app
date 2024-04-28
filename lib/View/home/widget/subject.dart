@@ -27,14 +27,14 @@ class _SubjectWidgetState extends State<SubjectWidget> {
   Widget build(BuildContext context) {
     return FutureBuilder(
         future: _future,
-        builder: (builder, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
+        builder: (ctx, snapshot) {
+          if(snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: Padding(
-              padding: EdgeInsets.only(top: 20.0),
+              padding: EdgeInsets.symmetric(vertical: 15.0),
               child: CircularProgressIndicator.adaptive(),
-            ));
-          } else if (snapshot.hasError) {
-            return const SizedBox();
+            ),);
+          } else if(snapshot.hasError) {
+            return Center(child: Text(snapshot.error.toString(), textAlign: TextAlign.center, style: Theme.of(context).textTheme.labelSmall,),);
           }
           return Column(
             children: [
@@ -60,64 +60,64 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                   child: Row(
                     children: subjectController.subjects
                         .map((e) => GestureDetector(
-                              onTap: () {
-                                setState(() {
-                                  subjectController.selected = e.id;
-                                });
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 10, vertical: 10),
-                                margin: const EdgeInsets.only(right: 10),
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(15),
-                                    color: subjectController.selected == e.id
-                                        ? Theme.of(context)
-                                            .primaryColor
-                                            .withOpacity(0.1)
-                                        : Colors.transparent),
-                                child: Row(
-                                  children: [
-                                    SvgPicture.asset(
-                                      "assets/svg/clipboard.svg",
-                                      width: 15,
-                                      color: subjectController.selected == e.id
-                                          ? Theme.of(context).primaryColor
-                                          : Colors.grey.shade600,
-                                    ),
-                                    const SizedBox(
-                                      width: 5,
-                                    ),
-                                    Text(
-                                      Get.locale!.languageCode == "ar"
-                                          ? e.nameAR
-                                          : e.nameEN,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .headlineSmall!
-                                          .copyWith(
-                                              fontWeight: FontWeight.normal,
-                                              color:
-                                                  subjectController.selected ==
-                                                          e.id
-                                                      ? Theme.of(context)
-                                                          .primaryColor
-                                                      : Colors.grey.shade600),
-                                    )
-                                  ],
-                                ),
-                              ),
-                            ))
+                      onTap: () {
+                        setState(() {
+                          subjectController.selected = e.id;
+                        });
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 10),
+                        margin: const EdgeInsets.only(right: 10),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(15),
+                            color: subjectController.selected == e.id
+                                ? Theme.of(context)
+                                .primaryColor
+                                .withOpacity(0.1)
+                                : Colors.transparent),
+                        child: Row(
+                          children: [
+                            SvgPicture.asset(
+                              "assets/svg/clipboard.svg",
+                              width: 15,
+                              color: subjectController.selected == e.id
+                                  ? Theme.of(context).primaryColor
+                                  : Colors.grey.shade600,
+                            ),
+                            const SizedBox(
+                              width: 5,
+                            ),
+                            Text(
+                              Get.locale!.languageCode == "ar"
+                                  ? e.nameAR
+                                  : e.nameEN,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headlineSmall!
+                                  .copyWith(
+                                  fontWeight: FontWeight.normal,
+                                  color:
+                                  subjectController.selected ==
+                                      e.id
+                                      ? Theme.of(context)
+                                      .primaryColor
+                                      : Colors.grey.shade600),
+                            )
+                          ],
+                        ),
+                      ),
+                    ))
                         .toList(),
                   ),
                 ),
               ),
-              SingleChildScrollView(
+              if(subjectController.subjects.isNotEmpty) SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: (subjectController.subjects
-              .firstWhere(
-          (element) => element.id == subjectController.selected)
-              .courses.isEmpty) ? const SizedBox(height: 400,) : Row(
+                    .firstWhere(
+                        (element) => element.id == subjectController.selected)
+                    .courses.isEmpty) ? const SizedBox(height: 400,) : Row(
                   children: subjectController.subjects
                       .firstWhere(
                           (element) => element.id == subjectController.selected)
@@ -127,90 +127,90 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                       Navigator.of(context, rootNavigator: true)
                           .pushNamed("/teacher", arguments: {'id': course.id});
                     },
-                        child: Container(
-                              width: 247,
-                              margin: const EdgeInsets.only(left: 16, top: 20),
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(32),
-                                  border: Border.all(
-                                      width: 1, color: const Color(0xFFF4F4F4))),
-                              child: Stack(
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 12, vertical: 45),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        // Teacher information
-                                        Text(course.teacherName,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall!
-                                                .copyWith(
-                                                    fontWeight: FontWeight.w600)),
+                    child: Container(
+                      width: 247,
+                      margin: const EdgeInsets.only(left: 16, top: 20),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(32),
+                          border: Border.all(
+                              width: 1, color: const Color(0xFFF4F4F4))),
+                      child: Stack(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 45),
+                            child: Column(
+                              crossAxisAlignment:
+                              CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                // Teacher information
+                                Text(course.teacherName,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall!
+                                        .copyWith(
+                                        fontWeight: FontWeight.w600)),
 
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              vertical: 8.0),
-                                          child: Row(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            children: [
-                                              SvgPicture.asset(
-                                                  "assets/svg/graduated.svg"),
-                                              const SizedBox(
-                                                width: 5,
-                                              ),
-                                              Text("lectureTeacher".tr,
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .bodySmall),
-                                            ],
-                                          ),
-                                        ),
-
-                                        Text("    ${course.teacherName}",
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall!
-                                                .copyWith(
-                                                    fontWeight: FontWeight.w600)),
-
-                                        const SizedBox(
-                                          height: 30,
-                                        ),
-
-                                        // Lecture information
-                                        CourseStatistics(
-                                          favoriteCount: course.favoriteCount,
-                                          duration: course.duration,
-                                          lastUpdateDate: course.lastUpdateDate,
-                                        )
-                                      ],
-                                    ),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 8.0),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.center,
+                                    children: [
+                                      SvgPicture.asset(
+                                          "assets/svg/graduated.svg"),
+                                      const SizedBox(
+                                        width: 5,
+                                      ),
+                                      Text("lectureTeacher".tr,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall),
+                                    ],
                                   ),
+                                ),
 
-                                  // Highest rate container
-                                  Positioned(
-                                    top: 0,
-                                    left: 30,
-                                    child: SvgPicture.asset(
-                                      "assets/svg/achievement.svg",
-                                      height: 25,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                Text("    ${course.teacherName}",
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall!
+                                        .copyWith(
+                                        fontWeight: FontWeight.w600)),
+
+                                const SizedBox(
+                                  height: 30,
+                                ),
+
+                                // Lecture information
+                                CourseStatistics(
+                                  favoriteCount: course.favoriteCount,
+                                  duration: course.duration,
+                                  lastUpdateDate: course.lastUpdateDate,
+                                )
+                              ],
                             ),
-                      ))
+                          ),
+
+                          // Highest rate container
+                          Positioned(
+                            top: 0,
+                            left: 30,
+                            child: SvgPicture.asset(
+                              "assets/svg/achievement.svg",
+                              height: 25,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ))
                       .toList(),
                 ),
               )
             ],
           );
-        });
+        } );
   }
 }

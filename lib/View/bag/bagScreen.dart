@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:wahaj/Models/BagSection.dart';
 import 'package:wahaj/Models/Information.dart';
 
 class BagScreen extends StatefulWidget {
@@ -16,9 +17,13 @@ class _BagScreenState extends State<BagScreen> {
     Information(id: 1, title: 'plans', description: 'plansDesc'),
     Information(id: 2, title: 'ministries', description: 'ministriesDesc'),
   ];
-  List<String> sections = ["downloads", "favorites", "reviews"];
+  List<BagSectionModal> sections = [
+    BagSectionModal(name: "downloads", icon: "downloads", route: "/"),
+    BagSectionModal(name: "favorites", icon: "favorites", route: "/favoriteCourses"),
+    BagSectionModal(name: "reviews", icon: "reviews", route: "/"),
+  ];
 
-
+  // favoriteCourses
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -140,20 +145,25 @@ class _BagScreenState extends State<BagScreen> {
 
             Row(
               children: sections.map((e) => Expanded(
-                child: Container(
-                  padding: const EdgeInsets.all(24),
-                  margin: const EdgeInsets.only(bottom: 8, right: 5),
-                  decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(24),
-                      border: Border.all(width: 1, color: Theme.of(context).disabledColor)
-                  ),
-                  child: Column(
-                    children: [
-                      SvgPicture.asset("assets/svg/$e.svg"),
-                      const SizedBox(height: 15,),
-                      Text(e.tr, style: Theme.of(context).textTheme.bodySmall,)
-                    ],
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.of(context, rootNavigator: true).pushNamed(e.route);
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(24),
+                    margin: const EdgeInsets.only(bottom: 8, right: 5),
+                    decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(width: 1, color: Theme.of(context).disabledColor)
+                    ),
+                    child: Column(
+                      children: [
+                        SvgPicture.asset("assets/svg/${e.icon}.svg"),
+                        const SizedBox(height: 15,),
+                        Text(e.name.tr, style: Theme.of(context).textTheme.bodySmall,)
+                      ],
+                    ),
                   ),
                 ),
               )).toList(),

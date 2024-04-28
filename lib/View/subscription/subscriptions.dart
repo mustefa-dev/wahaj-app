@@ -165,7 +165,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                                 .colorScheme
                                                 .secondary
                                             : Theme.of(context).primaryColor
-                                        : Colors.grey),
+                                        : Colors.grey.shade300),
                                 color: Colors.white),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,11 +192,11 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                                     fontWeight: FontWeight.w700,
                                                     fontSize: 16),
                                           ),
-                                          const SizedBox(
+                                          SizedBox(
                                             width: 120,
                                             child: Divider(
                                               thickness: 0.4,
-                                              color: Colors.grey,
+                                              color: Colors.grey.shade300,
                                             ),
                                           ),
                                         ],

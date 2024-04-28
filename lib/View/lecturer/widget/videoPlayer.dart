@@ -222,10 +222,10 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
                                                 .bodySmall,
                                           ),
                                         ),
-                                        const VerticalDivider(
+                                        VerticalDivider(
                                           width: 10,
                                           thickness: 1,
-                                          color: Colors.grey,
+                                          color: Colors.grey.shade300,
                                         ),
                                         SvgPicture.asset(
                                             "assets/svg/screen_size.svg")

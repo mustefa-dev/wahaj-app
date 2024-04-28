@@ -157,7 +157,7 @@ class SubjectExamResult extends StatelessWidget {
                 ),
               ),
               CustomTabBar(tabs: const ["daily", "monthly", "all"], children: List.generate(3, (index) => Column(
-                children: List.generate(4, (index) => TabRecord(title: "الإستفهام", description: "۴ اسئلة", icon: const Icon(Icons.arrow_forward_ios, color: Colors.grey,), initiallyExpanded: false, children: [], onPressed: () {
+                children: List.generate(4, (index) => TabRecord(title: "الإستفهام", description: "۴ اسئلة", icon: Icon(Icons.arrow_forward_ios, color: Colors.grey.shade300,), initiallyExpanded: false, children: [], onPressed: () {
                 Navigator.of(context, rootNavigator: true).pushNamed("/examNotes");
                 },)),
               )).toList()),

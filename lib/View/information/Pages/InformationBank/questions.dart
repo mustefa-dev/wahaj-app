@@ -250,7 +250,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                     .copyWith(fontWeight: FontWeight.normal)),
                             Icon(
                               Icons.arrow_forward,
-                              color: Colors.grey.shade400,
+                              color: Colors.grey.shade300,
                               size: 15,
                             )
                           ],

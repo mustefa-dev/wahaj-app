@@ -138,7 +138,7 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(
-                                  width: 1, color: Colors.grey.shade400)),
+                                  width: 1, color: Colors.grey.shade300)),
                           child: Row(
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [

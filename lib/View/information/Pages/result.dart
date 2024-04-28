@@ -147,7 +147,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                       expanded ? "hide".tr : "more".tr,
                                       style: Theme.of(context).textTheme.bodySmall,
                                     ),
-                                    Icon(expanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down_rounded, color: Colors.grey,)
+                                    Icon(expanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down_rounded, color: Colors.grey.shade300,)
                                   ],
                                 ),
                               ),

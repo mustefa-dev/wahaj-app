@@ -35,7 +35,7 @@ class _FormImagePickerState extends State<FormImagePicker> {
       child: Stack(
         children: [
           DottedBorder(
-            color: Colors.grey.shade400,
+            color: Colors.grey.shade300,
             strokeWidth: 1.2,
             dashPattern: const [12],
             borderType: BorderType.Circle,

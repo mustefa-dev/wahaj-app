@@ -61,7 +61,7 @@ class _ExamQuestionsState extends State<ExamQuestions> {
                                   border: Border.all(
                                       width: 0.7,
                                       color: Theme.of(context).colorScheme.secondaryContainer)),
-                              child: const Icon(Icons.clear, color: Colors.grey,)
+                              child: Icon(Icons.clear, color: Colors.grey.shade300,)
                             ),
                           ),
                           Text("فصل الاول (درس کیمیاء)", textAlign: TextAlign.center, style: Theme.of(context).textTheme.displayMedium),
