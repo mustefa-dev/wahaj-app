@@ -339,7 +339,11 @@ final Map<String, String> arIQ = {
   "accountIssueDesc": "بلغ عن مشكلتك عن طريق دعم العملاء وسنحاول ان نساعدك بأقرب وقت. يمكنك تسجيل الخروج اذا تحتاج ان تأخذ استراحة من الدراسة.",
 "confirmAccountDeletion": "هل انت متأكد من حذف حسابك على منصة وهج؟",
 "confirmAccountDeletionDesc": "سيتم حذف جميع بياناتك من نظام وهج التعليمي وتخسر تقدمك التعليمي في المسابقات والكروسات ولن تستطيع استرداد هذه البيانات مرة اخرة.",
-  "cancel": "الغاء"
+  "cancel": "الغاء",
+  "lecturerCount": "عدد المحاضرات",
+  "ministriesQuestions": "اسئلة وزارية",
+"ministriesQuestionsExamination": "الاسئلة الوزارية لمركز الفحص",
+  "academicYear": "السنة الدراسية"
 
 };
 

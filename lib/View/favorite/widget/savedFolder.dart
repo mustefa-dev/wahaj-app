@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 
 class SavedFolders extends StatelessWidget {
-  const SavedFolders({super.key});
+  final bool? ministries;
+  const SavedFolders({super.key, this.ministries});
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +50,23 @@ class SavedFolders extends StatelessWidget {
                                 .textTheme
                                 .bodySmall,
                           ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(width: 1, color: Colors.grey.shade400)
+                            ),
+                            child: Row(
+                              children: [
+                                SvgPicture.asset("assets/svg/book.svg", color: Theme.of(context).primaryColor, width: 20,),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 5.0),
+                                  child: Text("academicYear".tr, style: Theme.of(context).textTheme.bodySmall,),
+                                ),
+                                Text("2018-2019", style: Theme.of(context).textTheme.headlineSmall,),
+                              ],
+                            ),
+                          )
                         ],
                       )
                     ],

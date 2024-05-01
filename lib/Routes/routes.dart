@@ -17,6 +17,7 @@ import 'package:wahaj/View/information/Pages/result.dart';
 import 'package:wahaj/View/intro/sliderScreen.dart';
 import 'package:wahaj/View/layout/layoutScreen.dart';
 import 'package:wahaj/View/lecturer/lecturerPage.dart';
+import 'package:wahaj/View/ministries/ministries.dart';
 import 'package:wahaj/View/notification/notifications.dart';
 import 'package:wahaj/View/payment/card.dart';
 import 'package:wahaj/View/payment/methods.dart';
@@ -108,6 +109,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const FavoriteCourses());
       case '/confirmAccountDeletion':
         return MaterialPageRoute(builder: (_) => const ConfirmAccountDeletion());
+      case '/ministriesScreen':
+        return MaterialPageRoute(builder: (_) => const MinistriesScreen());
       default:
         return _errorRoute();
     }

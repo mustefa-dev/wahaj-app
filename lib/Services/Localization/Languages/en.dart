@@ -346,7 +346,11 @@ You will not be able to complete the test later""",
   "accountIssueDesc": "Report your problem through customer support and we will try to help you as soon as possible. You can log out if you need to take a break from studying",
   "confirmAccountDeletion": "Are you sure to delete your account on the Wahaj platform?",
   "confirmAccountDeletionDesc": "All your data will be deleted from the Wahaj educational system, and you will lose your educational progress in competitions and crosses, and you will not be able to recover this data again.",
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "lecturerCount": "Lecturer Count",
+  "ministriesQuestions": "Ministries Questions",
+  "ministriesQuestionsExamination": "Ministerial questions for the examination center",
+  "academicYear": "Academic Year"
 };
 
 

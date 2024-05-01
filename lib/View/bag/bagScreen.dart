@@ -97,6 +97,7 @@ class _BagScreenState extends State<BagScreen> {
               children: list.map((item) => Expanded(
                 child: GestureDetector(
                   onTap: () {
+                    Navigator.of(context, rootNavigator: true).pushNamed("/ministriesScreen");
                   },
                   child: Container(
                     padding: const EdgeInsets.all(24),
