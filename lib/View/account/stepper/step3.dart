@@ -31,11 +31,14 @@ class _ThirdStepState extends State<ThirdStep> {
   @override
   Widget build(BuildContext context) {
     final StudentsController studentsController = Get.find();
-    return FutureBuilder(future: _future, builder: (context, snapshot){
+    return FutureBuilder(future: _future, builder: (ctx, snapshot) {
       if(snapshot.connectionState == ConnectionState.waiting) {
-        return const Center(child: CircularProgressIndicator.adaptive(),);
+        return const Center(child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 15.0),
+          child: CircularProgressIndicator.adaptive(),
+        ),);
       } else if(snapshot.hasError) {
-        return Center(child: Text(snapshot.error!.toString()),);
+        return Center(child: Text(snapshot.error.toString(), textAlign: TextAlign.center, style: Theme.of(context).textTheme.labelSmall,),);
       }
       return Form(
         key: widget.form,

@@ -17,12 +17,12 @@ class TabRecord extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 10.0),
       child: ExpansionTile(
-        shape: const RoundedRectangleBorder(
-            side: BorderSide(color: Colors.grey, width: 1),
-            borderRadius: BorderRadius.all(Radius.circular(20))),
-        collapsedShape: const RoundedRectangleBorder(
-            side: BorderSide(color: Colors.grey, width: 0.65),
-            borderRadius: BorderRadius.all(Radius.circular(20))),
+        shape: RoundedRectangleBorder(
+            side: BorderSide(color: Colors.grey.shade300, width: 1),
+            borderRadius: const BorderRadius.all(Radius.circular(20))),
+        collapsedShape: RoundedRectangleBorder(
+            side: BorderSide(color: Colors.grey.shade300, width: 0.65),
+            borderRadius: const BorderRadius.all(Radius.circular(20))),
         trailing: icon ?? SvgPicture.asset("assets/svg/arrow3.svg"),
         iconColor: Theme.of(context).disabledColor,
         collapsedIconColor: Theme.of(context).disabledColor,

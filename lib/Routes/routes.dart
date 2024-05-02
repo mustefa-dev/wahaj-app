@@ -10,18 +10,21 @@ import 'package:wahaj/View/exams/pages/notes.dart';
 import 'package:wahaj/View/exams/pages/history.dart';
 import 'package:wahaj/View/exams/pages/questions.dart';
 import 'package:wahaj/View/exams/pages/result.dart';
+import 'package:wahaj/View/favorite/favoriteCourses.dart';
 import 'package:wahaj/View/home/home.dart';
 import 'package:wahaj/View/information/Pages/InformationBank/chooseChallenge.dart';
 import 'package:wahaj/View/information/Pages/result.dart';
 import 'package:wahaj/View/intro/sliderScreen.dart';
 import 'package:wahaj/View/layout/layoutScreen.dart';
 import 'package:wahaj/View/lecturer/lecturerPage.dart';
+import 'package:wahaj/View/ministries/ministries.dart';
 import 'package:wahaj/View/notification/notifications.dart';
 import 'package:wahaj/View/payment/card.dart';
 import 'package:wahaj/View/payment/methods.dart';
 import 'package:wahaj/View/payment/qr_code.dart';
 import 'package:wahaj/View/profile/pages/account/information.dart';
-import 'package:wahaj/View/profile/pages/deleteAccount.dart';
+import 'package:wahaj/View/profile/pages/delete/confirm.dart';
+import 'package:wahaj/View/profile/pages/delete/deleteAccount.dart';
 import 'package:wahaj/View/profile/pages/setting/language.dart';
 import 'package:wahaj/View/profile/pages/setting/safety.dart';
 import 'package:wahaj/View/profile/pages/setting/updatePassword.dart';
@@ -102,6 +105,12 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const NotificationScreen());
       case '/bagSubscriptions':
         return MaterialPageRoute(builder: (_) => const BagSubscriptions());
+      case '/favoriteCourses':
+        return MaterialPageRoute(builder: (_) => const FavoriteCourses());
+      case '/confirmAccountDeletion':
+        return MaterialPageRoute(builder: (_) => const ConfirmAccountDeletion());
+      case '/ministriesScreen':
+        return MaterialPageRoute(builder: (_) => const MinistriesScreen());
       default:
         return _errorRoute();
     }

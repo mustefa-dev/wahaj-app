@@ -41,10 +41,10 @@ class CustomAppBar extends StatelessWidget {
                           shape: BoxShape.circle,
                           color: Colors.transparent,
                           border: Border.all(
-                              width: 0.7, color: bgDefault != null ? Theme.of(context).cardColor : Colors.grey,)),
+                              width: 0.7, color: bgDefault != null ? Theme.of(context).cardColor : Colors.grey.shade300,)),
                       child: Transform.flip(
                           flipX: (Get.locale!.languageCode == "en"),
-                          child: SvgPicture.asset("assets/svg/arrow2.svg", color: bgDefault != null ? Colors.white : Colors.grey,)),
+                          child: SvgPicture.asset("assets/svg/arrow2.svg", color: bgDefault != null ? Colors.white : Colors.grey.shade300,)),
                     ),
                   )
                 : const SizedBox(

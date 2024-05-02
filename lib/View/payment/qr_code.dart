@@ -85,7 +85,7 @@ class _QRCodeMethodState extends State<QRCodeMethod> {
                     const EdgeInsets.symmetric(horizontal: 12),
                     margin: const EdgeInsets.symmetric(vertical: 8),
                     decoration: BoxDecoration(
-                        border: Border.all(width: 1, color: Colors.grey),
+                        border: Border.all(width: 1, color: Colors.grey.shade300),
                         borderRadius: BorderRadius.circular(40)),
                     child: TextField(
                       controller: controller,

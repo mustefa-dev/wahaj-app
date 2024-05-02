@@ -73,7 +73,7 @@ class _SupportCenterState extends State<SupportCenter> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(item.headerValue, style: Theme.of(context).textTheme.displaySmall,),
-                                const Icon(Icons.keyboard_arrow_down, color: Colors.grey,)
+                                Icon(Icons.keyboard_arrow_down, color: Colors.grey.shade300,)
                               ],
                             ),
                           ),

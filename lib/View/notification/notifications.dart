@@ -35,109 +35,117 @@ class _NotificationScreenState extends State<NotificationScreen> {
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         child: FutureBuilder(
-          future: _future,
-          builder: (ctx, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(
-                child: CircularProgressIndicator.adaptive(),
-              );
-            } else if (snapshot.hasError) {
-              return Center(
-                child: Text(snapshot.error.toString()),
-              );
-            }
-            return Column(
-              children: notificationsController.list
-                  .map((e) => Column(
-                        children: [
-                          Row(
-                            children: [
-                              Container(
-                                width: 60,
-                                height: 60,
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                    color: Color((math.Random().nextDouble() *
-                                                0xFFFFFF)
-                                            .toInt())
-                                        .withOpacity(0.17),
-                                    borderRadius: BorderRadius.circular(16)),
-                                child:
-                                    SvgPicture.asset("assets/svg/bronze.svg"),
-                              ),
-                              const SizedBox(
-                                width: 15,
-                              ),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Text(
-                                              Get.locale!.languageCode == 'ar'
-                                                  ? e.titleAR
-                                                  : e.titleEN,
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall,
-                                            ),
-                                            if (e.isShown == "0")
-                                              Container(
-                                                width: 15,
-                                                height: 15,
-                                                margin:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 10),
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  border: Border.all(
-                                                    width: 1,
+            future: _future,
+            builder: (ctx, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Center(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 15.0),
+                    child: CircularProgressIndicator.adaptive(),
+                  ),
+                );
+              } else if (snapshot.hasError) {
+                return Center(
+                  child: Text(
+                    snapshot.error.toString(),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.labelSmall,
+                  ),
+                );
+              }
+              return Column(
+                children: notificationsController.list
+                    .map((e) => Column(
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  width: 60,
+                                  height: 60,
+                                  padding: const EdgeInsets.all(12),
+                                  decoration: BoxDecoration(
+                                      color: Color((math.Random().nextDouble() *
+                                                  0xFFFFFF)
+                                              .toInt())
+                                          .withOpacity(0.17),
+                                      borderRadius: BorderRadius.circular(16)),
+                                  child:
+                                      SvgPicture.asset("assets/svg/bronze.svg"),
+                                ),
+                                const SizedBox(
+                                  width: 15,
+                                ),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              Text(
+                                                Get.locale!.languageCode == 'ar'
+                                                    ? e.titleAR
+                                                    : e.titleEN,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall,
+                                              ),
+                                              if (e.isShown == "0")
+                                                Container(
+                                                  width: 15,
+                                                  height: 15,
+                                                  margin: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 10),
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    border: Border.all(
+                                                      width: 1,
+                                                      color: Theme.of(context)
+                                                          .primaryColor,
+                                                    ),
                                                     color: Theme.of(context)
                                                         .primaryColor,
                                                   ),
-                                                  color: Theme.of(context)
-                                                      .primaryColor,
-                                                ),
-                                              )
-                                          ],
-                                        ),
-                                        Text(
-                                          Jiffy.parse(e.createdAt)
-                                              .fromNow()
-                                              .toString(),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall,
-                                        ),
-                                      ],
-                                    ),
-                                    Text(
-                                      Get.locale!.languageCode == 'ar'
-                                          ? e.bodyAR
-                                          : e.bodyEN,
-                                      style:
-                                          Theme.of(context).textTheme.bodySmall,
-                                    )
-                                  ],
-                                ),
-                              )
-                            ],
-                          ),
-                          Divider(
-                            color: Colors.grey.shade300,
-                            height: 30,
-                          )
-                        ],
-                      ))
-                  .toList(),
-            );
-          },
-        ),
+                                                )
+                                            ],
+                                          ),
+                                          Text(
+                                            Jiffy.parse(e.createdAt)
+                                                .fromNow()
+                                                .toString(),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall,
+                                          ),
+                                        ],
+                                      ),
+                                      Text(
+                                        Get.locale!.languageCode == 'ar'
+                                            ? e.bodyAR
+                                            : e.bodyEN,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall,
+                                      )
+                                    ],
+                                  ),
+                                )
+                              ],
+                            ),
+                            Divider(
+                              color: Colors.grey.shade300,
+                              height: 30,
+                            )
+                          ],
+                        ))
+                    .toList(),
+              );
+            }),
       ),
     );
   }

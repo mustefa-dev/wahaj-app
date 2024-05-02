@@ -24,7 +24,7 @@ class SyllabicWidget extends StatelessWidget {
                     shape: BoxShape.circle,
                     color: Theme.of(context).disabledColor,
                     border:
-                    Border.all(width: 1, color: Colors.grey)),
+                    Border.all(width: 1, color: Colors.grey.shade300)),
                 child:
                 SvgPicture.asset("assets/svg/clock_dash.svg"),
               ),
@@ -49,7 +49,7 @@ class SyllabicWidget extends StatelessWidget {
                     shape: BoxShape.circle,
                     color: Theme.of(context).disabledColor,
                     border:
-                    Border.all(width: 1, color: Colors.grey)),
+                    Border.all(width: 1, color: Colors.grey.shade300)),
                 child:
                 SvgPicture.asset("assets/svg/book2.svg"),
               ),

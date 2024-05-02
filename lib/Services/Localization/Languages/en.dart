@@ -135,7 +135,7 @@ final Map<String, String> enUS = {
   "videoSettingHint":
       "The higher the video quality, the more data the phone consumes",
   "accountActivities": "Account Activities",
-  "delete": "delete",
+  "delete": "Delete",
   "changePassword": "change password",
   "previousPassword": "old password",
   "previousPasswordHint": "Enter your old password",
@@ -341,5 +341,21 @@ You will not be able to complete the test later""",
   "ministriesDesc": "Comprehensive ministerial questions from 2013 to 2024 and for all roles",
   "downloads": "Downloads",
   "favorites": "Favorites",
-  "reviews": "Reviews"
+  "reviews": "Reviews",
+  "accountIssue": "Did you encounter a specific problem with your account?",
+  "accountIssueDesc": "Report your problem through customer support and we will try to help you as soon as possible. You can log out if you need to take a break from studying",
+  "confirmAccountDeletion": "Are you sure to delete your account on the Wahaj platform?",
+  "confirmAccountDeletionDesc": "All your data will be deleted from the Wahaj educational system, and you will lose your educational progress in competitions and crosses, and you will not be able to recover this data again.",
+  "cancel": "Cancel",
+  "lecturerCount": "Lecturer Count",
+  "ministriesQuestions": "Ministries Questions",
+  "ministriesQuestionsExamination": "Ministerial questions for the examination center",
+  "academicYear": "Academic Year"
 };
+
+
+
+
+
+
+

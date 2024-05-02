@@ -1,15 +1,43 @@
 class SubscriptionModal {
   final int id;
-  final String title;
-  final String description;
-  final String price;
-  final List<String> features;
+  final String userID;
+  final String userName;
+  final String subscriptionPackageID;
+  final String subscriptionPackageNameAR;
+  final String subscriptionPackageNameEN;
+  final String? activationCode;
+  final String? activationCodeID;
+  final String status;
+  final String endDate;
+  final String startDate;
 
   SubscriptionModal({
     required this.id,
-    required this.title,
-    required this.features,
-    required this.description,
-    required this.price,
-});
+    required this.userID,
+    required this.userName,
+    required this.subscriptionPackageID,
+    required this.subscriptionPackageNameAR,
+    required this.subscriptionPackageNameEN,
+    required this.activationCode,
+    required this.activationCodeID,
+    required this.status,
+    required this.endDate,
+    required this.startDate,
+  });
+
+  factory SubscriptionModal.fromJson(Map<String, dynamic> json) {
+    return SubscriptionModal(
+      id: json['id'],
+      userID: json['user_id'],
+      userName: json['user_name'],
+      subscriptionPackageID: json['subscription_package_id'],
+      subscriptionPackageNameEN: json['subscription_package_name_en'],
+      subscriptionPackageNameAR: json['subscription_package_name_ar'],
+      activationCode: json['activation_code'],
+      activationCodeID: json['activation_code_id'],
+      status: json['status'],
+      endDate: json['end_date'],
+      startDate: json['start_date'],
+    );
+  }
 }

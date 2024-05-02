@@ -5,6 +5,7 @@ import 'package:showcaseview/showcaseview.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/Controller/ExamsController.dart';
+import 'package:wahaj/Controller/FavoriteController.dart';
 import 'package:wahaj/Controller/GovernoratesController.dart';
 import 'package:wahaj/Controller/IBCategoriyController.dart';
 import 'package:wahaj/Controller/IBCategoryQuestions.dart';
@@ -18,6 +19,7 @@ import 'package:wahaj/Controller/StagesController.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
+import 'package:wahaj/Controller/SubscriptionsController.dart';
 import 'package:wahaj/Controller/TimerProvider.dart';
 import 'package:wahaj/Controller/UserSessionController.dart';
 import 'package:wahaj/Controller/UsersController.dart';
@@ -75,6 +77,8 @@ class MainApp extends StatelessWidget {
               Get.lazyPut(() => IBQuestionsController());
               Get.lazyPut(() => IBStoryController());
               Get.lazyPut(() => NotificationsController());
+              Get.lazyPut(() => FavoriteController());
+              Get.lazyPut(() => SubscriptionsController());
             }),
             themeMode: ThemeMode.system,
             theme: lightTheme,

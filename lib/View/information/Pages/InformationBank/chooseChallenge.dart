@@ -94,7 +94,7 @@ class _ChooseYourChallengeState extends State<ChooseYourChallenge> {
                           SizedBox(
                             width: size.width,
                             child: Divider(
-                              color: Colors.grey.shade400,
+                              color: Colors.grey.shade300,
                               thickness: 2.5,
                             ),
                           ),
@@ -167,7 +167,7 @@ class _ChooseYourChallengeState extends State<ChooseYourChallenge> {
                         SizedBox(
                           width: size.width,
                           child: Divider(
-                            color: Colors.grey.shade400,
+                            color: Colors.grey.shade300,
                             thickness: 2.5,
                           ),
                         ),
