@@ -54,12 +54,6 @@ class StudentFullDetails {
     );
   }
 
-// "school":{"id":3,"name_ar":"مدرسة المستنصرية الثانوية","name_en":"Al-Mustansiriya Secondary School","address":"Al-Mustansiriya Secondary School","city_id":"27"},
-// "stage":{"id":3,"name_ar":"الثالث الابتدائي","name_en":"Third Primary","sequence":"3"},
-// "governorate":{"id":1,"name_en":"Baghdad","name_ar":"بغداد"},
-// "city":{"id":48,"name_en":"Al-Rashidiya","name_ar":"الرشيدية","governorate_id":"1"},
-// "subscriptions":[]}
-
   Map<String, dynamic> toJson() {
     return {
       'id': id,

@@ -58,6 +58,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
                   lectureNumber:
                       coursesController.courseDetails!.videoCount.toString(),
                   experiences: '',
+            image: coursesController.courseDetails!.teacherImage,
                 )),
       body: loading
           ? const Center(child: CircularProgressIndicator.adaptive())

@@ -1,12 +1,15 @@
 class BagSectionModal {
   final String name;
-  final String icon;
+  final String? icon;
   final String route;
+  final String? description;
 
   BagSectionModal(
       {
         required this.name,
-        required this.icon,
-        required this.route});
+        this.icon,
+        required this.route,
+        this.description
+      });
 
 }

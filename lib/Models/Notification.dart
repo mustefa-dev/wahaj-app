@@ -4,7 +4,7 @@ class NotificationModal {
   final String titleEN;
   final String bodyAR;
   final String bodyEN;
-  final String username;
+  final String? username;
   final String isShown;
   final String createdAt;
   final String updatedAt;
@@ -27,7 +27,7 @@ class NotificationModal {
         titleEN: parsedJson['title_en'],
         bodyAR: parsedJson['body_ar'],
         bodyEN: parsedJson['body_en'],
-        username: parsedJson['user_id'],
+        username: parsedJson['user_name'],
         isShown: parsedJson['is_shown'],
         createdAt: parsedJson['created_at'],
         updatedAt: parsedJson['updated_at']);

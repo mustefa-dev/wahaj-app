@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
+import 'package:wahaj/Models/CourseDetail.dart';
 import 'package:wahaj/Services/API/courses.dart';
 import 'package:wahaj/models/Course.dart';
-import 'package:wahaj/models/CourseDetail.dart';
 import 'package:wahaj/models/CustomErrorException.dart';
 
 class CoursesController extends GetxController {

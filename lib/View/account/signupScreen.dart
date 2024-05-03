@@ -80,6 +80,7 @@ class _SignupScreenState extends State<SignupScreen> {
           }),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               CustomCheckboxField(
                   check: approve,
@@ -89,17 +90,15 @@ class _SignupScreenState extends State<SignupScreen> {
                     });
                   }
               ),
-              Expanded(
-                child: Text.rich(
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 2,
-                  TextSpan(
-                    children: [
-                      TextSpan(text: "approveOn".tr, style: Theme.of(context).textTheme.labelMedium),
-                      TextSpan(text: " ${"serviceAndPrivacy".tr}", style: Theme.of(context).textTheme.headlineSmall),
-                    ],
-                  ),
+              Text.rich(
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 2,
+                TextSpan(
+                  children: [
+                    TextSpan(text: "approveOn".tr, style: Theme.of(context).textTheme.labelMedium),
+                    TextSpan(text: " ${"serviceAndPrivacy".tr}", style: Theme.of(context).textTheme.headlineSmall),
+                  ],
                 ),
               ),
             ],

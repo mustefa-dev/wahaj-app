@@ -31,7 +31,7 @@ class SyllabicWidget extends StatelessWidget {
               const SizedBox(width: 8,),
               Expanded(
                 child: Text(
-                  "سوف یستغرغ منك ${getLocalizeDuration(coursesController.courseDetails!.courseDuration)}  لتکمیل هذه المنهج بافضل صورة",
+                  "${"curriculumTime".tr} ${getLocalizeDuration(coursesController.courseDetails!.courseDuration)}",
                   maxLines: 2,
                   style: Theme.of(context).textTheme.displaySmall,
                 ),

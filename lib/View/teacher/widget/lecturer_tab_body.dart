@@ -13,7 +13,7 @@ class LecturerExpandedTabBody extends StatelessWidget {
     return Column(
         children: coursesController.courseDetails!.subject.chapters
             .map((chapter) => TabRecord(
-                title: "الفصل ${chapter.sequence}",
+                title: "${"chapter".tr} ${chapter.sequence}",
                 description: Get.locale!.languageCode == "ar"
                     ? chapter.nameAR
                     : chapter.nameEN,
@@ -26,65 +26,71 @@ class LecturerExpandedTabBody extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Column(
-                                    children: [
-                                      Container(
-                                        width: 30,
-                                        height: 30,
-                                        padding: const EdgeInsets.all(7),
-                                        decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            border: Border.all(
-                                                width: 1.2,
-                                                color: Theme.of(context)
-                                                    .disabledColor)),
-                                        child: SvgPicture.asset(
-                                          "assets/svg/play.svg",
-                                          width: 17,
-                                          height: 17,
-                                        ),
-                                      ),
-                                      if (chapter.topics.indexOf(topic) ==
-                                          chapter.topics.length)
-                                        SizedBox(
-                                          width: 20,
-                                          height: 31,
-                                          child: VerticalDivider(
-                                            width: 10,
-                                            thickness: 1,
-                                            color:
-                                                Theme.of(context).disabledColor,
+                              Expanded(
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Column(
+                                      children: [
+                                        Container(
+                                          width: 30,
+                                          height: 30,
+                                          padding: const EdgeInsets.all(7),
+                                          decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              border: Border.all(
+                                                  width: 1.2,
+                                                  color: Theme.of(context)
+                                                      .disabledColor)),
+                                          child: SvgPicture.asset(
+                                            "assets/svg/play.svg",
+                                            width: 17,
+                                            height: 17,
                                           ),
-                                        )
-                                    ],
-                                  ),
-                                  const SizedBox(
-                                    width: 16,
-                                  ),
-                                  Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        Get.locale!.languageCode == "ar"
-                                            ? topic.nameAR
-                                            : topic.nameEN,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall,
+                                        ),
+                                        if (chapter.topics.indexOf(topic) !=
+                                            chapter.topics.length)
+                                          SizedBox(
+                                            width: 20,
+                                            height: 31,
+                                            child: VerticalDivider(
+                                              width: 10,
+                                              thickness: 1,
+                                              color:
+                                                  Theme.of(context).disabledColor,
+                                            ),
+                                          )
+                                      ],
+                                    ),
+                                    const SizedBox(
+                                      width: 14,
+                                    ),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            Get.locale!.languageCode == "ar"
+                                                ? topic.nameAR
+                                                : topic.nameEN,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall,
+                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 3,
+                                          ),
+                                          Text(
+                                            "learnItWithMe".tr,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall,
+                                          ),
+                                        ],
                                       ),
-                                      Text(
-                                        "سوف تتعلمها معي",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall,
-                                      ),
-                                    ],
-                                  )
-                                ],
+                                    )
+                                  ],
+                                ),
                               ),
                               Container(
                                 alignment: Alignment.center,

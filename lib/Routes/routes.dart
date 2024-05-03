@@ -22,6 +22,7 @@ import 'package:wahaj/View/notification/notifications.dart';
 import 'package:wahaj/View/payment/card.dart';
 import 'package:wahaj/View/payment/methods.dart';
 import 'package:wahaj/View/payment/qr_code.dart';
+import 'package:wahaj/View/plans/studyPlan.dart';
 import 'package:wahaj/View/profile/pages/account/information.dart';
 import 'package:wahaj/View/profile/pages/delete/confirm.dart';
 import 'package:wahaj/View/profile/pages/delete/deleteAccount.dart';
@@ -111,6 +112,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const ConfirmAccountDeletion());
       case '/ministriesScreen':
         return MaterialPageRoute(builder: (_) => const MinistriesScreen());
+      case '/studyPlanScreen':
+        return MaterialPageRoute(builder: (_) => const StudyPlanScreen());
       default:
         return _errorRoute();
     }

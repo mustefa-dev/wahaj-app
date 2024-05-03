@@ -90,8 +90,8 @@ final Map<String, String> enUS = {
   "folders": "Folders",
   "syllabic": "Syllabic",
   "brief": "Brief about the teacher",
-  "specialDiscount": "Discount offer",
-  "subscribeNow100": "Subscribe now (100 thousand dinars)",
+  "specialDiscount": "Subscribe to watch the lectures",
+  "subscribeNow100": "Enter the activation key",
   "subscribeNow": "Subscribe Now",
   "more": "More",
   "description": "Description",
@@ -236,8 +236,7 @@ You will not be able to complete the test later""",
   "failDesc":
       "The subscription has been activated. Please return to the main page",
   "backToPayment": "Back to the payment process",
-  "discountDesc":
-      "Offer a discount on the total subscription for two days, so you can't miss it. Offer a discount on the total subscription, for two days, so you can miss it",
+  "discountDesc": "Subscribe using the activation key and improve your academic level by 0%.",
   "selectCorrectAnswers": "Choose the correct answers",
   "fillBlank": "Fill in the following blank",
   "selectCorrectAnswer": "Choose the correct answer",
@@ -350,7 +349,10 @@ You will not be able to complete the test later""",
   "lecturerCount": "Lecturer Count",
   "ministriesQuestions": "Ministries Questions",
   "ministriesQuestionsExamination": "Ministerial questions for the examination center",
-  "academicYear": "Academic Year"
+  "academicYear": "Academic Year",
+  "noInformationAddedYet": "No information have been added yet, please try again later.",
+  "curriculumTime": "To complete this curriculum at its best, it will take",
+  "learnItWithMe": "You will learn it with me."
 };
 
 

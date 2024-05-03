@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Models/BagSection.dart';
-import 'package:wahaj/Models/Information.dart';
 
 class BagScreen extends StatefulWidget {
   const BagScreen({super.key});
@@ -13,9 +12,10 @@ class BagScreen extends StatefulWidget {
 
 class _BagScreenState extends State<BagScreen> {
   final TextEditingController controller = TextEditingController();
-  List<Information> list = [
-    Information(id: 1, title: 'plans', description: 'plansDesc'),
-    Information(id: 2, title: 'ministries', description: 'ministriesDesc'),
+  List<BagSectionModal> list = [
+    BagSectionModal(name: "plans", description: "plansDesc", route: "/studyPlanScreen"),
+    BagSectionModal(name: "ministries", description: "ministriesDesc", route: "/ministriesScreen"),
+
   ];
   List<BagSectionModal> sections = [
     BagSectionModal(name: "downloads", icon: "downloads", route: "/"),
@@ -23,6 +23,7 @@ class _BagScreenState extends State<BagScreen> {
     BagSectionModal(name: "reviews", icon: "reviews", route: "/"),
   ];
 
+  // studyPlanScreen
   // favoriteCourses
   @override
   Widget build(BuildContext context) {
@@ -97,11 +98,11 @@ class _BagScreenState extends State<BagScreen> {
               children: list.map((item) => Expanded(
                 child: GestureDetector(
                   onTap: () {
-                    Navigator.of(context, rootNavigator: true).pushNamed("/ministriesScreen");
+                    Navigator.of(context, rootNavigator: true).pushNamed(item.route);
                   },
                   child: Container(
                     padding: const EdgeInsets.all(24),
-                    margin: EdgeInsets.only(bottom: 8, right: item.id == 1 ? 8 : 0),
+                    margin: EdgeInsets.only(bottom: 8, right: list.indexOf(item) == 0 ? 8 : 0),
                     decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(34),
@@ -126,7 +127,7 @@ class _BagScreenState extends State<BagScreen> {
                           child: SvgPicture.asset("assets/svg/test2.svg", width: 20, height: 20, fit: BoxFit.scaleDown, color: Colors.white,),
                         ),
                         Text(
-                            item.title.tr,
+                            item.name.tr,
                             style: Theme.of(context).textTheme.displaySmall
                         ),
                         const SizedBox(height: 12,),

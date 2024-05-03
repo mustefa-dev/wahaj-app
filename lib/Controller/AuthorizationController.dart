@@ -23,7 +23,6 @@ class AuthorizationController extends GetxController {
   initialPreferencesValue() async {
     await StreamingSharedPreferences.instance.then((prefs) {
       _token = prefs.getString('token', defaultValue: '').getValue();
-      print(_token);
       name = prefs.getString('name', defaultValue: '').getValue();
       _phone = prefs.getString('phone_number', defaultValue: '').getValue();
       email = prefs.getString('email', defaultValue: '').getValue();
@@ -133,6 +132,10 @@ class AuthorizationController extends GetxController {
 
   logout() async {
     await authorizationAPI.logout().then((response) async {
+      await StreamingSharedPreferences.instance.then((prefs) {
+        prefs.clear();
+        _token = null;
+      });
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     }).whenComplete(() {
@@ -141,6 +144,10 @@ class AuthorizationController extends GetxController {
 
   delete() async {
     await authorizationAPI.delete().then((response) async {
+      await StreamingSharedPreferences.instance.then((prefs) {
+        prefs.clear();
+        _token = null;
+      });
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     }).whenComplete(() {
