@@ -68,7 +68,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                                   0xFFFFFF)
                                               .toInt())
                                           .withOpacity(0.17),
-                                      borderRadius: BorderRadius.circular(16)),
+                                      borderRadius: BorderRadius.circular(14)),
                                   child:
                                       SvgPicture.asset("assets/svg/bronze.svg"),
                                 ),
@@ -96,8 +96,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                               ),
                                               if (e.isShown == "0")
                                                 Container(
-                                                  width: 15,
-                                                  height: 15,
+                                                  width: 10,
+                                                  height: 10,
                                                   margin: const EdgeInsets
                                                       .symmetric(
                                                       horizontal: 10),

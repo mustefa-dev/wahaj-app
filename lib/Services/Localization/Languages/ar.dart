@@ -89,9 +89,9 @@ final Map<String, String> arIQ = {
   "folders": "الملفات",
   "syllabic": "المنهاج",
   "brief": "نبذة عن الاستاذ",
-  "specialDiscount": "عرض خصم",
-  "subscribeNow100": "اشترك الان (100الف دينار)",
-  "subscribeNow": "اشترك الان",
+  "specialDiscount": "اشترك لمشاهدة المحاظرات",
+  "subscribeNow100": "ادخل مفتاح التفعيل",
+"subscribeNow": "اشترك الان",
   "more": "المزید",
   "download": "تحميل",
   "description": "الوصف",
@@ -228,7 +228,7 @@ final Map<String, String> arIQ = {
   "failDesc": "تم تفعيل الإشتراك. الرجاء العودة الى الرئيسية",
   "backToPayment": "العودة الى عملية الدفع",
   "discountDesc":
-      "عرض خصم علی الاشتراك الکلي لمدة یومین لیفوتك عرض خصم علی الاشتراك الکلي لمدة یومین لیفوتك",
+      "اشترك بإستخدام مفتاح التفعيل واحسن مستواك الدراسي بنسة /0%.",
   "selectCorrectAnswers": "اختر الاجابات الصائبة",
   "fillBlank": "املئ الفراغ التالي",
   "selectCorrectAnswer": "اختر الاجابة الصائبة",
@@ -343,7 +343,10 @@ final Map<String, String> arIQ = {
   "lecturerCount": "عدد المحاضرات",
   "ministriesQuestions": "اسئلة وزارية",
 "ministriesQuestionsExamination": "الاسئلة الوزارية لمركز الفحص",
-  "academicYear": "السنة الدراسية"
+  "academicYear": "السنة الدراسية",
+  "noInformationAddedYet": "لم تتم اضافة معلومات بعد، يرجى اعادة الحاولة في وقت لاحق.",
+  "curriculumTime": "لتکمیل هذه المنهج بافضل صورة، سوف يستغرق منك",
+  "learnItWithMe": "سوف تتعلمها معي"
 
 };
 

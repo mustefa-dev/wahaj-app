@@ -2,6 +2,9 @@ import 'package:wahaj/models/CourseSubject.dart';
 
 class CourseDetails {
   final String teacherName;
+  final String teacherImage;
+  final String studentStageEN;
+  final String studentStageAR;
   final String teacherDescriptionAR;
   final String teacherDescriptionEN;
   final String courseDuration;
@@ -11,6 +14,9 @@ class CourseDetails {
 
   CourseDetails({
     required this.teacherName,
+    required this.teacherImage,
+    required this.studentStageEN,
+    required this.studentStageAR,
     required this.teacherDescriptionAR,
     required this.teacherDescriptionEN,
     required this.courseDuration,
@@ -23,6 +29,9 @@ class CourseDetails {
 
     return CourseDetails(
         teacherName: json['teacher_name'],
+        teacherImage: json['teacher_image'],
+        studentStageEN: json['student_stage_en'],
+        studentStageAR: json['student_stage_ar'],
         teacherDescriptionAR: json['teacher_description_ar'],
         teacherDescriptionEN: json['teacher_description_en'],
         courseDuration: json['course_duration'],

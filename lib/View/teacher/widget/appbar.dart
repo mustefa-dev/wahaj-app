@@ -6,7 +6,8 @@ class TeacherProfileAppBar extends StatelessWidget {
   final String name;
   final String lectureNumber;
   final String experiences;
-  const TeacherProfileAppBar({super.key, required this.name, required this.lectureNumber, required this.experiences});
+  final String? image;
+  const TeacherProfileAppBar({super.key, required this.name, required this.lectureNumber, required this.experiences, required this.image});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +24,7 @@ class TeacherProfileAppBar extends StatelessWidget {
             decoration: const BoxDecoration(
                 color: Color(0xFF0A9997),
                 image: DecorationImage(
-                    image: AssetImage("assets/images/teacher_bg.png")),
+                    image: AssetImage("assets/images/teacher_bg.png") ),
                 borderRadius:
                 BorderRadius.vertical(bottom: Radius.circular(22))),
             child: Row(
@@ -110,11 +111,10 @@ class TeacherProfileAppBar extends StatelessWidget {
                       shape: BoxShape.circle,
                       color: const Color(0xFF559467),
                       border: Border.all(
-                          width: 8, color: Theme.of(context).cardColor)),
-                  child: Image.asset(
-                    "assets/images/teacher.png",
-                    alignment: Alignment.center,
+                          width: 8, color: Theme.of(context).cardColor),
+                    image: (image != null) ? DecorationImage(image: NetworkImage(image!), fit: BoxFit.fill) : const DecorationImage(image: AssetImage("assets/images/teacher.png"))
                   ),
+                  child: const SizedBox(),
                 ),
                 Row(
                   children: [
@@ -132,7 +132,7 @@ class TeacherProfileAppBar extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          "+20",
+                          lectureNumber,
                           style: Theme.of(context).textTheme.displaySmall!.copyWith(
                               fontSize: 12
                           ),

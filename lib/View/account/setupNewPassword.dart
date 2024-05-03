@@ -65,6 +65,9 @@ class _SetupNewPasswordState extends State<SetupNewPassword> {
                         return;
                       }
 
+                      setState(() {
+                        loading = true;
+                      });
                       await authorizationController
                           .updatePassword()
                           .then((value) {
