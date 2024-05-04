@@ -227,6 +227,7 @@ final Map<String, String> arIQ = {
   "fail": "لم تنجح عملية الدفع",
   "failDesc": "تم تفعيل الإشتراك. الرجاء العودة الى الرئيسية",
   "backToPayment": "العودة الى عملية الدفع",
+  "lastExamResult": "نتيجة اخر اختبار",
   "discountDesc":
       "اشترك بإستخدام مفتاح التفعيل واحسن مستواك الدراسي بنسة /0%.",
   "selectCorrectAnswers": "اختر الاجابات الصائبة",

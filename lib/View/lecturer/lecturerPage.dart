@@ -1,21 +1,32 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:wahaj/Controller/CoursesController.dart';
+import 'package:wahaj/Controller/FavoriteController.dart';
 import 'package:wahaj/View/lecturer/widget/attachments.dart';
 import 'package:wahaj/View/lecturer/widget/comments.dart';
 import 'package:wahaj/View/lecturer/widget/videoPlayer.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/customTabBar.dart';
 
-class LecturerPage extends StatelessWidget {
+class LecturerPage extends StatefulWidget {
   const LecturerPage({super.key});
+
+  @override
+  State<LecturerPage> createState() => _LecturerPageState();
+}
+
+class _LecturerPageState extends State<LecturerPage> {
+  final CoursesController coursesController = Get.find();
+  final FavoriteController favoriteController = Get.find();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const PreferredSize(
-        preferredSize: Size.fromHeight(50),
-        child: CustomAppBar(title: 'ست مريم محمد',),
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(50),
+        child: CustomAppBar(title: coursesController.courseDetails!.teacherName,),
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -49,27 +60,32 @@ class LecturerPage extends StatelessWidget {
                       ),
                       Row(
                         children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 5, horizontal: 10),
-                            decoration: BoxDecoration(
-                                color: Theme.of(context).disabledColor,
-                                borderRadius: BorderRadius.circular(16)),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                SvgPicture.asset("assets/svg/heart2.svg", width: 18, height: 18,),
-                                const SizedBox(
-                                  width: 4,
-                                ),
-                                Text(
-                                  "2K",
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall!.copyWith(
-                                        fontSize: 14
-                                      ),
-                                )
-                              ],
+                          GestureDetector(
+                            onTap: () async {
+                              // await favoriteController.makeVideoFavorite("id")
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 5, horizontal: 10),
+                              decoration: BoxDecoration(
+                                  color: Theme.of(context).disabledColor,
+                                  borderRadius: BorderRadius.circular(16)),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  SvgPicture.asset("assets/svg/heart2.svg", width: 18, height: 18,),
+                                  const SizedBox(
+                                    width: 4,
+                                  ),
+                                  Text(
+                                    "2K",
+                                    style:
+                                        Theme.of(context).textTheme.displaySmall!.copyWith(
+                                          fontSize: 14
+                                        ),
+                                  )
+                                ],
+                              ),
                             ),
                           ),
                           const SizedBox(
@@ -109,11 +125,11 @@ class LecturerPage extends StatelessWidget {
                       TextSpan(
                         children: [
                           TextSpan(
-                            text: "سوف نتعلم في هذا المنهاج امور كثيرة وعدة باللغة العربية لكي تكون مستعد للأمتحانات القادمة......", style: Theme.of(context).textTheme.bodySmall,),
-                          TextSpan(
-                            text: "more".tr,
-                            style: Theme.of(context).textTheme.displaySmall,
-                          ),
+                            text: coursesController.courseDetails!.courseDescription, style: Theme.of(context).textTheme.bodySmall,),
+                          // TextSpan(
+                          //   text: "more".tr,
+                          //   style: Theme.of(context).textTheme.displaySmall,
+                          // ),
                         ],
                       ),
                     ),

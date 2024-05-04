@@ -57,7 +57,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
                   name: coursesController.courseDetails!.teacherName,
                   lectureNumber:
                       coursesController.courseDetails!.videoCount.toString(),
-                  experiences: '',
+                  stage: Get.locale!.languageCode == 'ar' ? coursesController.courseDetails!.studentStageAR : coursesController.courseDetails!.studentStageEN,
             image: coursesController.courseDetails!.teacherImage,
                 )),
       body: loading

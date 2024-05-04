@@ -11,12 +11,14 @@ import 'package:wahaj/Controller/IBCategoriyController.dart';
 import 'package:wahaj/Controller/IBCategoryQuestions.dart';
 import 'package:wahaj/Controller/IBStoryController.dart';
 import 'package:wahaj/Controller/LocaleProvider.dart';
+import 'package:wahaj/Controller/MinisterialQuestionsController.dart';
 import 'package:wahaj/Controller/NotificationsController.dart';
 import 'package:wahaj/Controller/OAPSController.dart';
 import 'package:wahaj/Controller/SchoolsController.dart';
 import 'package:wahaj/Controller/SettingController.dart';
 import 'package:wahaj/Controller/StagesController.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
+import 'package:wahaj/Controller/StudentVideoExamController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Controller/StudySchedules,.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
@@ -81,6 +83,8 @@ class MainApp extends StatelessWidget {
               Get.lazyPut(() => FavoriteController());
               Get.lazyPut(() => SubscriptionsController());
               Get.lazyPut(() => StudySchedulesController());
+              Get.lazyPut(() => MinisterialQuestionsController());
+              Get.lazyPut(() => StudentVideoExamController());
             }),
             themeMode: ThemeMode.system,
             theme: lightTheme,
