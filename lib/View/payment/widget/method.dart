@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/View/payment/widget/question.dart';
-import 'package:wahaj/models/PaymentMethod.dart';
+import 'package:wahaj/Models/PaymentMethod.dart';
 
 class Method extends StatelessWidget {
   final PaymentMethod method;

@@ -34,9 +34,13 @@ class ExitExamDialog extends StatelessWidget {
             Text("exitFromExam".tr, textAlign: TextAlign.center,style: Theme.of(context).textTheme.displayMedium,),
             Column(
               children: [
-                SecondaryButton(title: "exit", onTapFun: () {}),
+                SecondaryButton(title: "exit", onTapFun: () {
+                  Navigator.of(context).pushNamedAndRemoveUntil("/layout",(r) => false);
+                }),
                 const SizedBox(height: 20,),
-                PrimaryButton(title: "resumeExam", onTapFun: () {})
+                PrimaryButton(title: "resumeExam", onTapFun: () {
+                  Navigator.pop(context);
+                })
               ],
             )
           ],

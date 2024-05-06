@@ -1,4 +1,4 @@
-import 'package:wahaj/models/SettingItem.dart';
+import 'package:wahaj/Models/SettingItem.dart';
 
 class Setting {
   final String name;

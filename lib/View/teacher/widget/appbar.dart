@@ -5,9 +5,9 @@ import 'package:get/get.dart';
 class TeacherProfileAppBar extends StatelessWidget {
   final String name;
   final String lectureNumber;
-  final String experiences;
+  final String stage;
   final String? image;
-  const TeacherProfileAppBar({super.key, required this.name, required this.lectureNumber, required this.experiences, required this.image});
+  const TeacherProfileAppBar({super.key, required this.name, required this.lectureNumber, required this.stage, required this.image});
 
   @override
   Widget build(BuildContext context) {
@@ -87,13 +87,13 @@ class TeacherProfileAppBar extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "experienceYears".tr,
+                          "stage".tr,
                           style: Theme.of(context).textTheme.labelMedium!.copyWith(
                             fontSize: 12
                           ),
                         ),
                         Text(
-                          "$experiences ${"years".tr}",
+                          stage,
                           style: Theme.of(context).textTheme.displaySmall!.copyWith(
                               fontSize: 12
                           ),
@@ -106,7 +106,7 @@ class TeacherProfileAppBar extends StatelessWidget {
                   width: 106,
                   height: 106,
                   padding: const EdgeInsets.all(5),
-                  margin: const EdgeInsets.symmetric(horizontal: 18),
+                  margin: const EdgeInsets.symmetric(horizontal: 25),
                   decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: const Color(0xFF559467),

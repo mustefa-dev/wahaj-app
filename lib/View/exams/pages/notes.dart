@@ -1,10 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/get_utils.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Controller/StudentExamController.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 
-class ExamNotes extends StatelessWidget {
+class ExamNotes extends StatefulWidget {
   const ExamNotes({super.key});
+
+  @override
+  State<ExamNotes> createState() => _ExamNotesState();
+}
+
+class _ExamNotesState extends State<ExamNotes> {
+  String? message;
+  bool loading = false;
 
   @override
   Widget build(BuildContext context) {
@@ -63,9 +72,41 @@ class ExamNotes extends StatelessWidget {
                   ),
                 ],
               ),
-              PrimaryButton(title: "examStart", onTapFun: () {
-                Navigator.of(context, rootNavigator: true).pushNamed("/examQuestions");
-              })
+             Column(
+               children: [
+                 if (message != null)
+                   Padding(
+                     padding: const EdgeInsets.only(bottom: 15.0),
+                     child: Text(
+                       message!.tr,
+                       textAlign: TextAlign.center,
+                       style: Theme.of(context).textTheme.labelSmall,
+                     ),
+                   ),
+                 loading ? const Center(child: CircularProgressIndicator.adaptive(),) : PrimaryButton(title: "examStart", onTapFun: () async {
+                   final StudentExamController studentExamController = Get.find();
+
+                   setState(() {
+                     loading = true;
+                   });
+
+                   await studentExamController.startExam().then((value) {
+                     if(studentExamController.list.isNotEmpty) {
+                       Navigator.of(context, rootNavigator: true).pushNamed(
+                           "/examQuestions");
+                     }
+                   }).catchError((e) {
+                     setState(() {
+                       message = e;
+                     });
+                   }).whenComplete(() {
+                     setState(() {
+                       loading = false;
+                     });
+                   });
+                 })
+               ],
+             )
             ],
           ),
         ),

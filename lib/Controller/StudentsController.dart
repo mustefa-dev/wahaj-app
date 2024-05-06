@@ -5,10 +5,10 @@ import 'package:get/get.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Services/API/students.dart';
-import 'package:wahaj/models/CustomErrorException.dart';
-import 'package:wahaj/models/Information.dart';
-import 'package:wahaj/models/StudentDetails.dart';
-import 'package:wahaj/models/TopThree.dart';
+import 'package:wahaj/Models/CustomErrorException.dart';
+import 'package:wahaj/Models/Information.dart';
+import 'package:wahaj/Models/StudentDetails.dart';
+import 'package:wahaj/Models/TopThree.dart';
 
 class StudentsController extends GetxController {
   StudentsAPI studentsAPI = StudentsAPI();

@@ -20,8 +20,10 @@ class LecturerExpandedTabBody extends StatelessWidget {
                 children: chapter.topics
                     .map((topic) => GestureDetector(
                           onTap: () {
-                            Navigator.of(context, rootNavigator: true)
-                                .pushNamed("/lecture");
+                            if(topic.videos.isNotEmpty) {
+                              Navigator.of(context, rootNavigator: true)
+                                  .pushNamed("/lecture");
+                            }
                           },
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,

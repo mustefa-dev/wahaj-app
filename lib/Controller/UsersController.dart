@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:wahaj/Services/API/users.dart';
-import 'package:wahaj/models/CustomErrorException.dart';
+import 'package:wahaj/Models/CustomErrorException.dart';
 
 class UsersController extends GetxController {
   UsersAPI usersAPI = UsersAPI();

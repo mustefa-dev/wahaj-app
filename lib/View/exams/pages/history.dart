@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
+import 'package:wahaj/Controller/StudentExamController.dart';
 import 'package:wahaj/Theme/constant.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/customTabBar.dart';
@@ -156,7 +157,13 @@ class SubjectExamResult extends StatelessWidget {
                   style: Theme.of(context).textTheme.displaySmall,
                 ),
               ),
-              CustomTabBar(tabs: const ["daily", "monthly", "all"], children: List.generate(3, (index) => Column(
+              CustomTabBar(
+                  tabs: const ["daily", "monthly", "all"],
+                  onTapClicked: (index) {
+                      final StudentExamController studentExamController = Get.find();
+                      studentExamController.examType = index + 1;
+                  },
+                  children: List.generate(3, (index) => Column(
                 children: List.generate(4, (index) => TabRecord(title: "الإستفهام", description: "۴ اسئلة", icon: Icon(Icons.arrow_forward_ios, color: Colors.grey.shade300,), initiallyExpanded: false, children: [], onPressed: () {
                 Navigator.of(context, rootNavigator: true).pushNamed("/examNotes");
                 },)),

@@ -65,18 +65,23 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                             "ourTeacher".tr,
                             style: Theme.of(context).textTheme.displayMedium,
                           ),
-                          Row(
-                            children: [
-                              Text(
-                                "viewAll".tr,
-                                style:
-                                    Theme.of(context).textTheme.headlineSmall,
-                              ),
-                              const SizedBox(
-                                width: 4,
-                              ),
-                              Transform.flip(flipX: (Get.locale!.languageCode == "en"), child: SvgPicture.asset("assets/svg/arrow.svg"),),
-                            ],
+                          GestureDetector(
+                            onTap: () {
+                              Navigator.of(context, rootNavigator: true).pushNamed("/ourTeachersScreen",);
+                            },
+                            child: Row(
+                              children: [
+                                Text(
+                                  "viewAll".tr,
+                                  style:
+                                      Theme.of(context).textTheme.headlineSmall,
+                                ),
+                                const SizedBox(
+                                  width: 4,
+                                ),
+                                Transform.flip(flipX: (Get.locale!.languageCode == "en"), child: SvgPicture.asset("assets/svg/arrow.svg"),),
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -219,16 +224,18 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                                               Container(
                                                 alignment: Alignment.center,
                                                 padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 8,
-                                                        vertical: 6),
+                                                const EdgeInsets.symmetric(
+                                                    horizontal: 8,
+                                                    vertical: 6),
                                                 margin:
-                                                    const EdgeInsets.symmetric(
-                                                        vertical: 16),
+                                                const EdgeInsets.symmetric(
+                                                    vertical: 16),
                                                 decoration: BoxDecoration(
+                                                    color: Theme.of(context)
+                                                        .primaryColor.withOpacity(0.05),
                                                     borderRadius:
-                                                        BorderRadius.circular(
-                                                            18),
+                                                    BorderRadius.circular(
+                                                        18),
                                                     border: Border.all(
                                                         width: 1,
                                                         color: Theme.of(context)
@@ -237,7 +244,7 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                                                   "subscribe".tr,
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .headlineSmall,
+                                                      .headlineSmall!.copyWith(fontWeight: FontWeight.normal),
                                                 ),
                                               )
                                             ],

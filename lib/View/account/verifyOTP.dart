@@ -8,7 +8,7 @@ import 'package:wahaj/Controller/TimerProvider.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
-import 'package:wahaj/models/enum.dart';
+import 'package:wahaj/Models/enum.dart';
 
 class VerifyOTPCode extends StatefulWidget {
   const VerifyOTPCode({super.key});

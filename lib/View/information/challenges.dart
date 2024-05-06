@@ -3,8 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/View/information/Pages/information.dart';
 import 'package:wahaj/View/information/widget/topThree.dart';
-import 'package:wahaj/models/ChallengeInformation.dart';
-import 'package:wahaj/models/enum.dart';
+import 'package:wahaj/Models/ChallengeInformation.dart';
+import 'package:wahaj/Models/enum.dart';
 
 class ChallengesScreen extends StatefulWidget {
   const ChallengesScreen({super.key});

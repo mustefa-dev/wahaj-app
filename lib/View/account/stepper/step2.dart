@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:wahaj/Controller/GovernoratesController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/widget/form/selectField.dart';
-import 'package:wahaj/models/Information.dart';
+import 'package:wahaj/Models/Information.dart';
 
 class SecondStep extends StatefulWidget {
   final GlobalKey<FormState> form;

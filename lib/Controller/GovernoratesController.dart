@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 import 'package:wahaj/Services/API/governorates.dart';
-import 'package:wahaj/models/CustomErrorException.dart';
-import 'package:wahaj/models/Governorate.dart';
+import 'package:wahaj/Models/CustomErrorException.dart';
+import 'package:wahaj/Models/Governorate.dart';
 
 class GovernoratesController extends GetxController {
   GovernoratesAPI governoratesAPI = GovernoratesAPI();

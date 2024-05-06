@@ -1,4 +1,4 @@
-import 'package:wahaj/models/CourseSubject.dart';
+import 'package:wahaj/Models/CourseSubject.dart';
 
 class CourseDetails {
   final String teacherName;

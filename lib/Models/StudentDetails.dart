@@ -1,7 +1,7 @@
-import 'package:wahaj/models/City.dart';
-import 'package:wahaj/models/Governorate.dart';
-import 'package:wahaj/models/School.dart';
-import 'package:wahaj/models/Stage.dart';
+import 'package:wahaj/Models/City.dart';
+import 'package:wahaj/Models/Governorate.dart';
+import 'package:wahaj/Models/School.dart';
+import 'package:wahaj/Models/Stage.dart';
 
 class StudentFullDetails {
   final int id;

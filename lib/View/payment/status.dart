@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
-import 'package:wahaj/models/enum.dart';
+import 'package:wahaj/Models/enum.dart';
 
 class PaymentStatus extends StatelessWidget {
   final PaymentProcessStatus status;

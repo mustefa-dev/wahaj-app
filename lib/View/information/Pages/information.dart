@@ -6,7 +6,7 @@ import 'package:wahaj/View/information/Pages/Experiments/details.dart';
 import 'package:wahaj/View/information/Pages/Stories/details.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
-import 'package:wahaj/models/enum.dart';
+import 'package:wahaj/Models/enum.dart';
 
 class InformationScreen extends StatefulWidget {
   final ChallengeTypes type;

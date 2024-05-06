@@ -1,7 +1,7 @@
-import 'package:wahaj/models/Topic.dart';
-import 'package:wahaj/models/Video.dart';
-import 'package:wahaj/models/File.dart';
-import 'package:wahaj/models/Services.dart';
+import 'package:wahaj/Models/Topic.dart';
+import 'package:wahaj/Models/Video.dart';
+import 'package:wahaj/Models/File.dart';
+import 'package:wahaj/Models/Services.dart';
 
 class Chapter {
   final String nameEN;

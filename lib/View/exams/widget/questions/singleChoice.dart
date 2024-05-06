@@ -1,33 +1,42 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:wahaj/Controller/StudentExamController.dart';
+import 'package:wahaj/Models/Question.dart';
 
 class SingleChoiceQuestion extends StatefulWidget {
-  const SingleChoiceQuestion({super.key});
+  final Question question;
+  final VoidCallback updated;
+  const SingleChoiceQuestion({super.key, required this.question, required this.updated});
 
   @override
   State<SingleChoiceQuestion> createState() => _SingleChoiceQuestionState();
 }
 
 class _SingleChoiceQuestionState extends State<SingleChoiceQuestion> {
-  int? answer;
+  final StudentExamController studentExamController = Get.find();
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Text("selectCorrectAnswer".tr, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayMedium),
         Padding(
-          padding: const EdgeInsets.only(top: 15.0, bottom: 25),
-          child: Text("الأستفهام هو عن شيء ما؟", textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayMedium!.copyWith(
+          padding: const EdgeInsets.only(bottom: 50),
+          child: Text(widget.question.question, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayMedium!.copyWith(
             fontSize: 19
           )),
         ),
-        ...List.generate(3, (index) => GestureDetector(
+        ...widget.question.choices.map((option) => GestureDetector(
           onTap: () {
+            if(studentExamController.answer != null) return;
+
             setState(() {
-              answer = index;
+              studentExamController.answer = option.choice;
+              studentExamController.choiceID = option.id;
             });
+
+            widget.updated();
           },
           child: Container(
             alignment: Alignment.center,
@@ -36,11 +45,12 @@ class _SingleChoiceQuestionState extends State<SingleChoiceQuestion> {
             decoration: BoxDecoration(
                 color: Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(width: 1.6, color: (answer == index) ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)
+                border: Border.all(width: 1.6, color: (studentExamController.answer == option.choice) ? ( (studentExamController.answer == widget.question.answer) ? Theme.of(context).primaryColor : Theme.of(context).colorScheme.error ) : Theme.of(context).disabledColor)
             ),
-            child: Text("OPTION", style: Theme.of(context).textTheme.displaySmall,),
+            child: Text(option.choice, style: Theme.of(context).textTheme.displaySmall,),
           ),
         )),
+
       ],
     );
   }

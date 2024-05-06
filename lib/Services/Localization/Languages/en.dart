@@ -171,7 +171,7 @@ final Map<String, String> enUS = {
   "correctAnswers": "The correct answers",
   "wrongAnswers": "wrong answers",
   "subjectTests": "Subject Tests",
-  "daily": "daily",
+  "daily": "Daily",
   "monthly": "Monthly",
   "all": "All",
   "examNote1": "You can show the correct solution during the test.",
@@ -188,13 +188,12 @@ final Map<String, String> enUS = {
 You will not be able to complete the test later""",
   "exit": "Exit",
   "resumeExam": "Resume Exam",
-  "correctAnswer": "Correct Answers",
-  "wrongAnswer": "Wrong Answers",
   "reviewYourLesson": "Review your lessons carefully",
   "increaseEffort":
       "Double your efforts in this subject to achieve noticeable progress.",
   "viewAnswer": "View answers",
   "restartExam": "Restart Exam",
+  "lastExamResult": "Last Exam Result",
   "viewMore": "Do you want to view more ads ?",
   "loadMore": "Load More",
   "method1": "Subscription Key",
@@ -352,7 +351,10 @@ You will not be able to complete the test later""",
   "academicYear": "Academic Year",
   "noInformationAddedYet": "No information have been added yet, please try again later.",
   "curriculumTime": "To complete this curriculum at its best, it will take",
-  "learnItWithMe": "You will learn it with me."
+  "learnItWithMe": "You will learn it with me.",
+  "correctAnswer": "Correct Answer",
+  "wrongAnswer": "Wrong Answer",
+  "questionAnswer": "The answer to the question is"
 };
 
 

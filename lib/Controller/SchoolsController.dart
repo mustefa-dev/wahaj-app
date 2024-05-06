@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:wahaj/Services/API/school.dart';
-import 'package:wahaj/models/CustomErrorException.dart';
-import 'package:wahaj/models/Information.dart';
+import 'package:wahaj/Models/CustomErrorException.dart';
+import 'package:wahaj/Models/Information.dart';
 
 class SchoolsController extends GetxController {
   SchoolsAPI schoolsAPI = SchoolsAPI();

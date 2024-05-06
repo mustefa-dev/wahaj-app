@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:wahaj/Services/API/subjects.dart';
-import 'package:wahaj/models/CustomErrorException.dart';
-import 'package:wahaj/models/Subject.dart';
+import 'package:wahaj/Models/CustomErrorException.dart';
+import 'package:wahaj/Models/Subject.dart';
 
 class SubjectController extends GetxController {
   SubjectsAPI subjectsAPI = SubjectsAPI();
@@ -16,7 +16,6 @@ class SubjectController extends GetxController {
         subjects.add(Subject.fromJson(item));
       });
       selected = subjects.isNotEmpty ? subjects[0].id : 0;
-      print(subjects.length);
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });

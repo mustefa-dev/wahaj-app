@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:wahaj/Services/API/ibQuestion.dart';
-import 'package:wahaj/models/CustomErrorException.dart';
+import 'package:wahaj/Models/CustomErrorException.dart';
 
 class IBQuestionsController extends GetxController {
   IBQuestionAPI ibQuestionAPI = IBQuestionAPI();
