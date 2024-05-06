@@ -1,8 +1,9 @@
-import 'package:wahaj/models/Chapter.dart';
-import 'package:wahaj/models/SubjectCourse.dart';
-import 'package:wahaj/models/Topic.dart';
-import 'package:wahaj/models/Video.dart';
-import 'package:wahaj/models/File.dart';
+import 'package:wahaj/Models/Choice.dart';
+import 'package:wahaj/Models/Chapter.dart';
+import 'package:wahaj/Models/SubjectCourse.dart';
+import 'package:wahaj/Models/Topic.dart';
+import 'package:wahaj/Models/Video.dart';
+import 'package:wahaj/Models/File.dart';
 
 List<SubjectCourse> getCoursesList(List<dynamic> items) {
   List<SubjectCourse> list = [];
@@ -61,6 +62,20 @@ List<File> getFilesList(List<dynamic> items) {
   for (var element in items) {
     try {
       File modal = File.fromJson(element);
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
+  return list;
+}
+
+
+List<Choice> getChoicesList(List<dynamic> items) {
+  List<Choice> list = [];
+  for (var element in items) {
+    try {
+      Choice modal = Choice.fromJson(element);
       list.add(modal);
     } catch (e) {
       print(e);

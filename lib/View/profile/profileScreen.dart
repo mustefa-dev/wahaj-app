@@ -4,8 +4,8 @@ import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Controller/SettingController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/profile/widget/appbar.dart';
-import 'package:wahaj/models/SettingItem.dart';
-import 'package:wahaj/models/Setting.dart';
+import 'package:wahaj/Models/SettingItem.dart';
+import 'package:wahaj/Models/Setting.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});

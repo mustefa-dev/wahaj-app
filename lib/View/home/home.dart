@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wahaj/View/home/widget/subject.dart';
-import 'package:wahaj/View/home/widget/teacherWidget.dart';
+import 'package:wahaj/View/home/widget/teacher.dart';
 import 'package:wahaj/View/home/widget/appbar.dart';
 
 class HomePage extends StatelessWidget {

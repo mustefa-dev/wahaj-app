@@ -4,7 +4,7 @@ import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/View/account/widget/alreadyHaveAccount.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/form/mobileField.dart';
-import 'package:wahaj/models/enum.dart';
+import 'package:wahaj/Models/enum.dart';
 
 class RequestResetPassword extends StatefulWidget {
   const RequestResetPassword({super.key});

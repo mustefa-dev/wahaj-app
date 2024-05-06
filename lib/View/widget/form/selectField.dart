@@ -1,7 +1,7 @@
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_utils/get_utils.dart';
-import 'package:wahaj/models/Information.dart';
+import 'package:wahaj/Models/Information.dart';
 
 class CustomSelectField extends StatelessWidget {
   final Information? controller;

@@ -1,12 +1,8 @@
 import 'dart:math';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
-import 'package:wahaj/Controller/ExamsController.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
 import 'package:wahaj/Theme/constant.dart';
@@ -87,46 +83,52 @@ class _ExamsScreenState extends State<ExamsScreen> {
                             mainAxisAlignment:
                             MainAxisAlignment.spaceBetween,
                             children: [
-                              Column(
-                                crossAxisAlignment:
-                                CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text(
-                                        "${"subject".tr}: ",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall,
-                                      ),
-                                      Text(
-                                        Get.locale!.languageCode == "ar"? studentExamController.lastResult!.subjectNameAR : studentExamController.lastResult!.subjectNameEN,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall,
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(
-                                    height: 15,
-                                  ),
-                                  Row(
-                                    children: [
-                                      Text(
-                                        "${"chapter".tr}: ",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall,
-                                      ),
-                                      Text(
-                                        Get.locale!.languageCode == "ar"? studentExamController.lastResult!.chapterNameAR : studentExamController.lastResult!.chapterNameEN,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall,
-                                      ),
-                                    ],
-                                  ),
-                                ],
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment:
+                                  CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Text(
+                                          "${"subject".tr}: ",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
+                                        ),
+                                        Expanded(
+                                          child: Text(
+                                            Get.locale!.languageCode == "ar"? studentExamController.lastResult!.subjectNameAR : studentExamController.lastResult!.subjectNameEN,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(
+                                      height: 15,
+                                    ),
+                                    Row(
+                                      children: [
+                                        Text(
+                                          "${"chapter".tr}: ",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
+                                        ),
+                                        Expanded(
+                                          child: Text(
+                                            Get.locale!.languageCode == "ar"? studentExamController.lastResult!.chapterNameAR : studentExamController.lastResult!.chapterNameEN,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
                               CircularPercentIndicator(
                                   radius: 38.0,

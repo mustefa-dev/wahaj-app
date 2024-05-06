@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
-import 'package:wahaj/Theme/constant.dart';
 
 class CustomTabBar extends StatefulWidget {
   final List<String> tabs;
   final List<Widget> children;
-  const CustomTabBar({super.key, required this.tabs, required this.children});
+  final Function(int)? onTapClicked;
+  const CustomTabBar({super.key, required this.tabs, required this.children, this.onTapClicked});
 
   @override
   State<CustomTabBar> createState() => _CustomTabBarState();
@@ -54,9 +54,16 @@ class _CustomTabBarState extends State<CustomTabBar> with SingleTickerProviderSt
             ),
             tabs: widget.tabs
                 .map(
-                  (e) => Tab(
-                text: e.tr,
-              ),
+                  (e) => GestureDetector(
+                    onTap: () {
+                      if(widget.onTapClicked != null) {
+                        widget.onTapClicked!(widget.tabs.indexOf(e));
+                      }
+                    },
+                    child: Tab(
+                                    text: e.tr,
+                                  ),
+                  ),
             )
                 .toList(),
           ),

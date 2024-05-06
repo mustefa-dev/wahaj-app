@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:wahaj/Services/API/stages.dart';
-import 'package:wahaj/models/CustomErrorException.dart';
-import 'package:wahaj/models/Information.dart';
+import 'package:wahaj/Models/CustomErrorException.dart';
+import 'package:wahaj/Models/Information.dart';
 
 class StagesController extends GetxController {
   StagesAPI stagesAPI = StagesAPI();

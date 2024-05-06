@@ -1,5 +1,5 @@
-import 'package:wahaj/models/SubjectCourse.dart';
-import 'package:wahaj/models/Services.dart';
+import 'package:wahaj/Models/Services.dart';
+import 'package:wahaj/Models/SubjectCourse.dart';
 
 class Subject {
   final int id;

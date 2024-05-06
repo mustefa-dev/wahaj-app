@@ -4,7 +4,7 @@ import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:wahaj/Theme/constant.dart';
 import 'package:wahaj/View/profile/widget/appbar.dart';
 import 'package:wahaj/View/widget/form/textField.dart';
-import 'package:wahaj/models/Question.dart';
+import 'package:wahaj/Models/SupportCenterQuestionItem.dart';
 
 class SupportCenter extends StatefulWidget {
   const SupportCenter({super.key});

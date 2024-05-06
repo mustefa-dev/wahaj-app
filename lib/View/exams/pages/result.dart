@@ -115,7 +115,7 @@ class ExamResult extends StatelessWidget {
                       ),
                       // Wrong Answer
                       AnswerNumber(
-                        type: "wrongAnswer",
+                        type: "wrongAnswers",
                         number: "6",
                         color: Color(0xFFFAA42D),
                       ),

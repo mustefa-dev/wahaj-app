@@ -10,7 +10,7 @@ import 'package:wahaj/View/teacher/widget/syllabic.dart';
 import 'package:wahaj/View/teacher/widget/lecturer_tab_body.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/customTabBar.dart';
-import 'package:wahaj/models/Course.dart';
+import 'package:wahaj/Models/Course.dart';
 
 class TeacherProfile extends StatefulWidget {
   final Course? item;

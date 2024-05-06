@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:wahaj/models/enum.dart';
+import 'package:wahaj/Models/enum.dart';
 
 class ChallengeModal {
   final int id;

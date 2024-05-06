@@ -3,7 +3,7 @@ import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:wahaj/Models/MinisterialQuestion.dart';
 import 'package:wahaj/Models/SavedFoldersRecord.dart';
 import 'package:wahaj/Services/API/ministerialQuestion.dart';
-import 'package:wahaj/models/CustomErrorException.dart';
+import 'package:wahaj/Models/CustomErrorException.dart';
 
 class MinisterialQuestionsController extends GetxController {
   MinisterialQuestionsAPI ministerialQuestionsAPI = MinisterialQuestionsAPI();

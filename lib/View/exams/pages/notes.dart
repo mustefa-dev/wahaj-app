@@ -91,7 +91,10 @@ class _ExamNotesState extends State<ExamNotes> {
                    });
 
                    await studentExamController.startExam().then((value) {
-                     Navigator.of(context, rootNavigator: true).pushNamed("/examQuestions");
+                     if(studentExamController.list.isNotEmpty) {
+                       Navigator.of(context, rootNavigator: true).pushNamed(
+                           "/examQuestions");
+                     }
                    }).catchError((e) {
                      setState(() {
                        message = e;

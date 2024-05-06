@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
-import 'package:wahaj/Models/Question.dart';
+import 'package:wahaj/Models/SupportCenterQuestionItem.dart';
 import 'package:wahaj/View/profile/widget/appbar.dart';
 import 'package:wahaj/View/profile/widget/confirmDelete.dart';
 import 'package:wahaj/View/profile/widget/deleteAccountDialog.dart';

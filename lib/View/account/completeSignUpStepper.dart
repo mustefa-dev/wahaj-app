@@ -7,7 +7,7 @@ import 'package:wahaj/View/account/stepper/step2.dart';
 import 'package:wahaj/View/account/stepper/step3.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
-import 'package:wahaj/models/Stepper.dart';
+import 'package:wahaj/Models/Stepper.dart';
 
 class CompleteSignUpStepper extends StatefulWidget {
   const CompleteSignUpStepper({super.key});

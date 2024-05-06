@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:wahaj/View/payment/widget/method.dart';
 import 'package:wahaj/View/profile/widget/appbar.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
-import 'package:wahaj/models/PaymentMethod.dart';
+import 'package:wahaj/Models/PaymentMethod.dart';
 import 'package:showcaseview/showcaseview.dart';
 
 class PaymentMethods extends StatefulWidget {

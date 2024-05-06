@@ -5,7 +5,7 @@ import 'package:wahaj/Theme/constant.dart';
 import 'package:wahaj/View/payment/status.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
-import 'package:wahaj/models/enum.dart';
+import 'package:wahaj/Models/enum.dart';
 
 class QRCodeMethod extends StatefulWidget {
   const QRCodeMethod({super.key});

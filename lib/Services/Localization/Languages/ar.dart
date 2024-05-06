@@ -165,8 +165,6 @@ final Map<String, String> arIQ = {
   "subjects": "المواد الدراسیة",
   "chapters": "فصول",
   "testNumber": "عدد الاختبارات",
-  "correctAnswers": "الأجابات الصحيحة",
-  "wrongAnswers": "الأجابات الخاطئة",
   "subjectTests": "اختبارات المادة",
   "daily": "يومي",
   "monthly": "شهري",
@@ -184,8 +182,8 @@ final Map<String, String> arIQ = {
 لن يمكنك اكمال الاختبار لاحقا""",
   "exit": "خروج",
   "resumeExam": "اكمل الاختبار",
-  "correctAnswer": "الأجابات الصحيحة",
-  "wrongAnswer": "الأجابات الخاطئة",
+  "correctAnswers": "الأجابات الصحيحة",
+  "wrongAnswers": "الأجابات الخاطئة",
   "reviewYourLesson": "راجع دروسك جيدا",
   "increaseEffort": "ضاعف مجهودك في هذه المادرة لتحرز تقدما ملحوظاَ",
   "viewAnswer": "مشاهدة الإجابات",
@@ -347,7 +345,13 @@ final Map<String, String> arIQ = {
   "academicYear": "السنة الدراسية",
   "noInformationAddedYet": "لم تتم اضافة معلومات بعد، يرجى اعادة الحاولة في وقت لاحق.",
   "curriculumTime": "لتکمیل هذه المنهج بافضل صورة، سوف يستغرق منك",
-  "learnItWithMe": "سوف تتعلمها معي"
+  "learnItWithMe": "سوف تتعلمها معي",
+  "correctAnswer": "اجابة صحيحة",
+  "wrongAnswer": "اجابة خاطئة",
+  "questionAnswer": "جواب السؤال هو"
+
+
+
 
 };
 

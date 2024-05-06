@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:wahaj/Services/StudentVideoExam.dart';
-import 'package:wahaj/models/CustomErrorException.dart';
+import 'package:wahaj/Models/CustomErrorException.dart';
 
 class StudentVideoExamController extends GetxController {
   StudentVideoExamAPI studentVideoExamAPI = StudentVideoExamAPI();

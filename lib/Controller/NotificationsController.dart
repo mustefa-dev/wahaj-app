@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:wahaj/Models/Notification.dart';
 import 'package:wahaj/Services/API/notifications.dart';
-import 'package:wahaj/models/CustomErrorException.dart';
+import 'package:wahaj/Models/CustomErrorException.dart';
 
 class NotificationsController extends GetxController {
   NotificationAPI notificationAPI = NotificationAPI();

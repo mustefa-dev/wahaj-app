@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 import 'package:wahaj/Services/API/auth.dart';
-import 'package:wahaj/models/CustomErrorException.dart';
+import 'package:wahaj/Models/CustomErrorException.dart';
 
 class AuthorizationController extends GetxController {
   AuthorizationAPI authorizationAPI = AuthorizationAPI();

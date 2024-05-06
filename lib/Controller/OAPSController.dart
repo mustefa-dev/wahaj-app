@@ -1,8 +1,8 @@
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:wahaj/Services/API/oaps.dart';
-import 'package:wahaj/models/CustomErrorException.dart';
-import 'package:wahaj/models/Oaps.dart';
-import 'package:wahaj/models/Pagination.dart';
+import 'package:wahaj/Models/CustomErrorException.dart';
+import 'package:wahaj/Models/Oaps.dart';
+import 'package:wahaj/Models/Pagination.dart';
 
 class OAPSController extends GetxController {
   OapsAPI oapsAPI = OapsAPI();
