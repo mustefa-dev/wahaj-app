@@ -348,11 +348,10 @@ final Map<String, String> arIQ = {
   "learnItWithMe": "سوف تتعلمها معي",
   "correctAnswer": "اجابة صحيحة",
   "wrongAnswer": "اجابة خاطئة",
-  "questionAnswer": "جواب السؤال هو"
-
-
-
-
+  "questionAnswer": "جواب السؤال هو",
+  "studentRank": "تصنيف الطلاب",
+  "firstThisWeek": "الإوائل هذا الأسبوع",
+  "studentClassification": "تصنيف الطلاب"
 };
 
 

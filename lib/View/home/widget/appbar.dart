@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -143,17 +144,23 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                           const SizedBox(
                             width: 7,
                           ),
-                          Container(
-                            width: 50,
-                            height: 50,
-                            padding: const EdgeInsets.all(10),
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color:
-                              Color.fromRGBO(255, 255, 255, 0.15),
+                          GestureDetector(
+                            onTap: () {
+                              Navigator.of(context, rootNavigator: true)
+                                  .pushNamed("/studentsRanking");
+                            },
+                            child: Container(
+                              width: 50,
+                              height: 50,
+                              padding: const EdgeInsets.all(10),
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color:
+                                Color.fromRGBO(255, 255, 255, 0.15),
+                              ),
+                              child: SvgPicture.asset(
+                                  "assets/svg/model.svg"),
                             ),
-                            child: SvgPicture.asset(
-                                "assets/svg/model.svg"),
                           )
                         ],
                       )
