@@ -354,7 +354,10 @@ You will not be able to complete the test later""",
   "learnItWithMe": "You will learn it with me.",
   "correctAnswer": "Correct Answer",
   "wrongAnswer": "Wrong Answer",
-  "questionAnswer": "The answer to the question is"
+  "questionAnswer": "The answer to the question is",
+  "studentRank": "Student Rank",
+  "firstThisWeek": "First This Week",
+  "studentClassification": "Student classification"
 };
 
 

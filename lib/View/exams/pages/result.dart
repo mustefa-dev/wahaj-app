@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:wahaj/Theme/constant.dart';
-import 'package:wahaj/View/exams/widget/answerNumber.dart';
+import 'package:wahaj/View/exams/widget/custom/answerNumber.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 
 class ExamResult extends StatelessWidget {

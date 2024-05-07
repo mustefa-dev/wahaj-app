@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/IBCategoryQuestions.dart';
-import 'package:wahaj/View/exams/widget/exit.dart';
+import 'package:wahaj/View/exams/widget/custom/exit.dart';
 import 'package:wahaj/View/widget/appbars/appbarNoBG.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 
