@@ -45,12 +45,12 @@ class AccountContainer extends StatelessWidget {
           ),
         ),
         child: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              SingleChildScrollView(
-                child: Column(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
                   children: [
                     if(headerWidget != null) ...[
                       headerWidget!,
@@ -71,9 +71,9 @@ class AccountContainer extends StatelessWidget {
                     body,
                   ],
                 ),
-              ),
-              bottomWidget,
-            ],
+                bottomWidget,
+              ],
+            ),
           ),
         ),
       ),

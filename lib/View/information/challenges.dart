@@ -27,9 +27,9 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            const SizedBox(
-              height: 440,
-              child: TopThreeStudentWidget(),
+            SizedBox(
+              height: size.width > 576 ? 440 : 400,
+              child: const TopThreeStudentWidget(),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),

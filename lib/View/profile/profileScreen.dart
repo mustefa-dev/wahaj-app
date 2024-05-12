@@ -51,14 +51,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
       appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(180), // Set this height
+          preferredSize: const Size.fromHeight(160), // Set this height
           child: SettingProfileAppBar(
               title: studentFullDetails.student!.name,
               bottom: Positioned(
-                top: 120,
+                top: size.width > 576 ? 120 : 70,
                 right: 0,
                 left: 0,
                 child: Container(

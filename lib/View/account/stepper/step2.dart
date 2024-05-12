@@ -25,7 +25,7 @@ class _SecondStepState extends State<SecondStep> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomSelectField(
-            controller: studentsController.governorate,
+            selected: studentsController.governorate,
             label: "governorate".tr,
             hint: "governorateHint".tr,
             list: governoratesController.governorates.map((e) => Information(id: e.id, title: Get.locale!.languageCode == "ar" ? e.nameAR : e.nameEN)).toList(),
@@ -36,7 +36,7 @@ class _SecondStepState extends State<SecondStep> {
             },
           ),
           if(studentsController.governorate != null) CustomSelectField(
-            controller: studentsController.district,
+            selected: studentsController.district,
             label: "district".tr,
             hint: "districtHint".tr,
             list: governoratesController.governorates.firstWhere((element) => element.id == studentsController.governorate!.id).cities!.map((e) => Information(id: e.id, title: Get.locale!.languageCode == "ar" ? e.nameAR : e.nameEN)).toList(),

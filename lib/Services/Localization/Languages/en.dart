@@ -306,7 +306,7 @@ You will not be able to complete the test later""",
   "normal": "Normal",
   "questionNumber": "Question Number",
   "difficult": "Difficult",
-  "middle": "Middle",
+  "medium": "Medium",
   "easy": "Easy",
   "questionDifficulty": "Question Difficulty",
   "skipQuestion": "Skip Question",
@@ -357,7 +357,9 @@ You will not be able to complete the test later""",
   "questionAnswer": "The answer to the question is",
   "studentRank": "Student Rank",
   "firstThisWeek": "First This Week",
-  "studentClassification": "Student classification"
+  "studentClassification": "Student classification",
+  "myReviews": "My reviews",
+  "articleReviews": "Article reviews"
 };
 
 

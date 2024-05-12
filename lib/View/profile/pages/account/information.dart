@@ -39,7 +39,7 @@ class _PersonalInformationPageState extends State<PersonalInformationPage> {
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
       appBar: const PreferredSize(
-          preferredSize: Size.fromHeight(140), // Set this height
+          preferredSize: Size.fromHeight(160), // Set this height
           child: SettingProfileAppBar(
             title: "personalAccount",
           )),

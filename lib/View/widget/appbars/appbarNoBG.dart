@@ -11,7 +11,7 @@ class CustomAppBarWithNoBackground extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Container(
-      height: 140,
+      height: size.width > 576 ? 140 : 100,
       width: size.width,
       padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(

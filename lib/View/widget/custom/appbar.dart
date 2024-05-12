@@ -15,7 +15,7 @@ class CustomAppBar extends StatelessWidget {
     return Container(
       height: 140,
       width: size.width,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
       decoration: BoxDecoration(
         color: bgDefault != null
             ? Colors.transparent
@@ -23,7 +23,7 @@ class CustomAppBar extends StatelessWidget {
       ),
       child: SafeArea(
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             (Navigator.canPop(context))
@@ -41,10 +41,11 @@ class CustomAppBar extends StatelessWidget {
                           shape: BoxShape.circle,
                           color: Colors.transparent,
                           border: Border.all(
-                              width: 0.7, color: bgDefault != null ? Theme.of(context).cardColor : Colors.grey.shade300,)),
+                              width: 0.7, color: bgDefault != null ? Theme.of(context).cardColor : Theme.of(context).colorScheme.secondaryContainer,)),
                       child: Transform.flip(
                           flipX: (Get.locale!.languageCode == "en"),
-                          child: SvgPicture.asset("assets/svg/arrow2.svg", color: bgDefault != null ? Colors.white : Colors.grey.shade300,)),
+                          child: SvgPicture.asset("assets/svg/arrow2.svg", color: bgDefault != null ? Colors.white : Theme.of(context).colorScheme.secondaryContainer,
+                          )),
                     ),
                   )
                 : const SizedBox(

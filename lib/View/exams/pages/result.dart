@@ -20,7 +20,7 @@ class ExamResult extends StatelessWidget {
           showMenu: false,
         ),
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 14),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,

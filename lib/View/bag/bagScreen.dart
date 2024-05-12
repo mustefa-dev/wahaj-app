@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -11,7 +12,6 @@ class BagScreen extends StatefulWidget {
 }
 
 class _BagScreenState extends State<BagScreen> {
-  final TextEditingController controller = TextEditingController();
   List<BagSectionModal> list = [
     BagSectionModal(name: "plans", description: "plansDesc", route: "/studyPlanScreen"),
     BagSectionModal(name: "ministries", description: "ministriesDesc", route: "/ministriesScreen"),
@@ -20,11 +20,15 @@ class _BagScreenState extends State<BagScreen> {
   List<BagSectionModal> sections = [
     BagSectionModal(name: "downloads", icon: "downloads", route: "/"),
     BagSectionModal(name: "favorites", icon: "favorites", route: "/favoriteCourses"),
-    BagSectionModal(name: "reviews", icon: "reviews", route: "/"),
+    BagSectionModal(name: "reviews", icon: "reviews", route: "/reviewsCoursesScreen"),
   ];
 
-  // studyPlanScreen
-  // favoriteCourses
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -66,7 +70,7 @@ class _BagScreenState extends State<BagScreen> {
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(23),
-                            border: Border.all(width: 1, color: Theme.of(context).primaryColor)
+                              border: Border.all(width: 1, color: Theme.of(context).primaryColor)
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -84,12 +88,14 @@ class _BagScreenState extends State<BagScreen> {
                       )
                     ],
                   ),
-                  SizedBox(
-                    width: size.width * 0.3,
-                      child: Image.asset("assets/images/courses.png"))
+                  Expanded(
+                    child: SizedBox(
+                        width: size.width * 0.3,
+                        child: Image.asset("assets/images/courses.png")),
+                  )
 
                 ],
-              ),
+              )
             ),
 
             Row(
@@ -145,30 +151,32 @@ class _BagScreenState extends State<BagScreen> {
               )).toList(),
             ),
 
-            Row(
-              children: sections.map((e) => Expanded(
-                child: GestureDetector(
-                  onTap: () {
-                    Navigator.of(context, rootNavigator: true).pushNamed(e.route);
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.all(24),
-                    margin: const EdgeInsets.only(bottom: 8, right: 5),
-                    decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
-                        borderRadius: BorderRadius.circular(24),
-                        border: Border.all(width: 1, color: Theme.of(context).disabledColor)
-                    ),
-                    child: Column(
-                      children: [
-                        SvgPicture.asset("assets/svg/${e.icon}.svg"),
-                        const SizedBox(height: 15,),
-                        Text(e.name.tr, style: Theme.of(context).textTheme.bodySmall,)
-                      ],
+            IntrinsicHeight(
+              child: Row(
+                children: sections.map((e) => Expanded(
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.of(context, rootNavigator: true).pushNamed(e.route);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.all(18),
+                      margin: const EdgeInsets.only(bottom: 8, right: 5),
+                      decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(width: 1, color: Theme.of(context).disabledColor)
+                      ),
+                      child: Column(
+                        children: [
+                          SvgPicture.asset("assets/svg/${e.icon}.svg"),
+                          const SizedBox(height: 15,),
+                          Text(e.name.tr, style: Theme.of(context).textTheme.bodySmall,)
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              )).toList(),
+                )).toList(),
+              ),
             )
 
           ]),

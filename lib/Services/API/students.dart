@@ -35,4 +35,9 @@ class StudentsAPI {
     return await dioClient.dio.get('students/student-ranking');
   }
 
+  Future courses(int id) async {
+    return await dioClient.dio.get('students/my-courses?subject_id=$id');
+  }
+
+
 }

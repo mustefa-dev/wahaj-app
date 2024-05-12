@@ -4,15 +4,13 @@ import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/Models/Information.dart';
 
 class CustomSelectField extends StatelessWidget {
-  final Information? controller;
-  final String label;
+  final Information? selected;
+  final String? label;
   final String? hint;
   final List<Information> list;
   final Function(Information)? onChanged;
   const CustomSelectField(
-      {super.key,
-      required this.controller,
-      required this.label,
+      {super.key, this.selected, this.label,
       required this.list,
         this.hint,
       this.onChanged});
@@ -22,8 +20,8 @@ class CustomSelectField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
+        if(label != null) Text(
+          label!,
           style: Theme.of(context).textTheme.displaySmall,
         ),
         const SizedBox(
@@ -34,7 +32,7 @@ class CustomSelectField extends StatelessWidget {
             canvasColor: Theme.of(context).cardColor,
           ),
           child: DropdownSearch<Information>(
-            selectedItem: controller,
+            selectedItem: selected,
             popupProps: const PopupProps.menu(
                 showSelectedItems: true, showSearchBox: false),
             compareFn: (item1, item2) => (item1 == item2),
@@ -61,6 +59,7 @@ class CustomSelectField extends StatelessWidget {
               baseStyle: Theme.of(context).textTheme.displaySmall,
             ),
             dropdownButtonProps: DropdownButtonProps(
+              alignment: Alignment.center,
               splashRadius: 20,
               icon: Icon(
                 Icons.keyboard_arrow_down_rounded,

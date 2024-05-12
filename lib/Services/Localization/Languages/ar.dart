@@ -300,7 +300,7 @@ final Map<String, String> arIQ = {
   "normal": "عادي",
   "questionNumber": "عدد الاسئلة",
   "difficult": "صعب",
-  "middle": "متوسط",
+  "medium": "متوسط",
   "easy": "سهل",
   "questionDifficulty": "صعوبة السؤال",
   "skipQuestion": "تخطي السؤال",
@@ -351,7 +351,9 @@ final Map<String, String> arIQ = {
   "questionAnswer": "جواب السؤال هو",
   "studentRank": "تصنيف الطلاب",
   "firstThisWeek": "الإوائل هذا الأسبوع",
-  "studentClassification": "تصنيف الطلاب"
+  "studentClassification": "تصنيف الطلاب",
+  "myReviews": "مراجعاتي",
+  "articleReviews": "مراجعات مادة"
 };
 
 

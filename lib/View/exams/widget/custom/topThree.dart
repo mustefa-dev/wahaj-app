@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -79,46 +80,50 @@ class _TopThreeExamWidgetState extends State<TopThreeExamWidget> {
               ],
             ),
             const SizedBox(height: 12,),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: studentsController.topThree.map((item) => Container(
-                width: 120,
-                height: 150,
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  color: Theme.of(context).cardColor
-                ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                        width: 50,
-                        height: 50,
-                        decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            image: DecorationImage(image: NetworkImage(item.image), fit: BoxFit.fill)
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: studentsController.topThree.map((item) => Container(
+                  width: 120,
+                  height: 150,
+                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                  margin: const EdgeInsets.symmetric(horizontal: 5),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    color: Theme.of(context).cardColor
+                  ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          width: 50,
+                          height: 50,
+                          decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              image: DecorationImage(image: NetworkImage(item.image), fit: BoxFit.fill)
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 8,),
-                      Text(item.name, textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall),
-                      const SizedBox(height: 8,),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(item.ibPoints, textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall!.copyWith(
-                            fontSize: 14,
-                          ),),
-                          const SizedBox(width: 5,),
-                          Text('points'.tr, style: Theme.of(context).textTheme.displaySmall!.copyWith(
-                              fontSize: 12
-                          ),),
-                        ],
-                      )
-                    ],
-                  ))).toList()
+                        const SizedBox(height: 8,),
+                        Text(item.name, textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall),
+                        const SizedBox(height: 8,),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(item.ibPoints, textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall!.copyWith(
+                              fontSize: 14,
+                            ),),
+                            const SizedBox(width: 5,),
+                            Text('points'.tr, style: Theme.of(context).textTheme.displaySmall!.copyWith(
+                                fontSize: 12
+                            ),),
+                          ],
+                        )
+                      ],
+                    ))).toList()
+              ),
             ),
           ],
         ),

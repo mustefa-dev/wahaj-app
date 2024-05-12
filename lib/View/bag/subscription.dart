@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get_utils/get_utils.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
+import 'package:wahaj/Controller/SubjectController.dart';
+import 'package:wahaj/Models/Subject.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
+import 'package:wahaj/View/widget/custom/subjectSelectField.dart';
 
 class BagSubscriptions extends StatefulWidget {
   const BagSubscriptions({super.key});
@@ -11,7 +14,25 @@ class BagSubscriptions extends StatefulWidget {
 }
 
 class _BagSubscriptionsState extends State<BagSubscriptions> {
-  final TextEditingController controller = TextEditingController();
+  final StudentsController studentsController = Get.find();
+  final SubjectController subjectController = Get.find();
+  TextEditingController controller = TextEditingController();
+  Future? _future;
+  Subject? selected;
+
+  getSubjectList() async =>
+      await subjectController.getSubjectsList().then((value) {
+        setState(() {
+          selected = subjectController.subjects[0];
+        });
+      });
+  getCourseList(int? id) async => await studentsController.myCourses(id!);
+
+  @override
+  void initState() {
+    _future = getSubjectList();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,170 +45,160 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
           showMenu: true,
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12.0),
-        child: Column(children: [
-          Container(
-            width: size.width,
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-            margin: const EdgeInsets.only(bottom: 12),
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(width: 0.8, color: Colors.grey.shade300)),
-            child: Row(
-              children: [
-                SizedBox(
-                    width: size.width * 0.4,
-                    child: Text(
-                      "${'subject'.tr} : ",
-                      textAlign: TextAlign.end,
-                      style: Theme.of(context).textTheme.displaySmall,
-                    )),
-                Expanded(
-                  child: DropdownMenu<String>(
-                    initialSelection: 'العربي',
-                    width: size.width * 0.4,
-                    expandedInsets: EdgeInsets.zero,
-                    controller: controller,
-                    textStyle: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                        fontSize: 16
-                    ),
-                    requestFocusOnTap: true,
-                    inputDecorationTheme: const InputDecorationTheme(
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.zero),
-                    onSelected: (String? title) {
-                      setState(() {
-                        controller.text = title!;
-                      });
-                    },
-                    dropdownMenuEntries: ['العربي', 'الرياضيات']
-                        .map((String item) {
-                      return DropdownMenuEntry<String>(
-                        value: item,
-                        label: item,
-                      );
-                    }).toList(),
-                  ),
+      body: FutureBuilder(
+          future: _future,
+          builder: (ctx, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(
+                child: CircularProgressIndicator.adaptive(),
+              );
+            } else if (snapshot.hasError) {
+              return Text(snapshot.error!.toString());
+            }
+            return SingleChildScrollView(
+              padding:
+                  const EdgeInsets.symmetric(vertical: 16, horizontal: 12.0),
+              child: Column(children: [
+                SubjectSelectListField(
+                  selected: selected,
+                  list: subjectController.subjects,
+                  onChange: (value) {
+                    setState(() {
+                      selected = value;
+                    });
+                  },
                 ),
-              ],
-            ),
-          ),
-          ...List.generate(
-              3,
-                  (index) => Container(
-                padding: const EdgeInsets.symmetric(
-                    vertical: 10, horizontal: 12),
-                margin: const EdgeInsets.only(bottom: 12),
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                        width: 0.8, color: Colors.grey.shade300)),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: [
-                        Image.asset(
-                          "assets/images/avatar.png",
-                          width: 75,
-                        ),
-                        const SizedBox(
-                          width: 10,
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "احمد علي محمد",
-                              style:
-                              Theme.of(context).textTheme.displaySmall,
-                            ),
-                            const SizedBox(
-                              height: 8,
-                            ),
-                            Row(
-                              children: [
-                                Text(
-                                  "${"subject".tr}: ",
-                                  style:
-                                  Theme.of(context).textTheme.bodySmall,
-                                ),
-                                const SizedBox(
-                                  height: 10,
-                                ),
-                                Text(
-                                  controller.text,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineSmall,
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 3, horizontal: 15),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                  width: 1, color: Colors.grey.shade300)),
-                          child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Text(
-                                  "subscribed".tr,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineSmall,
-                                ),
-                                const SizedBox(
-                                  width: 5,
-                                ),
-                                SvgPicture.asset(
-                                  "assets/svg/checkmark.svg",
-                                  color: Theme.of(context).primaryColor,
-                                ),
-                              ]),
-                        ),
-                        Padding(
-                          padding:
-                          const EdgeInsets.symmetric(vertical: 8.0),
-                          child: Text(
-                            "subscriptionEnd".tr,
-                            style: Theme.of(context).textTheme.bodySmall,
+                FutureBuilder(
+                    future: getCourseList(selected!.id),
+                    builder: (ctx, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return const Center(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(vertical: 15.0),
+                            child: CircularProgressIndicator.adaptive(),
                           ),
-                        ),
-                        Row(
-                          children: [
-                            Text(
-                              "remainingDays".tr,
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
-                            const SizedBox(
-                              width: 8,
-                            ),
-                            Text(
-                              "16",
-                              style:
-                              Theme.of(context).textTheme.headlineSmall,
-                            ),
-                          ],
-                        ),
-                      ],
-                    )
-                  ],
-                ),
-              )),
-        ]),
-      ),
+                        );
+                      } else if (snapshot.hasError) {
+                        return Center(
+                          child: Text(
+                            snapshot.error.toString(),
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.labelSmall,
+                          ),
+                        );
+                      }
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "${"articleReviews".tr} ${Get.locale!.languageCode}" ==
+                                    'ar'
+                                ? selected!.nameAR
+                                : selected!.nameEN,
+                            style: Theme.of(context).textTheme.displaySmall,
+                          ),
+                          const SizedBox(
+                            height: 12,
+                          ),
+                          ...List.generate(
+                              3,
+                              (index) => Container(
+                                    padding: const EdgeInsets.all(8),
+                                    margin: const EdgeInsets.only(bottom: 14),
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                        border: Border.all(
+                                            width: 1,
+                                            color: Colors.grey.shade300)),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Expanded(
+                                          child: Row(
+                                            children: [
+                                              CircleAvatar(
+                                                radius: 25,
+                                                child: Image.asset(
+                                                    "assets/images/avatar.png"),
+                                              ),
+                                              const SizedBox(
+                                                width: 12,
+                                              ),
+                                              Expanded(
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      "احمد علي محمد",
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .displaySmall,
+                                                    ),
+                                                    Text.rich(
+                                                      textAlign:
+                                                          TextAlign.start,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      maxLines: 2,
+                                                      TextSpan(
+                                                        children: [
+                                                          TextSpan(
+                                                              text:
+                                                                  "subject".tr,
+                                                              style: Theme.of(
+                                                                      context)
+                                                                  .textTheme
+                                                                  .bodySmall),
+                                                          TextSpan(
+                                                              text:
+                                                                  " : ${Get.locale!.languageCode == "ar" ? selected!.nameAR : selected!.nameEN}",
+                                                              style: Theme.of(
+                                                                      context)
+                                                                  .textTheme
+                                                                  .headlineSmall),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              )
+                                            ],
+                                          ),
+                                        ),
+                                        Container(
+                                          alignment: Alignment.center,
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 10, vertical: 4),
+                                          margin: const EdgeInsets.symmetric(
+                                              vertical: 16),
+                                          decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(18),
+                                              border: Border.all(
+                                                  width: 1,
+                                                  color: Theme.of(context)
+                                                      .primaryColor)),
+                                          child: Text(
+                                            "subscribe".tr,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .headlineSmall!
+                                                .copyWith(
+                                                    fontWeight:
+                                                        FontWeight.normal),
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  ))
+                        ],
+                      );
+                    }),
+              ]),
+            );
+          }),
     );
   }
 }
