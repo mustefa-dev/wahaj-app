@@ -6,7 +6,7 @@ import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/Controller/FavoriteController.dart';
 import 'package:wahaj/View/lecturer/widget/attachments.dart';
 import 'package:wahaj/View/lecturer/widget/comments.dart';
-import 'package:wahaj/View/lecturer/widget/videoPlayer.dart';
+import 'package:wahaj/View/video/player.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/customTabBar.dart';
 
@@ -31,7 +31,7 @@ class _LecturerPageState extends State<LecturerPage> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            const VideoPlayerWidget(),
+            // const VideoPlayerWidget(),
             const SizedBox(
               height: 16,
             ),

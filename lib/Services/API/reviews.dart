@@ -7,8 +7,4 @@ class ReviewAPI {
     return await dioClient.dio.get('reviews/by-course-id?course_id=$id');
   }
 
-  // Future courses(String id) async {
-  //   return await dioClient.dio.get('reviews/by-course-id?course_id=$id');
-  // }
-
 }
