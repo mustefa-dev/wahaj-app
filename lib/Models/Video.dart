@@ -1,7 +1,7 @@
 
 class Video {
   final int id;
-  final String duration;
+  final String? duration;
   final String isFree;
   final String likeCount;
   final String viewCount;

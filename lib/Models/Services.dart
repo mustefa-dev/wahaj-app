@@ -1,5 +1,7 @@
 import 'package:wahaj/Models/Choice.dart';
 import 'package:wahaj/Models/Chapter.dart';
+import 'package:wahaj/Models/Review.dart';
+import 'package:wahaj/Models/ReviewList.dart';
 import 'package:wahaj/Models/SubjectCourse.dart';
 import 'package:wahaj/Models/Topic.dart';
 import 'package:wahaj/Models/Video.dart';
@@ -81,5 +83,20 @@ List<Choice> getChoicesList(List<dynamic> items) {
       print(e);
     }
   }
+  return list;
+}
+
+
+List<Review> getReviewList(ReviewListModal? item, List<dynamic> items) {
+  List<Review> list = (item != null) ? item.data : [];
+  for (var element in items) {
+    try {
+      Review modal = Review.fromJson(element);
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
+  print(list);
   return list;
 }

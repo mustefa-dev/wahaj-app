@@ -1,11 +1,9 @@
 import 'package:get/get.dart';
 import 'package:wahaj/Models/CustomErrorException.dart';
-import 'package:wahaj/Models/Review.dart';
 import 'package:wahaj/Services/API/videos.dart';
 
 class VideoController extends GetxController {
   VideosAPI videosAPI = VideosAPI();
-  List<Review> list = [];
 
   video(String id) async {
     await videosAPI.video(id).then((response) {
@@ -22,9 +20,9 @@ class VideoController extends GetxController {
       // "created_at":"2024-04-09T18:56:36.000000Z",
       // "updated_at":"2024-05-01T12:46:19.000000Z",
       // "course_id":"5","favorite_count":"0","video_file_id":null}
-      response.data['data'].forEach((item) {
-        list.add(Review.fromJson(item));
-      });
+      // response.data['data'].forEach((item) {
+      //   list.add(Review.fromJson(item));
+      // });
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });

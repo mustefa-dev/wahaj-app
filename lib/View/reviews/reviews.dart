@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/ReviewsController.dart';
-import 'package:wahaj/View/video/player.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 
 class ReviewScreen extends StatefulWidget {
@@ -45,14 +44,12 @@ class _ReviewScreenState extends State<ReviewScreen> {
           return SingleChildScrollView(
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
             child: Column(
-              children: reviewsController.list
+              children: reviewsController.list!.data
                   .map((item) => GestureDetector(
                         onTap: () {
-                          Navigator.push(
+                          Navigator.pushNamed(
                               context,
-                              MaterialPageRoute(
-                                  builder: (builder) =>
-                                      VideoPlayerWidget(id: item.videoId)));
+                              "/lecture");
                         },
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 8),

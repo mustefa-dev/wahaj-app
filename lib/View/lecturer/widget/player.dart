@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -20,22 +18,28 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
   late VideoPlayerController _controller;
   Future? _future;
 
-  getVideo() async => await videoController.video(widget.id).then((value) {
+  getVideo() async => await videoController.video(widget.id).whenComplete(() {
+    // _controller = VideoPlayerController.networkUrl(Uri.parse(
+    //     'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4'))
+    //   ..initialize().then((_) {
+    //     setState(() {});
+    //   });
+    //
+    // _controller.setLooping(true);
+    // _controller.play();
+  });
+
+  @override
+  void initState() {
+    // _future = getVideo();
     _controller = VideoPlayerController.networkUrl(Uri.parse(
         'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4'))
       ..initialize().then((_) {
         setState(() {});
       });
 
-    // Use the controller to loop the video.
     _controller.setLooping(true);
-    super.initState();
     _controller.play();
-  });
-
-  @override
-  void initState() {
-    _future = getVideo();
     super.initState();
   }
 

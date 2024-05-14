@@ -235,7 +235,8 @@ You will not be able to complete the test later""",
   "failDesc":
       "The subscription has been activated. Please return to the main page",
   "backToPayment": "Back to the payment process",
-  "discountDesc": "Subscribe using the activation key and improve your academic level by 0%.",
+  "discountDesc":
+      "Subscribe using the activation key and improve your academic level by 0%.",
   "selectCorrectAnswers": "Choose the correct answers",
   "fillBlank": "Fill in the following blank",
   "selectCorrectAnswer": "Choose the correct answer",
@@ -285,20 +286,24 @@ You will not be able to complete the test later""",
   "passwordNotMatch": "Password is not match",
   "superiorityWahaj": "Your superiority is guaranteed with Wahaj",
   "distinctive": "Distinctive Wahaj",
-  "superiorityWahajDesc": "Subscribe and ensure your academic excellence by choosing the appropriate package",
+  "superiorityWahajDesc":
+      "Subscribe and ensure your academic excellence by choosing the appropriate package",
   "whatYouWillGet": "What you will get ?",
   "premiumSubscription": "Premium subscription",
   "subscriptionEnd": "End of subscription",
-  "remainingDays":  "The remaining days",
+  "remainingDays": "The remaining days",
   "subscribed": "Subscribed",
   "topWeek": "Top this week",
   "points": "Points",
   "informationBank": "Information bank",
-  "informationBankDesc": "Test your knowledge on a range of topics such as art and science",
+  "informationBankDesc":
+      "Test your knowledge on a range of topics such as art and science",
   "storiesChallenge": "Stories challenge",
-  "storiesChallengeDesc": "Let the pictures speak to show you the correct answer",
+  "storiesChallengeDesc":
+      "Let the pictures speak to show you the correct answer",
   "sciExperiments": "Scientific experiments",
-  "sciExperimentsDesc": "Watch scientific and useful experiments and win points to top the weekly cup",
+  "sciExperimentsDesc":
+      "Watch scientific and useful experiments and win points to top the weekly cup",
   "startChallenge": "Start the challenge",
   "chooseYourChallenge": "Choose the field that suits you",
   "chooseChallengeType": "Choose Challenge Type",
@@ -326,8 +331,9 @@ You will not be able to complete the test later""",
   "experiments": "Experiments",
   "deleteAccount": "Delete Account",
   "whyYouWantToDeleteAccount": "Why you want to delete your account ?",
-"logoutInsteadOfDelete": "Log out instead of deleting ?",
-"logoutInsteadOfDeleteDesc": "You can take a break without losing all your data by logging out of the application.",
+  "logoutInsteadOfDelete": "Log out instead of deleting ?",
+  "logoutInsteadOfDeleteDesc":
+      "You can take a break without losing all your data by logging out of the application.",
   "sms": "SMS",
   "whatsapp": "Whatsapp",
   "notifications": "Notifications",
@@ -336,20 +342,26 @@ You will not be able to complete the test later""",
   "plans": "Study plans",
   "plansDesc": "A study plan that helps you manage your time effectively",
   "ministries": "Ministries",
-  "ministriesDesc": "Comprehensive ministerial questions from 2013 to 2024 and for all roles",
+  "ministriesDesc":
+      "Comprehensive ministerial questions from 2013 to 2024 and for all roles",
   "downloads": "Downloads",
   "favorites": "Favorites",
   "reviews": "Reviews",
   "accountIssue": "Did you encounter a specific problem with your account?",
-  "accountIssueDesc": "Report your problem through customer support and we will try to help you as soon as possible. You can log out if you need to take a break from studying",
-  "confirmAccountDeletion": "Are you sure to delete your account on the Wahaj platform?",
-  "confirmAccountDeletionDesc": "All your data will be deleted from the Wahaj educational system, and you will lose your educational progress in competitions and crosses, and you will not be able to recover this data again.",
+  "accountIssueDesc":
+      "Report your problem through customer support and we will try to help you as soon as possible. You can log out if you need to take a break from studying",
+  "confirmAccountDeletion":
+      "Are you sure to delete your account on the Wahaj platform?",
+  "confirmAccountDeletionDesc":
+      "All your data will be deleted from the Wahaj educational system, and you will lose your educational progress in competitions and crosses, and you will not be able to recover this data again.",
   "cancel": "Cancel",
   "lecturerCount": "Lecturer Count",
   "ministriesQuestions": "Ministries Questions",
-  "ministriesQuestionsExamination": "Ministerial questions for the examination center",
+  "ministriesQuestionsExamination":
+      "Ministerial questions for the examination center",
   "academicYear": "Academic Year",
-  "noInformationAddedYet": "No information have been added yet, please try again later.",
+  "noInformationAddedYet":
+      "No information have been added yet, please try again later.",
   "curriculumTime": "To complete this curriculum at its best, it will take",
   "learnItWithMe": "You will learn it with me.",
   "correctAnswer": "Correct Answer",
@@ -359,12 +371,8 @@ You will not be able to complete the test later""",
   "firstThisWeek": "First This Week",
   "studentClassification": "Student classification",
   "myReviews": "My reviews",
-  "articleReviews": "Article reviews"
+  "articleReviews": "Article reviews",
+  "videoTest": "There is a test after the end of the video",
+  "videoTestDesc": "You can start the test if you finish watching the video.",
+  "startTest": "Start the test"
 };
-
-
-
-
-
-
-
