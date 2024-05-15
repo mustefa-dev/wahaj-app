@@ -22,7 +22,7 @@ class IBCategoryController extends GetxController {
   scientificExperiments() async {
     list = [];
     await ibCategoryAPI.scientificExperiments().then((response) async {
-      response.data['academicIbScientificExperiments'].forEach((item) {
+      response.data['nonAcademicIbScientificExperiments'].forEach((item) {
         list.add(IBCategoryTypeModal.fromJson(item));
       });
     }).catchError((onError) {

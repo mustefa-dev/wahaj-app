@@ -64,7 +64,7 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
           ),
 
           Positioned(
-            top: 110,
+            top: size.width > 576 ? 110 : 85,
             right: 12,
             left: 12,
             child: Container(

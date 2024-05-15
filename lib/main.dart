@@ -14,6 +14,7 @@ import 'package:wahaj/Controller/LocaleProvider.dart';
 import 'package:wahaj/Controller/MinisterialQuestionsController.dart';
 import 'package:wahaj/Controller/NotificationsController.dart';
 import 'package:wahaj/Controller/OAPSController.dart';
+import 'package:wahaj/Controller/ReviewsController.dart';
 import 'package:wahaj/Controller/SchoolsController.dart';
 import 'package:wahaj/Controller/SettingController.dart';
 import 'package:wahaj/Controller/StagesController.dart';
@@ -51,6 +52,7 @@ void main() {
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
+
   @override
   Widget build(BuildContext context) {
     var provider = Provider.of<LocaleProvider>(context, listen: true);
@@ -64,7 +66,6 @@ class MainApp extends StatelessWidget {
             onGenerateRoute: AppRoutes.generateRoute,
             initialBinding: BindingsBuilder(() {
               Get.lazyPut(() => AuthorizationController());
-              Get.put(GovernoratesController());
               Get.lazyPut(() => SchoolsController());
               Get.lazyPut(() => StudentsController());
               Get.lazyPut(() => SettingController());
@@ -85,6 +86,8 @@ class MainApp extends StatelessWidget {
               Get.lazyPut(() => StudySchedulesController());
               Get.lazyPut(() => MinisterialQuestionsController());
               Get.lazyPut(() => StudentVideoExamController());
+              Get.lazyPut(() => ReviewsController());
+              Get.put(GovernoratesController());
             }),
             themeMode: ThemeMode.system,
             theme: lightTheme,

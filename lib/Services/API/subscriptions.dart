@@ -17,7 +17,7 @@ class SubscriptionsAPI {
 
   Future subscribe(String code) async {
     return await dioClient.dio.post('subscriptions', data: {
-      'activation_code': code
+      'activation_code': code.replaceAll('-', '')
     });
   }
 

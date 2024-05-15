@@ -46,7 +46,7 @@ class _ThirdStepState extends State<ThirdStep> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CustomSelectField(
-              controller: studentsController.school,
+              selected: studentsController.school,
               label: "school".tr,
               hint: "schoolHint".tr,
               list: schoolsController.schools,
@@ -57,7 +57,7 @@ class _ThirdStepState extends State<ThirdStep> {
               },
             ),
             CustomSelectField(
-              controller: studentsController.stage,
+              selected: studentsController.stage,
               label: "stage".tr,
               hint: "stageHint".tr,
               list: stagesController.stages,

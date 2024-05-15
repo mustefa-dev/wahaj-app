@@ -34,6 +34,8 @@ import 'package:wahaj/View/profile/pages/support/licences.dart';
 import 'package:wahaj/View/profile/pages/support/supportCenter.dart';
 import 'package:wahaj/View/profile/pages/support/whoWeAre.dart';
 import 'package:wahaj/View/ranking/ranking.dart';
+import 'package:wahaj/View/reviews/reviewCourses.dart';
+import 'package:wahaj/View/reviews/reviews.dart';
 import 'package:wahaj/View/splashScreen.dart';
 import 'package:wahaj/View/subscription/subscriptions.dart';
 import 'package:wahaj/View/teacher/teacherProfile.dart';
@@ -120,6 +122,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const OurTeachersScreen());
       case '/studentsRanking':
         return MaterialPageRoute(builder: (_) => const StudentsRanking());
+      case '/reviewsCoursesScreen':
+        return MaterialPageRoute(builder: (_) => const ReviewsCoursesScreen());
       default:
         return _errorRoute();
     }

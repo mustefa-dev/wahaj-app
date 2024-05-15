@@ -24,8 +24,8 @@ class _ChooseYourChallengeState extends State<ChooseYourChallenge> {
   int step = 5;
 
   // TIME CHALLENGES
-  final List<String> difficulties = ['difficult', 'middle', 'easy'];
-  String difficulty = 'middle';
+  final List<String> difficulties = ['difficult', 'medium', 'easy'];
+  String difficulty = 'medium';
 
 
   @override

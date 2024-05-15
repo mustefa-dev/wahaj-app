@@ -33,6 +33,7 @@ class _ExamSubjectListState extends State<ExamSubjectList> {
   }
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return FutureBuilder(
         future: _subject,
         builder: (ctx, snapshot) {
@@ -63,12 +64,12 @@ class _ExamSubjectListState extends State<ExamSubjectList> {
                 ),
               ),
               SizedBox(
-                height: 156 * 2 + 16,
+                height: ( size.width > 576 ? 156 : 200) * 2 + 16,
                 child: GridView.count(
                     crossAxisSpacing: 16,
                     mainAxisSpacing: 10,
                     crossAxisCount: 2,
-                    childAspectRatio: 190 / 156,
+                    childAspectRatio: 190 / ( size.width > 576 ? 156 : 200),
                     children: subjectController.subjects.map((e) => GestureDetector(
                       onTap: () {
                         studentExamController.subjectID = e.id;

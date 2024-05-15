@@ -18,25 +18,45 @@ class TeacherProfileAppBar extends StatelessWidget {
         Positioned(
           top: 0,
           child: Container(
-            height: 160,
+            height: size.width > 576 ? 160 : 140,
             width: size.width,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: const BoxDecoration(
                 color: Color(0xFF0A9997),
                 image: DecorationImage(
                     image: AssetImage("assets/images/teacher_bg.png") ),
-                borderRadius:
-                BorderRadius.vertical(bottom: Radius.circular(22))),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                GestureDetector(
-                  onTap: () {
-                    if(Navigator.canPop(context)) {
-                      Navigator.pop(context);
-                    }
-                  },
-                  child: Container(
+                borderRadius: BorderRadius.vertical(bottom: Radius.circular(22))),
+            child: SafeArea(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      if(Navigator.canPop(context)) {
+                        Navigator.pop(context);
+                      }
+                    },
+                    child: Container(
+                      width: 44,
+                      height: 44,
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.transparent,
+                          border: Border.all(
+                              width: 0.7, color: Theme.of(context).cardColor)),
+                      child: Transform.flip(flipX: (Get.locale!.languageCode == "en"), child: SvgPicture.asset("assets/svg/arrow2.svg")),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
+                    child: Text(
+                      name,
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                  ),
+                  Container(
                     width: 44,
                     height: 44,
                     padding: const EdgeInsets.all(10),
@@ -45,25 +65,10 @@ class TeacherProfileAppBar extends StatelessWidget {
                         color: Colors.transparent,
                         border: Border.all(
                             width: 0.7, color: Theme.of(context).cardColor)),
-                    child: Transform.flip(flipX: (Get.locale!.languageCode == "en"), child: SvgPicture.asset("assets/svg/arrow2.svg")),
+                    child: SvgPicture.asset("assets/svg/menu.svg"),
                   ),
-                ),
-                Text(
-                  name,
-                  style: Theme.of(context).textTheme.labelLarge,
-                ),
-                Container(
-                  width: 44,
-                  height: 44,
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.transparent,
-                      border: Border.all(
-                          width: 0.7, color: Theme.of(context).cardColor)),
-                  child: SvgPicture.asset("assets/svg/menu.svg"),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -75,32 +80,35 @@ class TeacherProfileAppBar extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10.0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    SvgPicture.asset("assets/svg/watch.svg"),
-                    const SizedBox(
-                      width: 8,
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "stage".tr,
-                          style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                            fontSize: 12
-                          ),
-                        ),
-                        Text(
-                          stage,
-                          style: Theme.of(context).textTheme.displaySmall!.copyWith(
+                Padding(
+                  padding: const EdgeInsets.only(top: 10.0),
+                  child: Row(
+                    children: [
+                      SvgPicture.asset("assets/svg/watch.svg"),
+                      const SizedBox(
+                        width: 8,
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "stage".tr,
+                            style: Theme.of(context).textTheme.labelMedium!.copyWith(
                               fontSize: 12
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                          Text(
+                            stage,
+                            style: Theme.of(context).textTheme.displaySmall!.copyWith(
+                                fontSize: 12
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
                 Container(
                   width: 106,
@@ -116,30 +124,39 @@ class TeacherProfileAppBar extends StatelessWidget {
                   ),
                   child: const SizedBox(),
                 ),
-                Row(
-                  children: [
-                    SvgPicture.asset("assets/svg/eye.svg"),
-                    const SizedBox(
-                      width: 8,
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 10.0),
+                    child: Row(
                       children: [
-                        Text(
-                          "lectureNumber".tr,
-                          style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                              fontSize: 12
-                          ),
+                        SvgPicture.asset("assets/svg/eye.svg"),
+                        const SizedBox(
+                          width: 8,
                         ),
-                        Text(
-                          lectureNumber,
-                          style: Theme.of(context).textTheme.displaySmall!.copyWith(
-                              fontSize: 12
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "lectureNumber".tr,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                                    fontSize: 12
+                                ),
+                              ),
+                              Text(
+                                lectureNumber,
+                                style: Theme.of(context).textTheme.displaySmall!.copyWith(
+                                    fontSize: 12
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
                     ),
-                  ],
+                  ),
                 )
               ],
             ),
