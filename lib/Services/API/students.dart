@@ -36,7 +36,7 @@ class StudentsAPI {
   }
 
   Future courses(int id) async {
-    return await dioClient.dio.get('students/my-courses?subject_id=$id');
+    return await dioClient.dio.get('students/my-courses?subject_id=20');
   }
 
 

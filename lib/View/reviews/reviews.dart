@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/ReviewsController.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
@@ -33,16 +34,96 @@ class _ReviewScreenState extends State<ReviewScreen> {
       body: FutureBuilder(
         future: _future,
         builder: (ctx, snapshot) {
-          if(snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator.adaptive(),);
-          } else if(snapshot.hasError) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(
+              child: CircularProgressIndicator.adaptive(),
+            );
+          } else if (snapshot.hasError) {
             return Text(snapshot.error!.toString());
           }
-          return const SingleChildScrollView(
-            padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+          return SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
             child: Column(
-              children: [
-              ],
+              children: reviewsController.list!.data
+                  .map((item) => GestureDetector(
+                        onTap: () {
+                          Navigator.pushNamed(
+                              context,
+                              "/lecture");
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          margin: const EdgeInsets.only(bottom: 10),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  Padding(
+                                    padding: EdgeInsets.only(
+                                        left: Get.locale!.languageCode == 'ar'
+                                            ? 8.0
+                                            : 0,
+                                        right: Get.locale!.languageCode == 'en'
+                                            ? 8.0
+                                            : 0),
+                                    child: CircleAvatar(
+                                      radius: 25,
+                                      child: Image.asset(
+                                          "assets/images/review-bg.png"),
+                                    ),
+                                  ),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        item.title,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
+                                      ),
+                                      Text(
+                                        Get.locale!.languageCode == 'ar'
+                                            ? item.descriptionAR
+                                            : item.descriptionEN,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall,
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                              Container(
+                                width: 44,
+                                height: 44,
+                                padding: const EdgeInsets.all(10),
+                                margin:
+                                    const EdgeInsets.symmetric(horizontal: 16),
+                                decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Colors.transparent,
+                                    border: Border.all(
+                                        width: 0.7,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .secondaryContainer)),
+                                child: SvgPicture.asset(
+                                  "assets/svg/menu.svg",
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .secondaryContainer,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ))
+                  .toList(),
             ),
           );
         },

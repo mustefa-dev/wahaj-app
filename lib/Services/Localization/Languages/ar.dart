@@ -91,7 +91,7 @@ final Map<String, String> arIQ = {
   "brief": "نبذة عن الاستاذ",
   "specialDiscount": "اشترك لمشاهدة المحاظرات",
   "subscribeNow100": "ادخل مفتاح التفعيل",
-"subscribeNow": "اشترك الان",
+  "subscribeNow": "اشترك الان",
   "more": "المزید",
   "download": "تحميل",
   "description": "الوصف",
@@ -226,8 +226,7 @@ final Map<String, String> arIQ = {
   "failDesc": "تم تفعيل الإشتراك. الرجاء العودة الى الرئيسية",
   "backToPayment": "العودة الى عملية الدفع",
   "lastExamResult": "نتيجة اخر اختبار",
-  "discountDesc":
-      "اشترك بإستخدام مفتاح التفعيل واحسن مستواك الدراسي بنسة /0%.",
+  "discountDesc": "اشترك بإستخدام مفتاح التفعيل واحسن مستواك الدراسي بنسة /0%.",
   "selectCorrectAnswers": "اختر الاجابات الصائبة",
   "fillBlank": "املئ الفراغ التالي",
   "selectCorrectAnswer": "اختر الاجابة الصائبة",
@@ -321,7 +320,8 @@ final Map<String, String> arIQ = {
   "deleteAccount": "حذف الحساب",
   "whyYouWantToDeleteAccount": "لماذا تريد حذف حسابك ؟",
   "logoutInsteadOfDelete": "سجل خروج بدل الحذف ؟",
-  "logoutInsteadOfDeleteDesc": "يمكنك اخذ استراحة بدون ان تخسر جميع بيناتك عن طريق تسجيل خروجك من التطبيق.",
+  "logoutInsteadOfDeleteDesc":
+      "يمكنك اخذ استراحة بدون ان تخسر جميع بيناتك عن طريق تسجيل خروجك من التطبيق.",
   "sms": "رسالة نصية",
   "whatsapp": "واتساب",
   "notifications": "الاشعارات",
@@ -335,15 +335,18 @@ final Map<String, String> arIQ = {
   "favorites": "المفضلات",
   "reviews": "مراجعات",
   "accountIssue": "هل واجهت مشكلة معينة بحسابك؟",
-  "accountIssueDesc": "بلغ عن مشكلتك عن طريق دعم العملاء وسنحاول ان نساعدك بأقرب وقت. يمكنك تسجيل الخروج اذا تحتاج ان تأخذ استراحة من الدراسة.",
-"confirmAccountDeletion": "هل انت متأكد من حذف حسابك على منصة وهج؟",
-"confirmAccountDeletionDesc": "سيتم حذف جميع بياناتك من نظام وهج التعليمي وتخسر تقدمك التعليمي في المسابقات والكروسات ولن تستطيع استرداد هذه البيانات مرة اخرة.",
+  "accountIssueDesc":
+      "بلغ عن مشكلتك عن طريق دعم العملاء وسنحاول ان نساعدك بأقرب وقت. يمكنك تسجيل الخروج اذا تحتاج ان تأخذ استراحة من الدراسة.",
+  "confirmAccountDeletion": "هل انت متأكد من حذف حسابك على منصة وهج؟",
+  "confirmAccountDeletionDesc":
+      "سيتم حذف جميع بياناتك من نظام وهج التعليمي وتخسر تقدمك التعليمي في المسابقات والكروسات ولن تستطيع استرداد هذه البيانات مرة اخرة.",
   "cancel": "الغاء",
   "lecturerCount": "عدد المحاضرات",
   "ministriesQuestions": "اسئلة وزارية",
-"ministriesQuestionsExamination": "الاسئلة الوزارية لمركز الفحص",
+  "ministriesQuestionsExamination": "الاسئلة الوزارية لمركز الفحص",
   "academicYear": "السنة الدراسية",
-  "noInformationAddedYet": "لم تتم اضافة معلومات بعد، يرجى اعادة الحاولة في وقت لاحق.",
+  "noInformationAddedYet":
+      "لم تتم اضافة معلومات بعد، يرجى اعادة الحاولة في وقت لاحق.",
   "curriculumTime": "لتکمیل هذه المنهج بافضل صورة، سوف يستغرق منك",
   "learnItWithMe": "سوف تتعلمها معي",
   "correctAnswer": "اجابة صحيحة",
@@ -353,9 +356,8 @@ final Map<String, String> arIQ = {
   "firstThisWeek": "الإوائل هذا الأسبوع",
   "studentClassification": "تصنيف الطلاب",
   "myReviews": "مراجعاتي",
-  "articleReviews": "مراجعات مادة"
+  "articleReviews": "مراجعات مادة",
+  "videoTest": "يوجد اختبار بعد نهاية الفيديو",
+  "videoTestDesc": "يمكنك بدء الاختبار اذا انتهيت من مشاهدة الفيديو.",
+  "startTest": "ابدأ الاختبار"
 };
-
-
-
-

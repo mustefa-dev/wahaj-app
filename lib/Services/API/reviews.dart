@@ -4,11 +4,7 @@ class ReviewAPI {
   DioClient dioClient = DioClient();
 
   Future courses(int id) async {
-    return await dioClient.dio.get('reviews/by-course-id?course_id=$id');
+    return await dioClient.dio.get('reviews/by-course-id?course_id=16');
   }
-
-  // Future courses(String id) async {
-  //   return await dioClient.dio.get('reviews/by-course-id?course_id=$id');
-  // }
 
 }

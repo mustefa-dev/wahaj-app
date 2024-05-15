@@ -27,6 +27,7 @@ import 'package:wahaj/Controller/SubscriptionsController.dart';
 import 'package:wahaj/Controller/TimerProvider.dart';
 import 'package:wahaj/Controller/UserSessionController.dart';
 import 'package:wahaj/Controller/UsersController.dart';
+import 'package:wahaj/Controller/VideoController.dart';
 import 'package:wahaj/Services/Localization/service.dart';
 import 'package:wahaj/Theme/dark.dart';
 import 'package:wahaj/Theme/light.dart';
@@ -87,6 +88,7 @@ class MainApp extends StatelessWidget {
               Get.lazyPut(() => MinisterialQuestionsController());
               Get.lazyPut(() => StudentVideoExamController());
               Get.lazyPut(() => ReviewsController());
+              Get.lazyPut(() => VideoController());
               Get.put(GovernoratesController());
             }),
             themeMode: ThemeMode.system,
