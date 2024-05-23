@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:wahaj/View/Video/downloaded.dart';
 import 'package:wahaj/View/account/completeSignUpStepper.dart';
 import 'package:wahaj/View/account/loginScreen.dart';
 import 'package:wahaj/View/account/requestReset.dart';
@@ -7,6 +6,7 @@ import 'package:wahaj/View/account/setupNewPassword.dart';
 import 'package:wahaj/View/account/signupScreen.dart';
 import 'package:wahaj/View/account/verifyOTP.dart';
 import 'package:wahaj/View/bag/subscription.dart';
+import 'package:wahaj/View/downloads/downloaded.dart';
 import 'package:wahaj/View/exams/pages/notes.dart';
 import 'package:wahaj/View/exams/pages/history.dart';
 import 'package:wahaj/View/exams/pages/questions.dart';
@@ -121,8 +121,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const StudentsRanking());
       case '/reviewsCoursesScreen':
         return MaterialPageRoute(builder: (_) => const ReviewsCoursesScreen());
-      case '/downloadedVideos':
-        return MaterialPageRoute(builder: (_) => const DownloadedVideos());
+      case '/downloadedScreen':
+        return MaterialPageRoute(builder: (_) => const DownloadedScreen());
       default:
         return _errorRoute();
     }

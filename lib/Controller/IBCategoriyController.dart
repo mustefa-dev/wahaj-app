@@ -30,7 +30,7 @@ class IBCategoryController extends GetxController {
     });
   }
 
-  experimentsDetails(int id) async {
+  experimentsDetails(String id) async {
     await ibCategoryAPI.experimentsByCategory(id).then((response) async {
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();

@@ -1,5 +1,5 @@
 class IBCategoryTypeModal {
-  final int id;
+  final String id;
   final String nameAR;
   final String nameEN;
 
@@ -8,7 +8,7 @@ class IBCategoryTypeModal {
 
   factory IBCategoryTypeModal.fromJson(Map<String, dynamic> json) {
     return IBCategoryTypeModal(
-      id: json['id'],
+      id: json['id'].toString(),
       nameEN: json['name_en'],
       nameAR: json['name_ar'],
     );

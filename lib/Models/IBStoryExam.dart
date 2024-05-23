@@ -1,5 +1,5 @@
 class IBStoryExamModal {
-  final int id;
+  final String id;
   final String language;
   final String title;
   final String body;
@@ -13,7 +13,7 @@ class IBStoryExamModal {
 
   factory IBStoryExamModal.fromJson(Map<String, dynamic> json) {
     return IBStoryExamModal(
-      id: json['id'],
+      id: json['id'].toString(),
       language: json['language'],
       title: json['title'],
       body: json['body'],

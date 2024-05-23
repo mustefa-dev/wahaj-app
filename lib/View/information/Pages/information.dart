@@ -24,7 +24,7 @@ class _InformationScreenState extends State<InformationScreen> {
   String? language = Get.locale!.languageCode == "ar" ? "arabic" : "english";
   String exp = "academic";
   Future? _future;
-  int? id;
+  String? id;
 
   // If 1 - return acadmic
   // if 0 - return non acadmic

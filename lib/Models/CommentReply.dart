@@ -1,5 +1,5 @@
 class CommentReply {
-  final int id;
+  final String id;
   final int userId;
   final int commentId;
   final String text;
@@ -16,7 +16,7 @@ class CommentReply {
 
   factory CommentReply.fromJson(Map<String, dynamic> json) {
     return CommentReply(
-        id: json['id'],
+        id: json['id'].toString(),
         userId: json['user_id'],
         commentId: json['comment_id'],
         text: json['text'],

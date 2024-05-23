@@ -1,5 +1,5 @@
 class Favorite {
-  final int id;
+  final String id;
   final int userId;
   final String relatedTo;
   final int relatedId;
@@ -12,7 +12,7 @@ class Favorite {
 
   factory Favorite.fromJson(Map<String, dynamic> json) {
     return Favorite(
-        id: json['id'],
+        id: json['id'].toString(),
         userId: json['user_id'],
         relatedTo: json['related_to'],
         relatedId: json['related_to_id']);

@@ -1,5 +1,5 @@
 class SubscriptionModal {
-  final int id;
+  final String id;
   final String userID;
   final String userName;
   final String subscriptionPackageID;
@@ -27,7 +27,7 @@ class SubscriptionModal {
 
   factory SubscriptionModal.fromJson(Map<String, dynamic> json) {
     return SubscriptionModal(
-      id: json['id'],
+      id: json['id'].toString(),
       userID: json['user_id'],
       userName: json['user_name'],
       subscriptionPackageID: json['subscription_package_id'],

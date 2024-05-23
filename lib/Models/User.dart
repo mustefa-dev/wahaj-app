@@ -1,5 +1,5 @@
 class User {
-  final int id;
+  final String id;
   final String? name;
   final String phone;
   final String? email;
@@ -22,7 +22,7 @@ class User {
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
-        id: json['id'],
+        id: json['id'].toString(),
         name: json['name'],
         phone: json['phone'],
         email: json['email'],

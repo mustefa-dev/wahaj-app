@@ -1,5 +1,5 @@
 class TopThreeModal {
-  final int id;
+  final String id;
   final String name;
   final String ibPoints;
   final String image;
@@ -14,7 +14,7 @@ class TopThreeModal {
 
   factory TopThreeModal.fromJson(Map<String, dynamic> json) {
     return TopThreeModal(
-        id: json['id'],
+        id: json['id'].toString(),
         name: json['name'],
         ibPoints: json['ib_points'],
         image: "",

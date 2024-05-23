@@ -2,7 +2,7 @@ import 'package:wahaj/Models/Choice.dart';
 import 'package:wahaj/Models/Services.dart';
 
 class Question {
-  final int id;
+  final String id;
   final String question;
   final String type;
   final String answer;
@@ -22,7 +22,7 @@ class Question {
 
   factory Question.fromJson(Map<String, dynamic> json) {
     return Question(
-      id: json['id'],
+      id: json['id'].toString(),
       question: json['question'],
       type: json['type'],
       answer: json['answer'],

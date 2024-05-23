@@ -1,5 +1,5 @@
 class RolePermission {
-  final int id;
+  final String id;
   final int roleId;
   final int permissionId;
 
@@ -8,7 +8,7 @@ class RolePermission {
 
   factory RolePermission.fromJson(Map<String, dynamic> json) {
     return RolePermission(
-        id: json['id'],
+        id: json['id'].toString(),
         roleId: json['role_id'],
         permissionId: json['permission_id']);
   }

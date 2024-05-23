@@ -363,6 +363,9 @@ final Map<String, String> arIQ = {
   "academic": "تجربة اكاديمية",
   "non-academic": "تجربة غير اكاديمية",
   "failed": "فشل",
-  "pending": "قيد المعالجة"
+  "pending": "قيد المعالجة",
+  "Downloaded": "مكتمل",
+  "resume": "اسئناف"
+
 };
 

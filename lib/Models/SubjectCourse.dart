@@ -1,5 +1,5 @@
 class SubjectCourse {
-  final int id;
+  final String id;
   final String teacherName;
   final String? teacherImage;
   final String favoriteCount;
@@ -17,7 +17,7 @@ class SubjectCourse {
 
   factory SubjectCourse.fromJson(Map<String, dynamic> json) {
     return SubjectCourse(
-      id: json['id'],
+      id: json['id'].toString(),
       teacherName: json['teacher_name'],
       teacherImage: json['teacher_image'],
       favoriteCount: json['favorite_count'],

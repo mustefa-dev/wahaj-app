@@ -4,7 +4,7 @@ import 'package:wahaj/Models/School.dart';
 import 'package:wahaj/Models/Stage.dart';
 
 class StudentFullDetails {
-  final int id;
+  final String id;
   final String userID;
   final String name;
   final String mobile;
@@ -37,7 +37,7 @@ class StudentFullDetails {
 
   factory StudentFullDetails.fromJson(Map<String, dynamic> json) {
     return StudentFullDetails(
-      id: json['id'],
+      id: json['id'].toString(),
       userID: json['user_id'],
       name: json['name'],
       mobile: json['phone_number'],

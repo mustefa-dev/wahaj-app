@@ -378,5 +378,7 @@ You will not be able to complete the test later""",
   "academic": "Academic experience",
   "non-academic": "Non-academic experience",
   "failed": "Failed",
-  "pending": "Pending"
+  "pending": "Pending",
+  "Downloaded": "Downloaded",
+  "resume": "Resume"
 };

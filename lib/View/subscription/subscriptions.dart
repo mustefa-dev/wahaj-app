@@ -16,7 +16,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
   Future? _future;
   bool loading = false;
   String? message;
-  int expanded = 0;
+  String expanded = "";
 
   getSubscriptionList() async => await subscriptionsController.getSubscriptionList();
 

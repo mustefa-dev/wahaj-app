@@ -1,5 +1,5 @@
 class NotificationModal {
-  final int id;
+  final String id;
   final String titleAR;
   final String titleEN;
   final String bodyAR;
@@ -18,7 +18,7 @@ class NotificationModal {
 
   factory NotificationModal.fromJson(Map<String, dynamic> parsedJson) {
     return NotificationModal(
-        id: parsedJson['id'],
+        id: parsedJson['id'].toString(),
         titleAR: parsedJson['title_ar'],
         titleEN: parsedJson['title_en'],
         bodyAR: parsedJson['body_ar'],

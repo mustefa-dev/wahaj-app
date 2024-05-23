@@ -5,7 +5,7 @@ import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 
 class StoriesDetails extends StatefulWidget {
-  final int id;
+  final String id;
   const StoriesDetails({super.key, required this.id});
 
   @override

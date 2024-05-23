@@ -1,5 +1,5 @@
 class StudyPlanModal {
-  final int id;
+  final String id;
   final String title;
   final String image;
   final String text;
@@ -14,7 +14,7 @@ class StudyPlanModal {
 
   factory StudyPlanModal.fromJson(Map<String, dynamic> parsedJson) {
     return StudyPlanModal(
-        id: parsedJson['id'],
+        id: parsedJson['id'].toString(),
         title: parsedJson['title'],
         image: parsedJson['image'],
         text: parsedJson['text'],

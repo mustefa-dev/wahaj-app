@@ -1,5 +1,5 @@
 class Teacher {
-  final int id;
+  final String id;
   final int userId;
   final String? description;
 
@@ -7,7 +7,7 @@ class Teacher {
 
   factory Teacher.fromJson(Map<String, dynamic> json) {
     return Teacher(
-        id: json['id'],
+        id: json['id'].toString(),
         userId: json['user_id'],
         description: json['description']);
   }

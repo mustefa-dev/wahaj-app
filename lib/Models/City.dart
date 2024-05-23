@@ -1,5 +1,5 @@
 class City {
-  final int id;
+  final String id;
   final String nameAR;
   final String nameEN;
   final String governorateId;
@@ -13,7 +13,7 @@ class City {
 
   factory City.fromJson(Map<String, dynamic> json) {
     return City(
-        id: json['id'],
+        id: json['id'].toString(),
         nameAR: json['name_ar'],
         nameEN: json['name_en'],
         governorateId: json['governorate_id']

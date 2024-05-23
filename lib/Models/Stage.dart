@@ -1,5 +1,5 @@
 class Stage {
-  final int id;
+  final String id;
   final String nameAR;
   final String nameEN;
   final String sequence;
@@ -13,7 +13,7 @@ class Stage {
 
   factory Stage.fromJson(Map<String, dynamic> json) {
     return Stage(
-        id: json['id'],
+        id: json['id'].toString(),
         nameAR: json['name_ar'],
         nameEN: json['name_en'],
         sequence: json['sequence'],

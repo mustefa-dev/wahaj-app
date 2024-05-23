@@ -1,5 +1,5 @@
 class Agent {
-  final int id;
+  final String id;
   final int userId;
   final String? officeName;
   final String? location;
@@ -9,7 +9,7 @@ class Agent {
 
   factory Agent.fromJson(Map<String, dynamic> json) {
     return Agent(
-        id: json['id'],
+        id: json['id'].toString(),
         userId: json['user_id'],
         officeName: json['office_name'],
         location: json['location']);

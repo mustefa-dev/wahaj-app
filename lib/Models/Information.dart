@@ -1,5 +1,5 @@
 class Information {
-  final int id;
+  final String id;
   final String title;
   final String? description;
 
@@ -7,7 +7,7 @@ class Information {
 
   factory Information.fromJson(Map<String, dynamic> parsedJson) {
     return Information(
-        id: parsedJson['id'],
+        id: parsedJson['id'].toString(),
         title: parsedJson['name'],
         description: parsedJson['description']
     );

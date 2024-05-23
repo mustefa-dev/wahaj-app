@@ -1,7 +1,7 @@
 import 'package:wahaj/Models/MinisterialQuestionSubject.dart';
 
 class MinisterialQuestion {
-  final int id;
+  final String id;
   final String name;
   final String description;
   final String isCheckCenter;
@@ -24,7 +24,7 @@ class MinisterialQuestion {
 
   factory MinisterialQuestion.fromJson(Map<String, dynamic> json) {
     return MinisterialQuestion(
-      id: json['id'],
+      id: json['id'].toString(),
       name: json['name'],
       description: json['description'],
       isCheckCenter: json['is_check_center'],

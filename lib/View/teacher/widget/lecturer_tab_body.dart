@@ -27,7 +27,7 @@ class LecturerExpandedTabBody extends StatelessWidget {
                                   MaterialPageRoute(
                                       builder: (builder) => const LecturerPage(
                                           url:
-                                              "https://ebtikar.maram.iq/videos/TfCAeZ5PHrZiaN91GUPp/master.m3u8")));
+                                              "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4")));
                             }
                           },
                           child: Row(

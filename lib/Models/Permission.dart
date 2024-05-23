@@ -1,12 +1,12 @@
 class Permission {
-  final int id;
+  final String id;
   final String name;
 
   Permission({required this.id, required this.name});
 
   factory Permission.fromJson(Map<String, dynamic> json) {
     return Permission(
-      id: json['id'],
+      id: json['id'].toString(),
       name: json['name'],
     );
   }

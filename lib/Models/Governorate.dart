@@ -1,5 +1,5 @@
 class Governorate {
-  final int id;
+  final String id;
   final String nameAR;
   final String nameEN;
   final List<Governorate>? cities;
@@ -13,7 +13,7 @@ class Governorate {
 
   factory Governorate.fromJson(Map<String, dynamic> json) {
     return Governorate(
-        id: json['id'],
+        id: json['id'].toString(),
         nameEN: json['name_en'],
         nameAR: json['name_ar'],
         cities: json['cities'] != null ? getCitiesList(json['cities']) : null
