@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/CoursesController.dart';
+import 'package:wahaj/View/lecturer/lecturerPage.dart';
 import 'package:wahaj/View/widget/custom/record.dart';
 
 class LecturerExpandedTabBody extends StatelessWidget {
@@ -20,9 +21,13 @@ class LecturerExpandedTabBody extends StatelessWidget {
                 children: chapter.topics
                     .map((topic) => GestureDetector(
                           onTap: () {
-                            if(topic.videos.isNotEmpty) {
-                              Navigator.of(context, rootNavigator: true)
-                                  .pushNamed("/lecture");
+                            if (topic.videos.isNotEmpty) {
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (builder) => const LecturerPage(
+                                          url:
+                                              "https://ebtikar.maram.iq/videos/TfCAeZ5PHrZiaN91GUPp/master.m3u8")));
                             }
                           },
                           child: Row(
@@ -58,8 +63,8 @@ class LecturerExpandedTabBody extends StatelessWidget {
                                             child: VerticalDivider(
                                               width: 10,
                                               thickness: 1,
-                                              color:
-                                                  Theme.of(context).disabledColor,
+                                              color: Theme.of(context)
+                                                  .disabledColor,
                                             ),
                                           )
                                       ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wahaj/View/Video/downloaded.dart';
 import 'package:wahaj/View/account/completeSignUpStepper.dart';
 import 'package:wahaj/View/account/loginScreen.dart';
 import 'package:wahaj/View/account/requestReset.dart';
@@ -16,7 +17,6 @@ import 'package:wahaj/View/information/Pages/InformationBank/chooseChallenge.dar
 import 'package:wahaj/View/information/Pages/result.dart';
 import 'package:wahaj/View/intro/sliderScreen.dart';
 import 'package:wahaj/View/layout/layoutScreen.dart';
-import 'package:wahaj/View/lecturer/lecturerPage.dart';
 import 'package:wahaj/View/ministries/ministries.dart';
 import 'package:wahaj/View/notification/notifications.dart';
 import 'package:wahaj/View/payment/card.dart';
@@ -35,7 +35,6 @@ import 'package:wahaj/View/profile/pages/support/supportCenter.dart';
 import 'package:wahaj/View/profile/pages/support/whoWeAre.dart';
 import 'package:wahaj/View/ranking/ranking.dart';
 import 'package:wahaj/View/reviews/reviewCourses.dart';
-import 'package:wahaj/View/reviews/reviews.dart';
 import 'package:wahaj/View/splashScreen.dart';
 import 'package:wahaj/View/subscription/subscriptions.dart';
 import 'package:wahaj/View/teacher/teacherProfile.dart';
@@ -66,8 +65,6 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const LayoutScreen());
       case '/teacher':
         return MaterialPageRoute(builder: (_) => const TeacherProfile(item: null,), settings: settings);
-      case '/lecture':
-        return MaterialPageRoute(builder: (_) => const LecturerPage());
       case '/personalInformation':
         return MaterialPageRoute(builder: (_) => const PersonalInformationPage());
       case '/language':
@@ -124,6 +121,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const StudentsRanking());
       case '/reviewsCoursesScreen':
         return MaterialPageRoute(builder: (_) => const ReviewsCoursesScreen());
+      case '/downloadedVideos':
+        return MaterialPageRoute(builder: (_) => const DownloadedVideos());
       default:
         return _errorRoute();
     }

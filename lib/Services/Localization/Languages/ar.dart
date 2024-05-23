@@ -359,5 +359,10 @@ final Map<String, String> arIQ = {
   "articleReviews": "مراجعات مادة",
   "videoTest": "يوجد اختبار بعد نهاية الفيديو",
   "videoTestDesc": "يمكنك بدء الاختبار اذا انتهيت من مشاهدة الفيديو.",
-  "startTest": "ابدأ الاختبار"
+  "startTest": "ابدأ الاختبار",
+  "academic": "تجربة اكاديمية",
+  "non-academic": "تجربة غير اكاديمية",
+  "failed": "فشل",
+  "pending": "قيد المعالجة"
 };
+

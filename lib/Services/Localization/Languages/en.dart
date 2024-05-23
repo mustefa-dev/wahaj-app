@@ -374,5 +374,9 @@ You will not be able to complete the test later""",
   "articleReviews": "Article reviews",
   "videoTest": "There is a test after the end of the video",
   "videoTestDesc": "You can start the test if you finish watching the video.",
-  "startTest": "Start the test"
+  "startTest": "Start the test",
+  "academic": "Academic experience",
+  "non-academic": "Non-academic experience",
+  "failed": "Failed",
+  "pending": "Pending"
 };

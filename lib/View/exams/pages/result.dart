@@ -21,7 +21,7 @@ class ExamResult extends StatelessWidget {
         ),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 14),
+        padding: const EdgeInsets.symmetric(vertical: 70, horizontal: 16),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
@@ -73,7 +73,7 @@ class ExamResult extends StatelessWidget {
               ],
             ),
             Container(
-              margin: const EdgeInsets.symmetric(vertical: 36),
+              margin: const EdgeInsets.symmetric(vertical: 20),
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
                   color: Colors.white.withOpacity(0.15),
@@ -136,7 +136,7 @@ class ExamResult extends StatelessWidget {
                 Container(
                   width: MediaQuery.of(context).size.width,
                   padding: buttonPadding,
-                  margin: const EdgeInsets.only(bottom: 15),
+                  margin: const EdgeInsets.symmetric(vertical: 15),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.15),

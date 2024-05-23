@@ -67,7 +67,10 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                           ),
                           GestureDetector(
                             onTap: () {
-                              Navigator.of(context, rootNavigator: true).pushNamed("/ourTeachersScreen",);
+                              Navigator.of(context, rootNavigator: true)
+                                  .pushNamed(
+                                "/ourTeachersScreen",
+                              );
                             },
                             child: Row(
                               children: [
@@ -79,7 +82,11 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                                 const SizedBox(
                                   width: 4,
                                 ),
-                                Transform.flip(flipX: (Get.locale!.languageCode == "en"), child: SvgPicture.asset("assets/svg/arrow.svg"),),
+                                Transform.flip(
+                                  flipX: (Get.locale!.languageCode == "en"),
+                                  child:
+                                      SvgPicture.asset("assets/svg/arrow.svg"),
+                                ),
                               ],
                             ),
                           ),
@@ -224,18 +231,19 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                                               Container(
                                                 alignment: Alignment.center,
                                                 padding:
-                                                const EdgeInsets.symmetric(
-                                                    horizontal: 8,
-                                                    vertical: 6),
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 8,
+                                                        vertical: 6),
                                                 margin:
-                                                const EdgeInsets.symmetric(
-                                                    vertical: 16),
+                                                    const EdgeInsets.symmetric(
+                                                        vertical: 16),
                                                 decoration: BoxDecoration(
                                                     color: Theme.of(context)
-                                                        .primaryColor.withOpacity(0.05),
+                                                        .primaryColor
+                                                        .withOpacity(0.05),
                                                     borderRadius:
-                                                    BorderRadius.circular(
-                                                        18),
+                                                        BorderRadius.circular(
+                                                            18),
                                                     border: Border.all(
                                                         width: 1,
                                                         color: Theme.of(context)
@@ -244,7 +252,10 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                                                   "subscribe".tr,
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .headlineSmall!.copyWith(fontWeight: FontWeight.normal),
+                                                      .headlineSmall!
+                                                      .copyWith(
+                                                          fontWeight: FontWeight
+                                                              .normal),
                                                 ),
                                               )
                                             ],
@@ -259,6 +270,11 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                                             padding: const EdgeInsets.symmetric(
                                                 vertical: 5, horizontal: 16),
                                             decoration: BoxDecoration(
+                                                border: Border.all(
+                                                    width: 1,
+                                                    color: Theme.of(context)
+                                                        .colorScheme
+                                                        .onError),
                                                 color: Theme.of(context)
                                                     .colorScheme
                                                     .onError,

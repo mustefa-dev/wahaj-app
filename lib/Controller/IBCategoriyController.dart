@@ -19,12 +19,19 @@ class IBCategoryController extends GetxController {
     });
   }
 
-  scientificExperiments() async {
+  scientificExperiments(int id) async {
     list = [];
-    await ibCategoryAPI.scientificExperiments().then((response) async {
-      response.data['nonAcademicIbScientificExperiments'].forEach((item) {
+    await ibCategoryAPI.scientificExperiments(id).then((response) async {
+      response.data[ (id == 0) ? 'nonAcademicIbScientificExperiments' : 'academicIbScientificExperiments'].forEach((item) {
         list.add(IBCategoryTypeModal.fromJson(item));
       });
+    }).catchError((onError) {
+      throw CustomErrorException(onError).toString();
+    });
+  }
+
+  experimentsDetails(int id) async {
+    await ibCategoryAPI.experimentsByCategory(id).then((response) async {
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });
