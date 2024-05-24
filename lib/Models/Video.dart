@@ -1,6 +1,6 @@
 
 class Video {
-  final int id;
+  final String id;
   final String? duration;
   final String isFree;
   final String likeCount;
@@ -18,7 +18,7 @@ class Video {
 
   factory Video.fromJson(Map<String, dynamic> json) {
     return Video(
-      id: json['id'],
+      id: json['id'].toString(),
       duration: json['duration'],
       isFree: json['is_free'],
       likeCount: json['like_count'],

@@ -32,8 +32,6 @@ class _CustomTabBarState extends State<CustomTabBar> with SingleTickerProviderSt
           child: TabBar(
             controller: _tabController,
             labelPadding: EdgeInsets.zero,
-            padding: const EdgeInsets.symmetric(
-                vertical: 5, horizontal: 5),
             indicatorWeight: 0,
             dividerHeight: 0,
             indicatorSize: TabBarIndicatorSize.tab,

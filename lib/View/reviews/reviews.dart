@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/ReviewsController.dart';
+import 'package:wahaj/View/lecturer/lecturerPage.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 
 class ReviewScreen extends StatefulWidget {
@@ -47,9 +48,11 @@ class _ReviewScreenState extends State<ReviewScreen> {
               children: reviewsController.list!.data
                   .map((item) => GestureDetector(
                         onTap: () {
-                          Navigator.pushNamed(
+                          Navigator.push(
                               context,
-                              "/lecture");
+                              MaterialPageRoute(
+                                  builder: (builder) => const LecturerPage(
+                                      url: "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4")));
                         },
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 8),

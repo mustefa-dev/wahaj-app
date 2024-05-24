@@ -1,5 +1,5 @@
 class Review {
-  final int id;
+  final String id;
   final String videoId;
   final String title;
   final String descriptionAR;
@@ -15,7 +15,7 @@ class Review {
 
   factory Review.fromJson(Map<String, dynamic> json) {
     return Review(
-      id: json['id'],
+      id: json['id'].toString(),
       videoId: json['video_id'],
       title: json['video_title'],
       descriptionAR: json['description_ar'],

@@ -23,39 +23,47 @@ class _RequestResetPasswordState extends State<RequestResetPassword> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).brightness == Brightness.light ? Theme.of(context).primaryColorLight : Theme.of(context).primaryColorDark,
-      body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-              image: AssetImage("assets/images/forget_password_bg.png"), fit: BoxFit.contain,
-              alignment: Alignment.topCenter)
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Container(
-              width: MediaQuery.of(context).size.width,
-              height: 623,
-              padding: const EdgeInsets.symmetric(vertical: 40.0, horizontal: 16.0),
-              decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                borderRadius: BorderRadius.circular(32),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Container(
+                height: 100,
+                width: MediaQuery.of(context).size.width,
+                alignment: Alignment.topCenter,
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                      image: AssetImage("assets/images/forget_password_bg.png"), fit: BoxFit.cover, alignment: Alignment.center)
+                ),
+                child: const SizedBox()
               ),
-              child: Form(
-                key: formKey,
+              Container(
+                width: MediaQuery.of(context).size.width,
+                height: 623,
+                alignment: Alignment.bottomCenter,
+                padding: const EdgeInsets.symmetric(vertical: 40.0, horizontal: 16.0),
+                decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(32))
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text("forgetYourPassword".tr, style: Theme.of(context).textTheme.displayLarge,),
-                        const SizedBox(height: 8,),
-                        Text("weWillSendYouOTP".tr, style: Theme.of(context).textTheme.bodyMedium,),
-                        const SizedBox(height: 53,),
-                        CustomMobileNumberField(controller: authorizationController.phone)
-                      ],
+                    Expanded(
+                      child: Form(
+                        key: formKey,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text("forgetYourPassword".tr, style: Theme.of(context).textTheme.displayLarge,),
+                            const SizedBox(height: 8,),
+                            Text("weWillSendYouOTP".tr, style: Theme.of(context).textTheme.bodyMedium,),
+                            const SizedBox(height: 53,),
+                            CustomMobileNumberField(controller: authorizationController.phone)
+                          ],
+                        ),
+                      ),
                     ),
 
                     Column(
@@ -82,17 +90,17 @@ class _RequestResetPasswordState extends State<RequestResetPassword> {
                           }
                         }),
                         AlreadyHaveAnAccountCheck(
-                          status: AccountBackRoute.forgetPassword,
+                            status: AccountBackRoute.forgetPassword,
                             press: () {
-                            Navigator.of(context, rootNavigator: true).pushNamed("/login");
-                        })
+                              Navigator.of(context, rootNavigator: true).pushNamed("/login");
+                            })
                       ],
                     )
                   ],
                 ),
-              ),
-            )
-          ],
+              )
+            ],
+          ),
         ),
       ),
     );

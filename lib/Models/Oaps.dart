@@ -1,5 +1,5 @@
 class OapsModal {
-  final int id;
+  final String id;
   final String buttonTextEN;
   final String buttonTextAR;
   final String url;
@@ -21,7 +21,7 @@ class OapsModal {
 
   factory OapsModal.fromJson(Map<String, dynamic> json) {
     return OapsModal(
-      id: json['id'],
+      id: json['id'].toString(),
       buttonTextEN: json['button_text_en'],
       buttonTextAR: json['button_text_ar'],
       url: json['url'],

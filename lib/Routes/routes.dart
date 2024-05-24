@@ -6,6 +6,7 @@ import 'package:wahaj/View/account/setupNewPassword.dart';
 import 'package:wahaj/View/account/signupScreen.dart';
 import 'package:wahaj/View/account/verifyOTP.dart';
 import 'package:wahaj/View/bag/subscription.dart';
+import 'package:wahaj/View/downloads/downloaded.dart';
 import 'package:wahaj/View/exams/pages/notes.dart';
 import 'package:wahaj/View/exams/pages/history.dart';
 import 'package:wahaj/View/exams/pages/questions.dart';
@@ -16,7 +17,6 @@ import 'package:wahaj/View/information/Pages/InformationBank/chooseChallenge.dar
 import 'package:wahaj/View/information/Pages/result.dart';
 import 'package:wahaj/View/intro/sliderScreen.dart';
 import 'package:wahaj/View/layout/layoutScreen.dart';
-import 'package:wahaj/View/lecturer/lecturerPage.dart';
 import 'package:wahaj/View/ministries/ministries.dart';
 import 'package:wahaj/View/notification/notifications.dart';
 import 'package:wahaj/View/payment/card.dart';
@@ -35,7 +35,6 @@ import 'package:wahaj/View/profile/pages/support/supportCenter.dart';
 import 'package:wahaj/View/profile/pages/support/whoWeAre.dart';
 import 'package:wahaj/View/ranking/ranking.dart';
 import 'package:wahaj/View/reviews/reviewCourses.dart';
-import 'package:wahaj/View/reviews/reviews.dart';
 import 'package:wahaj/View/splashScreen.dart';
 import 'package:wahaj/View/subscription/subscriptions.dart';
 import 'package:wahaj/View/teacher/teacherProfile.dart';
@@ -66,8 +65,6 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const LayoutScreen());
       case '/teacher':
         return MaterialPageRoute(builder: (_) => const TeacherProfile(item: null,), settings: settings);
-      case '/lecture':
-        return MaterialPageRoute(builder: (_) => const LecturerPage());
       case '/personalInformation':
         return MaterialPageRoute(builder: (_) => const PersonalInformationPage());
       case '/language':
@@ -124,6 +121,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const StudentsRanking());
       case '/reviewsCoursesScreen':
         return MaterialPageRoute(builder: (_) => const ReviewsCoursesScreen());
+      case '/downloadedScreen':
+        return MaterialPageRoute(builder: (_) => const DownloadedScreen());
       default:
         return _errorRoute();
     }

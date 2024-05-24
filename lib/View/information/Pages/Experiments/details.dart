@@ -1,14 +1,15 @@
-import 'dart:ui';
+import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
+import 'package:wahaj/Controller/IBCategoriyController.dart';
+import 'package:wahaj/View/lecturer/lecturerPage.dart';
 import 'package:wahaj/View/widget/appbars/appbarNoBG.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/record.dart';
 
 class ExperimentalDetails extends StatefulWidget {
-  final int id;
+  final String id;
   const ExperimentalDetails({super.key, required this.id});
 
   @override
@@ -16,7 +17,17 @@ class ExperimentalDetails extends StatefulWidget {
 }
 
 class _ExperimentalDetailsState extends State<ExperimentalDetails> {
+  final IBCategoryController ibCategoryController = Get.find();
+  Future? _future;
   int answer = 0;
+
+  getScientificExp() async => await ibCategoryController.experimentsDetails(widget.id);
+
+  @override
+  void initState() {
+    _future = getScientificExp();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,95 +36,22 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
       backgroundColor: Theme.of(context).brightness == Brightness.light
           ? Theme.of(context).cardColor
           : Theme.of(context).primaryColorDark,
-      body: Column(
-        children: [
-          SizedBox(
-            height: 240,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                const Positioned(
-                  top: 0,
-                  child: CustomAppBarWithNoBackground(
-                    title: 'generalCulture',
-                  ),
-                ),
-                Positioned(
-                  top: 120,
-                  right: 12,
-                  left: 12,
-                  child: Container(
-                    width: size.width,
-                    height: 100,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 12),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        color: Theme.of(context).cardColor,
-                        border:
-                        Border.all(width: 1, color: Colors.grey.shade300)),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      mainAxisSize: MainAxisSize.max,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              SvgPicture.asset("assets/svg/eye.svg", color: Theme.of(context).primaryColor,),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 3.0),
-                                child: Text("views".tr, style: Theme.of(context).textTheme.displaySmall,),
-                              ),
-                              Text("200".tr, style: Theme.of(context).textTheme.displaySmall,),
-                            ],
-                          ),
-                        ),
-
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              SvgPicture.asset("assets/svg/eye.svg", color: Theme.of(context).primaryColor,),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 3.0),
-                                child: Text("collectedPoints".tr, style: Theme.of(context).textTheme.displaySmall,),
-                              ),
-                              Text("200".tr, style: Theme.of(context).textTheme.displaySmall,),
-                            ],
-                          ),
-                        ),
-
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              SvgPicture.asset("assets/svg/eye.svg", color: Theme.of(context).primaryColor,),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 3.0),
-                                child: Text("experiments".tr, style: Theme.of(context).textTheme.displaySmall,),
-                              ),
-                              Text("200".tr, style: Theme.of(context).textTheme.displaySmall,),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          Container(
-            width: MediaQuery.of(context).size.width,
-            height: size.height - 240,
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-            ),
+      appBar: const PreferredSize(
+        preferredSize: Size.fromHeight(70),
+            child: CustomAppBarWithNoBackground(
+          title: 'generalCulture',
+        ),
+      ),
+      body: FutureBuilder(
+        future: _future,
+        builder: (ctx, snapshot) {
+          if(snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator.adaptive(),);
+          } else if(snapshot.hasError) {
+            return Text(snapshot.error!.toString());
+          }
+          return SingleChildScrollView(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Column(
                     children: ['التجربة الاولى', 'التجربة الثانية']
@@ -154,8 +92,7 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
                         children: ['1', '2']
                             .map((topic) => GestureDetector(
                           onTap: () {
-                            Navigator.of(context, rootNavigator: true)
-                                .pushNamed("/lecture");
+                                Navigator.push(context, MaterialPageRoute(builder: (builder) => const LecturerPage(url: "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4")));
                           },
                           child: Padding(
                             padding: const EdgeInsets.only(bottom: 10.0),
@@ -192,7 +129,7 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
                             .toList()))
                         .toList()),
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 24.0),
+                  padding: const EdgeInsets.symmetric(vertical: 24.0),
                   child: PrimaryButton(
                       title: "done",
                       onTapFun: () {
@@ -202,11 +139,98 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
                 )
               ],
             ),
-          )
-        ],
+          );
+        },
       ),
     );
   }
 }
 
 
+
+
+// SizedBox(
+//   height: 200,
+//   child: Stack(
+//     fit: StackFit.expand,
+//     children: [
+//       const Positioned(
+//         top: 0,
+//         bottom: 60,
+//         child: CustomAppBarWithNoBackground(
+//           title: 'generalCulture',
+//         ),
+//       ),
+//       Positioned(
+//         top: 100,
+//         right: 12,
+//         left: 12,
+//         child: Container(
+//           width: size.width,
+//           alignment: Alignment.center,
+//           padding: const EdgeInsets.symmetric(
+//               horizontal: 14, vertical: 12),
+//           decoration: BoxDecoration(
+//               borderRadius: BorderRadius.circular(16),
+//               color: Theme.of(context).cardColor,
+//               border:
+//               Border.all(width: 1, color: Colors.grey.shade300)),
+//           child: Row(
+//             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//             crossAxisAlignment: CrossAxisAlignment.center,
+//             mainAxisSize: MainAxisSize.max,
+//             children: [
+//               Expanded(
+//                 child: Column(
+//                   crossAxisAlignment: CrossAxisAlignment.center,
+//                   children: [
+//                     SvgPicture.asset("assets/svg/eye.svg", width: 20, color: Theme.of(context).primaryColor,),
+//                     Padding(
+//                       padding: const EdgeInsets.symmetric(vertical: 3.0),
+//                       child: Text("views".tr, style: Theme.of(context).textTheme.displaySmall!.copyWith(
+//                         fontSize: 12
+//                       ),),
+//                     ),
+//                     Text("200".tr, style: Theme.of(context).textTheme.bodySmall,),
+//                   ],
+//                 ),
+//               ),
+//
+//               Expanded(
+//                 child: Column(
+//                   crossAxisAlignment: CrossAxisAlignment.center,
+//                   children: [
+//                     SvgPicture.asset("assets/svg/points.svg", color: Theme.of(context).primaryColor,),
+//                     Padding(
+//                       padding: const EdgeInsets.symmetric(vertical: 3.0),
+//                       child: Text("collectedPoints".tr, style: Theme.of(context).textTheme.displaySmall!.copyWith(
+//                           fontSize: 12
+//                       ),),
+//                     ),
+//                     Text("200".tr, style: Theme.of(context).textTheme.bodySmall,),
+//                   ],
+//                 ),
+//               ),
+//
+//               Expanded(
+//                 child: Column(
+//                   crossAxisAlignment: CrossAxisAlignment.center,
+//                   children: [
+//                     SvgPicture.asset("assets/svg/chemistry.svg", color: Theme.of(context).primaryColor,),
+//                     Padding(
+//                       padding: const EdgeInsets.symmetric(vertical: 3.0),
+//                       child: Text("experiments".tr, style: Theme.of(context).textTheme.displaySmall!.copyWith(
+//                           fontSize: 12
+//                       ),),
+//                     ),
+//                     Text("200".tr, style: Theme.of(context).textTheme.bodySmall,),
+//                   ],
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       ),
+//     ],
+//   ),
+// ),

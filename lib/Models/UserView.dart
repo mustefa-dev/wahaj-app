@@ -1,5 +1,5 @@
 class UserView {
-  final int id;
+  final String id;
   final int userId;
   final int videoId;
   final int watchTime;
@@ -12,7 +12,7 @@ class UserView {
 
   factory UserView.fromJson(Map<String, dynamic> json) {
     return UserView(
-        id: json['id'],
+        id: json['id'].toString(),
         userId: json['user_id'],
         videoId: json['video_id'],
         watchTime: json['watch_time']);

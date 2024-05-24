@@ -1,5 +1,5 @@
 class StudentRank {
-  final int id;
+  final String id;
   final String name;
   final String studentImage;
   final String points;
@@ -13,7 +13,7 @@ class StudentRank {
 
   factory StudentRank.fromJson(Map<String, dynamic> json) {
     return StudentRank(
-      id: json['id'],
+      id: json['id'].toString(),
       name: json['name'],
       studentImage: json['student_image'],
       points: json['points'],

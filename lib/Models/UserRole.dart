@@ -1,5 +1,5 @@
 class UserRole {
-  final int id;
+  final String id;
   final int userId;
   final int roleId;
 
@@ -7,7 +7,7 @@ class UserRole {
 
   factory UserRole.fromJson(Map<String, dynamic> json) {
     return UserRole(
-        id: json['id'], userId: json['user_id'], roleId: json['role_id']);
+        id: json['id'].toString(), userId: json['user_id'], roleId: json['role_id']);
   }
 
   Map<String, dynamic> toJson() {

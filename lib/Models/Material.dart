@@ -1,5 +1,5 @@
 class Material {
-  final int id;
+  final String id;
   final String nameEN;
   final String nameAR;
   final String stageID;
@@ -17,7 +17,7 @@ class Material {
 
   factory Material.fromJson(Map<String, dynamic> json) {
     return Material(
-      id: json['id'],
+      id: json['id'].toString(),
       nameEN: json['name_en'],
       nameAR: json['name_ar'],
       stageID: json['stage_id'],

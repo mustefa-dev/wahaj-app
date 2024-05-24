@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
@@ -34,7 +35,10 @@ import 'package:wahaj/Theme/light.dart';
 import 'package:wahaj/View/splashScreen.dart';
 import 'package:wahaj/routes/routes.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await FlutterDownloader.initialize(debug: true, ignoreSsl: true);
+
   runApp(
     MultiProvider(providers: [
       ChangeNotifierProvider(

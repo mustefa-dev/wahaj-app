@@ -13,13 +13,13 @@ class CustomAppBarWithNoBackground extends StatelessWidget {
     return Container(
       height: size.width > 576 ? 140 : 100,
       width: size.width,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor
       ),
       child: SafeArea(
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             (Navigator.canPop(context)) ? GestureDetector(

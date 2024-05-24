@@ -12,7 +12,7 @@ class Choice {
 
   factory Choice.fromJson(Map<String, dynamic> json) {
     return Choice(
-      id: json['id'],
+      id: json['id'].toString(),
       choice: json['choice'],
       isTrue: json['is_true'],
     );

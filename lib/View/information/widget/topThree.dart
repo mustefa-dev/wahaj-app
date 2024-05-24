@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -83,61 +84,58 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 20),
+                    padding: const EdgeInsets.only(top: 15),
                     child: Text("topWeek".tr,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.displayMedium,),
                   ),
-                  Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: studentsController.topThree.map((student) => Expanded(
-                          child: Column(
-                            children: [
-                              SizedBox(
-                                height: studentsController.topThree.indexOf(student) == 1 ? 0 : 45,
-                              ),
-                              Image.asset("assets/images/avatar.png", width: 50,),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 4.0),
-                                child: Text(student.name, textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall,),
-                              ),
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(24),
-                                    color: Theme.of(context).cardColor
-                                ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: [
-                                    SvgPicture.asset("assets/svg/${student.image}.svg"),
-                                    const SizedBox(width: 10,),
-                                    Text(student.ibPoints, style: Theme.of(context).textTheme.displaySmall,),
-                                  ],
-                                ),
-                              )
-                            ],
-                          ),
-                        )).toList(),
-                      ),
-                      Stack(
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: studentsController.topThree.map((student) => Expanded(
+                      child: Column(
                         children: [
-                          Image.asset("assets/images/colm.png"),
-                          Positioned(
-                            bottom: 0,
-                            right: 0,
-                            left: 0,
+                          SizedBox(
+                            height: studentsController.topThree.indexOf(student) == 1 ? 0 : 20,
+                          ),
+                          Image.asset("assets/images/avatar.png", width: 50,),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 4.0),
+                            child: Text(student.name, textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall,),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(24),
+                                color: Theme.of(context).cardColor
+                            ),
                             child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: studentsController.topThree.map((e) => SvgPicture.asset("assets/svg/${e.degree}.svg")).toList()
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                SvgPicture.asset("assets/svg/${student.image}.svg"),
+                                const SizedBox(width: 10,),
+                                Text(student.ibPoints, style: Theme.of(context).textTheme.displaySmall,),
+                              ],
                             ),
                           )
                         ],
                       ),
+                    )).toList(),
+                  ),
+                  Stack(
+                    children: [
+                      Image.asset("assets/images/colm.png"),
+                      Positioned(
+                        bottom: 0,
+                        right: 0,
+                        left: 0,
+                        child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: studentsController.topThree.map((e) => SvgPicture.asset("assets/svg/${e.degree}.svg")).toList()
+                        ),
+                      )
                     ],
                   )
                 ],

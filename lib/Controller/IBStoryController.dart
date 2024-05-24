@@ -8,7 +8,7 @@ class IBStoryController extends GetxController {
   IBStoryAPI ibStoryAPI = IBStoryAPI();
   IBStoryExamModal? exam;
 
-  startExam(int id) async {
+  startExam(String id) async {
     if(exam != null) return;
 
     await ibStoryAPI.randomStory(id).then((response) async {

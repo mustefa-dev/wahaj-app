@@ -7,12 +7,17 @@ class IBCategoryAPI {
     return await dioClient.dio.get('ib-categories/by-type/question');
   }
 
-  Future scientificExperiments() async {
-    return await dioClient.dio.get('ib-categories/scientific-experiments-by-academic-status');
+  Future scientificExperiments(int id) async {
+    return await dioClient.dio.get('ib-categories/scientific-experiments-by-academic-status?academic_status=$id');
   }
 
   Future story() async {
     return await dioClient.dio.get('ib-categories/by-story-language');
   }
+
+  Future experimentsByCategory(String id) async {
+    return await dioClient.dio.get('ib-scientific-experiments/by-category/$id');
+  }
+
 
 }

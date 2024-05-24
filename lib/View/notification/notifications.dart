@@ -30,7 +30,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: PreferredSize(
-          preferredSize: Size(MediaQuery.of(context).size.width, 140),
+          preferredSize: Size(MediaQuery.of(context).size.width, 60),
           child: const CustomAppBar(title: 'notifications')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -94,24 +94,24 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                                     .textTheme
                                                     .displaySmall,
                                               ),
-                                              if (e.isShown == "0")
-                                                Container(
-                                                  width: 10,
-                                                  height: 10,
-                                                  margin: const EdgeInsets
-                                                      .symmetric(
-                                                      horizontal: 10),
-                                                  decoration: BoxDecoration(
-                                                    shape: BoxShape.circle,
-                                                    border: Border.all(
-                                                      width: 1,
-                                                      color: Theme.of(context)
-                                                          .primaryColor,
-                                                    ),
-                                                    color: Theme.of(context)
-                                                        .primaryColor,
-                                                  ),
-                                                )
+                                              // if (e.isShown == "0")
+                                              //   Container(
+                                              //     width: 10,
+                                              //     height: 10,
+                                              //     margin: const EdgeInsets
+                                              //         .symmetric(
+                                              //         horizontal: 10),
+                                              //     decoration: BoxDecoration(
+                                              //       shape: BoxShape.circle,
+                                              //       border: Border.all(
+                                              //         width: 1,
+                                              //         color: Theme.of(context)
+                                              //             .primaryColor,
+                                              //       ),
+                                              //       color: Theme.of(context)
+                                              //           .primaryColor,
+                                              //     ),
+                                              //   )
                                             ],
                                           ),
                                           Text(

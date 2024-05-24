@@ -1,5 +1,5 @@
 class Employee {
-  final int id;
+  final String id;
   final int userId;
   final String? position;
 
@@ -7,7 +7,7 @@ class Employee {
 
   factory Employee.fromJson(Map<String, dynamic> json) {
     return Employee(
-        id: json['id'], userId: json['user_id'], position: json['position']);
+        id: json['id'].toString(), userId: json['user_id'], position: json['position']);
   }
 
   Map<String, dynamic> toJson() {

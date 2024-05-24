@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -15,14 +14,13 @@ class _BagScreenState extends State<BagScreen> {
   List<BagSectionModal> list = [
     BagSectionModal(name: "plans", description: "plansDesc", route: "/studyPlanScreen"),
     BagSectionModal(name: "ministries", description: "ministriesDesc", route: "/ministriesScreen"),
-
   ];
+
   List<BagSectionModal> sections = [
-    BagSectionModal(name: "downloads", icon: "downloads", route: "/"),
+    BagSectionModal(name: "downloads", icon: "downloads", route: "/downloadedScreen"),
     BagSectionModal(name: "favorites", icon: "favorites", route: "/favoriteCourses"),
     BagSectionModal(name: "reviews", icon: "reviews", route: "/reviewsCoursesScreen"),
   ];
-
 
   @override
   void initState() {

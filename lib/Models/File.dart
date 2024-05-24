@@ -1,6 +1,5 @@
-
 class File {
-  final int id;
+  final String id;
   final String name;
   final String descriptionAR;
   final String descriptionEN;
@@ -18,7 +17,7 @@ File({
 
   factory File.fromJson(Map<String, dynamic> json) {
     return File(
-      id: json['id'],
+      id: json['id'].toString(),
       name: json['name'],
       descriptionEN: json['description_en'],
       descriptionAR: json['description_ar'],

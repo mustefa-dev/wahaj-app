@@ -7,7 +7,7 @@ import 'package:wahaj/Theme/constant.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 
 class LastExamResult extends StatefulWidget {
-  const LastExamResult({Key? key}) : super(key: key);
+  const LastExamResult({super.key});
 
   @override
   State<LastExamResult> createState() => _LastExamResultState();
