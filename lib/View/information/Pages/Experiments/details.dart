@@ -6,6 +6,7 @@ import 'package:wahaj/Controller/IBCategoriyController.dart';
 import 'package:wahaj/View/lecturer/lecturerPage.dart';
 import 'package:wahaj/View/widget/appbars/appbarNoBG.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 import 'package:wahaj/View/widget/custom/record.dart';
 
 class ExperimentalDetails extends StatefulWidget {
@@ -21,7 +22,8 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
   Future? _future;
   int answer = 0;
 
-  getScientificExp() async => await ibCategoryController.experimentsDetails(widget.id);
+  getScientificExp() async =>
+      await ibCategoryController.experimentsDetails(widget.id);
 
   @override
   void initState() {
@@ -38,17 +40,20 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
           : Theme.of(context).primaryColorDark,
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(70),
-            child: CustomAppBarWithNoBackground(
+        child: CustomAppBarWithNoBackground(
           title: 'generalCulture',
         ),
       ),
       body: FutureBuilder(
         future: _future,
         builder: (ctx, snapshot) {
-          if(snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator.adaptive(),);
-          } else if(snapshot.hasError) {
-            return Text(snapshot.error!.toString());
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(
+              child: CircularProgressIndicator.adaptive(),
+            );
+          } else if (snapshot.hasError) {
+            print(snapshot.error);
+            return const NoDataErrorException();
           }
           return SingleChildScrollView(
             child: Column(
@@ -56,77 +61,89 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
                 Column(
                     children: ['التجربة الاولى', 'التجربة الثانية']
                         .map((chapter) => TabRecord(
-                        title: chapter,
-                        description: 'DESCRIPTION',
-                        leading: SizedBox(
-                          width: 42,
-                          height: 42,
-                          child: CircularPercentIndicator(
-                            radius: 20.0,
-                            lineWidth: 3.0,
-                            backgroundWidth: 0.5,
-                            percent: 0.25,
-                            center: Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  "%",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyLarge!
-                                      .copyWith(fontSize: 10),
-                                ),
-                                Text(
-                                  "10",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineSmall!
-                                      .copyWith(fontSize: 14),
-                                ),
-                              ],
-                            ),
-                            progressColor: Theme.of(context).primaryColor,
-                          ),
-                        ),
-                        children: ['1', '2']
-                            .map((topic) => GestureDetector(
-                          onTap: () {
-                                Navigator.push(context, MaterialPageRoute(builder: (builder) => const LecturerPage(url: "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4")));
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.only(bottom: 10.0),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Image.asset("assets/images/frame.png", width: 50,),
-                                const SizedBox(
-                                  width: 16,
-                                ),
-                                Column(
-                                  crossAxisAlignment:
-                                  CrossAxisAlignment.start,
+                            title: chapter,
+                            description: 'DESCRIPTION',
+                            leading: SizedBox(
+                              width: 42,
+                              height: 42,
+                              child: CircularPercentIndicator(
+                                radius: 20.0,
+                                lineWidth: 3.0,
+                                backgroundWidth: 0.5,
+                                percent: 0.25,
+                                center: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Text(
-                                      "NAME",
+                                      "%",
                                       style: Theme.of(context)
                                           .textTheme
-                                          .displaySmall,
+                                          .bodyLarge!
+                                          .copyWith(fontSize: 10),
                                     ),
                                     Text(
-                                      "سوف تتعلمها معي",
+                                      "10",
                                       style: Theme.of(context)
                                           .textTheme
-                                          .bodySmall,
+                                          .headlineSmall!
+                                          .copyWith(fontSize: 14),
                                     ),
                                   ],
                                 ),
-                              ],
+                                progressColor: Theme.of(context).primaryColor,
+                              ),
                             ),
-                          ),
-                        ))
-                            .toList()))
+                            children: ['1', '2']
+                                .map((topic) => GestureDetector(
+                                      onTap: () {
+                                        Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (builder) =>
+                                                    const LecturerPage(
+                                                        url:
+                                                            "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4")));
+                                      },
+                                      child: Padding(
+                                        padding:
+                                            const EdgeInsets.only(bottom: 10.0),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          children: [
+                                            Image.asset(
+                                              "assets/images/frame.png",
+                                              width: 50,
+                                            ),
+                                            const SizedBox(
+                                              width: 16,
+                                            ),
+                                            Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  "NAME",
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displaySmall,
+                                                ),
+                                                Text(
+                                                  "سوف تتعلمها معي",
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .bodySmall,
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ))
+                                .toList()))
                         .toList()),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 24.0),

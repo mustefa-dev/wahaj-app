@@ -28,14 +28,14 @@ class SubscriptionModal {
   factory SubscriptionModal.fromJson(Map<String, dynamic> json) {
     return SubscriptionModal(
       id: json['id'].toString(),
-      userID: json['user_id'],
+      userID: json['user_id'].toString(),
       userName: json['user_name'],
-      subscriptionPackageID: json['subscription_package_id'],
+      subscriptionPackageID: json['subscription_package_id'].toString(),
       subscriptionPackageNameEN: json['subscription_package_name_en'],
       subscriptionPackageNameAR: json['subscription_package_name_ar'],
       activationCode: json['activation_code'],
-      activationCodeID: json['activation_code_id'],
-      status: json['status'],
+      activationCodeID: json['activation_code_id'].toString(),
+      status: json['status'].toString(),
       endDate: json['end_date'],
       startDate: json['start_date'],
     );

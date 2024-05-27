@@ -12,7 +12,7 @@ class StagesController extends GetxController {
 
     await stagesAPI.stages().then((response) async {
       response.data.forEach((item) {
-        stages.add(Information(id: item["id"], title: Get.locale!.languageCode == "ar" ? item["name_ar"] : item["name_en"]));
+        stages.add(Information(id: item["id"].toString(), title: Get.locale!.languageCode == "ar" ? item["name_ar"] : item["name_en"]));
       });
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();

@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/View/lecturer/lecturerPage.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 import 'package:wahaj/View/widget/custom/record.dart';
 
 class LecturerExpandedTabBody extends StatelessWidget {
@@ -11,7 +12,7 @@ class LecturerExpandedTabBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final CoursesController coursesController = Get.find();
-    return Column(
+    return coursesController.courseDetails!.subject.chapters.isEmpty ? const NoDataErrorException() : Column(
         children: coursesController.courseDetails!.subject.chapters
             .map((chapter) => TabRecord(
                 title: "${"chapter".tr} ${chapter.sequence}",

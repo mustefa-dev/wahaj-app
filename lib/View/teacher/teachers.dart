@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
 import 'package:wahaj/View/home/widget/course_statistics.dart';
+import 'package:wahaj/View/teacher/teacherProfile.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
+import 'package:wahaj/View/widget/custom/image.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class OurTeachersScreen extends StatefulWidget {
   const OurTeachersScreen({super.key});
@@ -45,26 +48,18 @@ class _OurTeachersScreenState extends State<OurTeachersScreen> {
                     ),
                   );
                 } else if (snapshot.hasError) {
-                  return Center(
-                    child: Text(
-                      snapshot.error.toString(),
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.labelSmall,
-                    ),
-                  );
+                  print(snapshot.error);
+                  return const NoDataErrorException();
                 }
 
                 return subjectController.subjects.isEmpty
-                    ? Padding(
-                        padding: const EdgeInsets.only(top: 20.0),
-                        child: Text(
-                          "noInformationAddedYet".tr,
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      )
+                    ? const NoDataErrorException()
                     : SingleChildScrollView(
-                        padding: EdgeInsets.only(right: Get.locale!.languageCode == 'ar' ? 14 : 0,
-                            left: Get.locale!.languageCode == 'en' ? 14 : 0, top: 16, bottom: 16),
+                        padding: EdgeInsets.only(
+                            right: Get.locale!.languageCode == 'ar' ? 14 : 0,
+                            left: Get.locale!.languageCode == 'en' ? 14 : 0,
+                            top: 16,
+                            bottom: 16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: subjectController.subjects
@@ -96,13 +91,13 @@ class _OurTeachersScreenState extends State<OurTeachersScreen> {
                                           children: subject.courses
                                               .map((item) => GestureDetector(
                                                     onTap: () {
-                                                      Navigator.of(context,
-                                                              rootNavigator:
-                                                                  true)
-                                                          .pushNamed("/teacher",
-                                                              arguments: {
-                                                            'id': item.id
-                                                          });
+                                                      Navigator.push(
+                                                          context,
+                                                          MaterialPageRoute(
+                                                              builder: (builder) =>
+                                                                  TeacherProfile(
+                                                                      id: item
+                                                                          .id)));
                                                     },
                                                     child: Container(
                                                       width: 247,
@@ -136,26 +131,24 @@ class _OurTeachersScreenState extends State<OurTeachersScreen> {
                                                                       .center,
                                                               children: [
                                                                 // Teacher image
-                                                                Container(
-                                                                    width:
-                                                                        235.603,
-                                                                    height:
-                                                                        157.029,
-                                                                    decoration:
-                                                                        BoxDecoration(
-                                                                      borderRadius:
-                                                                          BorderRadius.circular(
-                                                                              32),
-                                                                      image: (item.teacherImage !=
-                                                                              null)
-                                                                          ? DecorationImage(
-                                                                              image: NetworkImage(item.teacherImage!),
-                                                                              alignment: Alignment.center,
-                                                                              fit: BoxFit.fill)
-                                                                          : null,
-                                                                    ),
-                                                                    child:
-                                                                        const SizedBox()),
+                                                                (item.teacherImage !=
+                                                                        null)
+                                                                    ? ImageWidget(
+                                                                        image: item
+                                                                            .teacherImage!,
+                                                                        width:
+                                                                            235.603,
+                                                                        height:
+                                                                            157.029,
+                                                                        radius:
+                                                                            32,
+                                                                      )
+                                                                    : const SizedBox(
+                                                                        width:
+                                                                            235.603,
+                                                                        height:
+                                                                            157.029,
+                                                                      ),
 
                                                                 // Teacher information
                                                                 Padding(
@@ -188,21 +181,15 @@ class _OurTeachersScreenState extends State<OurTeachersScreen> {
                                                                       ),
                                                                       Expanded(
                                                                         flex: 2,
-                                                                        child: Container(
+                                                                        child:
+                                                                            Container(
                                                                           padding: const EdgeInsets
                                                                               .symmetric(
-                                                                              vertical:
-                                                                                  4,
-                                                                              horizontal:
-                                                                                  8),
+                                                                              vertical: 4,
+                                                                              horizontal: 8),
                                                                           decoration: BoxDecoration(
-                                                                              borderRadius: BorderRadius.circular(
-                                                                                  32),
-                                                                              color: const Color.fromRGBO(
-                                                                                  253,
-                                                                                  138,
-                                                                                  2,
-                                                                                  0.08)),
+                                                                              borderRadius: BorderRadius.circular(32),
+                                                                              color: const Color.fromRGBO(253, 138, 2, 0.08)),
                                                                           child:
                                                                               Text(
                                                                             Get.locale!.languageCode == "ar"
@@ -214,10 +201,8 @@ class _OurTeachersScreenState extends State<OurTeachersScreen> {
                                                                                 2,
                                                                             overflow:
                                                                                 TextOverflow.ellipsis,
-                                                                            style: Theme.of(context)
-                                                                                .textTheme
-                                                                                .bodyLarge!
-                                                                                .copyWith(fontSize: 10),
+                                                                            style:
+                                                                                Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 10),
                                                                           ),
                                                                         ),
                                                                       )

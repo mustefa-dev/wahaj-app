@@ -19,7 +19,7 @@ class School {
         nameAR: json['name_ar'],
         nameEN: json['name_en'],
         address: json['address'],
-        cityId: json['city_id']);
+        cityId: json['city_id'].toString());
   }
 
   Map<String, dynamic> toJson() {

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudySchedules,.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
+import 'package:wahaj/View/widget/custom/image.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class StudyPlanScreen extends StatefulWidget {
   const StudyPlanScreen({super.key});
@@ -33,9 +35,10 @@ class _StudyPlanScreenState extends State<StudyPlanScreen> {
         if(snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator.adaptive(),);
         } else if(snapshot.hasError) {
-          return Text(snapshot.error!.toString());
+          print(snapshot.error);
+        return const NoDataErrorException();
         }
-        return SingleChildScrollView(
+        return schedulesController.list.isEmpty ? const NoDataErrorException() : SingleChildScrollView(
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
             child: Column(
               children: schedulesController.list.map((e) => Container(
@@ -48,18 +51,13 @@ class _StudyPlanScreenState extends State<StudyPlanScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Container(
+                    ImageWidget(
                       width: MediaQuery.of(context).size.width,
                       height: 200,
-                      margin: const EdgeInsets.only(bottom: 10),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        image: DecorationImage(
-                          image: NetworkImage(e.image),
-                          fit: BoxFit.fill
-                        )
-                      ),
+                      image: e.image,
+                      radius: 12,
                     ),
+                    const SizedBox(height: 10,),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4.0),
                       child: Text(e.title, style: Theme.of(context).textTheme.displaySmall,),

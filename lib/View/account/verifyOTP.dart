@@ -71,6 +71,8 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
                         maxLength: 6,
                         pinBoxRadius: 20,
                         pinBoxBorderWidth: 1,
+                        pinBoxWidth: 58,
+                        pinBoxHeight: 58,
                         pinBoxColor: Colors.transparent,
                         highlightColor: Theme.of(context).primaryColor,
                         defaultBorderColor: Theme.of(context).colorScheme.outline,
@@ -109,14 +111,13 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
                     ],
                   ),
                 ),
-                const SizedBox(
-                  height: 5,
-                ),
                 if(provider.ifTimerComplete()) ...[
+                  const SizedBox(height: 30,),
                   Text(
                     "resendOtpCode".tr,
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
+                  const SizedBox(height: 10,),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [

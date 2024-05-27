@@ -6,6 +6,8 @@ import 'package:wahaj/Controller/NotificationsController.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'dart:math' as math;
 
+import 'package:wahaj/View/widget/custom/noData.dart';
+
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
 
@@ -45,15 +47,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   ),
                 );
               } else if (snapshot.hasError) {
-                return Center(
-                  child: Text(
-                    snapshot.error.toString(),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.labelSmall,
-                  ),
-                );
+                print(snapshot.error);
+                return const NoDataErrorException();
               }
-              return Column(
+              return notificationsController.list.isEmpty ? const NoDataErrorException() : Column(
                 children: notificationsController.list
                     .map((e) => Column(
                           children: [

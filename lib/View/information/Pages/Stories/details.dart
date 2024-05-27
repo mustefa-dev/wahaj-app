@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import 'package:wahaj/Controller/IBStoryController.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
+import 'package:wahaj/View/widget/custom/image.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class StoriesDetails extends StatefulWidget {
   final String id;
@@ -46,13 +48,8 @@ class _StoriesDetailsState extends State<StoriesDetails> {
                   ),
                 );
               } else if (snapshot.hasError) {
-                return Center(
-                  child: Text(
-                    snapshot.error.toString(),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.labelSmall,
-                  ),
-                );
+                print(snapshot.error);
+        return const NoDataErrorException();
               }
               return SingleChildScrollView(
                 child: Column(
@@ -66,15 +63,10 @@ class _StoriesDetailsState extends State<StoriesDetails> {
                           children: [
                             Positioned(
                               top: 0,
-                              child: Container(
+                              child: ImageWidget(
                                 width: size.width,
                                 height: 350,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(16),
-                                    image: DecorationImage(
-                                        image: NetworkImage(
-                                            ibStoryController.exam!.image),
-                                        fit: BoxFit.fill)),
+                                image: ibStoryController.exam!.image,
                               ),
                             ),
                             Positioned(

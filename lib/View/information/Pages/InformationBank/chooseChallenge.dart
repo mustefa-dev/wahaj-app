@@ -32,7 +32,7 @@ class _ChooseYourChallengeState extends State<ChooseYourChallenge> {
   Widget build(BuildContext context) {
     final arguments = (ModalRoute.of(context)?.settings.arguments ??
         <String, dynamic>{}) as Map;
-    final int id = arguments['id'];
+    final String id = arguments['id'];
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: const PreferredSize(

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class MatchingQuestion extends StatefulWidget {
   const MatchingQuestion({super.key});
@@ -37,7 +38,8 @@ class _MatchingQuestionState extends State<MatchingQuestion> {
         const SizedBox(
           height: 25,
         ),
-        ...studentExamController.list.map((item) => Row(
+        if(studentExamController.list.isEmpty) const NoDataErrorException()
+        else ...studentExamController.list.map((item) => Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Container(

@@ -37,7 +37,6 @@ import 'package:wahaj/View/ranking/ranking.dart';
 import 'package:wahaj/View/reviews/reviewCourses.dart';
 import 'package:wahaj/View/splashScreen.dart';
 import 'package:wahaj/View/subscription/subscriptions.dart';
-import 'package:wahaj/View/teacher/teacherProfile.dart';
 import 'package:wahaj/View/teacher/teachers.dart';
 
 class AppRoutes {
@@ -63,8 +62,6 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const SetupNewPassword());
       case '/layout':
         return MaterialPageRoute(builder: (_) => const LayoutScreen());
-      case '/teacher':
-        return MaterialPageRoute(builder: (_) => const TeacherProfile(item: null,), settings: settings);
       case '/personalInformation':
         return MaterialPageRoute(builder: (_) => const PersonalInformationPage());
       case '/language':

@@ -26,7 +26,7 @@ class OapsModal {
       buttonTextAR: json['button_text_ar'],
       url: json['url'],
       image: json['image'],
-      status: json['status'],
+      status: json['status'].toString(),
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
     );

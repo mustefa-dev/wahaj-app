@@ -16,7 +16,7 @@ class Stage {
         id: json['id'].toString(),
         nameAR: json['name_ar'],
         nameEN: json['name_en'],
-        sequence: json['sequence'],
+        sequence: json['sequence'].toString(),
     );
   }
 

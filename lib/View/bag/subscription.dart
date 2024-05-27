@@ -4,6 +4,7 @@ import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
 import 'package:wahaj/Models/Subject.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 import 'package:wahaj/View/widget/custom/subjectSelectField.dart';
 
 class BagSubscriptions extends StatefulWidget {
@@ -53,7 +54,8 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
                 child: CircularProgressIndicator.adaptive(),
               );
             } else if (snapshot.hasError) {
-              return Text(snapshot.error!.toString());
+              print(snapshot.error);
+              return const NoDataErrorException();
             }
             return SingleChildScrollView(
               padding:
@@ -79,13 +81,8 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
                           ),
                         );
                       } else if (snapshot.hasError) {
-                        return Center(
-                          child: Text(
-                            snapshot.error.toString(),
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.labelSmall,
-                          ),
-                        );
+                        print(snapshot.error);
+                        return const NoDataErrorException();
                       }
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

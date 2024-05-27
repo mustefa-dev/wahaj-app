@@ -4,6 +4,7 @@ import 'package:wahaj/Controller/MinisterialQuestionsController.dart';
 import 'package:wahaj/View/favorite/widget/savedFolder.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/customTabBar.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class MinistriesScreen extends StatefulWidget {
   const MinistriesScreen({super.key});
@@ -35,9 +36,10 @@ class _MinistriesScreenState extends State<MinistriesScreen> {
         if(snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator.adaptive(),);
         } else if(snapshot.hasError) {
-          return Center(child: Text(snapshot.error.toString()),);
+          print(snapshot.error);
+        return const NoDataErrorException();
         }
-        return ministerialQuestionsController.list.isEmpty ? const SizedBox() : SingleChildScrollView(
+        return ministerialQuestionsController.list.isEmpty ? const NoDataErrorException() : SingleChildScrollView(
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
           child: CustomTabBar(
             tabs: const ["ministriesQuestions", "ministriesQuestionsExamination"],

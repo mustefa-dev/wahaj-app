@@ -7,7 +7,7 @@ class CoursesAPI {
     return await dioClient.dio.get('courses/top-rated');
   }
 
-  Future courseWithDetails(int id) async {
+  Future courseWithDetails(String id) async {
     return await dioClient.dio.get('courses/$id/course-with-details');
   }
 }

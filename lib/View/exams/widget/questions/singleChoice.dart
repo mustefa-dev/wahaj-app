@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
 import 'package:wahaj/Models/Question.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class SingleChoiceQuestion extends StatefulWidget {
   final Question question;
@@ -27,7 +28,8 @@ class _SingleChoiceQuestionState extends State<SingleChoiceQuestion> {
             fontSize: 19
           )),
         ),
-        ...widget.question.choices.map((option) => GestureDetector(
+        if(widget.question.choices.isEmpty) const NoDataErrorException()
+        else ...widget.question.choices.map((option) => GestureDetector(
           onTap: () {
             if(studentExamController.answer != null) return;
 
