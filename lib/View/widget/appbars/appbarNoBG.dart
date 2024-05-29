@@ -13,7 +13,7 @@ class CustomAppBarWithNoBackground extends StatelessWidget {
     return Container(
       height: size.width > 576 ? 140 : 100,
       width: size.width,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+      padding: const EdgeInsets.symmetric(horizontal: 16,),
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor
       ),
@@ -50,7 +50,7 @@ class CustomAppBarWithNoBackground extends StatelessWidget {
                 style: Theme.of(context).textTheme.labelLarge,
               ),
             ),
-            trailing != null ? trailing! : const SizedBox()
+            trailing != null ? trailing! : const SizedBox(width: 44,)
           ],
         ),
       ),

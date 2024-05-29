@@ -21,7 +21,7 @@ class CoursesController extends GetxController {
     });
   }
 
-  courseWithDetails(int id) async {
+  courseWithDetails(String id) async {
     await coursesAPI.courseWithDetails(id).then((response) {
       courseDetails = CourseDetails.fromJson(response.data);
     }).catchError((onError) {

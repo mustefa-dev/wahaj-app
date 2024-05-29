@@ -4,6 +4,7 @@ import 'package:wahaj/View/favorite/widget/savedFolder.dart';
 import 'package:wahaj/View/favorite/widget/savedVideo.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/customTabBar.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class FavoriteCourses extends StatefulWidget {
   const FavoriteCourses({super.key});
@@ -45,13 +46,8 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
                       ),
                     );
                   } else if (snapshot.hasError) {
-                    return Center(
-                      child: Text(
-                        snapshot.error.toString(),
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.labelSmall,
-                      ),
-                    );
+                    print(snapshot.error);
+                    return const NoDataErrorException();
                   }
                   return const CustomTabBar(
                     tabs: ["folders", "video"],

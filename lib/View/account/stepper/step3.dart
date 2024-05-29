@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:wahaj/Controller/SchoolsController.dart';
 import 'package:wahaj/Controller/StagesController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 import 'package:wahaj/View/widget/form/selectField.dart';
 
 class ThirdStep extends StatefulWidget {
@@ -18,9 +19,10 @@ class _ThirdStepState extends State<ThirdStep> {
   final StagesController stagesController = Get.find();
   Future? _future;
 
-  getSchoolList() async => await schoolsController.schoolsList().whenComplete(() async {
-    await stagesController.stageList();
-  });
+  getSchoolList() async =>
+      await schoolsController.schoolsList().whenComplete(() async {
+        await stagesController.stageList();
+      });
 
   @override
   void initState() {
@@ -31,45 +33,50 @@ class _ThirdStepState extends State<ThirdStep> {
   @override
   Widget build(BuildContext context) {
     final StudentsController studentsController = Get.find();
-    return FutureBuilder(future: _future, builder: (ctx, snapshot) {
-      if(snapshot.connectionState == ConnectionState.waiting) {
-        return const Center(child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 15.0),
-          child: CircularProgressIndicator.adaptive(),
-        ),);
-      } else if(snapshot.hasError) {
-        return Center(child: Text(snapshot.error.toString(), textAlign: TextAlign.center, style: Theme.of(context).textTheme.labelSmall,),);
-      }
-      return Form(
-        key: widget.form,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            CustomSelectField(
-              selected: studentsController.school,
-              label: "school".tr,
-              hint: "schoolHint".tr,
-              list: schoolsController.schools,
-              onChanged: (item) {
-                setState(() {
-                  studentsController.school = item;
-                });
-              },
+    return FutureBuilder(
+        future: _future,
+        builder: (ctx, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 15.0),
+                child: CircularProgressIndicator.adaptive(),
+              ),
+            );
+          } else if (snapshot.hasError) {
+            print(snapshot.error);
+            return const NoDataErrorException();
+          }
+          return Form(
+            key: widget.form,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CustomSelectField(
+                  selected: studentsController.school,
+                  label: "school".tr,
+                  hint: "schoolHint".tr,
+                  list: schoolsController.schools,
+                  onChanged: (item) {
+                    setState(() {
+                      studentsController.school = item;
+                    });
+                  },
+                ),
+                CustomSelectField(
+                  selected: studentsController.stage,
+                  label: "stage".tr,
+                  hint: "stageHint".tr,
+                  list: stagesController.stages,
+                  onChanged: (item) {
+                    setState(() {
+                      studentsController.stage = item;
+                    });
+                  },
+                ),
+              ],
             ),
-            CustomSelectField(
-              selected: studentsController.stage,
-              label: "stage".tr,
-              hint: "stageHint".tr,
-              list: stagesController.stages,
-              onChanged: (item) {
-                setState(() {
-                  studentsController.stage = item;
-                });
-              },
-            ),
-          ],
-        ),
-      );
-    });
+          );
+        });
   }
 }

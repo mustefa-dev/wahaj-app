@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
+import 'package:wahaj/View/widget/custom/image.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class TopThreeExamWidget extends StatefulWidget {
   const TopThreeExamWidget({super.key});
@@ -35,15 +37,10 @@ class _TopThreeExamWidgetState extends State<TopThreeExamWidget> {
           ),
         );
       } else if (snapshot.hasError) {
-        return Center(
-          child: Text(
-            snapshot.error.toString(),
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.labelSmall,
-          ),
-        );
+        print(snapshot.error);
+        return const NoDataErrorException();
       }
-      return Container(
+      return studentsController.topThree.isEmpty ? const NoDataErrorException() : Container(
         width: size.width,
         height: 250,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
@@ -97,13 +94,11 @@ class _TopThreeExamWidgetState extends State<TopThreeExamWidget> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Container(
+                        ImageWidget(
                           width: 50,
                           height: 50,
-                          decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              image: DecorationImage(image: NetworkImage(item.image), fit: BoxFit.fill)
-                          ),
+                          image: item.image,
+                          shape: BoxShape.circle,
                         ),
                         const SizedBox(height: 8,),
                         Text(item.name, textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall),

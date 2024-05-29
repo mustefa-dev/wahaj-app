@@ -17,7 +17,7 @@ class StudentsAPI {
     form.fields.add(MapEntry('city_id', city));
     form.fields.add(MapEntry('governorate_id', governorate));
     form.fields.add(MapEntry('school_id', school));
-    form.fields.add(MapEntry('stage_id', school));
+    form.fields.add(MapEntry('stage_id', stage));
 
     return await dioClient.dio.post('students', data: form);
   }

@@ -16,7 +16,7 @@ class City {
         id: json['id'].toString(),
         nameAR: json['name_ar'],
         nameEN: json['name_en'],
-        governorateId: json['governorate_id']
+        governorateId: json['governorate_id'].toString()
     );
   }
 

@@ -3,6 +3,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/View/home/widget/course_statistics.dart';
+import 'package:wahaj/View/teacher/teacherProfile.dart';
+import 'package:wahaj/View/widget/custom/image.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class TeacherWidget extends StatefulWidget {
   const TeacherWidget({super.key});
@@ -36,23 +39,12 @@ class _TeacherWidgetState extends State<TeacherWidget> {
               ),
             );
           } else if (snapshot.hasError) {
-            return Center(
-              child: Text(
-                snapshot.error.toString(),
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.labelSmall,
-              ),
-            );
+            print(snapshot.error);
+            return const NoDataErrorException();
           }
 
           return coursesController.courses.isEmpty
-              ? Padding(
-                  padding: const EdgeInsets.only(top: 20.0),
-                  child: Text(
-                    "noInformationAddedYet".tr,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                )
+              ? const NoDataErrorException()
               : Column(
                   children: [
                     Padding(
@@ -99,9 +91,11 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                         children: coursesController.courses
                             .map((item) => GestureDetector(
                                   onTap: () {
-                                    Navigator.of(context, rootNavigator: true)
-                                        .pushNamed("/teacher",
-                                            arguments: {'id': item.id});
+                                    Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (builder) =>
+                                                TeacherProfile(id: item.id)));
                                   },
                                   child: Container(
                                     width: 247,
@@ -123,24 +117,12 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                                                 MainAxisAlignment.center,
                                             children: [
                                               // Teacher image
-                                              Container(
-                                                  width: 235.603,
-                                                  height: 157.029,
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            32),
-                                                    image: (item.teacherImage !=
-                                                            null)
-                                                        ? DecorationImage(
-                                                            image: NetworkImage(item
-                                                                .teacherImage!),
-                                                            alignment: Alignment
-                                                                .center,
-                                                            fit: BoxFit.fill)
-                                                        : null,
-                                                  ),
-                                                  child: const SizedBox()),
+                                              ImageWidget(
+                                                width: 235.603,
+                                                height: 157.029,
+                                                radius: 32,
+                                                image: item.teacherImage!,
+                                              ),
 
                                               // Teacher information
                                               Padding(

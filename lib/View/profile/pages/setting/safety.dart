@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/UserSessionController.dart';
 import 'package:wahaj/View/profile/widget/appbar.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class SafetyPage extends StatefulWidget {
   const SafetyPage({super.key});
@@ -46,13 +47,8 @@ class _SafetyPageState extends State<SafetyPage> {
                   ),
                 );
               } else if (snapshot.hasError) {
-                return Center(
-                  child: Text(
-                    snapshot.error.toString(),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.labelSmall,
-                  ),
-                );
+                print(snapshot.error);
+                return const NoDataErrorException();
               }
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

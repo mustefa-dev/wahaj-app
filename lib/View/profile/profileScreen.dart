@@ -6,6 +6,7 @@ import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/profile/widget/appbar.dart';
 import 'package:wahaj/Models/SettingItem.dart';
 import 'package:wahaj/Models/Setting.dart';
+import 'package:wahaj/View/widget/custom/image.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -63,19 +64,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 top: size.width > 576 ? 120 : 95,
                 right: 0,
                 left: 0,
-                child: Container(
+                child: ImageWidget(
                   width: 106,
                   height: 106,
-                  padding: const EdgeInsets.all(5),
-                  decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: const Color(0xFF559467),
-                      border: Border.all(
-                          width: 8, color: Theme.of(context).cardColor),
-                      image: DecorationImage(
-                          image: NetworkImage(
-                        studentFullDetails.student!.image,
-                      ))),
+                  shape: BoxShape.circle,
+                  image: studentFullDetails.student!.image,
                 ),
               ))),
       body: SingleChildScrollView(

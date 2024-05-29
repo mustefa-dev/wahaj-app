@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class ExamSubjectList extends StatefulWidget {
   const ExamSubjectList({super.key});
@@ -45,15 +46,10 @@ class _ExamSubjectListState extends State<ExamSubjectList> {
               ),
             );
           } else if (snapshot.hasError) {
-            return Center(
-              child: Text(
-                snapshot.error.toString(),
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.labelSmall,
-              ),
-            );
+            print(snapshot.error);
+        return const NoDataErrorException();
           }
-          return subjectController.subjects.isEmpty ? const SizedBox() : Column(
+          return subjectController.subjects.isEmpty ? const NoDataErrorException() : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(

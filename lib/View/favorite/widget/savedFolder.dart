@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Models/SavedFoldersRecord.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class SavedFolders extends StatelessWidget {
   final List<SavedFoldersRecord>? list;
@@ -9,7 +10,7 @@ class SavedFolders extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return (list == null || list!.isEmpty) ? const SizedBox() : Column(
+    return (list == null || list!.isEmpty) ? const NoDataErrorException() : Column(
       children: list!.map((item) => Container(
           alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(

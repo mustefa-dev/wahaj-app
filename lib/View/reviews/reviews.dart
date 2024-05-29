@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:wahaj/Controller/ReviewsController.dart';
 import 'package:wahaj/View/lecturer/lecturerPage.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class ReviewScreen extends StatefulWidget {
   final int id;
@@ -40,9 +41,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
               child: CircularProgressIndicator.adaptive(),
             );
           } else if (snapshot.hasError) {
-            return Text(snapshot.error!.toString());
+            print(snapshot.error);
+        return const NoDataErrorException();
           }
-          return SingleChildScrollView(
+          return reviewsController.list!.data.isEmpty ? const NoDataErrorException() : SingleChildScrollView(
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
             child: Column(
               children: reviewsController.list!.data

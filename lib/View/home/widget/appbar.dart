@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -10,6 +9,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:wahaj/Controller/OAPSController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
+import 'package:wahaj/View/widget/custom/image.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class LayoutHeaderWidget extends StatefulWidget {
   const LayoutHeaderWidget({super.key});
@@ -38,7 +39,6 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
     super.initState();
   }
 
-
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -56,43 +56,36 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      if(studentFullDetails.student != null) Row(
-                        children: [
-                          Container(
-                            width: 50,
-                            height: 50,
-                            decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                image: DecorationImage(
-                                    image: NetworkImage(
-                                        studentFullDetails.student!.image),
-                                    fit: BoxFit.fill
-                                )),
-                          ),
-                          const SizedBox(
-                            width: 7,
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "welcome".tr,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .labelMedium,
-                              ),
-                              if (studentFullDetails.student !=
-                                  null)
+                      if (studentFullDetails.student != null)
+                        Row(
+                          children: [
+                            ImageWidget(
+                              width: 50,
+                              height: 50,
+                              image: studentFullDetails.student!.image,
+                              shape: BoxShape.circle,
+                            ),
+                            const SizedBox(
+                              width: 7,
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
                                 Text(
-                                  studentFullDetails.student!.name,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelLarge,
+                                  "welcome".tr,
+                                  style:
+                                      Theme.of(context).textTheme.labelMedium,
                                 ),
-                            ],
-                          )
-                        ],
-                      ),
+                                if (studentFullDetails.student != null)
+                                  Text(
+                                    studentFullDetails.student!.name,
+                                    style:
+                                        Theme.of(context).textTheme.labelLarge,
+                                  ),
+                              ],
+                            )
+                          ],
+                        ),
                       Row(
                         children: [
                           GestureDetector(
@@ -108,8 +101,7 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                                   padding: const EdgeInsets.all(10),
                                   decoration: const BoxDecoration(
                                     shape: BoxShape.circle,
-                                    color: Color.fromRGBO(
-                                        255, 255, 255, 0.15),
+                                    color: Color.fromRGBO(255, 255, 255, 0.15),
                                   ),
                                   child: SvgPicture.asset(
                                       "assets/svg/notification.svg"),
@@ -120,8 +112,7 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                                     width: 20,
                                     height: 20,
                                     alignment: Alignment.center,
-                                    padding:
-                                    const EdgeInsets.only(top: 2),
+                                    padding: const EdgeInsets.only(top: 2),
                                     decoration: const BoxDecoration(
                                       shape: BoxShape.circle,
                                       color: Color(0xFFFCDAD7),
@@ -132,9 +123,8 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                                           .textTheme
                                           .labelSmall!
                                           .copyWith(
-                                          fontWeight:
-                                          FontWeight.w800,
-                                          fontSize: 14),
+                                              fontWeight: FontWeight.w800,
+                                              fontSize: 14),
                                     ),
                                   ),
                                 ),
@@ -155,11 +145,9 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                               padding: const EdgeInsets.all(10),
                               decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
-                                color:
-                                Color.fromRGBO(255, 255, 255, 0.15),
+                                color: Color.fromRGBO(255, 255, 255, 0.15),
                               ),
-                              child: SvgPicture.asset(
-                                  "assets/svg/model.svg"),
+                              child: SvgPicture.asset("assets/svg/model.svg"),
                             ),
                           )
                         ],
@@ -170,103 +158,100 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
               ),
             ),
           ),
-          FutureBuilder(future: _future, builder: (ctx, snapshot) {
-            if(snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(child: Padding(
-                padding: EdgeInsets.symmetric(vertical: 15.0),
-                child: CircularProgressIndicator.adaptive(),
-              ),);
-            } else if(snapshot.hasError) {
-              return Center(child: Text(snapshot.error.toString(), textAlign: TextAlign.center, style: Theme.of(context).textTheme.labelSmall,),);
-            }
-            return oapsController.list.isEmpty
-                ? const SizedBox()
-                : Positioned(
-              bottom: 0,
-              right: 0,
-              left: 0,
-              child: CarouselSlider(
-                  options: CarouselOptions(
-                    height: 200,
-                    initialPage: current,
-                    viewportFraction: 0.75,
-                    pageSnapping: true,
-                    padEnds: true,
-                    autoPlay: true,
-                    onPageChanged: (index, reason) => setState(() {
-                      current = index;
-                    }),
-                  ),
-                  items: [
-                    ...oapsController.list.map((item) {
-                      return Builder(
-                        builder: (BuildContext context) {
-                          return GestureDetector(
-                              onTap: () async {
-                                await launchUrl(Uri.parse(item.url),
-                                    mode:
-                                    LaunchMode.externalApplication);
-                              },
-                              child: Container(
-                                width: size.width * 0.7,
-                                margin: (current !=
-                                    oapsController.list
-                                        .indexOf(item))
-                                    ? const EdgeInsets.symmetric(
-                                    vertical: 15, horizontal: 16)
-                                    : EdgeInsets.zero,
-                                decoration: BoxDecoration(
-                                    color: const Color(0xFFFFF5E8),
-                                    borderRadius:
-                                    BorderRadius.circular(32),
-                                    image: DecorationImage(
-                                        image: NetworkImage(item.image),
-                                        fit: BoxFit.fill)),
-                              ));
-                        },
+          FutureBuilder(
+              future: _future,
+              builder: (ctx, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 15.0),
+                      child: CircularProgressIndicator.adaptive(),
+                    ),
+                  );
+                } else if (snapshot.hasError) {
+                  print(snapshot.error);
+                  return const NoDataErrorException();
+                }
+                return oapsController.list.isEmpty
+                    ? const NoDataErrorException()
+                    : Positioned(
+                        bottom: 0,
+                        right: 0,
+                        left: 0,
+                        child: CarouselSlider(
+                            options: CarouselOptions(
+                              height: 200,
+                              initialPage: current,
+                              viewportFraction: 0.75,
+                              pageSnapping: true,
+                              padEnds: true,
+                              autoPlay: true,
+                              onPageChanged: (index, reason) => setState(() {
+                                current = index;
+                              }),
+                            ),
+                            items: [
+                              ...oapsController.list.map((item) {
+                                return Builder(
+                                  builder: (BuildContext context) {
+                                    return GestureDetector(
+                                      onTap: () async {
+                                        await launchUrl(Uri.parse(item.url),
+                                            mode:
+                                                LaunchMode.externalApplication);
+                                      },
+                                      child: ImageWidget(
+                                        width: size.width * 0.7,
+                                        image: item.image,
+                                        height: 300,
+                                        radius: 12,
+                                      ),
+                                    );
+                                  },
+                                );
+                              }),
+                              if (oapsController.paginagtion != null &&
+                                  (oapsController.paginagtion!.perPage <
+                                      oapsController.paginagtion!.totalPage))
+                                Container(
+                                    margin: const EdgeInsets.symmetric(
+                                        vertical: 15, horizontal: 16),
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 15, horizontal: 16),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFFFF5E8),
+                                      borderRadius: BorderRadius.circular(32),
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Text("viewMore".tr,
+                                            textAlign: TextAlign.center),
+                                        const SizedBox(
+                                          height: 20,
+                                        ),
+                                        loading
+                                            ? const CircularProgressIndicator
+                                                .adaptive()
+                                            : SecondaryButton(
+                                                title: "loadMore".tr,
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        vertical: 5),
+                                                onTapFun: () async {
+                                                  setState(() {
+                                                    loading = true;
+                                                    getActiveAds();
+                                                  });
+                                                }),
+                                      ],
+                                    ))
+                            ]),
                       );
-                    }),
-                    if (oapsController.paginagtion != null &&
-                        (oapsController.paginagtion!.perPage <
-                            oapsController.paginagtion!.totalPage))
-                      Container(
-                          margin: const EdgeInsets.symmetric(
-                              vertical: 15, horizontal: 16),
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 15, horizontal: 16),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFFF5E8),
-                            borderRadius: BorderRadius.circular(32),
-                          ),
-                          child: Column(
-                            crossAxisAlignment:
-                            CrossAxisAlignment.stretch,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text("viewMore".tr,
-                                  textAlign: TextAlign.center),
-                              const SizedBox(
-                                height: 20,
-                              ),
-                              loading
-                                  ? const CircularProgressIndicator
-                                  .adaptive()
-                                  : SecondaryButton(
-                                  title: "loadMore".tr,
-                                  padding:
-                                  const EdgeInsets.symmetric(
-                                      vertical: 5),
-                                  onTapFun: () async {
-                                    setState(() {
-                                      loading = true;
-                                      getActiveAds();
-                                    });
-                                  }),
-                            ],
-                          ))
-                  ]),
-            );
-          })
+              })
         ],
       ),
     );

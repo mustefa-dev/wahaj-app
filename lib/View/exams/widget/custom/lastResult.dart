@@ -5,6 +5,7 @@ import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
 import 'package:wahaj/Theme/constant.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class LastExamResult extends StatefulWidget {
   const LastExamResult({super.key});
@@ -36,15 +37,10 @@ class _LastExamResultState extends State<LastExamResult> {
           ),
         );
       } else if (snapshot.hasError) {
-        return Center(
-          child: Text(
-            snapshot.error.toString(),
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.labelSmall,
-          ),
-        );
+        print(snapshot.error);
+        return const NoDataErrorException();
       }
-      return studentExamController.lastResult == null ? const SizedBox() : Column(
+      return studentExamController.lastResult == null ? const NoDataErrorException() : Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(

@@ -16,7 +16,7 @@ class StudentRank {
       id: json['id'].toString(),
       name: json['name'],
       studentImage: json['student_image'],
-      points: json['points'],
+      points: json['points'].toString(),
     );
   }
 }

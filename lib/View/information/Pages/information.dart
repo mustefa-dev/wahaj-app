@@ -8,6 +8,7 @@ import 'package:wahaj/View/information/Pages/Stories/details.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/Models/enum.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class InformationScreen extends StatefulWidget {
   final ChallengeTypes type;
@@ -35,9 +36,10 @@ class _InformationScreenState extends State<InformationScreen> {
     if (widget.type == ChallengeTypes.informationBank) {
       return await ibCategoryController.informationQuestion();
     } else if (widget.type == ChallengeTypes.storiesChallenge) {
-      return await ibCategoryController.stories(language!);
+      return await ibCategoryController.stories();
     } else {
-      return await ibCategoryController.scientificExperiments(experiment.indexOf(exp));
+      return await ibCategoryController
+          .scientificExperiments(experiment.indexOf(exp));
     }
   }
 
@@ -66,114 +68,120 @@ class _InformationScreenState extends State<InformationScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if(widget.type == ChallengeTypes.storiesChallenge) Row(
-                      children: stories
-                          .map((e) => Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              language = e;
-                              _future = getTypes();
-                            });
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 20),
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 2),
-                            decoration: BoxDecoration(
-                                borderRadius:
-                                BorderRadius.circular(14),
-                                border: language == e
-                                    ? Border.all(
-                                    width: 1.5,
-                                    color: Theme.of(context)
-                                        .primaryColor)
-                                    : Border.all(
-                                    width: 1,
-                                    color: Colors.grey.shade300)),
-                            child: Column(
-                              crossAxisAlignment:
-                              CrossAxisAlignment.center,
-                              children: [
-                                Image.asset(
-                                  "assets/images/$e.png",
-                                  width: 40,
-                                ),
-                                const SizedBox(
-                                  height: 15,
-                                ),
-                                Text(
-                                  e.tr,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ))
-                          .toList(),
-                    ),
-                    if(widget.type == ChallengeTypes.sciExperiments) Row(
-                      children: experiment
-                          .map((e) => Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              exp = e;
-                              _future = getTypes();
-                            });
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 20),
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 2),
-                            decoration: BoxDecoration(
-                                borderRadius:
-                                BorderRadius.circular(14),
-                                border: exp == e
-                                    ? Border.all(
-                                    width: 1.5,
-                                    color: Theme.of(context)
-                                        .primaryColor)
-                                    : Border.all(
-                                    width: 1,
-                                    color: Colors.grey.shade300)),
-                            child: Column(
-                              crossAxisAlignment:
-                              CrossAxisAlignment.center,
-                              children: [
-                                Text(
-                                  e.tr,
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall,
-                                ),
-                                const SizedBox(height: 5,),
-                                Container(
-                                  padding: const EdgeInsets.all(12),
-                                  decoration: BoxDecoration(
-                                    color: Colors.grey.shade200,
-                                    shape: BoxShape.circle
+                    if (widget.type == ChallengeTypes.storiesChallenge)
+                      Row(
+                        children: stories
+                            .map((e) => Expanded(
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      setState(() {
+                                        language = e;
+                                        _future = getTypes();
+                                      });
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 12, vertical: 20),
+                                      margin: const EdgeInsets.symmetric(
+                                          horizontal: 2),
+                                      decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(14),
+                                          border: language == e
+                                              ? Border.all(
+                                                  width: 1.5,
+                                                  color: Theme.of(context)
+                                                      .primaryColor)
+                                              : Border.all(
+                                                  width: 1,
+                                                  color: Colors.grey.shade300)),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          Image.asset(
+                                            "assets/images/$e.png",
+                                            width: 40,
+                                          ),
+                                          const SizedBox(
+                                            height: 15,
+                                          ),
+                                          Text(
+                                            e.tr,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                                   ),
-                                  child: SvgPicture.asset(
-                                    "assets/svg/$e.svg",
-                                    width: 20,
+                                ))
+                            .toList(),
+                      ),
+                    if (widget.type == ChallengeTypes.sciExperiments)
+                      Row(
+                        children: experiment
+                            .map((e) => Expanded(
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      setState(() {
+                                        exp = e;
+                                        _future = getTypes();
+                                      });
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 12, vertical: 20),
+                                      margin: const EdgeInsets.symmetric(
+                                          horizontal: 2),
+                                      decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(14),
+                                          border: exp == e
+                                              ? Border.all(
+                                                  width: 1.5,
+                                                  color: Theme.of(context)
+                                                      .primaryColor)
+                                              : Border.all(
+                                                  width: 1,
+                                                  color: Colors.grey.shade300)),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            e.tr,
+                                            textAlign: TextAlign.center,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall,
+                                          ),
+                                          const SizedBox(
+                                            height: 5,
+                                          ),
+                                          Container(
+                                            padding: const EdgeInsets.all(12),
+                                            decoration: BoxDecoration(
+                                                color: Colors.grey.shade200,
+                                                shape: BoxShape.circle),
+                                            child: SvgPicture.asset(
+                                              "assets/svg/$e.svg",
+                                              width: 20,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ))
-                          .toList(),
-                    ),
-                    if(widget.type != ChallengeTypes.informationBank) const SizedBox(height: 20,),
-                      Text(
+                                ))
+                            .toList(),
+                      ),
+                    if (widget.type != ChallengeTypes.informationBank)
+                      const SizedBox(
+                        height: 20,
+                      ),
+                    Text(
                       "chooseYourChallenge".tr,
                       style: Theme.of(context)
                           .textTheme
@@ -195,18 +203,18 @@ class _InformationScreenState extends State<InformationScreen> {
                               ),
                             );
                           } else if (snapshot.hasError) {
-                            return Center(
-                              child: Text(
-                                snapshot.error.toString(),
-                                textAlign: TextAlign.center,
-                                style: Theme.of(context).textTheme.labelSmall,
-                              ),
-                            );
+                            print(snapshot.error);
+                            return const NoDataErrorException();
                           }
                           return Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: ibCategoryController.list
+                              children: (widget.type ==
+                                          ChallengeTypes.storiesChallenge
+                                      ? language == 'arabic'
+                                          ? ibCategoryController.ar_stories
+                                          : ibCategoryController.en_stories
+                                      : ibCategoryController.list)
                                   .map((e) => GestureDetector(
                                         onTap: () {
                                           setState(() {

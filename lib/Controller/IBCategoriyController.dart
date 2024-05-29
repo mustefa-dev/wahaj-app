@@ -7,6 +7,8 @@ import 'package:wahaj/Models/CustomErrorException.dart';
 class IBCategoryController extends GetxController {
   IBCategoryAPI ibCategoryAPI = IBCategoryAPI();
   List<IBCategoryTypeModal> list = [];
+  List<IBCategoryTypeModal> ar_stories = [];
+  List<IBCategoryTypeModal> en_stories = [];
 
   informationQuestion() async {
     list = [];
@@ -37,11 +39,18 @@ class IBCategoryController extends GetxController {
     });
   }
 
-  stories(String lang) async {
-    list = [];
+  stories() async {
+    if(ar_stories.isNotEmpty || en_stories.isNotEmpty) return;
+
+    ar_stories = [];
+    en_stories = [];
     await ibCategoryAPI.story().then((response) async {
-      response.data['${lang}_categories'].forEach((item) {
-        list.add(IBCategoryTypeModal.fromJson(item));
+      response.data['arabic_categories'].forEach((item) {
+        ar_stories.add(IBCategoryTypeModal.fromJson(item));
+      });
+
+      response.data['english_categories'].forEach((item) {
+        en_stories.add(IBCategoryTypeModal.fromJson(item));
       });
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();

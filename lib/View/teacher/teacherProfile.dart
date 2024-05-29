@@ -10,11 +10,10 @@ import 'package:wahaj/View/teacher/widget/syllabic.dart';
 import 'package:wahaj/View/teacher/widget/lecturer_tab_body.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/customTabBar.dart';
-import 'package:wahaj/Models/Course.dart';
 
 class TeacherProfile extends StatefulWidget {
-  final Course? item;
-  const TeacherProfile({super.key, this.item});
+  final String? id;
+  const TeacherProfile({super.key, this.id});
 
   @override
   State<TeacherProfile> createState() => _TeacherProfileState();
@@ -23,10 +22,9 @@ class TeacherProfile extends StatefulWidget {
 class _TeacherProfileState extends State<TeacherProfile> {
   final CoursesController coursesController = Get.find();
   bool loading = true;
-  int? id;
 
   getCoursesDetails() async =>
-      await coursesController.courseWithDetails(id!).whenComplete(() {
+      await coursesController.courseWithDetails(widget.id!).whenComplete(() {
         setState(() {
           loading = false;
         });
@@ -42,11 +40,6 @@ class _TeacherProfileState extends State<TeacherProfile> {
 
   @override
   Widget build(BuildContext context) {
-    if (id == null) {
-      final arguments = (ModalRoute.of(context)?.settings.arguments ??
-          <String, dynamic>{}) as Map;
-      id = arguments['id'];
-    }
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: PreferredSize(

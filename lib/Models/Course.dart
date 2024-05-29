@@ -26,7 +26,7 @@ class Course {
         teacherName: json['teacher_name'],
         subjectNameEN: json['subject_name_en'],
         subjectNameAR: json['subject_name_ar'],
-        favoriteCount: json['favorite_count'],
+        favoriteCount: json['favorite_count'].toString(),
         duration: json['duration'],
       lastUpdateDate: json['last_update_date'],
     );

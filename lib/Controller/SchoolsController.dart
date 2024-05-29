@@ -12,7 +12,7 @@ class SchoolsController extends GetxController {
 
     await schoolsAPI.schools().then((response) async {
       response.data.forEach((item) {
-        schools.add(Information(id: item["id"], title: Get.locale!.languageCode == "ar" ? item["name_ar"] : item["name_en"]));
+        schools.add(Information(id: item["id"].toString(), title: Get.locale!.languageCode == "ar" ? item["name_ar"] : item["name_en"]));
       });
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();

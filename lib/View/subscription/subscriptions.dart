@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:wahaj/Controller/SubscriptionsController.dart';
 import 'package:wahaj/View/widget/appbars/appbarNoBG.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class SubscriptionPage extends StatefulWidget {
   const SubscriptionPage({super.key});
@@ -42,7 +43,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
           if(snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator.adaptive(),);
           } else if (snapshot.hasError) {
-            return Text(snapshot.hasError.toString());
+            print(snapshot.error);
+        return const NoDataErrorException();
           }
           return Stack(
             fit: StackFit.expand,
@@ -115,7 +117,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                   ),
                 ),
               ),
-              if(subscriptionsController.list.isNotEmpty) Positioned(
+              subscriptionsController.list.isEmpty ? const NoDataErrorException() : Positioned(
                 top: 180,
                 child: SizedBox(
                   height: size.height,
@@ -266,35 +268,6 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                                   fontSize: 16),
                                             ),
                                           ),
-                                          // FutureBuilder(future: subscriptionsController.subscriptionFeature(expanded.toString()), builder: (ctx, snapshot) {
-                                          //   if(snapshot.connectionState == ConnectionState.waiting) {
-                                          //     return const Center(child: CircularProgressIndicator.adaptive(),);
-                                          //   }
-                                          //   return Text("data");
-                                          // })
-                                          // ...item.features.map((e) => Padding(
-                                          //   padding: const EdgeInsets.only(
-                                          //       bottom: 4.0),
-                                          //   child: Row(
-                                          //     children: [
-                                          //       Icon(
-                                          //         Icons.check,
-                                          //         color: Theme.of(context)
-                                          //             .primaryColor,
-                                          //         size: 16,
-                                          //       ),
-                                          //       const SizedBox(
-                                          //         width: 8,
-                                          //       ),
-                                          //       Text(
-                                          //         e,
-                                          //         style: Theme.of(context)
-                                          //             .textTheme
-                                          //             .bodySmall,
-                                          //       )
-                                          //     ],
-                                          //   ),
-                                          // ))
                                         ],
                                       ),
                                     ),
@@ -337,7 +310,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                         if(code == null) return;
 
                         setState(() {
-                          loading = false;
+                          loading = true;
                         });
                         await subscriptionsController.subscribe(code).then((value) {
                           Navigator.pop(context);

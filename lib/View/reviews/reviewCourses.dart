@@ -5,6 +5,7 @@ import 'package:wahaj/Controller/SubjectController.dart';
 import 'package:wahaj/Models/Subject.dart';
 import 'package:wahaj/View/reviews/reviews.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 import 'package:wahaj/View/widget/custom/subjectSelectField.dart';
 
 class ReviewsCoursesScreen extends StatefulWidget {
@@ -49,7 +50,8 @@ class _ReviewsCoursesScreenState extends State<ReviewsCoursesScreen> {
               child: CircularProgressIndicator.adaptive(),
             );
           } else if (snapshot.hasError) {
-            return Text(snapshot.error!.toString());
+            print(snapshot.error);
+            return const NoDataErrorException();
           }
           return SingleChildScrollView(
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
@@ -75,13 +77,8 @@ class _ReviewsCoursesScreenState extends State<ReviewsCoursesScreen> {
                           ),
                         );
                       } else if (snapshot.hasError) {
-                        return Center(
-                          child: Text(
-                            snapshot.error.toString(),
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.labelSmall,
-                          ),
-                        );
+                        print(snapshot.error);
+                        return const NoDataErrorException();
                       }
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

@@ -38,14 +38,14 @@ class StudentFullDetails {
   factory StudentFullDetails.fromJson(Map<String, dynamic> json) {
     return StudentFullDetails(
       id: json['id'].toString(),
-      userID: json['user_id'],
+      userID: json['user_id'].toString(),
       name: json['name'],
       mobile: json['phone_number'],
       email: json['email'],
-      emailVerified: json['is_email_verified'],
+      emailVerified: json['is_email_verified'].toString(),
       image: json['image'],
-      points: json['points'],
-      ibPoints: json['ib_points'],
+      points: json['points'].toString(),
+      ibPoints: json['ib_points'].toString(),
       school: School.fromJson(json['school']),
       stage: Stage.fromJson(json['stage']),
       governorate: Governorate.fromJson(json['governorate']),

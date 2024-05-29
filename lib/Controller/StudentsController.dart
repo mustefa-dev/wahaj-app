@@ -70,9 +70,9 @@ class StudentsController extends GetxController {
       return;
     }
     await studentsAPI.topThree().then((response) {
-      topThree.insert(0, TopThreeModal(id: response.data[1]['id'], name: response.data[1]['name'], ibPoints: response.data[1]['ib_points'], image: "grey", degree: "2"));
-      topThree.insert(1, TopThreeModal(id: response.data[0]['id'], name: response.data[0]['name'], ibPoints: response.data[0]['ib_points'], image: "gold", degree: "1"));
-      topThree.insert(2, TopThreeModal(id: response.data[2]['id'], name: response.data[2]['name'], ibPoints: response.data[2]['ib_points'], image: "bronze", degree: "3"));
+      topThree.insert(0, TopThreeModal(id: response.data[1]['id'].toString(), name: response.data[1]['name'], ibPoints: response.data[1]['ib_points'].toString(), cup: "grey", degree: "2", image: response.data[1]['image']));
+      topThree.insert(1, TopThreeModal(id: response.data[0]['id'].toString(), name: response.data[0]['name'], ibPoints: response.data[0]['ib_points'].toString(), cup: "gold", degree: "1", image: response.data[0]['image']));
+      topThree.insert(2, TopThreeModal(id: response.data[2]['id'].toString(), name: response.data[2]['name'], ibPoints: response.data[2]['ib_points'].toString(), cup: "bronze", degree: "3", image: response.data[2]['image']));
 
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();

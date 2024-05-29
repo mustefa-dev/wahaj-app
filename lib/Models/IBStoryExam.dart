@@ -18,7 +18,7 @@ class IBStoryExamModal {
       title: json['title'],
       body: json['body'],
       image: json['image'],
-      categoryID: json['category_id'],
+      categoryID: json['category_id'].toString(),
       questions: json['questions'],
     );
   }
