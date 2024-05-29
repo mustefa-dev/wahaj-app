@@ -39,7 +39,7 @@ class _RequestResetPasswordState extends State<RequestResetPassword> {
               ),
               Container(
                 width: MediaQuery.of(context).size.width,
-                height: MediaQuery.of(context).size.height - 200,
+                height: MediaQuery.of(context).size.height - 100,
                 alignment: Alignment.bottomCenter,
                 padding: const EdgeInsets.symmetric(vertical: 40.0, horizontal: 16.0),
                 decoration: BoxDecoration(

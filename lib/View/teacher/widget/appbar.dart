@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
@@ -26,7 +24,7 @@ class TeacherProfileAppBar extends StatelessWidget {
         Positioned(
           top: 0,
           child: Container(
-            height: 165,
+            height: size.width > 400 ? 170 : 140,
             width: size.width,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: const BoxDecoration(
@@ -128,8 +126,8 @@ class TeacherProfileAppBar extends StatelessWidget {
                   ),
                 ),
                    Container(
-                        width: 106,
-                        height: 106,
+                     width: 100,
+                     height: 100,
                         padding: const EdgeInsets.all(5),
                         margin: const EdgeInsets.symmetric(horizontal: 25),
                         decoration: BoxDecoration(

@@ -11,47 +11,47 @@ class CustomAppBarWithNoBackground extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Container(
-      height: size.width > 576 ? 140 : 100,
+      height: size.width > 400 ? 140 : 120,
       width: size.width,
-      padding: const EdgeInsets.symmetric(horizontal: 16,),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor
       ),
       child: SafeArea(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            (Navigator.canPop(context)) ? GestureDetector(
-              onTap: () {
-                if (Navigator.canPop(context)) {
-                  Navigator.pop(context);
-                }
-              },
-              child: Container(
-                width: 44,
-                height: 44,
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.transparent,
-                    border: Border.all(
-                        width: 0.7,
-                        color: Theme.of(context).cardColor)),
-                child: Transform.flip(flipX: (Get.locale!.languageCode == "en"), child: SvgPicture.asset("assets/svg/arrow2.svg")),
-              ),
-            ) : const SizedBox(width: 80,),
-            Padding(
-              padding: const EdgeInsets.only(top: 10.0),
-              child: Text(
+        child: Padding(
+          padding: const EdgeInsets.only(top: 10.0),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              (Navigator.canPop(context)) ? GestureDetector(
+                onTap: () {
+                  if (Navigator.canPop(context)) {
+                    Navigator.pop(context);
+                  }
+                },
+                child: Container(
+                  width: 44,
+                  height: 44,
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.transparent,
+                      border: Border.all(
+                          width: 0.7,
+                          color: Theme.of(context).cardColor)),
+                  child: Transform.flip(flipX: (Get.locale!.languageCode == "en"), child: SvgPicture.asset("assets/svg/arrow2.svg")),
+                ),
+              ) : const SizedBox(width: 80,),
+              Text(
                 title.tr,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.labelLarge,
               ),
-            ),
-            trailing != null ? trailing! : const SizedBox(width: 44,)
-          ],
+              trailing != null ? trailing! : const SizedBox(width: 44,)
+            ],
+          ),
         ),
       ),
     );

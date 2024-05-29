@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/account/widget/alreadyHaveAccount.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
@@ -64,8 +65,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 loading = true;
                 message = null;
               });
-              await authorizationController.login().then((value) {
-                Navigator.of(context, rootNavigator: true).pushNamed("/layout");
+              await authorizationController.login().then((value) async {
+                // GET STUDENT DETAILS AFTER LOGIN
+
+                await StudentsController().fullDetails().then((value) {
+                  Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/layout", (r)=> false);
+                });
+
               }).catchError((error) {
                 setState(() {
                   message = error;

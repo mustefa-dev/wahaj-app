@@ -14,7 +14,7 @@ class HomePage extends StatelessWidget {
           children: [
             LayoutHeaderWidget(),
             // Section Body
-            SizedBox(height: 35,),
+            SizedBox(height: 25,),
             TeacherWidget(),
             SizedBox(height: 25,),
             SubjectWidget(),

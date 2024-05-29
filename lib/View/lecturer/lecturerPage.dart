@@ -66,13 +66,6 @@ class _LecturerPageState extends State<LecturerPage> {
       name: 'Wahaj',
       link: widget.url,
     );
-
-    // _task = TaskInfo(
-    //   name: 'Arches',
-    //   link:
-    //   'https://upload.wikimedia.org/wikipedia/commons/6/60/The_Organ_at_Arches_National_Park_Utah_Corrected.jpg',
-    // );
-
     setState(() {});
   }
 

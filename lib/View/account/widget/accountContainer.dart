@@ -17,35 +17,35 @@ class AccountContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Container(
-          height: size.height,
-          width: size.width,
-          padding: pageContentPadding,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              stops: const [
-                0.2,
-                0.4,
-                0.7,
-                0.9,
-              ],
-              colors: Theme.of(context).brightness == Brightness.light ? [
-                const Color(0xFF92CECD).withOpacity(0.2),
-                const Color(0xFF92CECD).withOpacity(0.5),
-                const Color(0xFFFFD396).withOpacity(0.5),
-                const Color(0xFFFFD396).withOpacity(0.2),
-              ] : [
-                const Color.fromRGBO(146, 206, 205, 0.14),
-                const Color.fromRGBO(146, 206, 205, 0.18),
-                const Color.fromRGBO(255, 211, 150, 0.18),
-                const Color.fromRGBO(255, 211, 150, 0.14)
-              ],
-            ),
+      body: Container(
+        height: size.height,
+        width: size.width,
+        padding: pageContentPadding,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            stops: const [
+              0.2,
+              0.4,
+              0.7,
+              0.9,
+            ],
+            colors: Theme.of(context).brightness == Brightness.light ? [
+              const Color(0xFF92CECD).withOpacity(0.2),
+              const Color(0xFF92CECD).withOpacity(0.5),
+              const Color(0xFFFFD396).withOpacity(0.5),
+              const Color(0xFFFFD396).withOpacity(0.2),
+            ] : [
+              const Color.fromRGBO(146, 206, 205, 0.14),
+              const Color.fromRGBO(146, 206, 205, 0.18),
+              const Color.fromRGBO(255, 211, 150, 0.18),
+              const Color.fromRGBO(255, 211, 150, 0.14)
+            ],
           ),
-          child: SafeArea(
+        ),
+        child: SafeArea(
+          child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -57,7 +57,7 @@ class AccountContainer extends StatelessWidget {
                       const SizedBox(height: 30,),
                     ],
                     if(iconPath != null) ...[
-                      SvgPicture.asset(iconPath!, width: 200, height: 190,),
+                      SvgPicture.asset(iconPath!, width: 180, height: 180,),
                       const SizedBox(height: 30,),
                     ],
                     Align(alignment: Get.locale!.languageCode == 'ar' ? Alignment.topRight : Alignment.topLeft,child: Column(
@@ -70,6 +70,7 @@ class AccountContainer extends StatelessWidget {
                   ],
                 ),
                 body,
+                const SizedBox(height: 30,),
                 bottomWidget,
               ],
             ),

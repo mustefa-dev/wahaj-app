@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:wahaj/Services/storage.dart';
 import 'package:wahaj/View/downloads/pages/video.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
+import 'package:wahaj/View/widget/custom/noData.dart';
 
 class DownloadedScreen extends StatefulWidget {
   const DownloadedScreen({super.key});
@@ -79,7 +80,7 @@ class _DownloadedScreenState extends State<DownloadedScreen> {
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-        child: Column(
+        child: _items.isEmpty ? const NoDataErrorException() : Column(
             children: _items
                 .map((item) => GestureDetector(
                       onTap: () async {

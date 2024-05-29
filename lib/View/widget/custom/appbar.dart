@@ -15,7 +15,7 @@ class CustomAppBar extends StatelessWidget {
     return Container(
       height: 140,
       width: size.width,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         color: bgDefault != null
             ? Colors.transparent

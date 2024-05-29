@@ -11,7 +11,8 @@ import 'package:wahaj/View/widget/custom/record.dart';
 
 class ExperimentalDetails extends StatefulWidget {
   final String id;
-  const ExperimentalDetails({super.key, required this.id});
+  final String type;
+  const ExperimentalDetails({super.key, required this.id, required this.type});
 
   @override
   State<ExperimentalDetails> createState() => _ExperimentalDetailsState();
@@ -22,8 +23,7 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
   Future? _future;
   int answer = 0;
 
-  getScientificExp() async =>
-      await ibCategoryController.experimentsDetails(widget.id);
+  getScientificExp() async => widget.type == "0" ? await ibCategoryController.experimentsDetailsByCategory(widget.id) : await ibCategoryController.experimentsDetailsBySubject(widget.id);
 
   @override
   void initState() {
@@ -38,10 +38,10 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
       backgroundColor: Theme.of(context).brightness == Brightness.light
           ? Theme.of(context).cardColor
           : Theme.of(context).primaryColorDark,
-      appBar: const PreferredSize(
-        preferredSize: Size.fromHeight(70),
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(70),
         child: CustomAppBarWithNoBackground(
-          title: 'generalCulture',
+          title: ibCategoryController.scientificExperiment == null ? '' : Get.locale!.languageCode == 'ar' ? ibCategoryController.scientificExperiment!.nameAR: ibCategoryController.scientificExperiment!.nameEN,
         ),
       ),
       body: FutureBuilder(
@@ -55,14 +55,14 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
             print(snapshot.error);
             return const NoDataErrorException();
           }
-          return SingleChildScrollView(
+          return !ibCategoryController.hasExperiments ? const NoDataErrorException() : SingleChildScrollView(
             child: Column(
               children: [
                 Column(
-                    children: ['التجربة الاولى', 'التجربة الثانية']
-                        .map((chapter) => TabRecord(
-                            title: chapter,
-                            description: 'DESCRIPTION',
+                    children: ibCategoryController.scientificExperiment!.experiments
+                        .map((experiment) => TabRecord(
+                            title: experiment.id,
+                            description: experiment.text,
                             leading: SizedBox(
                               width: 42,
                               height: 42,
@@ -94,16 +94,16 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
                                 progressColor: Theme.of(context).primaryColor,
                               ),
                             ),
-                            children: ['1', '2']
-                                .map((topic) => GestureDetector(
+                            children: experiment.videos
+                                .map((video) => GestureDetector(
                                       onTap: () {
                                         Navigator.push(
                                             context,
                                             MaterialPageRoute(
                                                 builder: (builder) =>
-                                                    const LecturerPage(
+                                                    LecturerPage(
                                                         url:
-                                                            "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4")));
+                                                        video.url)));
                                       },
                                       child: Padding(
                                         padding:
@@ -125,14 +125,19 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.start,
                                               children: [
-                                                Text(
-                                                  "NAME",
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .displaySmall,
+                                                SizedBox(
+                                                  width: size.width - 100,
+                                                  child: Text(
+                                                    Get.locale!.languageCode == 'ar' ? video.descriptionAR : video.descriptionEN,
+                                                    maxLines: 2,
+                                                    overflow: TextOverflow.ellipsis,
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .displaySmall,
+                                                  ),
                                                 ),
                                                 Text(
-                                                  "سوف تتعلمها معي",
+                                                  "DESCRIPTION",
                                                   style: Theme.of(context)
                                                       .textTheme
                                                       .bodySmall,

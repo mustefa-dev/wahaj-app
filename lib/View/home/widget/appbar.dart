@@ -43,103 +43,59 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return SizedBox(
-      height: 330,
+      height: size.width > 400 ? 340 : 300,
       child: Stack(
         children: [
           Container(
             height: 240,
             color: Theme.of(context).primaryColor,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             child: SafeArea(
-              child: Column(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      if (studentFullDetails.student != null)
-                        Row(
-                          children: [
-                            ImageWidget(
-                              width: 50,
-                              height: 50,
-                              image: studentFullDetails.student!.image,
-                              shape: BoxShape.circle,
-                            ),
-                            const SizedBox(
-                              width: 7,
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "welcome".tr,
-                                  style:
-                                      Theme.of(context).textTheme.labelMedium,
-                                ),
-                                if (studentFullDetails.student != null)
-                                  Text(
-                                    studentFullDetails.student!.name,
-                                    style:
-                                        Theme.of(context).textTheme.labelLarge,
-                                  ),
-                              ],
-                            )
-                          ],
+                  if (studentFullDetails.student != null)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ImageWidget(
+                          width: 50,
+                          height: 50,
+                          image: studentFullDetails.student!.image,
+                          shape: BoxShape.circle,
                         ),
-                      Row(
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              Navigator.of(context, rootNavigator: true)
-                                  .pushNamed("/notificationScreen");
-                            },
-                            child: Stack(
-                              children: [
-                                Container(
-                                  width: 50,
-                                  height: 50,
-                                  padding: const EdgeInsets.all(10),
-                                  decoration: const BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Color.fromRGBO(255, 255, 255, 0.15),
-                                  ),
-                                  child: SvgPicture.asset(
-                                      "assets/svg/notification.svg"),
-                                ),
-                                Positioned(
-                                  top: 0,
-                                  child: Container(
-                                    width: 20,
-                                    height: 20,
-                                    alignment: Alignment.center,
-                                    padding: const EdgeInsets.only(top: 2),
-                                    decoration: const BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: Color(0xFFFCDAD7),
-                                    ),
-                                    child: Text(
-                                      '1',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelSmall!
-                                          .copyWith(
-                                              fontWeight: FontWeight.w800,
-                                              fontSize: 14),
-                                    ),
-                                  ),
-                                ),
-                              ],
+                        const SizedBox(
+                          width: 7,
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "welcome".tr,
+                              style:
+                                  Theme.of(context).textTheme.labelMedium,
                             ),
-                          ),
-                          const SizedBox(
-                            width: 7,
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              Navigator.of(context, rootNavigator: true)
-                                  .pushNamed("/studentsRanking");
-                            },
-                            child: Container(
+                            if (studentFullDetails.student != null)
+                              Text(
+                                studentFullDetails.student!.name,
+                                style:
+                                    Theme.of(context).textTheme.labelLarge,
+                              ),
+                          ],
+                        )
+                      ],
+                    ),
+                  Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.of(context, rootNavigator: true)
+                              .pushNamed("/notificationScreen");
+                        },
+                        child: Stack(
+                          children: [
+                            Container(
                               width: 50,
                               height: 50,
                               padding: const EdgeInsets.all(10),
@@ -147,13 +103,55 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                                 shape: BoxShape.circle,
                                 color: Color.fromRGBO(255, 255, 255, 0.15),
                               ),
-                              child: SvgPicture.asset("assets/svg/model.svg"),
+                              child: SvgPicture.asset(
+                                  "assets/svg/notification.svg"),
                             ),
-                          )
-                        ],
+                            Positioned(
+                              top: 0,
+                              child: Container(
+                                width: 20,
+                                height: 20,
+                                alignment: Alignment.center,
+                                padding: const EdgeInsets.only(top: 2),
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Color(0xFFFCDAD7),
+                                ),
+                                child: Text(
+                                  '1',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelSmall!
+                                      .copyWith(
+                                          fontWeight: FontWeight.w800,
+                                          fontSize: 14),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 7,
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.of(context, rootNavigator: true)
+                              .pushNamed("/studentsRanking");
+                        },
+                        child: Container(
+                          width: 50,
+                          height: 50,
+                          padding: const EdgeInsets.all(10),
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Color.fromRGBO(255, 255, 255, 0.15),
+                          ),
+                          child: SvgPicture.asset("assets/svg/model.svg"),
+                        ),
                       )
                     ],
-                  ),
+                  )
                 ],
               ),
             ),

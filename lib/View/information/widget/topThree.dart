@@ -51,7 +51,7 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                   title: 'information',
                   trailing: Container(
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                        const EdgeInsets.symmetric(horizontal: 12),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(14),
                       color: Colors.white.withOpacity(0.17),
@@ -82,7 +82,7 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                 ),
               ),
               Positioned(
-                top: size.width > 576 ? 110 : 85,
+                top: size.width > 400 ? 110 : 70,
                 right: 12,
                 left: 12,
                 child: Container(

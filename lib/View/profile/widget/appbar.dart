@@ -18,7 +18,7 @@ class SettingProfileAppBar extends StatelessWidget {
         Positioned(
           top: 0,
           child: Container(
-            height: size.width > 576 ? 180 : 150,
+            height: size.width > 400 ? 180 : 150,
             width: size.width,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: const BoxDecoration(
@@ -74,7 +74,7 @@ class SettingProfileAppBar extends StatelessWidget {
           ),
         ),
         Positioned(
-          top: size.width > 576 ? 160 : 130,
+          top: size.width > 400 ? 160 : 130,
           bottom: 0,
           right: 0,
           left: 0,

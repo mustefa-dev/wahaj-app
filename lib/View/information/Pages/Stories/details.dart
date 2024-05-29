@@ -115,8 +115,8 @@ class _StoriesDetailsState extends State<StoriesDetails> {
                         child: PrimaryButton(
                             title: "startChallenge",
                             onTapFun: () {
-                              Navigator.of(context, rootNavigator: true)
-                                  .pushNamed("/challengeQuestions");
+                              // Navigator.of(context, rootNavigator: true)
+                              //     .pushNamed("/challengeQuestions");
                             }),
                       )
                     ]),

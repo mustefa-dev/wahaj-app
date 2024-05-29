@@ -57,16 +57,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
       appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(150), // Set this height
+          preferredSize: const Size.fromHeight(160), // Set this height
           child: SettingProfileAppBar(
               title: '',
               bottom: Positioned(
-                top: size.width > 576 ? 120 : 95,
+                top: size.width > 400 ? 120 : 80,
                 right: 0,
                 left: 0,
                 child: ImageWidget(
-                  width: 106,
-                  height: 106,
+                  width: 90,
+                  height: 90,
                   shape: BoxShape.circle,
                   image: studentFullDetails.student!.image,
                 ),
@@ -84,6 +84,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 studentFullDetails.student!.name,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.displaySmall,
+              ),
+              Text(
+                studentFullDetails.student!.mobile,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall,
               ),
               Text(
                 studentFullDetails.student!.email,
