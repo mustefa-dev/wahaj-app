@@ -1,7 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:wahaj/Theme/constant.dart';
+import 'package:wahaj/View/exams/examScreen.dart';
 import 'package:wahaj/View/exams/widget/custom/answerNumber.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 
@@ -145,7 +147,11 @@ class ExamResult extends StatelessWidget {
                   ),
                   child: Text("viewAnswer".tr, style: Theme.of(context).textTheme.labelLarge ,),
                 ),
-                Text("restartExam".tr, style: Theme.of(context).textTheme.labelLarge,)
+                GestureDetector(
+                    onTap: () {
+                      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (builder) => const ExamsScreen()), (r) => false);
+                    },
+                    child: Text("restartExam".tr, style: Theme.of(context).textTheme.labelLarge,))
               ],
             )
           ],

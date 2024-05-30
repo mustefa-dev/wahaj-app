@@ -68,8 +68,12 @@ class _LoginScreenState extends State<LoginScreen> {
               await authorizationController.login().then((value) async {
                 // GET STUDENT DETAILS AFTER LOGIN
 
-                await StudentsController().fullDetails().then((value) {
-                  Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/layout", (r)=> false);
+                final StudentsController studentController = Get.find();
+                await studentController.fullDetails().then((value) {
+                  if(studentController.student != null){
+                    authorizationController.clearAccount();
+                    Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/layout", (r)=> false);
+                  }
                 });
 
               }).catchError((error) {

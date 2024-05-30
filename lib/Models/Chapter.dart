@@ -23,10 +23,14 @@ class Chapter {
   });
 
   factory Chapter.fromJson(Map<String, dynamic> json) {
+    print("##################");
+    print(json['videos']);
+    print(json['files']);
+    print("##################");
     return Chapter(
       nameEN: json['name_en'],
       nameAR: json['name_ar'],
-      sequence: json['sequence'],
+      sequence: json['sequence'].toString(),
       percentage: json['percentage'].round(),
       videos: getVideosList(json['videos']),
       files: getFilesList(json['files']),

@@ -21,3 +21,4 @@ class StudyPlanModal {
         language: parsedJson['language'],);
   }
 }
+

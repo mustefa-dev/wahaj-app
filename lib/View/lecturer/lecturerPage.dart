@@ -17,7 +17,8 @@ import 'package:wahaj/View/widget/custom/customTabBar.dart';
 
 class LecturerPage extends StatefulWidget {
   final String url;
-  const LecturerPage({super.key, required this.url});
+  final String? id;
+  const LecturerPage({super.key, required this.url, this.id});
 
   @override
   State<LecturerPage> createState() => _LecturerPageState();
@@ -28,6 +29,7 @@ class _LecturerPageState extends State<LecturerPage> {
   final FavoriteController favoriteController = Get.find();
   final ReceivePort _port = ReceivePort();
   CryptoHelper cryptoHelper = CryptoHelper();
+  bool loading = false;
   bool show = true;
   TaskInfo? _task;
   bool get isDownloaded => (_task != null &&
@@ -227,9 +229,23 @@ class _LecturerPageState extends State<LecturerPage> {
                             children: [
                               GestureDetector(
                                 onTap: () async {
-                                  // await favoriteController.makeVideoFavorite("id")
+                                  if(widget.id != null) {
+                                    setState(() {
+                                      loading = true;
+                                    });
+
+                                    await favoriteController.makeVideoFavorite(widget.id!).then((value) {
+
+                                    }).catchError((e) {
+
+                                    }).whenComplete(() {
+                                      setState(() {
+                                        loading = false;
+                                      });
+                                    });
+                                  }
                                 },
-                                child: Container(
+                                child: loading ? const Center(child: CircularProgressIndicator.adaptive(),) : Container(
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 5, horizontal: 10),
                                   decoration: BoxDecoration(

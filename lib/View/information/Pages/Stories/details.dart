@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/IBStoryController.dart';
+import 'package:wahaj/View/information/Pages/InformationBank/questions.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
@@ -115,8 +116,9 @@ class _StoriesDetailsState extends State<StoriesDetails> {
                         child: PrimaryButton(
                             title: "startChallenge",
                             onTapFun: () {
-                              // Navigator.of(context, rootNavigator: true)
-                              //     .pushNamed("/challengeQuestions");
+                              Navigator.push(context, MaterialPageRoute(builder: (builder) => ChallengeQuestions(
+                                id: widget.id,
+                              )));
                             }),
                       )
                     ]),

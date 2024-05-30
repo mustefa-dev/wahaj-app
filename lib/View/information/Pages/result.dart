@@ -1,6 +1,8 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:wahaj/Theme/constant.dart';
+import 'package:wahaj/View/information/challenges.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 
 class ChallengeResult extends StatefulWidget {
@@ -336,19 +338,24 @@ class _ChallengeResultState extends State<ChallengeResult> {
                 ),
               ],
             ),
-            Container(
-              width: MediaQuery.of(context).size.width,
-              padding: buttonPadding,
-              margin: const EdgeInsets.only(bottom: 15),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.15),
-                  border: Border.all(
-                      width: 0.5, color: Theme.of(context).disabledColor),
-                  borderRadius: BorderRadius.circular(46)),
-              child: Text(
-                "playAgain".tr,
-                style: Theme.of(context).textTheme.labelLarge,
+            GestureDetector(
+              onTap: () {
+                Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (builder) => const ChallengesScreen()), (r) => false);
+              },
+              child: Container(
+                width: MediaQuery.of(context).size.width,
+                padding: buttonPadding,
+                margin: const EdgeInsets.only(bottom: 15),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.15),
+                    border: Border.all(
+                        width: 0.5, color: Theme.of(context).disabledColor),
+                    borderRadius: BorderRadius.circular(46)),
+                child: Text(
+                  "playAgain".tr,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
               ),
             )
           ],

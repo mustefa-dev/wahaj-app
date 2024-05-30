@@ -67,114 +67,124 @@ class _InformationScreenState extends State<InformationScreen> {
                     if (widget.type == ChallengeTypes.storiesChallenge)
                       IntrinsicHeight(
                         child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisSize: MainAxisSize.max,
                           children: stories
-                              .map((e) => Expanded(
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        setState(() {
-                                          language = e;
-                                          _future = getTypes();
-                                        });
-                                      },
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 12, vertical: 20),
-                                        margin: const EdgeInsets.symmetric(
-                                            horizontal: 2),
-                                        decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(14),
-                                            border: language == e
-                                                ? Border.all(
-                                                    width: 1.5,
-                                                    color: Theme.of(context)
-                                                        .primaryColor)
-                                                : Border.all(
-                                                    width: 1,
-                                                    color: Colors.grey.shade300)),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Image.asset(
-                                              "assets/images/$e.png",
-                                              width: 40,
-                                            ),
-                                            const SizedBox(
-                                              height: 15,
-                                            ),
-                                            Text(
-                                              e.tr,
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall,
-                                            ),
-                                          ],
-                                        ),
+                              .map((e) => GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    language = e;
+                                    _future = getTypes();
+                                  });
+                                },
+                                child: Container(
+                                  width: size.width / 2.2,
+                                  height: 150,
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 12, vertical: 20),
+                                  margin: const EdgeInsets.symmetric(
+                                      horizontal: 2),
+                                  decoration: BoxDecoration(
+                                      borderRadius:
+                                          BorderRadius.circular(14),
+                                      border: language == e
+                                          ? Border.all(
+                                              width: 1.5,
+                                              color: Theme.of(context)
+                                                  .primaryColor)
+                                          : Border.all(
+                                              width: 1,
+                                              color: Colors.grey.shade300)),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    mainAxisSize: MainAxisSize.min,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Image.asset(
+                                        "assets/images/$e.png",
+                                        width: 40,
                                       ),
-                                    ),
-                                  ))
+                                      const SizedBox(
+                                        height: 15,
+                                      ),
+                                      Text(
+                                        e.tr,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ))
                               .toList(),
                         ),
                       ),
                     if (widget.type == ChallengeTypes.sciExperiments)
                       IntrinsicHeight(
                         child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisSize: MainAxisSize.max,
                           children: experiment
-                              .map((e) => Expanded(
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        print(e);
-                                        setState(() {
-                                          exp = e;
-                                          _future = getTypes();
-                                        });
-                                      },
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 12, vertical: 20),
-                                        margin: const EdgeInsets.symmetric(
-                                            horizontal: 2),
+                              .map((e) => GestureDetector(
+                                onTap: () {
+                                  print(e);
+                                  setState(() {
+                                    exp = e;
+                                    _future = getTypes();
+                                  });
+                                },
+                                child: Container(
+                                  width: size.width / 2.2,
+                                  height: 150,
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 12, vertical: 20),
+                                  margin: const EdgeInsets.symmetric(
+                                      horizontal: 2),
+                                  decoration: BoxDecoration(
+                                      borderRadius:
+                                          BorderRadius.circular(14),
+                                      border: exp == e
+                                          ? Border.all(
+                                              width: 1.5,
+                                              color: Theme.of(context)
+                                                  .primaryColor)
+                                          : Border.all(
+                                              width: 1,
+                                              color: Colors.grey.shade300)),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.center,
+                                    mainAxisSize: MainAxisSize.min,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        e.tr,
+                                        textAlign: TextAlign.center,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
+                                      ),
+                                      const SizedBox(
+                                        height: 5,
+                                      ),
+                                      Container(
+                                        padding: const EdgeInsets.all(12),
                                         decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(14),
-                                            border: exp == e
-                                                ? Border.all(
-                                                    width: 1.5,
-                                                    color: Theme.of(context)
-                                                        .primaryColor)
-                                                : Border.all(
-                                                    width: 1,
-                                                    color: Colors.grey.shade300)),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              e.tr,
-                                              textAlign: TextAlign.center,
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall,
-                                            ),
-                                            const SizedBox(
-                                              height: 5,
-                                            ),
-                                            Container(
-                                              padding: const EdgeInsets.all(12),
-                                              decoration: BoxDecoration(
-                                                  color: Colors.grey.shade200,
-                                                  shape: BoxShape.circle),
-                                              child: SvgPicture.asset(
-                                                "assets/svg/$e.svg",
-                                                width: 20,
-                                              ),
-                                            ),
-                                          ],
+                                            color: Colors.grey.shade200,
+                                            shape: BoxShape.circle),
+                                        child: SvgPicture.asset(
+                                          "assets/svg/$e.svg",
+                                          width: 20,
                                         ),
                                       ),
-                                    ),
-                                  ))
+                                    ],
+                                  ),
+                                ),
+                              ))
                               .toList(),
                         ),
                       ),
@@ -266,29 +276,14 @@ class _InformationScreenState extends State<InformationScreen> {
                                               const SizedBox(
                                                 width: 15,
                                               ),
-                                              Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    Get.locale!.languageCode ==
-                                                            'ar'
-                                                        ? e.nameAR
-                                                        : e.nameEN,
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displaySmall,
-                                                  ),
-                                                  const SizedBox(
-                                                    height: 5,
-                                                  ),
-                                                  Text(
-                                                    "DESCRIPTION",
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .bodySmall,
-                                                  ),
-                                                ],
+                                              Text(
+                                                Get.locale!.languageCode ==
+                                                        'ar'
+                                                    ? e.nameAR
+                                                    : e.nameEN,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall,
                                               )
                                             ],
                                           ),

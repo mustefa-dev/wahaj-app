@@ -17,7 +17,11 @@ class AuthorizationController extends GetxController {
   String? _phone;
   String? image;
 
-  String get mobile => phone.text.substring( (!phone.text.contains('7') ? phone.text.indexOf('٧') : phone.text.indexOf('7')), phone.text.length);
+  String get mobile {
+    String data = phone.text.isEmpty ? _phone! : phone.text;
+    return (data.substring( (!data.contains('7') ? data.indexOf('٧') : data.indexOf('7')), data.length));
+  }
+
   bool get logged => (_token != null && _token!.isNotEmpty);
 
   initialPreferencesValue() async {
@@ -28,6 +32,20 @@ class AuthorizationController extends GetxController {
       email = prefs.getString('email', defaultValue: '').getValue();
       id = prefs.getString('id', defaultValue: "0").getValue();
       image = prefs.getString('image', defaultValue: '').getValue();
+    });
+  }
+
+  changePhoneNumber(String phone) async {
+    await StreamingSharedPreferences.instance.then((prefs) {
+      prefs.setString("phone_number", phone);
+      _phone = phone;
+    });
+  }
+
+  changeEmail(String value) async {
+    await StreamingSharedPreferences.instance.then((prefs) {
+      prefs.setString("name", value);
+      name = value;
     });
   }
 
@@ -51,7 +69,6 @@ class AuthorizationController extends GetxController {
           email = response.data["email"];
           id = response.data["id"].toString();
       });
-        clearAccount();
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     }).whenComplete(() {

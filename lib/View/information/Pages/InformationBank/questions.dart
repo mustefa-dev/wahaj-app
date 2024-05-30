@@ -1,6 +1,8 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/IBCategoryQuestions.dart';
+import 'package:wahaj/Models/Question.dart';
 import 'package:wahaj/View/exams/widget/custom/exit.dart';
 import 'package:wahaj/View/widget/appbars/appbarNoBG.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
@@ -8,10 +10,10 @@ import 'package:wahaj/View/widget/custom/noData.dart';
 
 class ChallengeQuestions extends StatefulWidget {
   final String id;
-  final String level;
+  final String? level;
   final int? count;
   const ChallengeQuestions(
-      {super.key, required this.id, required this.level, required this.count});
+      {super.key, required this.id, this.level, this.count});
 
   @override
   State<ChallengeQuestions> createState() => _ChallengeQuestionsState();
@@ -20,14 +22,27 @@ class ChallengeQuestions extends StatefulWidget {
 class _ChallengeQuestionsState extends State<ChallengeQuestions> {
   final IBQuestionsController ibQuestionsController = Get.find();
   Future? _future;
-  int answer = 0;
+  bool get byLevel => (widget.level != null && widget.count != null);
+  Question? _current;
+  String? answer;
 
-  getQuestionList() async => ibQuestionsController.categoryAndLevelQuestion(
-      widget.id, widget.level, widget.count);
+  getCategoryAndLevelQuestion() async => ibQuestionsController.categoryAndLevelQuestion(
+      widget.id, widget.level!, widget.count!);
+
+  getQuestionList() async => ibQuestionsController.questions(
+      widget.id).then((v) {
+        setState(() {
+          _current = ibQuestionsController.question;
+        });
+  });
 
   @override
   void initState() {
-    _future = getQuestionList();
+    if(byLevel) {
+      _future = getCategoryAndLevelQuestion();
+    } else {
+      _future = getQuestionList();
+    }
     super.initState();
   }
 
@@ -61,7 +76,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                         ),
                       ),
                       Positioned(
-                        top: 120,
+                        top: 90,
                         right: 12,
                         left: 12,
                         child: Container(
@@ -100,24 +115,21 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                             .textTheme
                                             .bodySmall,
                                       ),
+                                      const SizedBox(height: 5,),
                                       Row(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.center,
                                         mainAxisAlignment:
                                             MainAxisAlignment.center,
                                         children: [
-                                          Padding(
-                                            padding:
-                                                const EdgeInsets.only(top: 5.0),
-                                            child: Text(
-                                              "2/20",
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .headlineSmall!
-                                                  .copyWith(
-                                                      fontWeight:
-                                                          FontWeight.w600),
-                                            ),
+                                          Text(
+                                            byLevel ? ibQuestionsController.list.length.toString() : "1",
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .headlineSmall!
+                                                .copyWith(
+                                                    fontWeight:
+                                                        FontWeight.w600),
                                           ),
                                           const SizedBox(
                                             width: 10,
@@ -187,17 +199,16 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                             .textTheme
                                             .bodySmall,
                                       ),
+                                      const SizedBox(height: 5,),
                                       Row(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.center,
                                         mainAxisAlignment:
                                             MainAxisAlignment.center,
                                         children: [
-                                          Padding(
-                                            padding:
-                                                const EdgeInsets.only(top: 5.0),
+                                          Expanded(
                                             child: Text(
-                                              "0:50",
+                                              _current!.duration,
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .bodyLarge!
@@ -205,9 +216,6 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                                       fontWeight:
                                                           FontWeight.w600),
                                             ),
-                                          ),
-                                          const SizedBox(
-                                            width: 10,
                                           ),
                                           Container(
                                             width: 18,
@@ -254,7 +262,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          GestureDetector(
+                          if(byLevel) GestureDetector(
                             onTap: () {
                               showDialog(
                                   context: context,
@@ -293,54 +301,52 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                           Padding(
                             padding:
                                 const EdgeInsets.only(top: 15.0, bottom: 25),
-                            child: Text("الأستفهام هو عن شيء ما؟",
+                            child: Text(_current!.question,
                                 textAlign: TextAlign.start,
                                 style: Theme.of(context)
                                     .textTheme
                                     .displayMedium!
                                     .copyWith(fontSize: 19)),
                           ),
-                          ...List.generate(
-                              3,
-                              (index) => GestureDetector(
-                                    onTap: () {
-                                      setState(() {
-                                        answer = index;
-                                      });
-                                    },
-                                    child: Container(
-                                      alignment: Alignment.center,
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 10, horizontal: 14),
-                                      margin: const EdgeInsets.only(bottom: 10),
-                                      decoration: BoxDecoration(
-                                          color: Theme.of(context).cardColor,
-                                          borderRadius:
-                                              BorderRadius.circular(16),
-                                          border: Border.all(
-                                              width: 1.6,
-                                              color: (answer == index)
-                                                  ? Theme.of(context)
-                                                      .primaryColor
-                                                  : Theme.of(context)
-                                                      .disabledColor)),
-                                      child: Text(
-                                        "OPTION",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall,
-                                      ),
-                                    ),
-                                  )),
+                          ..._current!.choices.map((choice) => GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                answer = choice.id;
+                              });
+                            },
+                            child: Container(
+                              alignment: Alignment.center,
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 10, horizontal: 14),
+                              margin: const EdgeInsets.only(bottom: 10),
+                              decoration: BoxDecoration(
+                                  color: Theme.of(context).cardColor,
+                                  borderRadius:
+                                  BorderRadius.circular(16),
+                                  border: Border.all(
+                                      width: 1.6,
+                                      color: (answer == choice.id)
+                                          ? Theme.of(context)
+                                          .primaryColor
+                                          : Theme.of(context)
+                                          .disabledColor)),
+                              child: Text(
+                                choice.choice,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall,
+                              ),
+                            ),
+                          )).toList(),
                         ],
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 24.0),
+                        padding: const EdgeInsets.only(bottom: 100.0),
                         child: PrimaryButton(
                             title: "done",
                             onTapFun: () {
-                              Navigator.of(context, rootNavigator: true)
-                                  .pushNamed("/challengeResult");
+                              // Navigator.of(context, rootNavigator: true)
+                              //     .pushNamed("/challengeResult");
                             }),
                       )
                     ],

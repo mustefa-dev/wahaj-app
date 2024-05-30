@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
+import 'package:wahaj/View/ranking/ranking.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
 
@@ -58,20 +60,25 @@ class _TopThreeExamWidgetState extends State<TopThreeExamWidget> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text("firstThisWeek".tr, style: Theme.of(context).textTheme.displaySmall,),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).cardColor,
-                    borderRadius: BorderRadius.circular(8)
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset("assets/svg/rank.svg"),
-                      const SizedBox(width: 5,),
-                      Text("studentClassification".tr, style: Theme.of(context).textTheme.headlineSmall,)
-                    ],
+                GestureDetector(
+                  onTap: () {
+                    Navigator.push(context, MaterialPageRoute(builder: (builder) => const StudentsRanking()));
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).cardColor,
+                      borderRadius: BorderRadius.circular(8)
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset("assets/svg/rank.svg"),
+                        const SizedBox(width: 5,),
+                        Text("studentClassification".tr, style: Theme.of(context).textTheme.headlineSmall,)
+                      ],
+                    ),
                   ),
                 )
               ],

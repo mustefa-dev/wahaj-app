@@ -8,6 +8,8 @@ class StudySchedulesController extends GetxController {
   List<StudyPlanModal> list = [];
 
   studyPlan() async {
+    list = [];
+
     await studySchedulesAPI.studySchedules().then((response) async {
       response.data['data'].forEach((item) {
         list.add(StudyPlanModal.fromJson(item));

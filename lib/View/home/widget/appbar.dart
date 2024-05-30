@@ -8,6 +8,7 @@ import 'package:get/get_utils/get_utils.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:wahaj/Controller/OAPSController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
+import 'package:wahaj/View/profile/profileScreen.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
@@ -56,35 +57,40 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   if (studentFullDetails.student != null)
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        ImageWidget(
-                          width: 50,
-                          height: 50,
-                          image: studentFullDetails.student!.image,
-                          shape: BoxShape.circle,
-                        ),
-                        const SizedBox(
-                          width: 7,
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "welcome".tr,
-                              style:
-                                  Theme.of(context).textTheme.labelMedium,
-                            ),
-                            if (studentFullDetails.student != null)
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(context, MaterialPageRoute(builder: (builder) => const ProfileScreen()));
+                      },
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ImageWidget(
+                            width: 50,
+                            height: 50,
+                            image: studentFullDetails.student!.image,
+                            shape: BoxShape.circle,
+                          ),
+                          const SizedBox(
+                            width: 7,
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
                               Text(
-                                studentFullDetails.student!.name,
+                                "welcome".tr,
                                 style:
-                                    Theme.of(context).textTheme.labelLarge,
+                                    Theme.of(context).textTheme.labelMedium,
                               ),
-                          ],
-                        )
-                      ],
+                              if (studentFullDetails.student != null)
+                                Text(
+                                  studentFullDetails.student!.name,
+                                  style:
+                                      Theme.of(context).textTheme.labelLarge,
+                                ),
+                            ],
+                          )
+                        ],
+                      ),
                     ),
                   Row(
                     children: [

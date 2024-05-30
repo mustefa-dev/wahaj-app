@@ -56,10 +56,10 @@ class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
             (index) => Row(
                   children: [
                     Container(
-                      width: 45,
-                      height: 45,
+                      width: 40,
+                      height: 40,
                       alignment: Alignment.center,
-                      margin: const EdgeInsets.symmetric(horizontal: 15),
+                      margin: const EdgeInsets.symmetric(horizontal: 10),
                       padding: const EdgeInsets.only(top: 2),
                       decoration: BoxDecoration(
                           shape: BoxShape.circle,
@@ -152,10 +152,19 @@ class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
                     });
 
                     await studentsController.register().then((value) async {
+
+                      final StudentsController studentController = Get.find();
                       final AuthorizationController authorizationController = Get.find();
-                      await authorizationController.initialPreferencesValue().then((v) {
-                        Navigator.of(context, rootNavigator: true).pushNamed("/layout");
+
+                      await authorizationController.initialPreferencesValue().then((v) async {
+                        await studentController.fullDetails().then((value) {
+                          if(studentController.student != null){
+                            authorizationController.clearAccount();
+                            Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/layout", (r)=> false);
+                          }
+                        });
                       });
+
                     }).catchError((error) {
                       setState(() {
                         message = error;

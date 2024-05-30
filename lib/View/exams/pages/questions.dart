@@ -198,7 +198,7 @@ class _ExamQuestionsState extends State<ExamQuestions> {
                             const SizedBox(height: 50,),
                             Text("${"questionAnswer".tr} : ", style: Theme.of(context).textTheme.displaySmall ,),
                             const SizedBox(height: 10,),
-                            Text(studentExamController.list[currentStep].answer, style: Theme.of(context).textTheme.displaySmall!.copyWith(
+                            Text(studentExamController.list[currentStep].answer!, style: Theme.of(context).textTheme.displaySmall!.copyWith(
                               fontWeight: FontWeight.w800
                             ),),
                           ],

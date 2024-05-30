@@ -62,6 +62,8 @@ class StudentsController extends GetxController {
       } else {
         student = StudentFullDetails.fromJson(json.decode(info));
       }
+
+      print(student);
     });
   }
 
@@ -80,6 +82,7 @@ class StudentsController extends GetxController {
   }
 
   topTenStudents() async {
+    ranking = [];
     await studentsAPI.ranking().then((response) {
       response.data['topTenStudentRank'].forEach((item) {
         ranking.add(StudentRank.fromJson(item));
@@ -94,6 +97,7 @@ class StudentsController extends GetxController {
 
     selected = id;
     await studentsAPI.courses(id).then((response) async {
+
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     }).whenComplete(() {});

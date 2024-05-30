@@ -50,7 +50,7 @@ void main() async {
         lazy: true,
       ),
     ],
-    child: const MainApp(),)
+    child: const MainApp())
   );
 }
 

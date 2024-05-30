@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:wahaj/Controller/AuthorizationController.dart';
 
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Controller/UsersController.dart';
@@ -20,6 +21,7 @@ class PersonalInformationPage extends StatefulWidget {
 class _PersonalInformationPageState extends State<PersonalInformationPage> {
   final StudentsController studentsController = Get.find();
   final UsersController usersController = Get.find();
+  final AuthorizationController auth = Get.find();
   final GlobalKey<FormState> key = GlobalKey<FormState>();
   bool loading = false;
   String? message;
@@ -81,31 +83,33 @@ class _PersonalInformationPageState extends State<PersonalInformationPage> {
                             loading = true;
                             message = null;
                           });
-                        }
 
-                        await usersController.changeMobile().then((value) {
-                          showDialog(
-                              context: context,
-                              builder: (BuildContext context) =>
-                                  CustomUpdateDialog(
-                                    description: "mobileChanged",
-                                    update: usersController.mobile.text,
-                                    onTap: () {
-                                      Navigator.of(context, rootNavigator: true)
-                                          .pushNamed("/verifyOTP", arguments: {
-                                        'status': OTPVerificationStatus.update
-                                      });
-                                    },
-                                  ));
-                        }).catchError((error) {
-                          setState(() {
-                            message = error;
+                          await usersController.changeMobile().then((value) {
+                            auth.changePhoneNumber(usersController.mobile.text);
+                            studentsController.student!.mobile = usersController.mobile.text;
+                            showDialog(
+                                context: context,
+                                builder: (BuildContext context) =>
+                                    CustomUpdateDialog(
+                                      description: "mobileChanged",
+                                      update: usersController.mobile.text,
+                                      onTap: () {
+                                        Navigator.of(context, rootNavigator: true)
+                                            .pushNamed("/verifyOTP", arguments: {
+                                          'status': OTPVerificationStatus.update
+                                        });
+                                      },
+                                    ));
+                          }).catchError((error) {
+                            setState(() {
+                              message = error;
+                            });
+                          }).whenComplete(() {
+                            setState(() {
+                              loading = false;
+                            });
                           });
-                        }).whenComplete(() {
-                          setState(() {
-                            loading = false;
-                          });
-                        });
+                        }
                       },
                     ),
                     Text(
@@ -128,6 +132,8 @@ class _PersonalInformationPageState extends State<PersonalInformationPage> {
                               message = null;
                             });
                             await usersController.changeEmail().then((value) {
+                              auth.changeEmail(usersController.email.text);
+                              studentsController.student!.email = usersController.email.text;
                               showDialog(
                                   context: context,
                                   builder: (BuildContext context) =>
