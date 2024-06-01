@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:wahaj/View/payment/qr_code.dart';
 import 'package:wahaj/View/payment/widget/method.dart';
 import 'package:wahaj/View/profile/widget/appbar.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
@@ -44,7 +45,7 @@ class _PaymentMethodsState extends State<PaymentMethods> {
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(50),
-        child: SettingProfileAppBar(title: '', showMenu: false,),
+        child: SettingProfileAppBar(title: ''),
       ),
       body: SafeArea(
         child: Padding(
@@ -233,8 +234,9 @@ class _PaymentMethodsState extends State<PaymentMethods> {
                   title: 'choose',
                   onTapFun: () {
                     if(selected!.id == 0) {
-                      Navigator.of(context, rootNavigator: true)
-                          .pushNamed("/QRCodeMethod");
+                      Navigator.of(context)
+                          .push(MaterialPageRoute(builder: (builder) => const QRCodeMethod()));
+                    
                     } else if(selected!.id ==1) {
 
                     } else {

@@ -95,7 +95,6 @@ class _BagScreenState extends State<BagScreen> {
                 ],
               )
             ),
-
             Row(
               mainAxisSize: MainAxisSize.max,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -148,7 +147,6 @@ class _BagScreenState extends State<BagScreen> {
                 ),
               )).toList(),
             ),
-
             IntrinsicHeight(
               child: Row(
                 children: sections.map((e) => Expanded(
@@ -176,7 +174,6 @@ class _BagScreenState extends State<BagScreen> {
                 )).toList(),
               ),
             )
-
           ]),
         ),
       ),

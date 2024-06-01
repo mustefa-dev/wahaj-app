@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -43,7 +44,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(160), // Set this height
+          preferredSize: const Size.fromHeight(170), // Set this height
           child: coursesController.courseDetails == null
               ? const SizedBox()
               : TeacherProfileAppBar(
@@ -67,7 +68,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
                         builder: (context) => BackdropFilter(
                             filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
                             child: Container(
-                              height: 250,
+                              height: 320,
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
                                   color: Theme.of(context).cardColor,
@@ -75,24 +76,29 @@ class _TeacherProfileState extends State<TeacherProfile> {
                                       top: Radius.circular(32))),
                               child: Column(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.start,
                                 children: [
-                                  Row(
-                                    children: [
-                                      const Icon(
-                                        Icons.close,
-                                        color: Colors.black,
-                                      ),
-                                      const SizedBox(
-                                        width: 8,
-                                      ),
-                                      Text(
-                                        "specialDiscount".tr,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall,
-                                      )
-                                    ],
+                                  GestureDetector(
+                                    onTap: () {
+                                      Navigator.pop(context);
+                                    },
+                                    child: Row(
+                                      children: [
+                                        const Icon(
+                                          Icons.close,
+                                          color: Colors.black,
+                                        ),
+                                        const SizedBox(
+                                          width: 8,
+                                        ),
+                                        Text(
+                                          "specialDiscount".tr,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                        )
+                                      ],
+                                    ),
                                   ),
                                   Divider(
                                     height: 8,

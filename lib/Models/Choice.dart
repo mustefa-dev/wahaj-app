@@ -14,7 +14,7 @@ class Choice {
     return Choice(
       id: json['id'].toString(),
       choice: json['choice'],
-      isTrue: json['is_true'],
+      isTrue: json['is_true'].toString(),
     );
   }
 }

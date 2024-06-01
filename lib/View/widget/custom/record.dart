@@ -21,7 +21,7 @@ class TabRecord extends StatelessWidget {
             side: BorderSide(color: Colors.grey.shade300, width: 1),
             borderRadius: const BorderRadius.all(Radius.circular(20))),
         collapsedShape: RoundedRectangleBorder(
-            side: BorderSide(color: Colors.grey.shade300, width: 0.65),
+            side: BorderSide(color: Colors.grey.shade300, width: 0.5),
             borderRadius: const BorderRadius.all(Radius.circular(20))),
         trailing: icon ?? SvgPicture.asset("assets/svg/arrow3.svg"),
         iconColor: Theme.of(context).disabledColor,

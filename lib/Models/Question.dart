@@ -4,8 +4,8 @@ import 'package:wahaj/Models/Services.dart';
 class Question {
   final String id;
   final String question;
-  final String type;
-  final String answer;
+  final String? type;
+  final String? answer;
   final String score;
   final String duration;
   final List<Choice> choices;
@@ -26,7 +26,7 @@ class Question {
       question: json['question'],
       type: json['type'],
       answer: json['answer'],
-      score: json['score'],
+      score: json['score'].toString(),
       duration: json['duration'],
       choices: getChoicesList(json['choices'])
     );

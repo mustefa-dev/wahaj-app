@@ -62,6 +62,38 @@ class StudentsController extends GetxController {
       } else {
         student = StudentFullDetails.fromJson(json.decode(info));
       }
+
+      print(student);
+    });
+  }
+
+  changePhoneNumber(String phone) async {
+    await StreamingSharedPreferences.instance.then((prefs) {
+      String info = prefs.getString("student", defaultValue: '').getValue();
+      dynamic data = json.decode(info);
+      data['phone_number'] = phone;
+      student!.mobile = phone;
+      prefs.setString("student", json.encode(data));
+    });
+  }
+
+  changeName(String name) async {
+    await StreamingSharedPreferences.instance.then((prefs) {
+      String info = prefs.getString("student", defaultValue: '').getValue();
+      dynamic data = json.decode(info);
+      data['name'] = name;
+      student!.name = name;
+      prefs.setString("student", json.encode(data));
+    });
+  }
+
+  changeEmail(String value) async {
+    await StreamingSharedPreferences.instance.then((prefs) {
+      String info = prefs.getString("student", defaultValue: '').getValue();
+      dynamic data = json.decode(info);
+      data['email'] = value;
+      student!.email = value;
+      prefs.setString("student", json.encode(data));
     });
   }
 
@@ -69,6 +101,8 @@ class StudentsController extends GetxController {
     if (topThree.isNotEmpty) {
       return;
     }
+
+    topThree = [];
     await studentsAPI.topThree().then((response) {
       topThree.insert(0, TopThreeModal(id: response.data[1]['id'].toString(), name: response.data[1]['name'], ibPoints: response.data[1]['ib_points'].toString(), cup: "grey", degree: "2", image: response.data[1]['image']));
       topThree.insert(1, TopThreeModal(id: response.data[0]['id'].toString(), name: response.data[0]['name'], ibPoints: response.data[0]['ib_points'].toString(), cup: "gold", degree: "1", image: response.data[0]['image']));
@@ -80,6 +114,7 @@ class StudentsController extends GetxController {
   }
 
   topTenStudents() async {
+    ranking = [];
     await studentsAPI.ranking().then((response) {
       response.data['topTenStudentRank'].forEach((item) {
         ranking.add(StudentRank.fromJson(item));
@@ -94,6 +129,7 @@ class StudentsController extends GetxController {
 
     selected = id;
     await studentsAPI.courses(id).then((response) async {
+
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     }).whenComplete(() {});

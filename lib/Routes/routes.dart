@@ -22,6 +22,7 @@ import 'package:wahaj/View/notification/notifications.dart';
 import 'package:wahaj/View/payment/card.dart';
 import 'package:wahaj/View/payment/methods.dart';
 import 'package:wahaj/View/payment/qr_code.dart';
+import 'package:wahaj/View/payment/scan.dart';
 import 'package:wahaj/View/plans/studyPlan.dart';
 import 'package:wahaj/View/profile/pages/account/information.dart';
 import 'package:wahaj/View/profile/pages/delete/confirm.dart';
@@ -30,13 +31,14 @@ import 'package:wahaj/View/profile/pages/setting/language.dart';
 import 'package:wahaj/View/profile/pages/setting/safety.dart';
 import 'package:wahaj/View/profile/pages/setting/updatePassword.dart';
 import 'package:wahaj/View/profile/pages/setting/video.dart';
+import 'package:wahaj/View/profile/pages/support/contactWithUs.dart';
 import 'package:wahaj/View/profile/pages/support/licences.dart';
 import 'package:wahaj/View/profile/pages/support/supportCenter.dart';
 import 'package:wahaj/View/profile/pages/support/whoWeAre.dart';
 import 'package:wahaj/View/ranking/ranking.dart';
 import 'package:wahaj/View/reviews/reviewCourses.dart';
 import 'package:wahaj/View/splashScreen.dart';
-import 'package:wahaj/View/subscription/subscriptions.dart';
+import 'package:wahaj/View/profile/pages/account/subscriptions.dart';
 import 'package:wahaj/View/teacher/teachers.dart';
 
 class AppRoutes {
@@ -74,16 +76,12 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const UpdatePasswordPage());
       case '/subjectExamResult':
         return MaterialPageRoute(builder: (_) => const SubjectExamResult());
-      case '/examNotes':
-        return MaterialPageRoute(builder: (_) => const ExamNotes());
       case '/examQuestions':
         return MaterialPageRoute(builder: (_) => const ExamQuestions());
       case '/examResult':
         return MaterialPageRoute(builder: (_) => const ExamResult());
       case '/paymentMethods':
         return MaterialPageRoute(builder: (_) => const PaymentMethods());
-      case '/QRCodeMethod':
-        return MaterialPageRoute(builder: (_) => const QRCodeMethod());
       case '/creditCardPayment':
         return MaterialPageRoute(builder: (_) => const CreditCardPayment());
       case '/supportCenter':
@@ -96,8 +94,6 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const SubscriptionPage());
       case '/chooseChallenge':
         return MaterialPageRoute(builder: (_) => const ChooseYourChallenge(), settings: settings);
-      case '/challengeResult':
-        return MaterialPageRoute(builder: (_) => const ChallengeResult());
       case '/deleteAccount':
         return MaterialPageRoute(builder: (_) => const DeleteAccount());
       case '/notificationScreen':
@@ -120,6 +116,10 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const ReviewsCoursesScreen());
       case '/downloadedScreen':
         return MaterialPageRoute(builder: (_) => const DownloadedScreen());
+      case '/contactWithUs':
+        return MaterialPageRoute(builder: (_) => const ContactWithUs());
+      case '/QRCodeScanning':
+        return MaterialPageRoute(builder: (_) => const QRCodeScanning());
       default:
         return _errorRoute();
     }

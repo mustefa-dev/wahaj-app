@@ -21,7 +21,7 @@ class Topic {
     return Topic(
       nameEN: json['name_en'],
       nameAR: json['name_ar'],
-      sequence: json['sequence'],
+      sequence: json['sequence'].toString(),
       videos: getVideosList(json['videos']),
       files: getFilesList(json['files']),
     );

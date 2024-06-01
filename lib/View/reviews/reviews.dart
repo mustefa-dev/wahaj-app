@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/ReviewsController.dart';
 import 'package:wahaj/View/lecturer/lecturerPage.dart';
@@ -53,8 +52,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                           Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (builder) => const LecturerPage(
-                                      url: "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4")));
+                                  builder: (builder) => LecturerPage(id: item.videoId,)));
                         },
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 8),
@@ -103,27 +101,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
                                   ),
                                 ],
                               ),
-                              Container(
+                              const SizedBox(
                                 width: 44,
-                                height: 44,
-                                padding: const EdgeInsets.all(10),
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 16),
-                                decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Colors.transparent,
-                                    border: Border.all(
-                                        width: 0.7,
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .secondaryContainer)),
-                                child: SvgPicture.asset(
-                                  "assets/svg/menu.svg",
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .secondaryContainer,
-                                ),
-                              ),
+                                height: 44,),
                             ],
                           ),
                         ),

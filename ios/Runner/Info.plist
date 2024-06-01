@@ -78,5 +78,9 @@
     <integer>5</integer>
     <key>FDAllFilesDownloadedMessage</key>
     <string>All files have been downloaded</string>
+    <key>io.flutter.embedded_views_preview</key>
+    <true/>
+    <key>NSCameraUsageDescription</key>
+    <string>This app needs camera access to scan QR codes</string>
 </dict>
 </plist>

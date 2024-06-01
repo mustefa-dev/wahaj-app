@@ -19,5 +19,8 @@ class IBCategoryAPI {
     return await dioClient.dio.get('ib-scientific-experiments/by-category/$id');
   }
 
+  Future experimentsBySubject(String id) async {
+    return await dioClient.dio.get('ib-scientific-experiments/by-subject/$id');
+  }
 
 }

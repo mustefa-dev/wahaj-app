@@ -365,7 +365,14 @@ final Map<String, String> arIQ = {
   "failed": "فشل",
   "pending": "قيد المعالجة",
   "Downloaded": "مكتمل",
-  "resume": "اسئناف"
+  "resume": "اسئناف",
+  "contactWithUsDesc": "قم بمراسلتنا اذا لديك مشكلة او تريد الأستفسار عن شيء معين.",
+  "instagram": "انستغرام",
+  "facebook": "فيسبوك",
+  "web": "الموقع الالكتروني",
+  "email": "البريد الالكتروني",
+  "question": "اسئلة",
+  "next": "التالي"
 
 };
 

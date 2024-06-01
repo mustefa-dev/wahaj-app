@@ -22,7 +22,7 @@ File({
       descriptionEN: json['description_en'],
       descriptionAR: json['description_ar'],
       type: json['type'],
-      isFree: json['is_free'],
+      isFree: json['is_free'].toString(),
 
     );
   }

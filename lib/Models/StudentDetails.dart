@@ -6,9 +6,9 @@ import 'package:wahaj/Models/Stage.dart';
 class StudentFullDetails {
   final String id;
   final String userID;
-  final String name;
-  final String mobile;
-  final String email;
+  String name;
+  String mobile;
+  String email;
   final String emailVerified;
   final String image;
   final String points;

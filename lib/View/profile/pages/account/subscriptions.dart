@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/SubscriptionsController.dart';
+import 'package:wahaj/View/payment/qr_code.dart';
 import 'package:wahaj/View/widget/appbars/appbarNoBG.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
@@ -15,8 +16,6 @@ class SubscriptionPage extends StatefulWidget {
 class _SubscriptionPageState extends State<SubscriptionPage> {
   final SubscriptionsController subscriptionsController = Get.find();
   Future? _future;
-  bool loading = false;
-  String? message;
   String expanded = "";
 
   getSubscriptionList() async => await subscriptionsController.getSubscriptionList();
@@ -68,11 +67,11 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                 Expanded(
                                   child: Text(
                                     "superiorityWahaj".tr,
-                                    maxLines: 2,
+                                    maxLines: 3,
                                     overflow: TextOverflow.ellipsis,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .displayMedium!
+                                        .displaySmall!
                                         .copyWith(color: Colors.white),
                                   ),
                                 ),
@@ -90,18 +89,19 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                           .textTheme
                                           .displaySmall!
                                           .copyWith(
-                                          color: Colors.white, fontSize: 15),
+                                          color: Colors.white, fontSize: 12),
                                     ))
                               ],
                             ),
                             const SizedBox(
-                              height: 20,
+                              height: 10,
                             ),
                             Text(
                               "superiorityWahajDesc".tr,
+                              maxLines: 3,
                               style: Theme.of(context)
                                   .textTheme
-                                  .displaySmall!
+                                  .bodySmall!
                                   .copyWith(
                                 color: Colors.white,
                               ),
@@ -111,7 +111,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                       ),
                       Image.asset(
                         "assets/images/subscription.png",
-                        height: 300,
+                        height: size.width > 415 ? 200 : 150,
                       ),
                     ],
                   ),
@@ -139,15 +139,17 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(20),
                                   border: Border.all(
-                                      width: (expanded == item.id) ? 1.5 : 1,
+                                      width: (expanded == item.id) ? 1 : 0.5,
                                       color: (expanded == item.id)
-                                          ? (item.id == 1)
+                                          ? (item.id == "1")
                                           ? Theme.of(context)
                                           .colorScheme
                                           .secondary
                                           : Theme.of(context).primaryColor
-                                          : Colors.grey.shade300),
-                                  color: Colors.white),
+                                          : Colors.grey.shade300
+
+                                  ),
+                                  color: Theme.of(context).cardColor),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -158,8 +160,9 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                     children: [
                                       Padding(
                                         padding: const EdgeInsets.symmetric(
-                                            horizontal: 14.0),
+                                            horizontal: 10.0),
                                         child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             const SizedBox(
                                               height: 10,
@@ -187,15 +190,19 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                         Container(
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 16, vertical: 4),
-                                          decoration: const BoxDecoration(
-                                              gradient: LinearGradient(colors: [
+                                          decoration: BoxDecoration(
+                                              gradient: const LinearGradient(colors: [
                                                 Color(0xFFF9A83D),
                                                 Color(0xFFFF9000)
                                               ]),
-                                              borderRadius: BorderRadius.only(
+                                              borderRadius: Get.locale!.languageCode == 'ar' ? const BorderRadius.only(
                                                   topLeft: Radius.circular(20),
                                                   bottomRight:
-                                                  Radius.circular(20))),
+                                                  Radius.circular(20)): const BorderRadius.only(
+                                                  bottomLeft: Radius.circular(20),
+                                                  topRight:
+                                                  Radius.circular(20))
+                                          ),
                                           child: Text(
                                             "premiumSubscription".tr,
                                             style: Theme.of(context)
@@ -214,7 +221,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                       MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          'item.description',
+                                          'DESCRIPTION',
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodySmall,
@@ -224,7 +231,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                           text: TextSpan(
                                             children: <TextSpan>[
                                               TextSpan(
-                                                  text: "${'item.price'} ",
+                                                  text: "Price ",
                                                   style: Theme.of(context)
                                                       .textTheme
                                                       .headlineMedium!
@@ -268,13 +275,17 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                                   fontSize: 16),
                                             ),
                                           ),
+                                          ...List.generate(3, (index) => Padding(
+                                            padding: const EdgeInsets.only(bottom: 3.0),
+                                            child: Text("Feature ${index + 1} : DESCRIPTION", style: Theme.of(context).textTheme.bodySmall,),
+                                          ))
                                         ],
                                       ),
                                     ),
                                 ],
                               ),
                             ),
-                            if (expanded == item.id && item.id != 1)
+                            if (expanded == item.id && item.id != "1")
                               Positioned(
                                 top: 0,
                                 left: 0,
@@ -303,27 +314,13 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                   left: 12,
                   child: Column(
                     children: [
-                      if(message != null)  Text(message!, style: Theme.of(context).textTheme.labelSmall,),
                       const SizedBox(height: 10,),
-                      loading ? const Center(child: CircularProgressIndicator.adaptive()) : PrimaryButton(title: 'subscribeNow', onTapFun: () async {
+                      PrimaryButton(title: 'subscribeNow', onTapFun: () async {
                         String? code = subscriptionsController.list.firstWhere((element) => element.id == expanded).activationCode;
                         if(code == null) return;
-
-                        setState(() {
-                          loading = true;
-                        });
-                        await subscriptionsController.subscribe(code).then((value) {
-                          Navigator.pop(context);
-                        }).catchError((e) {
-                          setState(() {
-                            message = e;
-                          });
-                        }).whecComplete(() {
-                          setState(() {
-                            loading = false;
-                          });
-                        });
-
+                        
+                        Navigator.of(context)
+                          .push(MaterialPageRoute(builder: (builder) => QRCodeMethod(code: code)));
                       })
                     ],
                   )

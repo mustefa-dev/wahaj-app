@@ -54,8 +54,8 @@ ThemeData lightTheme = ThemeData(
     // Text Font Theme
     textTheme: const TextTheme(
       // For Large TEXT
-      displayLarge: TextStyle(fontSize: 28.0, color: Color(0xFF27272A), height: 1.4, fontWeight: FontWeight.w400),
-      displayMedium: TextStyle(fontSize: 24.0, color: Color(0xFF27272A), fontWeight: FontWeight.w400),
+      displayLarge: TextStyle(fontSize: 26.0, color: Color(0xFF27272A), height: 1.4, fontWeight: FontWeight.w400),
+      displayMedium: TextStyle(fontSize: 22.0, color: Color(0xFF27272A), fontWeight: FontWeight.w400),
       displaySmall: TextStyle(fontSize: 16.0, color: Color(0xFF27272A), fontWeight: FontWeight.w300),
 
       // For Primary Theme Color TEXT

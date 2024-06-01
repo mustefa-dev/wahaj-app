@@ -46,7 +46,6 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
                       ),
                     );
                   } else if (snapshot.hasError) {
-                    print(snapshot.error);
                     return const NoDataErrorException();
                   }
                   return const CustomTabBar(

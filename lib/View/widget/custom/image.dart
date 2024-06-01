@@ -33,7 +33,7 @@ class ImageWidget extends StatelessWidget {
                 image: DecorationImage(
                   image: imageProvider,
                   fit: BoxFit.fill,
-                  // fit: BoxFit.fill
+                  alignment: Alignment.center
                 ),
               ),
             ),

@@ -11,13 +11,17 @@ class AuthorizationController extends GetxController {
   TextEditingController confirm = TextEditingController();
   TextEditingController otp = TextEditingController();
   String? _token;
-  int? id;
+  String? id;
   String? email;
   String? name;
   String? _phone;
   String? image;
 
-  String get mobile => phone.text.substring( (!phone.text.contains('7') ? phone.text.indexOf('٧') : phone.text.indexOf('7')), phone.text.length);
+  String get mobile {
+    String data = phone.text.isEmpty ? _phone! : phone.text;
+    return (data.substring( (!data.contains('7') ? data.indexOf('٧') : data.indexOf('7')), data.length));
+  }
+
   bool get logged => (_token != null && _token!.isNotEmpty);
 
   initialPreferencesValue() async {
@@ -26,32 +30,52 @@ class AuthorizationController extends GetxController {
       name = prefs.getString('name', defaultValue: '').getValue();
       _phone = prefs.getString('phone_number', defaultValue: '').getValue();
       email = prefs.getString('email', defaultValue: '').getValue();
-      id = prefs.getInt('id', defaultValue: 0).getValue();
+      id = prefs.getString('id', defaultValue: "0").getValue();
       image = prefs.getString('image', defaultValue: '').getValue();
+    });
+  }
+
+  changeName(String name) async {
+    await StreamingSharedPreferences.instance.then((prefs) {
+      prefs.setString("name", name);
+      name = name;
+    });
+  }
+
+  changePhoneNumber(String phone) async {
+    await StreamingSharedPreferences.instance.then((prefs) {
+      prefs.setString("phone_number", phone);
+      _phone = phone;
+    });
+  }
+
+  changeEmail(String value) async {
+    await StreamingSharedPreferences.instance.then((prefs) {
+      prefs.setString("name", value);
+      name = value;
     });
   }
 
   login() async {
     await authorizationAPI.login(mobile, password.text).then((response) async {
       await StreamingSharedPreferences.instance.then((prefs) {
-          prefs.setInt("id", response.data["id"]);
+          prefs.setString("id", response.data["id"].toString());
           prefs.setString("name", response.data["name"]);
           prefs.setString("phone_number", response.data["phone_number"]);
           prefs.setString("email", response.data["email"]);
           prefs.setString(
-              "is_email_verified", response.data["is_email_verified"]);
-          prefs.setString("status", response.data["status"]);
+              "is_email_verified", response.data["is_email_verified"].toString());
+          prefs.setString("status", response.data["status"].toString());
           prefs.setString("image", response.data["image"]);
-          prefs.setString("city_id", response.data["city_id"]);
-          prefs.setString("governorate_id", response.data["governorate_id"]);
+          prefs.setString("city_id", response.data["city_id"].toString());
+          prefs.setString("governorate_id", response.data["governorate_id"].toString());
           prefs.setString("token", response.data["auth_token"]);
           _token = response.data["auth_token"];
           name = response.data["name"];
           _phone = response.data["phone_number"];
           email = response.data["email"];
-          id = response.data["id"];
+          id = response.data["id"].toString();
       });
-        clearAccount();
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     }).whenComplete(() {

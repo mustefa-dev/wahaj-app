@@ -7,10 +7,15 @@ class StudentExamAPI {
     return await dioClient.dio.get('student-exam/last');
   }
 
-  Future startExam(int id, int subject) async {
+  Future examList(int id) async {
+    return await dioClient.dio.get('subjects/$id/exams/group-by-type');
+  }
+
+  Future startExam(int id, int subject, String exam) async {
     return await dioClient.dio.get('student-exam/start-exam', data: {
       "exam_type": id,
       "subject_id": subject,
+      "exam_id": exam
     });
   }
 

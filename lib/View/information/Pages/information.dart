@@ -21,15 +21,11 @@ class InformationScreen extends StatefulWidget {
 class _InformationScreenState extends State<InformationScreen> {
   final IBCategoryController ibCategoryController = Get.find();
   List<String> stories = ["arabic", "english"];
-  List<String> experiment = ["academic", "non-academic"];
+  List<String> experiment = ["non-academic", "academic"];
   String? language = Get.locale!.languageCode == "ar" ? "arabic" : "english";
-  String exp = "academic";
+  String exp = "non-academic";
   Future? _future;
   String? id;
-
-  // If 1 - return acadmic
-  // if 0 - return non acadmic
-  // if not given return both
 
   getTypes() async {
     id = null;
@@ -69,113 +65,128 @@ class _InformationScreenState extends State<InformationScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (widget.type == ChallengeTypes.storiesChallenge)
-                      Row(
-                        children: stories
-                            .map((e) => Expanded(
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      setState(() {
-                                        language = e;
-                                        _future = getTypes();
-                                      });
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 12, vertical: 20),
-                                      margin: const EdgeInsets.symmetric(
-                                          horizontal: 2),
-                                      decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(14),
-                                          border: language == e
-                                              ? Border.all(
-                                                  width: 1.5,
-                                                  color: Theme.of(context)
-                                                      .primaryColor)
-                                              : Border.all(
-                                                  width: 1,
-                                                  color: Colors.grey.shade300)),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Image.asset(
-                                            "assets/images/$e.png",
-                                            width: 40,
-                                          ),
-                                          const SizedBox(
-                                            height: 15,
-                                          ),
-                                          Text(
-                                            e.tr,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall,
-                                          ),
-                                        ],
+                      IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisSize: MainAxisSize.max,
+                          children: stories
+                              .map((e) => GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    language = e;
+                                    _future = getTypes();
+                                  });
+                                },
+                                child: Container(
+                                  width: size.width / 2.2,
+                                  height: 150,
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 12, vertical: 20),
+                                  margin: const EdgeInsets.symmetric(
+                                      horizontal: 2),
+                                  decoration: BoxDecoration(
+                                      borderRadius:
+                                          BorderRadius.circular(14),
+                                      border: language == e
+                                          ? Border.all(
+                                              width: 1.5,
+                                              color: Theme.of(context)
+                                                  .primaryColor)
+                                          : Border.all(
+                                              width: 1,
+                                              color: Colors.grey.shade300)),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    mainAxisSize: MainAxisSize.min,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Image.asset(
+                                        "assets/images/$e.png",
+                                        width: 40,
                                       ),
-                                    ),
+                                      const SizedBox(
+                                        height: 15,
+                                      ),
+                                      Text(
+                                        e.tr,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
+                                      ),
+                                    ],
                                   ),
-                                ))
-                            .toList(),
+                                ),
+                              ))
+                              .toList(),
+                        ),
                       ),
                     if (widget.type == ChallengeTypes.sciExperiments)
-                      Row(
-                        children: experiment
-                            .map((e) => Expanded(
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      setState(() {
-                                        exp = e;
-                                        _future = getTypes();
-                                      });
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 12, vertical: 20),
-                                      margin: const EdgeInsets.symmetric(
-                                          horizontal: 2),
-                                      decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(14),
-                                          border: exp == e
-                                              ? Border.all(
-                                                  width: 1.5,
-                                                  color: Theme.of(context)
-                                                      .primaryColor)
-                                              : Border.all(
-                                                  width: 1,
-                                                  color: Colors.grey.shade300)),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Text(
-                                            e.tr,
-                                            textAlign: TextAlign.center,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall,
-                                          ),
-                                          const SizedBox(
-                                            height: 5,
-                                          ),
-                                          Container(
-                                            padding: const EdgeInsets.all(12),
-                                            decoration: BoxDecoration(
-                                                color: Colors.grey.shade200,
-                                                shape: BoxShape.circle),
-                                            child: SvgPicture.asset(
-                                              "assets/svg/$e.svg",
-                                              width: 20,
-                                            ),
-                                          ),
-                                        ],
+                      IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisSize: MainAxisSize.max,
+                          children: experiment
+                              .map((e) => GestureDetector(
+                                onTap: () {
+                                  print(e);
+                                  setState(() {
+                                    exp = e;
+                                    _future = getTypes();
+                                  });
+                                },
+                                child: Container(
+                                  width: size.width / 2.2,
+                                  height: 150,
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 12, vertical: 20),
+                                  margin: const EdgeInsets.symmetric(
+                                      horizontal: 2),
+                                  decoration: BoxDecoration(
+                                      borderRadius:
+                                          BorderRadius.circular(14),
+                                      border: exp == e
+                                          ? Border.all(
+                                              width: 1.5,
+                                              color: Theme.of(context)
+                                                  .primaryColor)
+                                          : Border.all(
+                                              width: 1,
+                                              color: Colors.grey.shade300)),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.center,
+                                    mainAxisSize: MainAxisSize.min,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        e.tr,
+                                        textAlign: TextAlign.center,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
                                       ),
-                                    ),
+                                      const SizedBox(
+                                        height: 5,
+                                      ),
+                                      Container(
+                                        padding: const EdgeInsets.all(12),
+                                        decoration: BoxDecoration(
+                                            color: Colors.grey.shade200,
+                                            shape: BoxShape.circle),
+                                        child: SvgPicture.asset(
+                                          "assets/svg/$e.svg",
+                                          width: 20,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ))
-                            .toList(),
+                                ),
+                              ))
+                              .toList(),
+                        ),
                       ),
                     if (widget.type != ChallengeTypes.informationBank)
                       const SizedBox(
@@ -265,29 +276,14 @@ class _InformationScreenState extends State<InformationScreen> {
                                               const SizedBox(
                                                 width: 15,
                                               ),
-                                              Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    Get.locale!.languageCode ==
-                                                            'ar'
-                                                        ? e.nameAR
-                                                        : e.nameEN,
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displaySmall,
-                                                  ),
-                                                  const SizedBox(
-                                                    height: 5,
-                                                  ),
-                                                  Text(
-                                                    "DESCRIPTION",
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .bodySmall,
-                                                  ),
-                                                ],
+                                              Text(
+                                                Get.locale!.languageCode ==
+                                                        'ar'
+                                                    ? e.nameAR
+                                                    : e.nameEN,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall,
                                               )
                                             ],
                                           ),
@@ -300,30 +296,27 @@ class _InformationScreenState extends State<InformationScreen> {
               ),
             ),
             if (id != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 75.0),
-                child: PrimaryButton(
-                    title: "startChallenge",
-                    onTapFun: () {
-                      if (widget.type == ChallengeTypes.informationBank) {
-                        Navigator.of(context, rootNavigator: true).pushNamed(
-                            "/chooseChallenge",
-                            arguments: {'id': id!});
-                      } else if (widget.type ==
-                          ChallengeTypes.storiesChallenge) {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (builder) => StoriesDetails(id: id!)));
-                      } else {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (builder) =>
-                                    ExperimentalDetails(id: id!)));
-                      }
-                    }),
-              )
+              PrimaryButton(
+                  title: "startChallenge",
+                  onTapFun: () {
+                    if (widget.type == ChallengeTypes.informationBank) {
+                      Navigator.of(context, rootNavigator: true).pushNamed(
+                          "/chooseChallenge",
+                          arguments: {'id': id!});
+                    } else if (widget.type ==
+                        ChallengeTypes.storiesChallenge) {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (builder) => StoriesDetails(id: id!)));
+                    } else {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (builder) =>
+                                  ExperimentalDetails(id: id!, type: experiment.indexOf(exp).toString(),)));
+                    }
+                  })
           ],
         ),
       ),

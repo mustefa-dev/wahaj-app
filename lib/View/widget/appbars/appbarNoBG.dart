@@ -11,9 +11,9 @@ class CustomAppBarWithNoBackground extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Container(
-      height: size.width > 576 ? 140 : 100,
+      height: size.width > 415 ? 140 : 120,
       width: size.width,
-      padding: const EdgeInsets.symmetric(horizontal: 16,),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor
       ),
@@ -34,15 +34,15 @@ class CustomAppBarWithNoBackground extends StatelessWidget {
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.transparent,
+                    color: const Color.fromRGBO(255, 255, 255, 0.15),
                     border: Border.all(
                         width: 0.7,
-                        color: Theme.of(context).cardColor)),
+                        color: Theme.of(context).disabledColor)),
                 child: Transform.flip(flipX: (Get.locale!.languageCode == "en"), child: SvgPicture.asset("assets/svg/arrow2.svg")),
               ),
             ) : const SizedBox(width: 80,),
             Padding(
-              padding: const EdgeInsets.only(top: 10.0),
+              padding: EdgeInsets.only(top: size.width > 415 ? 5 : 10.0),
               child: Text(
                 title.tr,
                 maxLines: 1,

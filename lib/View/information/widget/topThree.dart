@@ -51,7 +51,7 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                   title: 'information',
                   trailing: Container(
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(14),
                       color: Colors.white.withOpacity(0.17),
@@ -72,7 +72,7 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                             style: Theme.of(context)
                                 .textTheme
                                 .displaySmall!
-                                .copyWith(color: Colors.white),
+                                .copyWith(color:  Colors.white),
                           ),
                         ),
                         SvgPicture.asset("assets/svg/gold.svg")
@@ -82,7 +82,7 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                 ),
               ),
               Positioned(
-                top: size.width > 576 ? 110 : 85,
+                top: size.width > 415 ? 110 : 70,
                 right: 12,
                 left: 12,
                 child: Container(
@@ -103,7 +103,9 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                         child: Text(
                           "topWeek".tr,
                           textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.displayMedium,
+                          style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                            color: Theme.of(context).brightness == Brightness.light ? const Color(0xFF27272A) : Colors.black
+                          ),
                         ),
                       ),
                       Row(
@@ -128,13 +130,15 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                                       ),
                                       Padding(
                                         padding: const EdgeInsets.symmetric(
-                                            vertical: 4.0),
+                                            vertical:  4.0),
                                         child: Text(
                                           student.name,
                                           textAlign: TextAlign.center,
                                           style: Theme.of(context)
                                               .textTheme
-                                              .displaySmall,
+                                              .displaySmall!.copyWith(
+                                              color: Theme.of(context).brightness == Brightness.light ? const Color(0xFF27272A) : Colors.black
+                                          ),
                                         ),
                                       ),
                                       Container(
@@ -143,7 +147,8 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                                         decoration: BoxDecoration(
                                             borderRadius:
                                                 BorderRadius.circular(24),
-                                            color: Theme.of(context).cardColor),
+                                            color: Theme.of(context).brightness == Brightness.light ? Theme.of(context).cardColor : Colors.white),
+
                                         child: Row(
                                           mainAxisAlignment:
                                               MainAxisAlignment.center,
@@ -159,7 +164,9 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                                               student.ibPoints,
                                               style: Theme.of(context)
                                                   .textTheme
-                                                  .displaySmall,
+                                                  .displaySmall!.copyWith(
+                                                  color: Theme.of(context).brightness == Brightness.light ? const Color(0xFF27272A) : Colors.black
+                                              ),
                                             ),
                                           ],
                                         ),

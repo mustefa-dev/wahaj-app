@@ -19,6 +19,9 @@ class CourseSubject {
   });
 
   factory CourseSubject.fromJson(Map<String, dynamic> json) {
+    print("---------------------");
+    print(json['videos']);
+    print(json['files']);
     return CourseSubject(
       nameEN: json['name_en'],
       nameAR: json['name_ar'],

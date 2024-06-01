@@ -33,6 +33,7 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     final arguments = (ModalRoute.of(context)?.settings.arguments ??
         <String, dynamic>{}) as Map;
     final OTPVerificationStatus status = arguments['status'];
@@ -71,8 +72,8 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
                         maxLength: 6,
                         pinBoxRadius: 20,
                         pinBoxBorderWidth: 1,
-                        pinBoxWidth: 58,
-                        pinBoxHeight: 58,
+                        pinBoxWidth: size.width > 415 ? 58 : 50,
+                        pinBoxHeight: size.width > 415 ? 58 : 50,
                         pinBoxColor: Colors.transparent,
                         highlightColor: Theme.of(context).primaryColor,
                         defaultBorderColor: Theme.of(context).colorScheme.outline,

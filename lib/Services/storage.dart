@@ -1,10 +1,5 @@
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
-
-Future<void> requestPermissions() async {
-  await Permission.storage.request();
-}
 
 Future<String> getSaveDirectory() async {
   String path = (await _getSavedDir())!;

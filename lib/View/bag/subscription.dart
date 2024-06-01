@@ -43,7 +43,6 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
         preferredSize: const Size.fromHeight(50),
         child: CustomAppBar(
           title: "bag".tr,
-          showMenu: true,
         ),
       ),
       body: FutureBuilder(

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:wahaj/Models/IBCategoryType.dart';
+import 'package:wahaj/Models/ScientificExperiment.dart';
 import 'package:wahaj/Services/API/ibCategory.dart';
 import 'package:wahaj/Models/CustomErrorException.dart';
 
@@ -9,6 +10,9 @@ class IBCategoryController extends GetxController {
   List<IBCategoryTypeModal> list = [];
   List<IBCategoryTypeModal> ar_stories = [];
   List<IBCategoryTypeModal> en_stories = [];
+  ScientificExperiment? scientificExperiment;
+
+  bool get hasExperiments => (scientificExperiment != null && scientificExperiment!.experiments.isNotEmpty);
 
   informationQuestion() async {
     list = [];
@@ -23,6 +27,10 @@ class IBCategoryController extends GetxController {
 
   scientificExperiments(int id) async {
     list = [];
+    // if 0 - return non acadmic
+    // If 1 - return acadmic
+    // if not given return both
+
     await ibCategoryAPI.scientificExperiments(id).then((response) async {
       response.data[ (id == 0) ? 'nonAcademicIbScientificExperiments' : 'academicIbScientificExperiments'].forEach((item) {
         list.add(IBCategoryTypeModal.fromJson(item));
@@ -32,8 +40,17 @@ class IBCategoryController extends GetxController {
     });
   }
 
-  experimentsDetails(String id) async {
+  experimentsDetailsByCategory(String id) async {
     await ibCategoryAPI.experimentsByCategory(id).then((response) async {
+      scientificExperiment = ScientificExperiment.fromJson(response.data);
+      }).catchError((onError) {
+      throw CustomErrorException(onError).toString();
+    });
+  }
+
+  experimentsDetailsBySubject(String id) async {
+    await ibCategoryAPI.experimentsBySubject(id).then((response) async {
+      scientificExperiment = ScientificExperiment.fromJson(response.data);
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });
