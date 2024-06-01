@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/ReviewsController.dart';
 import 'package:wahaj/View/lecturer/lecturerPage.dart';
@@ -54,8 +52,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                           Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (builder) => const LecturerPage(
-                                      url: "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4")));
+                                  builder: (builder) => LecturerPage(id: item.videoId,)));
                         },
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 8),

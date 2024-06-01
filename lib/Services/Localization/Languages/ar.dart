@@ -371,7 +371,8 @@ final Map<String, String> arIQ = {
   "facebook": "فيسبوك",
   "web": "الموقع الالكتروني",
   "email": "البريد الالكتروني",
-  "question": "اسئلة"
+  "question": "اسئلة",
+  "next": "التالي"
 
 };
 

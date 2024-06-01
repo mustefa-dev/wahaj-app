@@ -386,6 +386,7 @@ You will not be able to complete the test later""",
   "facebook": "Facebook",
   "web": "Web",
   "email": "Email",
-  "question": "Question"
+  "question": "Question",
+  "next": "Next"
 
 };

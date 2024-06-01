@@ -1,13 +1,13 @@
 class ChallengeResultModal {
-  final String correct;
-  final String wrong;
-  final String points;
-  final String? skip;
-  final String? falseAns;
-  final String? correctAns;
-  final String? timeOver;
-  final String? continuingCorrect;
-  final String? time;
+  int correct;
+  int wrong;
+  int points;
+  int skip;
+  int falseAns;
+  int correctAns;
+  String time;
+  String timeOver;
+  int continuingCorrect;
 
   ChallengeResultModal(
       {required this.correct,
@@ -19,5 +19,15 @@ class ChallengeResultModal {
       required this.continuingCorrect,
       required this.correctAns,
         required this.time
-      });
+      }) {
+    correct = 0;
+    wrong = 0;
+    points = 0;
+    skip = 0;
+    correctAns = 0;
+    falseAns = 0;
+    continuingCorrect = 0;
+    timeOver = "";
+    time = "";
+  }
 }

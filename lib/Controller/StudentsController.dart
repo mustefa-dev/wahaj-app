@@ -77,6 +77,16 @@ class StudentsController extends GetxController {
     });
   }
 
+  changeName(String name) async {
+    await StreamingSharedPreferences.instance.then((prefs) {
+      String info = prefs.getString("student", defaultValue: '').getValue();
+      dynamic data = json.decode(info);
+      data['name'] = name;
+      student!.name = name;
+      prefs.setString("student", json.encode(data));
+    });
+  }
+
   changeEmail(String value) async {
     await StreamingSharedPreferences.instance.then((prefs) {
       String info = prefs.getString("student", defaultValue: '').getValue();

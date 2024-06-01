@@ -21,7 +21,7 @@ class _ExamNotesState extends State<ExamNotes> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const PreferredSize(
-        preferredSize: const Size.fromHeight(50),
+        preferredSize: Size.fromHeight(50),
         child: CustomAppBar(title: 'examStart',),
       ),
       body: SafeArea(

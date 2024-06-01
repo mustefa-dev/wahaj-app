@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
+import 'package:wahaj/Controller/ProfileController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Controller/UsersController.dart';
 import 'package:wahaj/View/profile/form/mobileField.dart';
@@ -20,6 +21,7 @@ class PersonalInformationPage extends StatefulWidget {
 class _PersonalInformationPageState extends State<PersonalInformationPage> {
   final StudentsController studentsController = Get.find();
   final UsersController usersController = Get.find();
+  final ProfileController profileController = Get.find();
   final AuthorizationController auth = Get.find();
   final GlobalKey<FormState> key = GlobalKey<FormState>();
   bool loading = false;
@@ -59,12 +61,38 @@ class _PersonalInformationPageState extends State<PersonalInformationPage> {
                       controller: usersController.name,
                       hint: 'fullName'.tr,
                       label: 'fullName'.tr,
-                      onPressed: () => showDialog(
-                          context: context,
-                          builder: (BuildContext context) => CustomUpdateDialog(
-                                description: "nameChanged",
-                                update: usersController.name.text,
-                              )),
+                      onPressed: () async {
+                        if (usersController.name.text.isNotEmpty &&
+                            (usersController.name.text !=
+                                studentsController.student!.name)) {
+                          setState(() {
+                            loading = true;
+                            message = null;
+                          });
+
+                          await profileController.updateName(usersController.name.text).then((value) {
+                            auth.changeName(usersController.name.text);
+                            studentsController.changeName(usersController.name.text);
+                            studentsController.student!.name = usersController.name.text;
+                            showDialog(
+                                context: context,
+                                builder: (BuildContext context) => CustomUpdateDialog(
+                                  description: "nameChanged",
+                                  update: usersController.name.text,
+                                ));
+                          }).catchError((error) {
+                            setState(() {
+                              message = error;
+                            });
+                          }).whenComplete(() {
+                            setState(() {
+                              loading = false;
+                            });
+                          });
+                        }
+
+
+                      }
                     ),
                     Text(
                       "settingFullNameDesc".tr,

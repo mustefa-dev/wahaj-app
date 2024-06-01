@@ -83,7 +83,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                         height: 10,
                                       ),
                                       Text(
-                                        widget.result.correct,
+                                        widget.result.correct.toString(),
                                         style: Theme.of(context)
                                             .textTheme
                                             .displaySmall,
@@ -103,7 +103,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                         height: 10,
                                       ),
                                       Text(
-                                        widget.result.wrong,
+                                        widget.result.wrong.toString(),
                                         style: Theme.of(context)
                                             .textTheme
                                             .displaySmall,
@@ -125,7 +125,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                         height: 10,
                                       ),
                                       Text(
-                                        widget.result.points,
+                                        widget.result.points.toString(),
                                         style: Theme.of(context)
                                             .textTheme
                                             .displaySmall,
@@ -202,7 +202,6 @@ class _ChallengeResultState extends State<ChallengeResult> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
-                            if (widget.result.skip != null)
                               Expanded(
                                 flex: 1,
                                 child: Column(
@@ -216,7 +215,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                     const SizedBox(
                                       height: 10,
                                     ),
-                                    Text(widget.result.skip!,
+                                    Text(widget.result.skip.toString(),
                                         style: Theme.of(context)
                                             .textTheme
                                             .displaySmall)
@@ -230,7 +229,6 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                 color: Colors.white,
                               ),
                             ),
-                            if (widget.result.falseAns != null)
                               Expanded(
                                 flex: 1,
                                 child: Column(
@@ -243,7 +241,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                       height: 10,
                                     ),
                                     Text(
-                                      widget.result.falseAns!,
+                                      widget.result.falseAns.toString(),
                                       style: Theme.of(context)
                                           .textTheme
                                           .displaySmall,
@@ -258,7 +256,6 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                 color: Colors.white,
                               ),
                             ),
-                            if (widget.result.correctAns != null)
                               Expanded(
                                 flex: 1,
                                 child: Column(
@@ -272,7 +269,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                       height: 10,
                                     ),
                                     Text(
-                                      widget.result.correctAns!,
+                                      widget.result.correctAns.toString(),
                                       style: Theme.of(context)
                                           .textTheme
                                           .displaySmall,
@@ -288,7 +285,6 @@ class _ChallengeResultState extends State<ChallengeResult> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
-                            if (widget.result.continuingCorrect != null)
                               Expanded(
                                 flex: 1,
                                 child: Column(
@@ -303,7 +299,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                     const SizedBox(
                                       height: 10,
                                     ),
-                                    Text(widget.result.continuingCorrect!,
+                                    Text(widget.result.continuingCorrect.toString(),
                                         style: Theme.of(context)
                                             .textTheme
                                             .displaySmall)
@@ -317,7 +313,6 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                 color: Colors.white,
                               ),
                             ),
-                            if (widget.result.timeOver != null)
                               Expanded(
                                 flex: 1,
                                 child: Column(
@@ -330,7 +325,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                       height: 10,
                                     ),
                                     Text(
-                                      widget.result.timeOver!,
+                                      widget.result.timeOver,
                                       style: Theme.of(context)
                                           .textTheme
                                           .displaySmall,
@@ -345,7 +340,6 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                 color: Colors.white,
                               ),
                             ),
-                            if (widget.result.time != null)
                               Expanded(
                                 flex: 1,
                                 child: Column(
@@ -359,7 +353,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                       height: 10,
                                     ),
                                     Text(
-                                      widget.result.time!,
+                                      widget.result.time,
                                       style: Theme.of(context)
                                           .textTheme
                                           .displaySmall,

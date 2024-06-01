@@ -65,16 +65,12 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
                             children: experiment.videos
                                 .map((video) => GestureDetector(
                                       onTap: () {
-                                        // if(video.url != null) {
                                           Navigator.push(
                                               context,
                                               MaterialPageRoute(
                                                   builder: (builder) =>
                                                       LecturerPage(
-                                                        url:
-                                                        "https://ebtikar.maram.iq/videos/TfCAeZ5PHrZiaN91GUPp/manifest.mpd",
                                                         id: video.id,)));
-                                        // }
                                       },
                                       child: Padding(
                                         padding:

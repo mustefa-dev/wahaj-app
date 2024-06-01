@@ -296,30 +296,27 @@ class _InformationScreenState extends State<InformationScreen> {
               ),
             ),
             if (id != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 75.0),
-                child: PrimaryButton(
-                    title: "startChallenge",
-                    onTapFun: () {
-                      if (widget.type == ChallengeTypes.informationBank) {
-                        Navigator.of(context, rootNavigator: true).pushNamed(
-                            "/chooseChallenge",
-                            arguments: {'id': id!});
-                      } else if (widget.type ==
-                          ChallengeTypes.storiesChallenge) {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (builder) => StoriesDetails(id: id!)));
-                      } else {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (builder) =>
-                                    ExperimentalDetails(id: id!, type: experiment.indexOf(exp).toString(),)));
-                      }
-                    }),
-              )
+              PrimaryButton(
+                  title: "startChallenge",
+                  onTapFun: () {
+                    if (widget.type == ChallengeTypes.informationBank) {
+                      Navigator.of(context, rootNavigator: true).pushNamed(
+                          "/chooseChallenge",
+                          arguments: {'id': id!});
+                    } else if (widget.type ==
+                        ChallengeTypes.storiesChallenge) {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (builder) => StoriesDetails(id: id!)));
+                    } else {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (builder) =>
+                                  ExperimentalDetails(id: id!, type: experiment.indexOf(exp).toString(),)));
+                    }
+                  })
           ],
         ),
       ),

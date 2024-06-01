@@ -15,6 +15,7 @@ import 'package:wahaj/Controller/LocaleProvider.dart';
 import 'package:wahaj/Controller/MinisterialQuestionsController.dart';
 import 'package:wahaj/Controller/NotificationsController.dart';
 import 'package:wahaj/Controller/OAPSController.dart';
+import 'package:wahaj/Controller/ProfileController.dart';
 import 'package:wahaj/Controller/ReviewsController.dart';
 import 'package:wahaj/Controller/SchoolsController.dart';
 import 'package:wahaj/Controller/SettingController.dart';
@@ -100,6 +101,7 @@ class MainApp extends StatelessWidget {
               Get.lazyPut(() => ReviewsController());
               Get.lazyPut(() => VideoController());
               Get.put(GovernoratesController());
+              Get.lazyPut(() => ProfileController());
             }),
             themeMode: theme.isDarkMode ? ThemeMode.dark : ThemeMode.light,
             theme: lightTheme,

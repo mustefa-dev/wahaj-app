@@ -35,6 +35,13 @@ class AuthorizationController extends GetxController {
     });
   }
 
+  changeName(String name) async {
+    await StreamingSharedPreferences.instance.then((prefs) {
+      prefs.setString("name", name);
+      name = name;
+    });
+  }
+
   changePhoneNumber(String phone) async {
     await StreamingSharedPreferences.instance.then((prefs) {
       prefs.setString("phone_number", phone);
