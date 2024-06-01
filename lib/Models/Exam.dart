@@ -2,7 +2,7 @@ class Exam {
   final String id;
   final String nameAR;
   final String nameEN;
-  final String examTypeID;
+  final String? examTypeID;
   final String questionCount;
 
   Exam(
@@ -18,7 +18,7 @@ class Exam {
       nameEN: json['name_en'],
       nameAR: json['name_ar'],
       examTypeID: json['exam_type_id'],
-      questionCount: json['question_count'],
+      questionCount: json['question_count'].toString(),
     );
   }
 }

@@ -4,10 +4,10 @@ import 'package:get/get.dart';
 
 class SettingProfileAppBar extends StatelessWidget {
   final String title;
-  final bool? showMenu;
   final bool? showLogo;
   final Widget? bottom;
-  const SettingProfileAppBar({super.key, required this.title, this.showMenu, this.showLogo, this.bottom});
+  final bool? updatedPop;
+  const SettingProfileAppBar({super.key, required this.title, this.showLogo, this.bottom, this.updatedPop});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class SettingProfileAppBar extends StatelessWidget {
         Positioned(
           top: 0,
           child: Container(
-            height: size.width > 400 ? 180 : 150,
+            height: size.width > 415 ? 180 : 150,
             width: size.width,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: const BoxDecoration(
@@ -34,7 +34,7 @@ class SettingProfileAppBar extends StatelessWidget {
                   (Navigator.canPop(context)) ? GestureDetector(
                     onTap: () {
                       if (Navigator.canPop(context)) {
-                        Navigator.pop(context);
+                        Navigator.pop(context, updatedPop != null ? true : null);
                       }
                     },
                     child: Container(
@@ -43,10 +43,10 @@ class SettingProfileAppBar extends StatelessWidget {
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.transparent,
+                          color: const Color.fromRGBO(255, 255, 255, 0.15),
                           border: Border.all(
                               width: 0.7,
-                              color: Theme.of(context).cardColor)),
+                              color: Theme.of(context).disabledColor)),
                       child: Transform.flip(flipX: (Get.locale!.languageCode == "en"), child: SvgPicture.asset("assets/svg/arrow2.svg")),
                     ),
                   ) : const SizedBox(),
@@ -57,24 +57,16 @@ class SettingProfileAppBar extends StatelessWidget {
                       style: Theme.of(context).textTheme.labelLarge,
                     ),
                   ),
-                  (showMenu == null) ? Container(
+                  const SizedBox(
                     width: 44,
-                    height: 44,
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.transparent,
-                        border: Border.all(
-                            width: 0.7, color: Theme.of(context).cardColor)),
-                    child: SvgPicture.asset("assets/svg/menu.svg"),
-                  ) : const SizedBox(width: 30,),
+                    height: 44, ),
                 ],
               ),
             ),
           ),
         ),
         Positioned(
-          top: size.width > 400 ? 160 : 130,
+          top: size.width > 415 ? 160 : 130,
           bottom: 0,
           right: 0,
           left: 0,

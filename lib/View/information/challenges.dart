@@ -43,12 +43,13 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
         child: Column(
           children: [
             SizedBox(
-              height: size.width > 400 ? 430 : 400,
+              height: size.width > 415 ? 430 : 400,
               child: const TopThreeStudentWidget(),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
               child: Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: list
                     .map((item) => GestureDetector(
                           onTap: () {

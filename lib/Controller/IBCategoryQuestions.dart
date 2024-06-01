@@ -6,8 +6,7 @@ import 'package:wahaj/Models/CustomErrorException.dart';
 
 class IBQuestionsController extends GetxController {
   IBQuestionAPI ibQuestionAPI = IBQuestionAPI();
-  List<dynamic> list = [];
-  Question? question;
+  List<Question> list = [];
 
   categoryAndLevelQuestion(String id, String level, int? count) async {
     list = [];
@@ -20,8 +19,9 @@ class IBQuestionsController extends GetxController {
   }
 
   questions(String id) async {
+    list = [];
     await ibQuestionAPI.questions(id).then((response) async {
-      question = Question.fromJson(response.data);
+      list.add(Question.fromJson(response.data));
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });

@@ -65,13 +65,16 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
                             children: experiment.videos
                                 .map((video) => GestureDetector(
                                       onTap: () {
-                                        Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (builder) =>
-                                                    LecturerPage(
+                                        // if(video.url != null) {
+                                          Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (builder) =>
+                                                      LecturerPage(
                                                         url:
-                                                        video.url, id: video.id,)));
+                                                        "https://ebtikar.maram.iq/videos/TfCAeZ5PHrZiaN91GUPp/manifest.mpd",
+                                                        id: video.id,)));
+                                        // }
                                       },
                                       child: Padding(
                                         padding:
@@ -89,10 +92,10 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
                                             const SizedBox(
                                               width: 16,
                                             ),
-                                            SizedBox(
+                                            if(video.descriptionAR != null) SizedBox(
                                               width: size.width - 100,
                                               child: Text(
-                                                Get.locale!.languageCode == 'ar' ? video.descriptionAR : video.descriptionEN,
+                                                Get.locale!.languageCode == 'ar' ? video.descriptionAR! : video.descriptionEN!,
                                                 maxLines: 2,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: Theme.of(context)
@@ -111,8 +114,8 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
                   child: PrimaryButton(
                       title: "done",
                       onTapFun: () {
-                        Navigator.of(context, rootNavigator: true)
-                            .pushNamed("/challengeResult");
+                        // Navigator.of(context, rootNavigator: true)
+                        //     .pushNamed("/challengeResult");
                       }),
                 )
               ],

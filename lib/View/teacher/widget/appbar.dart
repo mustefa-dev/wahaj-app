@@ -24,7 +24,7 @@ class TeacherProfileAppBar extends StatelessWidget {
         Positioned(
           top: 0,
           child: Container(
-            height: size.width > 400 ? 170 : 140,
+            height: size.width > 415 ? 180 : 150,
             width: size.width,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: const BoxDecoration(
@@ -50,9 +50,9 @@ class TeacherProfileAppBar extends StatelessWidget {
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.transparent,
+                          color: const Color.fromRGBO(255, 255, 255, 0.15),
                           border: Border.all(
-                              width: 0.7, color: Theme.of(context).cardColor)),
+                              width: 1, color: Theme.of(context).disabledColor)),
                       child: Transform.flip(
                           flipX: (Get.locale!.languageCode == "en"),
                           child: SvgPicture.asset("assets/svg/arrow2.svg")),
@@ -65,17 +65,7 @@ class TeacherProfileAppBar extends StatelessWidget {
                       style: Theme.of(context).textTheme.labelLarge,
                     ),
                   ),
-                  Container(
-                    width: 44,
-                    height: 44,
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.transparent,
-                        border: Border.all(
-                            width: 0.7, color: Theme.of(context).cardColor)),
-                    child: SvgPicture.asset("assets/svg/menu.svg"),
-                  ),
+                  const SizedBox(width: 44,)
                 ],
               ),
             ),
@@ -126,15 +116,15 @@ class TeacherProfileAppBar extends StatelessWidget {
                   ),
                 ),
                    Container(
-                     width: 100,
-                     height: 100,
+                     width: 110,
+                     height: 110,
                         padding: const EdgeInsets.all(5),
                         margin: const EdgeInsets.symmetric(horizontal: 25),
                         decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: const Color(0xFF559467),
                             border: Border.all(
-                                width: 8, color: Theme.of(context).cardColor),
+                                width: 4, color: Theme.of(context).cardColor),
                             image: (image == null) ? const DecorationImage(
                                     image: AssetImage(
                                         "assets/images/teacher.png")) : null ),

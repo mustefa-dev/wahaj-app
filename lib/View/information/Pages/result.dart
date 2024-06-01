@@ -1,12 +1,13 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:wahaj/Models/ChallengeResult.dart';
 import 'package:wahaj/Theme/constant.dart';
 import 'package:wahaj/View/information/challenges.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 
 class ChallengeResult extends StatefulWidget {
-  const ChallengeResult({super.key});
+  final ChallengeResultModal result;
+  const ChallengeResult({super.key, required this.result});
 
   @override
   State<ChallengeResult> createState() => _ChallengeResultState();
@@ -24,7 +25,6 @@ class _ChallengeResultState extends State<ChallengeResult> {
         child: CustomAppBar(
           title: 'result',
           bgDefault: false,
-          showMenu: false,
         ),
       ),
       body: Padding(
@@ -52,13 +52,13 @@ class _ChallengeResultState extends State<ChallengeResult> {
                               alignment: Alignment.topRight,
                               child: Container(
                                 padding: const EdgeInsets.all(6),
-                                margin: const EdgeInsets.only(bottom: 20, top: 20),
+                                margin:
+                                    const EdgeInsets.only(bottom: 20, top: 20),
                                 decoration: BoxDecoration(
                                     border: Border.all(
                                         width: 1,
                                         color: Theme.of(context).primaryColor),
-                                    borderRadius: BorderRadius.circular(10)
-                                ),
+                                    borderRadius: BorderRadius.circular(10)),
                                 child: Icon(
                                   Icons.share,
                                   color: Theme.of(context).primaryColor,
@@ -75,15 +75,18 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                     children: [
                                       Text(
                                         "correctAnswer".tr,
-                                        style: Theme.of(context).textTheme.bodySmall,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall,
                                       ),
                                       const SizedBox(
                                         height: 10,
                                       ),
                                       Text(
-                                        "2",
-                                        style:
-                                        Theme.of(context).textTheme.displaySmall,
+                                        widget.result.correct,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
                                       )
                                     ],
                                   ),
@@ -92,16 +95,18 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                   flex: 1,
                                   child: Column(
                                     children: [
-                                      Text("correctAnswer".tr,
-                                          style:
-                                          Theme.of(context).textTheme.bodySmall),
+                                      Text("wrongAnswer".tr,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall),
                                       const SizedBox(
                                         height: 10,
                                       ),
                                       Text(
-                                        "7",
-                                        style:
-                                        Theme.of(context).textTheme.displaySmall,
+                                        widget.result.wrong,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
                                       )
                                     ],
                                   ),
@@ -112,15 +117,18 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                     children: [
                                       Text(
                                         "points".tr,
-                                        style: Theme.of(context).textTheme.bodySmall,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall,
                                       ),
                                       const SizedBox(
                                         height: 10,
                                       ),
                                       Text(
-                                        "10",
-                                        style:
-                                        Theme.of(context).textTheme.displaySmall,
+                                        widget.result.points,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
                                       )
                                     ],
                                   ),
@@ -143,13 +151,20 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                         top: Radius.circular(20))),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
                                       expanded ? "hide".tr : "more".tr,
-                                      style: Theme.of(context).textTheme.bodySmall,
+                                      style:
+                                          Theme.of(context).textTheme.bodySmall,
                                     ),
-                                    Icon(expanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down_rounded, color: Colors.grey.shade300,)
+                                    Icon(
+                                      expanded
+                                          ? Icons.keyboard_arrow_up
+                                          : Icons.keyboard_arrow_down_rounded,
+                                      color: Colors.grey.shade300,
+                                    )
                                   ],
                                 ),
                               ),
@@ -163,8 +178,9 @@ class _ChallengeResultState extends State<ChallengeResult> {
                             padding: const EdgeInsets.all(4),
                             decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color:
-                                Theme.of(context).primaryColor.withOpacity(0.17)),
+                                color: Theme.of(context)
+                                    .primaryColor
+                                    .withOpacity(0.17)),
                             child: Image.asset(
                               "assets/images/avatar.png",
                               width: 100,
@@ -173,174 +189,198 @@ class _ChallengeResultState extends State<ChallengeResult> {
                     ],
                   ),
                 ),
-                if(expanded) Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 26),
-                  padding: const EdgeInsets.all(24),
-                  decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.15),
-                      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(12))),
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [
-                          Expanded(
-                            flex: 1,
-                            child: Column(
-                              children: [
-                                Text(
-                                  "skip".tr,
-                                  style: Theme.of(context).textTheme.labelMedium,
+                if (expanded)
+                  Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 26),
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.15),
+                        borderRadius: const BorderRadius.vertical(
+                            bottom: Radius.circular(12))),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            if (widget.result.skip != null)
+                              Expanded(
+                                flex: 1,
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      "skip".tr,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelMedium,
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text(widget.result.skip!,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall)
+                                  ],
                                 ),
-                                const SizedBox(
-                                  height: 10,
-                                ),
-                                Text(
-                                  "2",
-                                  style:
-                                  Theme.of(context).textTheme.displaySmall
-                                )
-                              ],
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 30,
-                            child: VerticalDivider(
-                              thickness: 1,
+                              ),
+                            const SizedBox(
+                              height: 30,
+                              child: VerticalDivider(
+                                thickness: 1,
                                 color: Colors.white,
+                              ),
                             ),
-                          ),
-                          Expanded(
-                            flex: 1,
-                            child: Column(
-                              children: [
-                                Text("false".tr,
-                                    style:
-                                    Theme.of(context).textTheme.bodySmall),
-                                const SizedBox(
-                                  height: 10,
+                            if (widget.result.falseAns != null)
+                              Expanded(
+                                flex: 1,
+                                child: Column(
+                                  children: [
+                                    Text("false".tr,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text(
+                                      widget.result.falseAns!,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall,
+                                    )
+                                  ],
                                 ),
-                                Text(
-                                  "8",
-                                  style:
-                                  Theme.of(context).textTheme.displaySmall,
-                                )
-                              ],
+                              ),
+                            const SizedBox(
+                              height: 30,
+                              child: VerticalDivider(
+                                thickness: 1,
+                                color: Colors.white,
+                              ),
                             ),
-                          ),
-                          const SizedBox(
-                            height: 30,
-                            child: VerticalDivider(
-                              thickness: 1,
-                              color: Colors.white,
-                            ),
-                          ),
-                          Expanded(
-                            flex: 1,
-                            child: Column(
-                              children: [
-                                Text(
-                                  "correct".tr,
-                                  style: Theme.of(context).textTheme.bodySmall,
+                            if (widget.result.correctAns != null)
+                              Expanded(
+                                flex: 1,
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      "correct".tr,
+                                      style:
+                                          Theme.of(context).textTheme.bodySmall,
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text(
+                                      widget.result.correctAns!,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall,
+                                    )
+                                  ],
                                 ),
-                                const SizedBox(
-                                  height: 10,
+                              )
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 30,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            if (widget.result.continuingCorrect != null)
+                              Expanded(
+                                flex: 1,
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      "continuingCorrectAnswers".tr,
+                                      textAlign: TextAlign.center,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelMedium,
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text(widget.result.continuingCorrect!,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall)
+                                  ],
                                 ),
-                                Text(
-                                  "10",
-                                  style:
-                                  Theme.of(context).textTheme.displaySmall,
-                                )
-                              ],
+                              ),
+                            const SizedBox(
+                              height: 30,
+                              child: VerticalDivider(
+                                thickness: 1,
+                                color: Colors.white,
+                              ),
                             ),
-                          )
-                        ],
-                      ),
-                      const SizedBox(height: 30,),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [
-                          Expanded(
-                            flex: 1,
-                            child: Column(
-                              children: [
-                                Text(
-                                  "continuingCorrectAnswers".tr,
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(context).textTheme.labelMedium,
+                            if (widget.result.timeOver != null)
+                              Expanded(
+                                flex: 1,
+                                child: Column(
+                                  children: [
+                                    Text("timeOver".tr,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text(
+                                      widget.result.timeOver!,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall,
+                                    )
+                                  ],
                                 ),
-                                const SizedBox(
-                                  height: 10,
+                              ),
+                            const SizedBox(
+                              height: 30,
+                              child: VerticalDivider(
+                                thickness: 1,
+                                color: Colors.white,
+                              ),
+                            ),
+                            if (widget.result.time != null)
+                              Expanded(
+                                flex: 1,
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      "time".tr,
+                                      style:
+                                          Theme.of(context).textTheme.bodySmall,
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    Text(
+                                      widget.result.time!,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall,
+                                    )
+                                  ],
                                 ),
-                                Text(
-                                    "3",
-                                    style:
-                                    Theme.of(context).textTheme.displaySmall
-                                )
-                              ],
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 30,
-                            child: VerticalDivider(
-                              thickness: 1,
-                              color: Colors.white,
-                            ),
-                          ),
-                          Expanded(
-                            flex: 1,
-                            child: Column(
-                              children: [
-                                Text("timeOver".tr,
-                                    style:
-                                    Theme.of(context).textTheme.bodySmall),
-                                const SizedBox(
-                                  height: 10,
-                                ),
-                                Text(
-                                  "2",
-                                  style:
-                                  Theme.of(context).textTheme.displaySmall,
-                                )
-                              ],
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 30,
-                            child: VerticalDivider(
-                              thickness: 1,
-                              color: Colors.white,
-                            ),
-                          ),
-                          Expanded(
-                            flex: 1,
-                            child: Column(
-                              children: [
-                                Text(
-                                  "time".tr,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                                const SizedBox(
-                                  height: 10,
-                                ),
-                                Text(
-                                  "00:15",
-                                  style:
-                                  Theme.of(context).textTheme.displaySmall,
-                                )
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
-                    ],
+                              )
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
               ],
             ),
             GestureDetector(
               onTap: () {
-                Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (builder) => const ChallengesScreen()), (r) => false);
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(
+                        builder: (builder) => const ChallengesScreen()),
+                    (r) => false);
               },
               child: Container(
                 width: MediaQuery.of(context).size.width,
@@ -350,7 +390,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                 decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.15),
                     border: Border.all(
-                        width: 0.5, color: Theme.of(context).disabledColor),
+                        width: 1, color: Theme.of(context).disabledColor),
                     borderRadius: BorderRadius.circular(46)),
                 child: Text(
                   "playAgain".tr,

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:provider/provider.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Controller/SettingController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
+import 'package:wahaj/Controller/ThemeProvider.dart';
 import 'package:wahaj/View/profile/widget/appbar.dart';
 import 'package:wahaj/Models/SettingItem.dart';
 import 'package:wahaj/Models/Setting.dart';
@@ -29,11 +31,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
       SettingItem(item: "language", navigate: "/language"),
       SettingItem(item: "video", navigate: "/video"),
       SettingItem(item: "safety", navigate: "/safety"),
-      SettingItem(item: "darkTheme", navigate: "/personalInformation"),
+      SettingItem(item: "darkTheme", navigate: "/"),
     ]),
     Setting(name: "support", list: [
       SettingItem(item: "supportCenter", navigate: "/supportCenter"),
-      SettingItem(item: "contactWithUs", navigate: "/personalInformation"),
+      SettingItem(item: "contactWithUs", navigate: "/contactWithUs"),
       SettingItem(item: "whoWeAre", navigate: "/whoWeAre"),
       SettingItem(item: "license", navigate: "/license"),
     ]),
@@ -52,16 +54,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final themeProvider = Provider.of<ThemeProvider>(context, listen: false);
     final size = MediaQuery.of(context).size;
-    print(size.width);
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
       appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(160), // Set this height
+          preferredSize: const Size.fromHeight(170), // Set this height
           child: SettingProfileAppBar(
               title: '',
               bottom: Positioned(
-                top: size.width > 400 ? 120 : 80,
+                top: size.width > 415 ? 120 : 80,
                 right: 0,
                 left: 0,
                 child: ImageWidget(
@@ -115,8 +117,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             height: 8,
                           ),
                           Container(
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 16, horizontal: 12),
                             decoration: BoxDecoration(
                                 color:
                                     const Color(0xFF099997).withOpacity(0.07),
@@ -133,35 +133,64 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                                       rootNavigator: true)
                                                   .pushNamed('/login');
                                             });
-                                          } else {
-                                            Navigator.of(context,
+                                          } else if (e.item == "personalAccount"){
+                                            final result = await Navigator.of(context,
                                                     rootNavigator: true)
+                                                .pushNamed(e.navigate);
+
+                                            if(result != null) {
+                                              setState(() {
+
+                                              });
+                                            }
+                                          } else if (e.item != "darkTheme"){
+                                            Navigator.of(context,
+                                                rootNavigator: true)
                                                 .pushNamed(e.navigate);
                                           }
                                         },
-                                        child: Column(
-                                          children: [
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Text(e.item.tr),
-                                                const Icon(
-                                                  Icons.arrow_forward_ios,
-                                                  size: 16,
-                                                  color: Colors.black54,
+                                        child: Padding(
+                                          padding: EdgeInsets.only(
+                                              top: item.list.indexOf(e) == 0
+                                                  ? 9
+                                                  : 0,
+                                              right: 12,
+                                              left: 12,
+                                              bottom: 9),
+                                          child: Column(
+                                            children: [
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+
+                                                  Text(e.item.tr),
+                                                  if (e.item == 'darkTheme') Switch.adaptive(
+                                                    value: themeProvider.isDarkMode,
+                                                    onChanged: (value) {
+                                                      final provider = Provider.of<ThemeProvider>(context, listen: false);
+                                                      provider.toggleTheme(value);
+                                                    },
+                                                    activeColor: Theme.of(context).primaryColor
+
+                                                  )
+                                                  else
+                                                    const Icon(
+                                                      Icons.arrow_forward_ios,
+                                                      size: 16,
+                                                    )
+                                                ],
+                                              ),
+                                              if (item.list.indexOf(e) !=
+                                                  (item.list.length - 1))
+                                                Divider(
+                                                  thickness: 0.5,
+                                                  height: 15,
+                                                  color: Colors.grey.shade300,
                                                 )
-                                              ],
-                                            ),
-                                            if (item.list.indexOf(e) !=
-                                                (item.list.length - 1))
-                                              Divider(
-                                                thickness: 1,
-                                                height: 25,
-                                                color: Colors.grey.shade300,
-                                              )
-                                          ],
+                                            ],
+                                          ),
                                         ),
                                       ))
                                   .toList(),
@@ -173,19 +202,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             GestureDetector(
               onTap: () {
-                Navigator.of(context,
-                    rootNavigator: true)
+                Navigator.of(context, rootNavigator: true)
                     .pushNamed('/deleteAccount');
               },
               child: Container(
                 alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(
-                    vertical: 14, horizontal: 12),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
                 margin: const EdgeInsets.only(top: 25),
                 decoration: BoxDecoration(
                     border: Border.all(width: 1, color: Colors.grey.shade300),
                     borderRadius: BorderRadius.circular(18)),
-                child: Text("deleteAccount".tr, style: Theme.of(context).textTheme.labelSmall!.copyWith(fontSize: 16, fontWeight: FontWeight.w600),),
+                child: Text(
+                  "deleteAccount".tr,
+                  style: Theme.of(context)
+                      .textTheme
+                      .labelSmall!
+                      .copyWith(fontSize: 16, fontWeight: FontWeight.w600),
+                ),
               ),
             ),
             const SizedBox(

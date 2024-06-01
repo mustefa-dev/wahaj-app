@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/IBStoryController.dart';
@@ -58,7 +59,7 @@ class _StoriesDetailsState extends State<StoriesDetails> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       SizedBox(
-                        height: 500,
+                        height: 580,
                         child: Stack(
                           alignment: Alignment.topCenter,
                           children: [
@@ -72,8 +73,8 @@ class _StoriesDetailsState extends State<StoriesDetails> {
                             ),
                             Positioned(
                               top: 300,
-                              right: 15,
-                              left: 15,
+                              right: 0,
+                              left: 0,
                               child: Container(
                                 height: 200,
                                 padding: const EdgeInsets.symmetric(

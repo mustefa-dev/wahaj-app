@@ -65,6 +65,7 @@ class AccountContainer extends StatelessWidget {
                       children: [
                         Text(title, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayLarge,),
                         if(description != null) Text(description!, style: Theme.of(context).textTheme.bodyMedium,),
+                        const SizedBox(height: 30,),
                       ],
                     )),
                   ],

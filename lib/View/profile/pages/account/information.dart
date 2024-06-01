@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
-
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Controller/UsersController.dart';
 import 'package:wahaj/View/profile/form/mobileField.dart';
@@ -44,6 +43,7 @@ class _PersonalInformationPageState extends State<PersonalInformationPage> {
           preferredSize: Size.fromHeight(160), // Set this height
           child: SettingProfileAppBar(
             title: "personalAccount",
+            updatedPop: true,
           )),
       body: Column(
         children: [
@@ -86,6 +86,7 @@ class _PersonalInformationPageState extends State<PersonalInformationPage> {
 
                           await usersController.changeMobile().then((value) {
                             auth.changePhoneNumber(usersController.mobile.text);
+                            studentsController.changePhoneNumber(usersController.mobile.text);
                             studentsController.student!.mobile = usersController.mobile.text;
                             showDialog(
                                 context: context,
@@ -133,6 +134,7 @@ class _PersonalInformationPageState extends State<PersonalInformationPage> {
                             });
                             await usersController.changeEmail().then((value) {
                               auth.changeEmail(usersController.email.text);
+                              studentsController.changeEmail(usersController.email.text);
                               studentsController.student!.email = usersController.email.text;
                               showDialog(
                                   context: context,

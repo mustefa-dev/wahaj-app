@@ -19,7 +19,6 @@ class ExamResult extends StatelessWidget {
         child: CustomAppBar(
           title: 'اختباراتي',
           bgDefault: false,
-          showMenu: false,
         ),
       ),
       body: SingleChildScrollView(
@@ -142,7 +141,7 @@ class ExamResult extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.15),
-                      border: Border.all(width: 0.5, color: Theme.of(context).disabledColor),
+                      border: Border.all(width: 1, color: Theme.of(context).disabledColor),
                       borderRadius: BorderRadius.circular(46)
                   ),
                   child: Text("viewAnswer".tr, style: Theme.of(context).textTheme.labelLarge ,),

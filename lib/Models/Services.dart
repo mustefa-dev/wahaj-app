@@ -1,5 +1,6 @@
 import 'package:wahaj/Models/Choice.dart';
 import 'package:wahaj/Models/Chapter.dart';
+import 'package:wahaj/Models/Exam.dart';
 import 'package:wahaj/Models/IBScientificExperiment.dart';
 import 'package:wahaj/Models/Review.dart';
 import 'package:wahaj/Models/ReviewList.dart';
@@ -107,6 +108,19 @@ List<IBScientificExperiment> getIBScientificExperimentList(List<dynamic> items) 
   for (var element in items) {
     try {
       IBScientificExperiment modal = IBScientificExperiment.fromJson(element);
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
+  return list;
+}
+
+List<Exam> getExamsList(List<dynamic> items) {
+  List<Exam> list = [];
+  for (var element in items) {
+    try {
+      Exam modal = Exam.fromJson(element);
       list.add(modal);
     } catch (e) {
       print(e);

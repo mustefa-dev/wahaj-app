@@ -1,11 +1,11 @@
 
 class Video {
   final String id;
-  final String url;
+  final String? url;
   final String? duration;
   final String isFree;
-  final String descriptionEN;
-  final String descriptionAR;
+  final String? descriptionEN;
+  final String? descriptionAR;
   final String likeCount;
   final String viewCount;
   final int? percentage;

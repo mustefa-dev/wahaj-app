@@ -44,7 +44,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(160), // Set this height
+          preferredSize: const Size.fromHeight(170), // Set this height
           child: coursesController.courseDetails == null
               ? const SizedBox()
               : TeacherProfileAppBar(

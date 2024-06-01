@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:wahaj/Services/storage.dart';
+import 'package:wahaj/Services/permission.dart';
 import 'package:wahaj/View/downloads/pages/video.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
@@ -21,7 +21,7 @@ class _DownloadedScreenState extends State<DownloadedScreen> {
 
   @override
   void initState() {
-    requestPermissions();
+    requestStoragePermissions();
 
     FlutterDownloader.registerCallback(downloadCallback, step: 1);
 
@@ -122,7 +122,7 @@ class _DownloadedScreenState extends State<DownloadedScreen> {
                                   if (item.filename != null)
                                     Expanded(
                                       child: Text(
-                                        item.filename!,
+                                        item.filename!.replaceAll('_', ' '),
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                         style: Theme.of(context)

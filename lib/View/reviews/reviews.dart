@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/ReviewsController.dart';
@@ -103,27 +104,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
                                   ),
                                 ],
                               ),
-                              Container(
+                              const SizedBox(
                                 width: 44,
-                                height: 44,
-                                padding: const EdgeInsets.all(10),
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 16),
-                                decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Colors.transparent,
-                                    border: Border.all(
-                                        width: 0.7,
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .secondaryContainer)),
-                                child: SvgPicture.asset(
-                                  "assets/svg/menu.svg",
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .secondaryContainer,
-                                ),
-                              ),
+                                height: 44,),
                             ],
                           ),
                         ),

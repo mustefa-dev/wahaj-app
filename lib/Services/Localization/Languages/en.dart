@@ -380,5 +380,12 @@ You will not be able to complete the test later""",
   "failed": "Failed",
   "pending": "Pending",
   "Downloaded": "Downloaded",
-  "resume": "Resume"
+  "resume": "Resume",
+  "contactWithUsDesc": "Contact us if you have a problem or want to inquire about something specific.",
+  "instagram": "Instagram",
+  "facebook": "Facebook",
+  "web": "Web",
+  "email": "Email",
+  "question": "Question"
+
 };

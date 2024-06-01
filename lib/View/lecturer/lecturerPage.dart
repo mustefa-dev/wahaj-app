@@ -8,6 +8,7 @@ import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/Controller/FavoriteController.dart';
 import 'package:wahaj/Models/ItemHolder.dart';
 import 'package:wahaj/Services/encryption.dart';
+import 'package:wahaj/Services/permission.dart';
 import 'package:wahaj/Services/storage.dart';
 import 'package:wahaj/View/lecturer/widget/attachments.dart';
 import 'package:wahaj/View/lecturer/widget/comments.dart';
@@ -52,7 +53,7 @@ class _LecturerPageState extends State<LecturerPage> {
 
   @override
   void initState() {
-    requestPermissions();
+    requestStoragePermissions();
     _definedTaskInfo();
     _bindBackgroundIsolate();
 

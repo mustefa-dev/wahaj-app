@@ -25,6 +25,7 @@ import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Controller/StudySchedules,.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
 import 'package:wahaj/Controller/SubscriptionsController.dart';
+import 'package:wahaj/Controller/ThemeProvider.dart';
 import 'package:wahaj/Controller/TimerProvider.dart';
 import 'package:wahaj/Controller/UserSessionController.dart';
 import 'package:wahaj/Controller/UsersController.dart';
@@ -49,6 +50,10 @@ void main() async {
         create: (_) => LocaleProvider(),
         lazy: true,
       ),
+      ChangeNotifierProvider(
+        create: (_) => ThemeProvider(),
+        lazy: true,
+      ),
     ],
     child: const MainApp())
   );
@@ -61,6 +66,7 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var provider = Provider.of<LocaleProvider>(context, listen: true);
+    var theme = Provider.of<ThemeProvider>(context, listen: true);
     return ShowCaseWidget(
       builder: Builder(
           builder : (context)=> GetMaterialApp(
@@ -95,7 +101,7 @@ class MainApp extends StatelessWidget {
               Get.lazyPut(() => VideoController());
               Get.put(GovernoratesController());
             }),
-            themeMode: ThemeMode.system,
+            themeMode: theme.isDarkMode ? ThemeMode.dark : ThemeMode.light,
             theme: lightTheme,
             darkTheme: darkTheme,
             home: const SplashScreen(),

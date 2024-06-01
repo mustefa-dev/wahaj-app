@@ -67,10 +67,32 @@ class StudentsController extends GetxController {
     });
   }
 
+  changePhoneNumber(String phone) async {
+    await StreamingSharedPreferences.instance.then((prefs) {
+      String info = prefs.getString("student", defaultValue: '').getValue();
+      dynamic data = json.decode(info);
+      data['phone_number'] = phone;
+      student!.mobile = phone;
+      prefs.setString("student", json.encode(data));
+    });
+  }
+
+  changeEmail(String value) async {
+    await StreamingSharedPreferences.instance.then((prefs) {
+      String info = prefs.getString("student", defaultValue: '').getValue();
+      dynamic data = json.decode(info);
+      data['email'] = value;
+      student!.email = value;
+      prefs.setString("student", json.encode(data));
+    });
+  }
+
   topThreeStudents() async {
     if (topThree.isNotEmpty) {
       return;
     }
+
+    topThree = [];
     await studentsAPI.topThree().then((response) {
       topThree.insert(0, TopThreeModal(id: response.data[1]['id'].toString(), name: response.data[1]['name'], ibPoints: response.data[1]['ib_points'].toString(), cup: "grey", degree: "2", image: response.data[1]['image']));
       topThree.insert(1, TopThreeModal(id: response.data[0]['id'].toString(), name: response.data[0]['name'], ibPoints: response.data[0]['ib_points'].toString(), cup: "gold", degree: "1", image: response.data[0]['image']));

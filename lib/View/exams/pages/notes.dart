@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
+import 'package:wahaj/Models/Exam.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 
 class ExamNotes extends StatefulWidget {
-  const ExamNotes({super.key});
+  final Exam exam;
+  const ExamNotes({super.key, required this.exam});
 
   @override
   State<ExamNotes> createState() => _ExamNotesState();
@@ -19,8 +21,8 @@ class _ExamNotesState extends State<ExamNotes> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const PreferredSize(
-        preferredSize: Size.fromHeight(50),
-        child: CustomAppBar(title: 'ست مريم محمد',),
+        preferredSize: const Size.fromHeight(50),
+        child: CustomAppBar(title: 'examStart',),
       ),
       body: SafeArea(
         child: Padding(
@@ -33,12 +35,12 @@ class _ExamNotesState extends State<ExamNotes> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "الفصل الاول : التكامل والتفاضل",
+                    Get.locale!.languageCode == 'ar' ? widget.exam.nameAR : widget.exam.nameEN,
                     style: Theme.of(context).textTheme.displayMedium,
                   ),
                   const SizedBox(height: 10,),
                   Text(
-                    "10 اسئلة",
+                    "${widget.exam.questionCount} ${"question".tr}",
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   Container(
@@ -79,6 +81,8 @@ class _ExamNotesState extends State<ExamNotes> {
                      padding: const EdgeInsets.only(bottom: 15.0),
                      child: Text(
                        message!.tr,
+                       maxLines: 2,
+                       overflow: TextOverflow.ellipsis,
                        textAlign: TextAlign.center,
                        style: Theme.of(context).textTheme.labelSmall,
                      ),
@@ -90,7 +94,7 @@ class _ExamNotesState extends State<ExamNotes> {
                      loading = true;
                    });
 
-                   await studentExamController.startExam().then((value) {
+                   await studentExamController.startExam(widget.exam.id).then((value) {
                      if(studentExamController.list.isNotEmpty) {
                        Navigator.of(context, rootNavigator: true).pushNamed(
                            "/examQuestions");

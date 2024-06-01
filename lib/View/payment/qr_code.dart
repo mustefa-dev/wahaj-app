@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:wahaj/Controller/SubscriptionsController.dart';
+import 'package:wahaj/Models/enum.dart';
+import 'package:wahaj/Services/permission.dart';
 import 'package:wahaj/Theme/constant.dart';
 import 'package:wahaj/View/payment/status.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
-import 'package:wahaj/Models/enum.dart';
 
 class QRCodeMethod extends StatefulWidget {
-  const QRCodeMethod({super.key});
+  final String? code;
+  const QRCodeMethod({super.key, this.code});
 
   @override
   State<QRCodeMethod> createState() => _QRCodeMethodState();
@@ -16,6 +19,17 @@ class QRCodeMethod extends StatefulWidget {
 
 class _QRCodeMethodState extends State<QRCodeMethod> {
   TextEditingController controller = TextEditingController();
+  final SubscriptionsController subscriptionsController = Get.find();
+  String? message;
+  bool loading = false;
+
+  @override
+  void initState() {
+    if(widget.code != null) {
+      controller = TextEditingController(text: widget.code);
+    }
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +106,7 @@ class _QRCodeMethodState extends State<QRCodeMethod> {
                       textAlign: TextAlign.center,
                       decoration: InputDecoration(
                           border: InputBorder.none,
-                          hintText: "---- ----",
+                          hintText: "---- ---- ---- ----",
                           hintStyle: Theme.of(context).textTheme.displayMedium,
                           alignLabelWithHint: true),
                     ),
@@ -105,7 +119,7 @@ class _QRCodeMethodState extends State<QRCodeMethod> {
               ),
 
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 16),
+                padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 14),
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
                   borderRadius: BorderRadius.circular(16)
@@ -116,14 +130,51 @@ class _QRCodeMethodState extends State<QRCodeMethod> {
                     const SizedBox(height: 8,),
                     Text("qrHintScan".tr, style: Theme.of(context).textTheme.displaySmall,),
                     const SizedBox(height: 30,),
-                    SecondaryButton(title: "qrHintScanHint", onTapFun: () {})
+                    SecondaryButton(title: "qrHintScanHint", onTapFun: () async {
+                      setState(() {
+                        message = null;
+                      });
+
+                      await requestCameraPermissions().then((value) async {
+                        final result = await Navigator.of(context).pushNamed("/QRCodeScanning");
+                        if(result != null) {
+                          setState(() {
+                            controller.text = result.toString().toUpperCase();
+                          });
+                        }
+                      });
+                    })
                   ],
                 ),
               ),
 
-              PrimaryButton(title: "completePayment", onTapFun: () {
-               Navigator.push(context, MaterialPageRoute(builder: (builder) => const PaymentStatus(status: PaymentProcessStatus.inProgress)));
-              })
+              Column(
+                children: [
+                  if(message != null)  Text(message!, style: Theme.of(context).textTheme.labelSmall,),
+                  const SizedBox(height: 20,),
+                  loading  ? const Center(child: CircularProgressIndicator.adaptive(),) : PrimaryButton(title: "completePayment", onTapFun: () async {
+                    if(controller.text.isEmpty) return;
+
+                    setState(() {
+                      loading = true;
+                      message = null;
+                    });
+
+                    await subscriptionsController.subscribe(controller.text).then((value) {
+                      Navigator.push(context, MaterialPageRoute(builder: (builder) => const PaymentStatus(status: PaymentProcessStatus.success)));
+                    }).catchError((e) {
+                      setState(() {
+                        message = e;
+                        loading = false;
+                      });
+                    }).whecComplete(() {
+                      setState(() {
+                        loading = false;
+                      });
+                    });
+                  })
+                ],
+              )
             ],
           ),
         ),

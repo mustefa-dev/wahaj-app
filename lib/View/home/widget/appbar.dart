@@ -44,7 +44,7 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return SizedBox(
-      height: size.width > 400 ? 340 : 300,
+      height: size.width > 415 ? 340 : 300,
       child: Stack(
         children: [
           Container(
