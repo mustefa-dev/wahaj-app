@@ -12,6 +12,7 @@ class LecturerExpandedTabBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final CoursesController coursesController = Get.find();
+    final platform = Theme.of(context).platform;
     return coursesController.courseDetails!.subject.chapters.isEmpty
         ? const NoDataErrorException()
         : Column(
@@ -25,10 +26,7 @@ class LecturerExpandedTabBody extends StatelessWidget {
                         .map((topic) => GestureDetector(
                               onTap: () {
                                 if(topic.videos.isNotEmpty) {
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (builder) => LecturerPage(id: topic.videos[0].id, hasExam: true,)));
+                                  Navigator.push(context, MaterialPageRoute(builder: (builder) => LecturerPage(id:  topic.videos[0].id, platform: platform,)));
                                 }
                               },
                               child: Row(
@@ -59,7 +57,7 @@ class LecturerExpandedTabBody extends StatelessWidget {
                                               ),
                                             ),
                                             if (chapter.topics.indexOf(topic) !=
-                                                chapter.topics.length)
+                                                (chapter.topics.length - 1))
                                               SizedBox(
                                                 width: 20,
                                                 height: 31,

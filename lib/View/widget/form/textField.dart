@@ -9,7 +9,8 @@ class CustomTextField extends StatelessWidget {
   final TextInputType? keyboard;
   final Widget? icon;
   final Widget? suffix;
-  const CustomTextField({super.key, required this.controller, required this.label, required this.hint, this.keyboard, this.icon, this.suffix});
+  final bool? notRequired;
+  const CustomTextField({super.key, required this.controller, required this.label, required this.hint, this.keyboard, this.icon, this.suffix, this.notRequired});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +22,10 @@ class CustomTextField extends StatelessWidget {
       suffix: suffix,
       keyboardType: keyboard,
       validator: (value) {
-        if (value!.isEmpty) {
+        if(notRequired != null) {
+          return null;
+        }
+        else if (value!.isEmpty) {
           return "${"field".tr} ${label.tr} ${"isRequired".tr}";
         }
         return null;

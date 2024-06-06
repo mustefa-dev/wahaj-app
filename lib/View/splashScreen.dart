@@ -16,10 +16,9 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   final StudentsController studentsController = Get.find();
+  late Animation _animation;
 
   getStudentInformation() async => await studentsController.fullDetails();
-
-  late Animation _animation;
 
   computeTheNextRoute() async {
     if (!_controller.isCompleted) return;
@@ -69,19 +68,23 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
             child: AnimatedOpacity(
               opacity: _animation.isCompleted ? 1 : 0,
               duration: const Duration(milliseconds: 1000),
-              child: Column(
-                children: [
-                  const LogoSizedBox(),
-                  Text("learnForBetterFuture".tr, style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                      fontSize: 32
-                  ),)
-                ],
-              )
-              )
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                child: Column(
+                  children: [
+                    const LogoSizedBox(),
+                    Text("learnForBetterFuture".tr,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                        fontSize: 32
+                    ),),
+                  ],
+                ),
+              ),
+            ),
           ),
 
           Positioned(bottom: -100.65, right: 0, left: 0, child: SvgPicture.asset('assets/svg/vector-2.svg', width: 648.914, height: 504.668,)),
-
         ],
       ),
     );

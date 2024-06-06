@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
-import 'package:wahaj/Models/Question.dart';
-import 'package:wahaj/View/widget/custom/noData.dart';
+import 'package:wahaj/Models/ExamChoice.dart';
 
 class SingleChoiceQuestion extends StatefulWidget {
-  final Question question;
-  final VoidCallback updated;
-  const SingleChoiceQuestion({super.key, required this.question, required this.updated});
+  final int index;
+  final String id;
+  final VoidCallback update;
+  const SingleChoiceQuestion({super.key, required this.update, required this.id, required this.index});
 
   @override
   State<SingleChoiceQuestion> createState() => _SingleChoiceQuestionState();
@@ -16,6 +15,7 @@ class SingleChoiceQuestion extends StatefulWidget {
 
 class _SingleChoiceQuestionState extends State<SingleChoiceQuestion> {
   final StudentExamController studentExamController = Get.find();
+  ExamChoice? answer;
 
   @override
   Widget build(BuildContext context) {
@@ -24,21 +24,32 @@ class _SingleChoiceQuestionState extends State<SingleChoiceQuestion> {
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: 50),
-          child: Text(widget.question.question, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayMedium!.copyWith(
+          child: Text(studentExamController.studentExam!.multiChoice[widget.index].question, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayMedium!.copyWith(
             fontSize: 19
           )),
         ),
-        if(widget.question.choices.isEmpty) const NoDataErrorException()
-        else ...widget.question.choices.map((option) => GestureDetector(
-          onTap: () {
-            if(studentExamController.answer != null) return;
+        ...studentExamController.studentExam!.multiChoice[widget.index].choices.map((option) => GestureDetector(
+          onTap: () async {
+            if(answer != null) return;
 
             setState(() {
-              studentExamController.answer = option.choice;
-              studentExamController.choiceID = option.id;
+              answer = option;
+              studentExamController.result.add({
+                "exam_question_id":  studentExamController.studentExam!.multiChoice[widget.index].id,
+                "student_exam_id": widget.id,
+                "choice_id": answer!.id,
+                "score": "5"
+              });
             });
 
-            widget.updated();
+            if(widget.index < studentExamController.studentExam!.multiChoice.length) {
+              await Future.delayed(const Duration(seconds: 1), widget.update);
+
+              setState(() {
+                answer = null;
+              });
+            }
+
           },
           child: Container(
             alignment: Alignment.center,
@@ -47,9 +58,9 @@ class _SingleChoiceQuestionState extends State<SingleChoiceQuestion> {
             decoration: BoxDecoration(
                 color: Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(width: 1.6, color: (studentExamController.answer == option.choice) ? ( (studentExamController.answer == widget.question.answer) ? Theme.of(context).primaryColor : Theme.of(context).colorScheme.error ) : Theme.of(context).disabledColor)
+                border: Border.all(width: 1.6, color: (answer == option) ? ( (answer!.isTrue == "1") ? Theme.of(context).primaryColor : Theme.of(context).colorScheme.error ) : Theme.of(context).disabledColor)
             ),
-            child: Text(option.choice, style: Theme.of(context).textTheme.displaySmall,),
+            child: Text(option.answer, style: Theme.of(context).textTheme.displaySmall,),
           ),
         )),
 
@@ -57,3 +68,5 @@ class _SingleChoiceQuestionState extends State<SingleChoiceQuestion> {
     );
   }
 }
+
+

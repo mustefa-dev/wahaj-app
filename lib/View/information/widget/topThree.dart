@@ -40,9 +40,15 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
             );
           } else if (snapshot.hasError) {
             print(snapshot.error);
-            return const NoDataErrorException();
+            return const Padding(
+              padding: EdgeInsets.only(top: 150.0),
+              child: NoDataErrorException(),
+            );
           }
-          return studentsController.topThree.isEmpty ? const NoDataErrorException() : Stack(
+          return studentsController.topThree.isEmpty ? const Padding(
+            padding: EdgeInsets.only(top: 150.0),
+            child: NoDataErrorException(),
+          ) : Stack(
             fit: StackFit.expand,
             children: [
               Positioned(

@@ -192,7 +192,7 @@ class _SubjectExamResultState extends State<SubjectExamResult> {
                             final StudentExamController studentExamController = Get.find();
                             studentExamController.examType = index + 1;
                           },
-                          children: List.generate(3, (index) => Column(
+                          children: List.generate(studentExamController.exams.length, (index) => Column(
                             children: studentExamController.exams[index].exams.map((e) => TabRecord(title: e.nameEN, description: "${e.questionCount} ${"question".tr}", icon: Icon(Icons.arrow_forward_ios, color: Colors.grey.shade300,), initiallyExpanded: false, children: [], onPressed: () {
                               Navigator.push(context, MaterialPageRoute(builder: (builder) => ExamNotes(exam: e,)));
                             },)).toList(),

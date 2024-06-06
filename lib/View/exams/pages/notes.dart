@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
 import 'package:wahaj/Models/Exam.dart';
+import 'package:wahaj/View/exams/pages/questions.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 
@@ -95,9 +96,12 @@ class _ExamNotesState extends State<ExamNotes> {
                    });
 
                    await studentExamController.startExam(widget.exam.id).then((value) {
-                     if(studentExamController.list.isNotEmpty) {
-                       Navigator.of(context, rootNavigator: true).pushNamed(
-                           "/examQuestions");
+                     if(studentExamController.studentExam != null) {
+                       Navigator.push(context, MaterialPageRoute(builder: (builder) => ExamQuestions(exam: widget.exam)));
+                     } else {
+                       setState(() {
+                         message = 'Question has not completely added to the selected exam';
+                       });
                      }
                    }).catchError((e) {
                      setState(() {

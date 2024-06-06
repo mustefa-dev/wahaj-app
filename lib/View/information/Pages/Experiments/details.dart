@@ -32,6 +32,7 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
 
   @override
   Widget build(BuildContext context) {
+    final platform = Theme.of(context).platform;
     final size = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: Theme.of(context).brightness == Brightness.light
@@ -70,7 +71,7 @@ class _ExperimentalDetailsState extends State<ExperimentalDetails> {
                                               MaterialPageRoute(
                                                   builder: (builder) =>
                                                       LecturerPage(
-                                                        id: video.id,)));
+                                                        id: video.id, platform: platform,)));
                                       },
                                       child: Padding(
                                         padding:

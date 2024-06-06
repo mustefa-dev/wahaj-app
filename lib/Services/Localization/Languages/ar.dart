@@ -372,7 +372,15 @@ final Map<String, String> arIQ = {
   "web": "الموقع الالكتروني",
   "email": "البريد الالكتروني",
   "question": "اسئلة",
-  "next": "التالي"
+  "next": "التالي",
+  "comingSoon": "قريباً",
+  "comingSoonDesc": "قريبا سوف تتمكن من استخدامها لتحسين مستواك الدراسي.",
+  "weAreStillWorking": "ما زلنا نعمل على",
+  "reviewsFeature": "ميزة المراجعات",
+  "writeComment": "أكتب تعليق ...",
+  "privacyPolicy": "سياسة الخصوصية"
+
+
 
 };
 

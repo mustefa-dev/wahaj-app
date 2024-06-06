@@ -8,7 +8,7 @@ class SubscriptionsAPI {
   }
 
   Future subscriptionsDetails() async {
-    return await dioClient.dio.get('subscriptions/index-details');
+    return await dioClient.dio.get('subscription-packages?status=1');
   }
 
   Future features(String id) async {

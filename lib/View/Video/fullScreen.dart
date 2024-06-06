@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:video_player/video_player.dart';
-import 'package:wahaj/View/video/widget/toolbar.dart';
+import 'package:wahaj/View/Video/widget/toolbar.dart';
 
 class FullScreenVideoMode extends StatefulWidget {
   final String url;
@@ -124,6 +124,8 @@ class _FullScreenVideoModeState extends State<FullScreenVideoMode> {
                           ),
                         ),
                       VideoToolBar(
+                        title: '',
+                          description: '',
                           controller: _controller,
                           collapse: true,
                           update: () {

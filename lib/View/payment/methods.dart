@@ -20,17 +20,22 @@ class _PaymentMethodsState extends State<PaymentMethods> {
   final GlobalKey _one = GlobalKey();
   List<PaymentMethod> methods = [
     PaymentMethod(
-        id: 0,
-        title: 'method1',
-        icon: 'assets/svg/key2.svg'),
+      id: 0,
+      title: 'method1',
+      icon: 'assets/svg/key2.svg',
+      active: true,
+    ),
     PaymentMethod(
-        id: 1,
-        title: 'method2',
-        icon: 'assets/svg/zain.svg'),
+      id: 1,
+      title: 'method2',
+      icon: 'assets/svg/zain.svg',
+      active: false,
+    ),
     PaymentMethod(
         id: 2,
         title: 'method3',
-        icon: 'assets/svg/bank_card.svg'),
+        icon: 'assets/svg/bank_card.svg',
+        active: false),
   ];
 
   @override
@@ -84,9 +89,10 @@ class _PaymentMethodsState extends State<PaymentMethods> {
                             children: [
                               Text(
                                 'اشتراك ال21 استاذ',
-                                style: Theme.of(context).textTheme.displaySmall!.copyWith(
-                                  fontWeight: FontWeight.w700
-                                ),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall!
+                                    .copyWith(fontWeight: FontWeight.w700),
                               ),
                               Padding(
                                 padding:
@@ -126,23 +132,27 @@ class _PaymentMethodsState extends State<PaymentMethods> {
                     height: 45,
                   ),
                   ...methods.map((method) => Column(
-                    children: [
-                      GestureDetector(
+                        children: [
+                          GestureDetector(
                             onTap: () {
-                              setState(() {
-                                selected = method;
-                              });
+                              if(method.active) {
+                                setState(() {
+                                  selected = method;
+                                });
+                              }
                             },
                             child: (method.id == 0)
                                 ? Showcase(
                                     key: _one,
-                                    description:
-                                        'method1Desc'.tr,
-                                    descTextStyle:
-                                        Theme.of(context).textTheme.displaySmall,
+                                    description: 'method1Desc'.tr,
+                                    descTextStyle: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
                                     tooltipBackgroundColor: Colors.white,
-                                    targetShapeBorder: const RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.all(Radius.circular(16)),
+                                    targetShapeBorder:
+                                        const RoundedRectangleBorder(
+                                      borderRadius:
+                                          BorderRadius.all(Radius.circular(16)),
                                     ),
                                     tooltipPadding: const EdgeInsets.all(8),
                                     child: Method(
@@ -150,100 +160,100 @@ class _PaymentMethodsState extends State<PaymentMethods> {
                                         match: (selected == method)),
                                   )
                                 : Method(
-                                    method: method, match: (selected == method)),
+                                    method: method,
+                                    match: (selected == method)),
                           ),
-                      if (method.id == 0)
-                        Padding(
-                          padding:
-                          const EdgeInsets.symmetric(vertical: 5.0),
-                          child: Column(
-                            children: [
-                              Row(
+                          if (method.id == 0)
+                            Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(vertical: 5.0),
+                              child: Column(
                                 children: [
-                                  Expanded(
-                                    child: Text(
-                                      "method1Desc".tr,
-                                      maxLines: 3,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall,
-                                    ),
-                                  ),
                                   Row(
                                     children: [
-                                      Text(
-                                        "viewLocation".tr,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .headlineSmall,
+                                      Expanded(
+                                        child: Text(
+                                          "method1Desc".tr,
+                                          maxLines: 3,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall,
+                                        ),
                                       ),
-                                      const SizedBox(
-                                        width: 5,
-                                      ),
-                                      Icon(
-                                        Icons.arrow_forward,
-                                        color:
-                                        Theme.of(context).primaryColor,
+                                      Row(
+                                        children: [
+                                          Text(
+                                            "viewLocation".tr,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .headlineSmall,
+                                          ),
+                                          const SizedBox(
+                                            width: 5,
+                                          ),
+                                          Icon(
+                                            Icons.arrow_forward,
+                                            color:
+                                                Theme.of(context).primaryColor,
+                                          ),
+                                        ],
                                       ),
                                     ],
                                   ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        top: 20.0, bottom: 8),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        SizedBox(
+                                            width: MediaQuery.of(context)
+                                                    .size
+                                                    .width /
+                                                2.5,
+                                            child: Divider(
+                                              color: Colors.grey.shade200,
+                                              height: 10,
+                                            )),
+                                        Text(
+                                          'or'.tr,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
+                                        ),
+                                        SizedBox(
+                                            width: MediaQuery.of(context)
+                                                    .size
+                                                    .width /
+                                                2.5,
+                                            child: Divider(
+                                              color: Colors.grey.shade200,
+                                              height: 10,
+                                            )),
+                                      ],
+                                    ),
+                                  )
                                 ],
                               ),
-                              Padding(
-                                padding: const EdgeInsets.only(
-                                    top: 20.0, bottom: 8),
-                                child: Row(
-                                  mainAxisAlignment:
-                                  MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    SizedBox(
-                                        width: MediaQuery.of(context)
-                                            .size
-                                            .width /
-                                            2.5,
-                                        child: Divider(
-                                          color: Colors.grey.shade200,
-                                          height: 10,
-                                        )),
-                                    Text(
-                                      'or'.tr,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall,
-                                    ),
-                                    SizedBox(
-                                        width: MediaQuery.of(context)
-                                            .size
-                                            .width /
-                                            2.5,
-                                        child: Divider(
-                                          color: Colors.grey.shade200,
-                                          height: 10,
-                                        )),
-                                  ],
-                                ),
-                              )
-                            ],
-                          ),
-                        )
-                    ],
-                  ))
+                            )
+                        ],
+                      ))
                 ],
               ),
-              if(selected != null) PrimaryButton(
-                  title: 'choose',
-                  onTapFun: () {
-                    if(selected!.id == 0) {
-                      Navigator.of(context)
-                          .push(MaterialPageRoute(builder: (builder) => const QRCodeMethod()));
-                    
-                    } else if(selected!.id ==1) {
-
-                    } else {
-                      Navigator.of(context, rootNavigator: true)
-                          .pushNamed("/creditCardPayment");
-                    }
-                  })
+              if (selected != null)
+                PrimaryButton(
+                    title: 'choose',
+                    onTapFun: () {
+                      if (selected!.id == 0) {
+                        Navigator.of(context).push(MaterialPageRoute(
+                            builder: (builder) => const QRCodeMethod()));
+                      } else if (selected!.id == 1) {
+                      } else {
+                        Navigator.of(context, rootNavigator: true)
+                            .pushNamed("/creditCardPayment");
+                      }
+                    })
             ],
           ),
         ),

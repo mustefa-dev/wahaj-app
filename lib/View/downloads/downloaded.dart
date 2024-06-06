@@ -84,8 +84,7 @@ class _DownloadedScreenState extends State<DownloadedScreen> {
             children: _items
                 .map((item) => GestureDetector(
                       onTap: () async {
-                        // await _openDownloadedFile(item.savedDir + "/" + item.filename!);
-                        Navigator.push(context, MaterialPageRoute(builder: (builder) => ViewDownloadedVideo(url: "${item.savedDir}/${item.filename!}")));
+                        Navigator.push(context, MaterialPageRoute(builder: (builder) => ViewDownloadedVideo(url: item.url)));
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 8),

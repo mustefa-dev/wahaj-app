@@ -20,7 +20,6 @@ class SettingController extends GetxController {
     });
   }
 
-  // {id: 1, key: about_us_en, value: sssss}
   clearAccount() {
     name.clear();
     email.clear();

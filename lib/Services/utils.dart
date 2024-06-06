@@ -1,6 +1,7 @@
-import 'dart:io';
 import 'package:get/get.dart';
-import 'package:permission_handler/permission_handler.dart';
+import 'package:intl/intl.dart';
+
+final _priceFormat = NumberFormat("#,##0", "en_US");
 
 Duration parseDuration(String s) {
   int hours = 0;
@@ -79,3 +80,5 @@ String getLocalizeLastDate(String lastDate) {
   return localized;
 }
 
+String getFormattedPrice(int price) =>
+    _priceFormat.format(price);

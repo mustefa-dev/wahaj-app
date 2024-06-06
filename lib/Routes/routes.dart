@@ -1,27 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:wahaj/View/account/completeSignUpStepper.dart';
 import 'package:wahaj/View/account/loginScreen.dart';
+import 'package:wahaj/View/account/privacyPolicy.dart';
 import 'package:wahaj/View/account/requestReset.dart';
 import 'package:wahaj/View/account/setupNewPassword.dart';
 import 'package:wahaj/View/account/signupScreen.dart';
 import 'package:wahaj/View/account/verifyOTP.dart';
 import 'package:wahaj/View/bag/subscription.dart';
+import 'package:wahaj/View/comingSoon.dart';
 import 'package:wahaj/View/downloads/downloaded.dart';
-import 'package:wahaj/View/exams/pages/notes.dart';
 import 'package:wahaj/View/exams/pages/history.dart';
-import 'package:wahaj/View/exams/pages/questions.dart';
 import 'package:wahaj/View/exams/pages/result.dart';
 import 'package:wahaj/View/favorite/favoriteCourses.dart';
 import 'package:wahaj/View/home/home.dart';
 import 'package:wahaj/View/information/Pages/InformationBank/chooseChallenge.dart';
-import 'package:wahaj/View/information/Pages/result.dart';
 import 'package:wahaj/View/intro/sliderScreen.dart';
 import 'package:wahaj/View/layout/layoutScreen.dart';
 import 'package:wahaj/View/ministries/ministries.dart';
 import 'package:wahaj/View/notification/notifications.dart';
 import 'package:wahaj/View/payment/card.dart';
 import 'package:wahaj/View/payment/methods.dart';
-import 'package:wahaj/View/payment/qr_code.dart';
 import 'package:wahaj/View/payment/scan.dart';
 import 'package:wahaj/View/plans/studyPlan.dart';
 import 'package:wahaj/View/profile/pages/account/information.dart';
@@ -76,8 +74,6 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const UpdatePasswordPage());
       case '/subjectExamResult':
         return MaterialPageRoute(builder: (_) => const SubjectExamResult());
-      case '/examQuestions':
-        return MaterialPageRoute(builder: (_) => const ExamQuestions());
       case '/examResult':
         return MaterialPageRoute(builder: (_) => const ExamResult());
       case '/paymentMethods':
@@ -120,6 +116,10 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const ContactWithUs());
       case '/QRCodeScanning':
         return MaterialPageRoute(builder: (_) => const QRCodeScanning());
+      case '/comingSoonScreen':
+        return MaterialPageRoute(builder: (_) => const ComingSoonScreen());
+      case '/privacyPolicy':
+        return MaterialPageRoute(builder: (_) => const PrivacyPolicy());
       default:
         return _errorRoute();
     }

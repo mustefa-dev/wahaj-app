@@ -17,6 +17,7 @@ class DioClient  {
       ..options.headers = {
         'content-Type': 'application/json',
         'accept': 'application/json',
+        'Accept-Ranges': 'bytes'
       };
     dio.interceptors.add(DioInterceptor());
     if (kDebugMode) {

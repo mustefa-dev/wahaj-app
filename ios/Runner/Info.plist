@@ -32,7 +32,7 @@
       <true/>
       <key>NSExceptionDomains</key>
       <dict>
-        <key>www.yourserver.com</key>
+        <key>test.wepback.com</key>
         <dict>
           <!-- add this key to enable subdomains such as sub.yourserver.com -->
           <key>NSIncludesSubdomains</key>
@@ -82,5 +82,11 @@
     <true/>
     <key>NSCameraUsageDescription</key>
     <string>This app needs camera access to scan QR codes</string>
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+      <string>sms</string>
+      <string>tel</string>
+      <string>mailto</string>
+    </array>
 </dict>
 </plist>

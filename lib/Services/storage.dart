@@ -8,12 +8,12 @@ Future<String> getSaveDirectory() async {
     await savedDir.create();
   }
   return path;
+
 }
 
 Future<String?> _getSavedDir() async {
   String? externalStorageDirPath;
-  externalStorageDirPath =
+  externalStorageDirPath = Platform.isAndroid ? (await getExternalStorageDirectory())!.absolute.path :
       (await getApplicationDocumentsDirectory()).absolute.path;
-
   return externalStorageDirPath;
 }

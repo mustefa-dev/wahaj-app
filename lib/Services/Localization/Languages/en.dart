@@ -387,6 +387,12 @@ You will not be able to complete the test later""",
   "web": "Web",
   "email": "Email",
   "question": "Question",
-  "next": "Next"
+  "next": "Next",
+  "comingSoon": "Coming Soon",
+  "comingSoonDesc": "Soon you will be able to use it to improve your academic level.",
+  "weAreStillWorking": "We are still working on",
+  "reviewsFeature": "Reviews feature",
+  "writeComment": "Write Comment ...",
+  "privacyPolicy": "Privacy Policy"
 
 };
