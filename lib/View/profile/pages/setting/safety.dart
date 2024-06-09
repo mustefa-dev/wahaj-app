@@ -50,10 +50,9 @@ class _SafetyPageState extends State<SafetyPage> {
                 print(snapshot.error);
                 return const NoDataErrorException();
               }
-              return Column(
+              return (userSessionController.list.isEmpty) ? const NoDataErrorException() : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (userSessionController.list.isNotEmpty) ...[
                     Text(
                       "accountActivities".tr,
                       style: Theme.of(context).textTheme.displaySmall,
@@ -142,7 +141,6 @@ class _SafetyPageState extends State<SafetyPage> {
                     const SizedBox(
                       height: 30,
                     ),
-                  ],
                   GestureDetector(
                     onTap: () {
                       Navigator.of(context, rootNavigator: true)

@@ -44,7 +44,7 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return SizedBox(
-      height: size.width > 415 ? 340 : 300,
+      height: size.width > 415 ? 350 : 300,
       child: Stack(
         children: [
           Container(
@@ -174,7 +174,10 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                   );
                 } else if (snapshot.hasError) {
                   print(snapshot.error);
-                  return const NoDataErrorException();
+                  return const Padding(
+                    padding: EdgeInsets.only(top: 90.0),
+                    child: NoDataErrorException(),
+                  );
                 }
                 return oapsController.list.isEmpty
                     ? const NoDataErrorException()
@@ -184,9 +187,9 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                         left: 0,
                         child: CarouselSlider(
                             options: CarouselOptions(
-                              height: 200,
+                              height: size.width > 415 ? 210 : 200,
                               initialPage: current,
-                              viewportFraction: 0.75,
+                              viewportFraction: 0.9,
                               pageSnapping: true,
                               padEnds: true,
                               autoPlay: true,
@@ -204,11 +207,14 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                                             mode:
                                                 LaunchMode.externalApplication);
                                       },
-                                      child: ImageWidget(
-                                        width: size.width * 0.7,
-                                        image: item.image,
-                                        height: 300,
-                                        radius: 12,
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 5.0),
+                                        child: ImageWidget(
+                                          width: size.width,
+                                          image: item.image,
+                                          height: 300,
+                                          radius: 12,
+                                        ),
                                       ),
                                     );
                                   },

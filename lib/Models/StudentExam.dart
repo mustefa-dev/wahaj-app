@@ -1,28 +1,27 @@
+import 'package:wahaj/Models/ExamQuestion.dart';
+import 'package:wahaj/Models/MatchExam.dart';
+import 'package:wahaj/Models/Services.dart';
+
 class StudentExam {
-  final String id;
-  final int studentID;
-  final int examID;
-  final String studentName;
-  final int score;
-  final bool status;
+  final MatchExam match;
+  final List<ExamQuestion> multiChoice;
+  final List<ExamQuestion> fillDash;
 
   StudentExam(
-      {required this.id,
-        required this.studentID,
-        required this.examID,
-        required this.studentName,
-        required this.score,
-        required this.status
+      {
+        required this.match,
+        required this.multiChoice,
+        required this.fillDash,
       });
 
   factory StudentExam.fromJson(Map<String, dynamic> json) {
     return StudentExam(
-      id: json['id'].toString(),
-      studentID: json['student_id'],
-      studentName: json['student_name'],
-      examID: json['exam_id'],
-      score: json['score'],
-      status: json['status'],
+      match: MatchExam.fromJson({
+        'questions': json['match'][0]['questions'],
+        'choices': json['match'][0]['choices'],
+      }),
+      multiChoice: getQuestionList(json['multi_choice']),
+      fillDash: getQuestionList(json['fill_the_dash']),
     );
   }
 }

@@ -46,7 +46,8 @@ class FavoriteController extends GetxController {
 
   // Favorite videos end points
   makeVideoFavorite(String id) async {
-    await favoriteAPI.video(id).then((response) async {
+    return await favoriteAPI.video(id).then((response) async {
+      return response.data;
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });

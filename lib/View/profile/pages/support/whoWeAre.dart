@@ -38,9 +38,9 @@ class _WhoWeAreState extends State<WhoWeAre> {
                 ),
               ),
             ),
-            if(settingController.list.firstWhereOrNull((element) => element['key'] == 'about_us_en') != null) Text(
-              settingController.list.firstWhereOrNull((element) => element['key'] == 'about_us_en')['value'],
-              textAlign: TextAlign.center,
+            if(settingController.list.firstWhereOrNull((element) => element['key'] == (Get.locale!.languageCode == 'ar' ? 'about_us_ar' : 'about_us_en')) != null) Text(
+              settingController.list.firstWhereOrNull((element) => element['key'] == (Get.locale!.languageCode == 'ar' ? 'about_us_ar' : 'about_us_en'))['value'],
+              textAlign: TextAlign.justify,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],

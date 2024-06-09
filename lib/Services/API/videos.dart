@@ -4,6 +4,6 @@ class VideosAPI {
   DioClient dioClient = DioClient();
 
   Future video(String id) async {
-    return await dioClient.dio.get('videos/$id');
+    return await dioClient.dio.get('videos/$id/with-details');
   }
 }

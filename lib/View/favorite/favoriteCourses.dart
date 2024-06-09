@@ -50,7 +50,7 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
                   }
                   return const CustomTabBar(
                     tabs: ["folders", "video"],
-                    children: [SavedFolders(), SavedVideos()],
+                    children: [SavedFolders(), SavedFolders()],
                   );
                 }),
           ],

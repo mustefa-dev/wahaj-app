@@ -27,6 +27,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final platform = Theme.of(context).platform;
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(60),
@@ -52,7 +53,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                           Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (builder) => LecturerPage(id: item.videoId,)));
+                                  builder: (builder) => LecturerPage(id: item.videoId, platform: platform,)));
                         },
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 8),

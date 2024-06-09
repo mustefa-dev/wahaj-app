@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
+import 'package:wahaj/Controller/CommentsController.dart';
 import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/Controller/ExamsController.dart';
 import 'package:wahaj/Controller/FavoriteController.dart';
@@ -102,6 +103,7 @@ class MainApp extends StatelessWidget {
               Get.lazyPut(() => VideoController());
               Get.put(GovernoratesController());
               Get.lazyPut(() => ProfileController());
+              Get.lazyPut(() => CommentsController());
             }),
             themeMode: theme.isDarkMode ? ThemeMode.dark : ThemeMode.light,
             theme: lightTheme,

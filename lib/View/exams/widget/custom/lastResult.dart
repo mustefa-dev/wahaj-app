@@ -38,9 +38,9 @@ class _LastExamResultState extends State<LastExamResult> {
         );
       } else if (snapshot.hasError) {
         print(snapshot.error);
-        return const NoDataErrorException();
+        return const SizedBox();
       }
-      return studentExamController.lastResult == null ? const NoDataErrorException() : Column(
+      return studentExamController.lastResult == null ? const SizedBox() : Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(

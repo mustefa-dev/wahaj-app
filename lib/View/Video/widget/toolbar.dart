@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -8,11 +7,13 @@ import 'package:wahaj/Services/video.dart';
 import 'package:wahaj/View/video/fullScreen.dart';
 
 class VideoToolBar extends StatelessWidget {
+  final String title;
+  final String description;
   final VideoPlayerController controller;
   final VoidCallback update;
   final bool collapse;
   final String? url;
-  const VideoToolBar({super.key, required this.controller, required this.update, this.url, required this.collapse});
+  const VideoToolBar({super.key, required this.controller, required this.update, this.url, required this.collapse, required this.title, required this.description});
 
   @override
   Widget build(BuildContext context) {
@@ -33,13 +34,13 @@ class VideoToolBar extends StatelessWidget {
                   WrapCrossAlignment.center,
                   children: [
                     Text(
-                      "الكیمیاء : فصل الثالث ",
+                     title,
                       style: Theme.of(context)
                           .textTheme
                           .labelLarge,
                     ),
                     Text(
-                      "(یحتوي علی ثلاثة دروس)",
+                      description,
                       style: Theme.of(context)
                           .textTheme
                           .bodySmall!
@@ -126,7 +127,7 @@ class VideoToolBar extends StatelessWidget {
                               }
                             },
                             child: SvgPicture.asset(
-                                "assets/svg/${collapse ? 'collapse' : 'screen_size'}.svg", color: Colors.grey,),
+                                "assets/svg/${collapse ? 'collapse' : 'screen_size'}.svg", color: Colors.grey, width: 15,),
                           )
                         ],
                       ),

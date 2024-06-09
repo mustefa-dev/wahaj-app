@@ -17,9 +17,9 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
 
   @override
   void initState() {
-    _controller = VideoPlayerController.networkUrl(
-      Uri.parse(widget.url), formatHint: VideoFormat.hls
-    )..initialize().then((_) {
+    _controller = VideoPlayerController.networkUrl(Uri.parse(widget.url),
+        formatHint: VideoFormat.hls)
+      ..initialize().then((_) {
         setState(() {});
       });
 
@@ -125,6 +125,8 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
                           ),
                         ),
                       VideoToolBar(
+                          title: '',
+                          description: '',
                           controller: _controller,
                           collapse: false,
                           url: widget.url,

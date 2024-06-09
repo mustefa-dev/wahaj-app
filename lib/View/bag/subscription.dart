@@ -27,6 +27,7 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
           selected = subjectController.subjects[0];
         });
       });
+
   getCourseList(int? id) async => await studentsController.myCourses(id!);
 
   @override
@@ -86,109 +87,109 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            "${"articleReviews".tr} ${Get.locale!.languageCode}" ==
-                                    'ar'
-                                ? selected!.nameAR
-                                : selected!.nameEN,
-                            style: Theme.of(context).textTheme.displaySmall,
-                          ),
-                          const SizedBox(
-                            height: 12,
-                          ),
-                          ...List.generate(
-                              3,
-                              (index) => Container(
-                                    padding: const EdgeInsets.all(8),
-                                    margin: const EdgeInsets.only(bottom: 14),
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(12),
-                                        border: Border.all(
-                                            width: 1,
-                                            color: Colors.grey.shade300)),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Expanded(
-                                          child: Row(
-                                            children: [
-                                              CircleAvatar(
-                                                radius: 25,
-                                                child: Image.asset(
-                                                    "assets/images/avatar.png"),
-                                              ),
-                                              const SizedBox(
-                                                width: 12,
-                                              ),
-                                              Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      "احمد علي محمد",
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .displaySmall,
-                                                    ),
-                                                    Text.rich(
-                                                      textAlign:
-                                                          TextAlign.start,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                      maxLines: 2,
-                                                      TextSpan(
-                                                        children: [
-                                                          TextSpan(
-                                                              text:
-                                                                  "subject".tr,
-                                                              style: Theme.of(
-                                                                      context)
-                                                                  .textTheme
-                                                                  .bodySmall),
-                                                          TextSpan(
-                                                              text:
-                                                                  " : ${Get.locale!.languageCode == "ar" ? selected!.nameAR : selected!.nameEN}",
-                                                              style: Theme.of(
-                                                                      context)
-                                                                  .textTheme
-                                                                  .headlineSmall),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                        Container(
-                                          alignment: Alignment.center,
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 10, vertical: 4),
-                                          margin: const EdgeInsets.symmetric(
-                                              vertical: 16),
-                                          decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(18),
-                                              border: Border.all(
-                                                  width: 1,
-                                                  color: Theme.of(context)
-                                                      .primaryColor)),
-                                          child: Text(
-                                            "subscribe".tr,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .headlineSmall!
-                                                .copyWith(
-                                                    fontWeight:
-                                                        FontWeight.normal),
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                  ))
+                          // Text(
+                          //   "${"articleReviews".tr} ${Get.locale!.languageCode}" ==
+                          //           'ar'
+                          //       ? selected!.nameAR
+                          //       : selected!.nameEN,
+                          //   style: Theme.of(context).textTheme.displaySmall,
+                          // ),
+                          // const SizedBox(
+                          //   height: 12,
+                          // ),
+                          // ...List.generate(
+                          //     3,
+                          //     (index) => Container(
+                          //           padding: const EdgeInsets.all(8),
+                          //           margin: const EdgeInsets.only(bottom: 14),
+                          //           decoration: BoxDecoration(
+                          //               borderRadius: BorderRadius.circular(12),
+                          //               border: Border.all(
+                          //                   width: 1,
+                          //                   color: Colors.grey.shade300)),
+                          //           child: Row(
+                          //             mainAxisAlignment:
+                          //                 MainAxisAlignment.spaceBetween,
+                          //             children: [
+                          //               Expanded(
+                          //                 child: Row(
+                          //                   children: [
+                          //                     CircleAvatar(
+                          //                       radius: 25,
+                          //                       child: Image.asset(
+                          //                           "assets/images/avatar.png"),
+                          //                     ),
+                          //                     const SizedBox(
+                          //                       width: 12,
+                          //                     ),
+                          //                     Expanded(
+                          //                       child: Column(
+                          //                         crossAxisAlignment:
+                          //                             CrossAxisAlignment.start,
+                          //                         children: [
+                          //                           Text(
+                          //                             "احمد علي محمد",
+                          //                             style: Theme.of(context)
+                          //                                 .textTheme
+                          //                                 .displaySmall,
+                          //                           ),
+                          //                           Text.rich(
+                          //                             textAlign:
+                          //                                 TextAlign.start,
+                          //                             overflow:
+                          //                                 TextOverflow.ellipsis,
+                          //                             maxLines: 2,
+                          //                             TextSpan(
+                          //                               children: [
+                          //                                 TextSpan(
+                          //                                     text:
+                          //                                         "subject".tr,
+                          //                                     style: Theme.of(
+                          //                                             context)
+                          //                                         .textTheme
+                          //                                         .bodySmall),
+                          //                                 TextSpan(
+                          //                                     text:
+                          //                                         " : ${Get.locale!.languageCode == "ar" ? selected!.nameAR : selected!.nameEN}",
+                          //                                     style: Theme.of(
+                          //                                             context)
+                          //                                         .textTheme
+                          //                                         .headlineSmall),
+                          //                               ],
+                          //                             ),
+                          //                           ),
+                          //                         ],
+                          //                       ),
+                          //                     )
+                          //                   ],
+                          //                 ),
+                          //               ),
+                          //               Container(
+                          //                 alignment: Alignment.center,
+                          //                 padding: const EdgeInsets.symmetric(
+                          //                     horizontal: 10, vertical: 4),
+                          //                 margin: const EdgeInsets.symmetric(
+                          //                     vertical: 16),
+                          //                 decoration: BoxDecoration(
+                          //                     borderRadius:
+                          //                         BorderRadius.circular(18),
+                          //                     border: Border.all(
+                          //                         width: 1,
+                          //                         color: Theme.of(context)
+                          //                             .primaryColor)),
+                          //                 child: Text(
+                          //                   "subscribe".tr,
+                          //                   style: Theme.of(context)
+                          //                       .textTheme
+                          //                       .headlineSmall!
+                          //                       .copyWith(
+                          //                           fontWeight:
+                          //                               FontWeight.normal),
+                          //                 ),
+                          //               )
+                          //             ],
+                          //           ),
+                          //         ))
                         ],
                       );
                     }),

@@ -1,10 +1,16 @@
 import 'package:wahaj/Models/Choice.dart';
 import 'package:wahaj/Models/Chapter.dart';
+import 'package:wahaj/Models/Comment.dart';
 import 'package:wahaj/Models/Exam.dart';
+import 'package:wahaj/Models/ExamChoice.dart';
+import 'package:wahaj/Models/ExamQuestion.dart';
 import 'package:wahaj/Models/IBScientificExperiment.dart';
+import 'package:wahaj/Models/MatchQuestion.dart';
 import 'package:wahaj/Models/Review.dart';
 import 'package:wahaj/Models/ReviewList.dart';
 import 'package:wahaj/Models/SubjectCourse.dart';
+import 'package:wahaj/Models/SubscriptionModal.dart';
+import 'package:wahaj/Models/SubscriptionPackage.dart';
 import 'package:wahaj/Models/Topic.dart';
 import 'package:wahaj/Models/Video.dart';
 import 'package:wahaj/Models/File.dart';
@@ -74,12 +80,64 @@ List<File> getFilesList(List<dynamic> items) {
   return list;
 }
 
+List<Comment> getCommentsList(List<dynamic> items) {
+  List<Comment> list = [];
+  for (var element in items) {
+    try {
+      Comment modal = Comment.fromJson(element);
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
+  return list;
+}
+
+List<ExamQuestion> getQuestionList(List<dynamic> items) {
+  List<ExamQuestion> list = [];
+  for (var element in items) {
+    try {
+      ExamQuestion modal = ExamQuestion.fromJson(element);
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
+  return list;
+}
+
+List<MatchQuestion> getMatchQuestionList(List<dynamic> items) {
+  List<MatchQuestion> list = [];
+  for (var element in items) {
+    try {
+      MatchQuestion modal = MatchQuestion.fromJson(element);
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
+  return list;
+}
+
 
 List<Choice> getChoicesList(List<dynamic> items) {
   List<Choice> list = [];
   for (var element in items) {
     try {
       Choice modal = Choice.fromJson(element);
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
+  return list;
+}
+
+List<ExamChoice> getExamChoiceList(List<dynamic> items) {
+  List<ExamChoice> list = [];
+  for (var element in items) {
+    try {
+      ExamChoice modal = ExamChoice.fromJson(element);
       list.add(modal);
     } catch (e) {
       print(e);
@@ -103,7 +161,8 @@ List<Review> getReviewList(ReviewListModal? item, List<dynamic> items) {
   return list;
 }
 
-List<IBScientificExperiment> getIBScientificExperimentList(List<dynamic> items) {
+List<IBScientificExperiment> getIBScientificExperimentList(
+    List<dynamic> items) {
   List<IBScientificExperiment> list = [];
   for (var element in items) {
     try {
@@ -126,5 +185,20 @@ List<Exam> getExamsList(List<dynamic> items) {
       print(e);
     }
   }
+  return list;
+}
+
+List<SubscriptionModal> getSubscriptionPackage(
+    SubscriptionPackage? item, List<dynamic> items) {
+  List<SubscriptionModal> list = (item != null) ? item.subscriptions : [];
+  for (var element in items) {
+    try {
+      SubscriptionModal modal = SubscriptionModal.fromJson(element);
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
+  print(list);
   return list;
 }

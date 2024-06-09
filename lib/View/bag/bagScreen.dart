@@ -19,7 +19,7 @@ class _BagScreenState extends State<BagScreen> {
   List<BagSectionModal> sections = [
     BagSectionModal(name: "downloads", icon: "downloads", route: "/downloadedScreen"),
     BagSectionModal(name: "favorites", icon: "favorites", route: "/favoriteCourses"),
-    BagSectionModal(name: "reviews", icon: "reviews", route: "/reviewsCoursesScreen"),
+    BagSectionModal(name: "reviews", icon: "reviews", route: "/comingSoonScreen"),
   ];
 
   @override

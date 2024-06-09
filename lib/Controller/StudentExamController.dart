@@ -9,16 +9,13 @@ import 'package:wahaj/Models/CustomErrorException.dart';
 
 class StudentExamController extends GetxController {
   StudentExamAPI studentExamAPI = StudentExamAPI();
-  ExamResultModal? lastResult;
-  List<Question> list = [];
-  List<dynamic> result = [];
   List<SubjectExam> exams = [];
-  Exam? exam;
-  StudentExam? studentExam;
+  ExamResultModal? lastResult;
+
   int? subjectID;
   int? examType;
-  String? answer;
-  String? choiceID;
+  StudentExam? studentExam;
+  List<dynamic> result = [];
 
   lastExam() async {
 
@@ -44,11 +41,7 @@ class StudentExamController extends GetxController {
 
   startExam(String id) async {
     await studentExamAPI.startExam(examType ?? 1, subjectID!, id).then((response) {
-      exam = Exam.fromJson(response.data['exam']);
-      studentExam = StudentExam.fromJson(response.data['student_exam']);
-      response.data['questions'].forEach((item) {
-        list.add(Question.fromJson(item));
-      });
+      studentExam = StudentExam.fromJson(response.data);
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });

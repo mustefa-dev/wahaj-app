@@ -54,6 +54,10 @@ class Method extends StatelessWidget {
             ],
           ),
           if (method.id == 0) const QuestionContainer()
+          else Row(children: [
+            SvgPicture.asset("assets/svg/hourglass.svg"),
+            Text('comingSoon'.tr, style: Theme.of(context).textTheme.headlineSmall,)
+          ],)
         ],
       ),
     );
