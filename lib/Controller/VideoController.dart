@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 import 'package:wahaj/Models/CourseVideo.dart';
 import 'package:wahaj/Models/CustomErrorException.dart';
-import 'package:wahaj/Models/Video.dart';
 import 'package:wahaj/Services/API/videos.dart';
 
 class VideoController extends GetxController {

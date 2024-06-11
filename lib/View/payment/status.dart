@@ -48,7 +48,9 @@ class PaymentStatus extends StatelessWidget {
                 Text("failDesc".tr, textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall,)
               ],),
 
-              PrimaryButton(title: 'backToPayment', onTapFun: () {})
+              PrimaryButton(title: 'backToPayment', onTapFun: () {
+                Navigator.of(context).pushNamedAndRemoveUntil("/layout",(r) => false);
+              })
             ],
           ),
         ),

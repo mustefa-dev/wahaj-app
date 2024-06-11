@@ -175,7 +175,7 @@ final Map<String, String> enUS = {
   "monthly": "Monthly",
   "all": "All",
   "examNote1": "You can show the correct solution during the test.",
-  "examNote2": "Test is multiple choice.ة",
+  "examNote2": "Test is multiple choice.",
   "examNote3": "Final result appears upon submitting the test.",
   "examNote4":
       "If you have problems with the answer, you can review the material.",

@@ -97,7 +97,7 @@ class _ExamNotesState extends State<ExamNotes> {
 
                    await studentExamController.startExam(widget.exam.id).then((value) {
                      if(studentExamController.studentExam != null) {
-                       Navigator.push(context, MaterialPageRoute(builder: (builder) => ExamQuestions(exam: widget.exam)));
+                       Navigator.push(context, MaterialPageRoute(builder: (builder) => const ExamQuestions()));
                      } else {
                        setState(() {
                          message = 'Question has not completely added to the selected exam';

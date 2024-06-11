@@ -14,7 +14,6 @@ class SavedFolders extends StatelessWidget {
     return (list == null || list!.isEmpty) ? const NoDataErrorException() : Column(
       children: list!.map((item) => GestureDetector(
         onTap: () {
-          print(item.path);
           Navigator.push(context, MaterialPageRoute(builder: (builder) => PDFViewerScreen(
             title: item.title,
             path: "http://www.pdf995.com/samples/pdf.pdf"

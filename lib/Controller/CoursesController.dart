@@ -13,11 +13,9 @@ class CoursesController extends GetxController {
     if(courses.isNotEmpty) return;
 
     await coursesAPI.topRated().then((response) {
-      print("---------------");
       response.data.forEach((item) {
         courses.add(Course.fromJson(item));
       });
-      print(response.data);
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });

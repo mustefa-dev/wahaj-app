@@ -2,14 +2,12 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
-import 'package:wahaj/Models/Exam.dart';
 import 'package:wahaj/View/exams/widget/custom/exit.dart';
 import 'package:wahaj/View/exams/widget/questions/singleChoice.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 
 class ExamQuestions extends StatefulWidget {
-  final Exam exam;
-  const ExamQuestions({super.key, required this.exam});
+  const ExamQuestions({super.key});
 
   @override
   State<ExamQuestions> createState() => _ExamQuestionsState();
@@ -77,7 +75,7 @@ class _ExamQuestionsState extends State<ExamQuestions> {
                                   color: Theme.of(context).disabledColor,
                                 )),
                           ),
-                          Expanded(child: Text(Get.locale!.languageCode == 'ar' ? widget.exam.nameAR : widget.exam.nameEN,
+                          Expanded(child: Text(Get.locale!.languageCode == 'ar' ? studentExamController.studentExam!.examNameAR : studentExamController.studentExam!.examNameEN,
                               textAlign: TextAlign.center,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
@@ -109,7 +107,7 @@ class _ExamQuestionsState extends State<ExamQuestions> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: List.generate(
-                          (studentExamController.studentExam!.multiChoice.length),
+                          (studentExamController.studentExam!.questions.multiChoice.length),
                           (index) => DottedBorder(
                                 color: Theme.of(context).primaryColor,
                                 borderType: BorderType.Circle,
@@ -123,7 +121,7 @@ class _ExamQuestionsState extends State<ExamQuestions> {
                                   alignment: Alignment.center,
                                   margin: EdgeInsets.symmetric(
                                       horizontal: (size.width /
-                                          (studentExamController.studentExam!.multiChoice.length)) *
+                                          (studentExamController.studentExam!.questions.multiChoice.length)) *
                                           0.3),
                                   padding: const EdgeInsets.only(top: 2),
                                   decoration: BoxDecoration(
@@ -170,38 +168,26 @@ class _ExamQuestionsState extends State<ExamQuestions> {
             child: Column(
               children: [
                 Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        SingleChoiceQuestion(
-                            index: currentStep,
-                            id: widget.exam.id,
-                            update: () {
-                              print("cccc $currentStep");
-                              print("lllll ${(studentExamController.studentExam!.multiChoice.length)}");
-
-                              if(currentStep < (studentExamController.studentExam!.multiChoice.length)) {
-                                setState(() {
-                                  currentStep++;
-                                });
-                              }
-                            }),
-                      ],
-                    ),
-                  ),
+                  child: SingleChoiceQuestion(
+                      index: currentStep,
+                      update: () {
+                        if(currentStep < (studentExamController.studentExam!.questions.multiChoice.length - 1)) {
+                          setState(() {
+                            currentStep++;
+                          });
+                        }
+                      }),
                 ),
                 loading
                     ? const CircularProgressIndicator.adaptive()
                     : Padding(
                         padding: const EdgeInsets.only(bottom: 24.0),
                         child: PrimaryButton(
-                            title: "nextQuestion",
+                            title: (currentStep <
+                                (studentExamController.studentExam!.questions.multiChoice.length - 1)) ? "nextQuestion" : "done",
                             onTapFun: () async {
-                              // int.parse(widget.exam.questionCount)
-                              print("cccc $currentStep");
-                              print("lllll ${(studentExamController.studentExam!.multiChoice.length)}");
                               if (currentStep <
-                                  (studentExamController.studentExam!.multiChoice.length)) {
+                                  (studentExamController.studentExam!.questions.multiChoice.length - 1)) {
                                 setState(() {
                                   currentStep++;
                                 });

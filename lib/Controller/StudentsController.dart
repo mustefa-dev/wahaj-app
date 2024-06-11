@@ -62,8 +62,6 @@ class StudentsController extends GetxController {
       } else {
         student = StudentFullDetails.fromJson(json.decode(info));
       }
-
-      print(student);
     });
   }
 

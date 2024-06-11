@@ -25,7 +25,7 @@ class LecturerExpandedTabBody extends StatelessWidget {
                     children: chapter.topics
                         .map((topic) => GestureDetector(
                               onTap: () {
-                                if(topic.videos.isNotEmpty) {
+                                if(topic.videos.isNotEmpty && topic.videos[0].isFree == "1") {
                                   Navigator.push(context, MaterialPageRoute(builder: (builder) => LecturerPage(id:  topic.videos[0].id, platform: platform,)));
                                 }
                               },
@@ -51,7 +51,7 @@ class LecturerExpandedTabBody extends StatelessWidget {
                                                       color: Theme.of(context)
                                                           .disabledColor)),
                                               child: SvgPicture.asset(
-                                                "assets/svg/play.svg",
+                                                "assets/svg/${topic.videos.isNotEmpty && topic.videos[0].isFree == "0" ? 'lock' : 'play'}.svg",
                                                 width: 17,
                                                 height: 17,
                                               ),

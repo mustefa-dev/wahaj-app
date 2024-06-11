@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
@@ -59,9 +60,10 @@ class CustomAppBar extends StatelessWidget {
                     width: 80,
                   ),
             Padding(
-              padding: const EdgeInsets.only(top: 10.0),
+              padding: const EdgeInsets.only(top: 10.0,),
               child: Text(
                 title.tr,
+                overflow: TextOverflow.ellipsis,
                 style: bgDefault != null
                     ? Theme.of(context)
                         .textTheme

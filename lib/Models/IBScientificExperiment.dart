@@ -19,7 +19,6 @@ class IBScientificExperiment {
   });
 
   factory IBScientificExperiment.fromJson(Map<String, dynamic> json) {
-    print(json['videos']);
     return IBScientificExperiment(
       id: json['id'].toString(),
       text: json['text'],

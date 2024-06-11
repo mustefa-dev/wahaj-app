@@ -7,8 +7,6 @@ class CryptoHelper {
 
   Future<void> encrypt(String path) async {
     final encryptionKey = Key.fromUtf8(Secrets.KEY);
-    print(encryptionKey);
-
     final encryptionIv = IV.fromUtf8(Secrets.IV);
     final encrypter = Encrypter(AES(encryptionKey));
 

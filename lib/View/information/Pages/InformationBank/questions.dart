@@ -6,6 +6,7 @@ import 'package:wahaj/Models/ChallengeResult.dart';
 import 'package:wahaj/View/information/Pages/result.dart';
 import 'package:wahaj/View/widget/appbars/appbarNoBG.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
+import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
 
 class ChallengeQuestions extends StatefulWidget {
@@ -73,6 +74,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
     }
     super.initState();
   }
+  // Reloaded 0 libraries in 186ms ("compile": 23 ms, "reload": 0 ms, "reassemble": 127 ms).
 
   @override
   Widget build(BuildContext context) {
@@ -81,6 +83,10 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
       backgroundColor: Theme.of(context).brightness == Brightness.light
           ? Theme.of(context).cardColor
           : Theme.of(context).primaryColorDark,
+      appBar: const PreferredSize(
+        preferredSize: Size.fromHeight(50),
+        child: CustomAppBar(title: 'storiesChallenge'),
+      ),
       body: FutureBuilder(
           future: _future,
           builder: (context, snapshot) {
@@ -189,7 +195,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                                 ),
                                               ),
                                             ],
-                                          )
+                                          ),
                                         ],
                                       ),
                                     ),

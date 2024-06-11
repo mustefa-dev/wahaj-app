@@ -5,9 +5,8 @@ import 'package:wahaj/Models/ExamChoice.dart';
 
 class SingleChoiceQuestion extends StatefulWidget {
   final int index;
-  final String id;
   final VoidCallback update;
-  const SingleChoiceQuestion({super.key, required this.update, required this.id, required this.index});
+  const SingleChoiceQuestion({super.key, required this.update, required this.index});
 
   @override
   State<SingleChoiceQuestion> createState() => _SingleChoiceQuestionState();
@@ -24,25 +23,25 @@ class _SingleChoiceQuestionState extends State<SingleChoiceQuestion> {
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: 50),
-          child: Text(studentExamController.studentExam!.multiChoice[widget.index].question, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayMedium!.copyWith(
+          child: Text(studentExamController.studentExam!.questions.multiChoice[widget.index].question, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayMedium!.copyWith(
             fontSize: 19
           )),
         ),
-        ...studentExamController.studentExam!.multiChoice[widget.index].choices.map((option) => GestureDetector(
+        ...studentExamController.studentExam!.questions.multiChoice[widget.index].choices.map((option) => GestureDetector(
           onTap: () async {
             if(answer != null) return;
 
             setState(() {
               answer = option;
               studentExamController.result.add({
-                "exam_question_id":  studentExamController.studentExam!.multiChoice[widget.index].id,
-                "student_exam_id": widget.id,
+                "exam_question_id": studentExamController.studentExam!.questions.multiChoice[widget.index].id,
+                "student_exam_id": studentExamController.studentExam!.examID,
                 "choice_id": answer!.id,
-                "score": "5"
+                "score": studentExamController.studentExam!.questions.multiChoice[widget.index].score
               });
             });
 
-            if(widget.index < studentExamController.studentExam!.multiChoice.length) {
+            if(widget.index < studentExamController.studentExam!.questions.multiChoice.length) {
               await Future.delayed(const Duration(seconds: 1), widget.update);
 
               setState(() {

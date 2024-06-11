@@ -50,7 +50,6 @@ class _CustomTabBarState extends State<CustomTabBar>
               color: Theme.of(context).cardColor,
             ),
             onTap: (value) {
-              print("object");
               setState(() {
                 _tabController!.animateTo(value);
               });

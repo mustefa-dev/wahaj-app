@@ -73,8 +73,7 @@ class _LecturerPageState extends State<LecturerPage> {
         video = value;
 
         _controller = VideoPlayerController.networkUrl(
-          Uri.parse(
-              "https://test.wepback.com/videos/NNaj8TnlDfqq0H5dOHd9/master.m3u8"),
+          Uri.parse(video!.url),
           videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true),
         );
 
@@ -266,8 +265,7 @@ class _LecturerPageState extends State<LecturerPage> {
 
     _task = TaskInfo(
         name: video!.title,
-        link:
-            "https://test.wepback.com/videos/NNaj8TnlDfqq0H5dOHd9/master.m3u8");
+        link: video!.url);
     _item = ItemHolder(name: 'Elephant Dream', task: _task!);
 
     for (final task in tasks) {
@@ -464,8 +462,7 @@ class _LecturerPageState extends State<LecturerPage> {
                                                       : video!.descriptionEN,
                                               controller: _controller,
                                               collapse: false,
-                                              url:
-                                                  "https://test.wepback.com/videos/NNaj8TnlDfqq0H5dOHd9/master.m3u8",
+                                              url: video!.url,
                                               update: () {
                                                 setState(() {});
                                               })

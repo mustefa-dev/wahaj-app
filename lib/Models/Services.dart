@@ -5,6 +5,7 @@ import 'package:wahaj/Models/Exam.dart';
 import 'package:wahaj/Models/ExamChoice.dart';
 import 'package:wahaj/Models/ExamQuestion.dart';
 import 'package:wahaj/Models/IBScientificExperiment.dart';
+import 'package:wahaj/Models/MatchExam.dart';
 import 'package:wahaj/Models/MatchQuestion.dart';
 import 'package:wahaj/Models/Review.dart';
 import 'package:wahaj/Models/ReviewList.dart';
@@ -119,7 +120,6 @@ List<MatchQuestion> getMatchQuestionList(List<dynamic> items) {
   return list;
 }
 
-
 List<Choice> getChoicesList(List<dynamic> items) {
   List<Choice> list = [];
   for (var element in items) {
@@ -145,7 +145,6 @@ List<ExamChoice> getExamChoiceList(List<dynamic> items) {
   }
   return list;
 }
-
 
 List<Review> getReviewList(ReviewListModal? item, List<dynamic> items) {
   List<Review> list = (item != null) ? item.data : [];
@@ -200,5 +199,21 @@ List<SubscriptionModal> getSubscriptionPackage(
     }
   }
   print(list);
+  return list;
+}
+
+List<MatchExam> getMatchPagesList(List<dynamic> items){
+  List<MatchExam> list = [];
+  for (var element in items) {
+    try {
+      MatchExam modal = MatchExam.fromJson({
+        'questions': element['questions'],
+        'choices': element['choices'],
+      });
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
   return list;
 }

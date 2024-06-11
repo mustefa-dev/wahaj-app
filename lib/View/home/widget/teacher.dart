@@ -88,6 +88,9 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.max,
                         children: coursesController.courses
                             .map((item) => GestureDetector(
                                   onTap: () {

@@ -11,10 +11,6 @@ class SubscriptionsAPI {
     return await dioClient.dio.get('subscription-packages?status=1');
   }
 
-  Future features(String id) async {
-    return await dioClient.dio.get('subscriptions/$id');
-  }
-
   Future subscribe(String code) async {
     return await dioClient.dio.post('subscriptions', data: {
       'activation_code': code.replaceAll('-', '')

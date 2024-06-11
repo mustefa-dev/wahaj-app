@@ -63,7 +63,7 @@ class AuthorizationAPI {
   }
 
   Future delete() async {
-    return await dioClient.dio.delete('auth-user/delete');
+    return await dioClient.dio.delete('my-profile');
   }
 
 }
