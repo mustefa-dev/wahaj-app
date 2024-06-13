@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
+import 'package:wahaj/Models/CourseSubscription.dart';
 import 'package:wahaj/Models/StudentRank.dart';
 import 'package:wahaj/Services/API/students.dart';
 import 'package:wahaj/Models/CustomErrorException.dart';
@@ -25,6 +26,17 @@ class StudentsController extends GetxController {
   Information? stage;
   File? image;
   int? selected;
+
+  bool subscribed(id) {
+    for(CourseSubscription item in student!.subscriptions) {
+      for(Information course in item.courses) {
+        if(course.id == id) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
 
   set select(File i) {
     image = i;

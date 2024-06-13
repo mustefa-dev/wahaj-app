@@ -15,9 +15,9 @@ class ExamResultModal {
 
   factory ExamResultModal.fromJson(Map<String, dynamic> json) {
     return ExamResultModal(
-      studentExamID: json['student_exam_id'],
-      studentScore: json['student_score'],
-      examScore: json['exam_score'],
+      studentExamID: json['student_exam_id'].toString(),
+      studentScore: json['student_score'].toString(),
+      examScore: json['exam_score'].toString(),
       topicNameEN: json['topic_name_en'],
       topicNameAR: json['topic_name_ar'],
       chapterNameEN: json['chapter_name_en'],

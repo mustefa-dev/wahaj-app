@@ -1,13 +1,23 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
+import 'package:wahaj/Controller/StudentExamController.dart';
 import 'package:wahaj/Theme/constant.dart';
-import 'package:wahaj/View/exams/examScreen.dart';
+import 'package:wahaj/View/exams/pages/questions.dart';
 import 'package:wahaj/View/exams/widget/custom/answerNumber.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 
-class ExamResult extends StatelessWidget {
-  const ExamResult({super.key});
+class ExamResult extends StatefulWidget {
+  const ExamResult({super.key,});
+
+  @override
+  State<ExamResult> createState() => _ExamResultState();
+}
+
+class _ExamResultState extends State<ExamResult> {
+  bool loading = false;
+  String? message;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +26,7 @@ class ExamResult extends StatelessWidget {
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(50),
         child: CustomAppBar(
-          title: 'اختباراتي',
+          title: 'exam',
           bgDefault: false,
         ),
       ),
@@ -133,21 +143,44 @@ class ExamResult extends StatelessWidget {
             ),
             Column(
               children: [
-                Container(
-                  width: MediaQuery.of(context).size.width,
-                  padding: buttonPadding,
-                  margin: const EdgeInsets.symmetric(vertical: 15),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.15),
-                      border: Border.all(width: 1, color: Theme.of(context).disabledColor),
-                      borderRadius: BorderRadius.circular(46)
+                GestureDetector(
+                  onTap: () {
+                    Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/layout", (r)=> false);
+                  },
+                  child: Container(
+                    width: MediaQuery.of(context).size.width,
+                    padding: buttonPadding,
+                    margin: const EdgeInsets.symmetric(vertical: 15),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.15),
+                        border: Border.all(width: 1, color: Theme.of(context).disabledColor),
+                        borderRadius: BorderRadius.circular(46)
+                    ),
+                    child: Text("back".tr, style: Theme.of(context).textTheme.labelLarge ,),
                   ),
-                  child: Text("viewAnswer".tr, style: Theme.of(context).textTheme.labelLarge ,),
                 ),
                 GestureDetector(
-                    onTap: () {
-                      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (builder) => const ExamsScreen()), (r) => false);
+                    onTap: () async {
+                      final StudentExamController studentExamController = Get.find();
+
+                      setState(() {
+                        loading = true;
+                      });
+
+                      await studentExamController.startExam(studentExamController.studentExam!.examID).then((value) {
+                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (builder) => const ExamQuestions()));
+
+                      }).catchError((e) {
+                        setState(() {
+                          message = e;
+                        });
+                      }).whenComplete(() {
+                        setState(() {
+                          loading = false;
+                        });
+                      });
+                      // Navigator.pushReplacement(context, MaterialPageRoute(builder: (builder) => const ExamsScreen()));
                     },
                     child: Text("restartExam".tr, style: Theme.of(context).textTheme.labelLarge,))
               ],

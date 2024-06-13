@@ -187,6 +187,7 @@ class _SubjectExamResultState extends State<SubjectExamResult> {
                         ),
                       ),
                       CustomTabBar(
+                          height: MediaQuery.of(context).size.height * 0.6,
                           tabs: studentExamController.exams.map((e) => Get.locale!.languageCode == 'ar' ? e.nameAR : e.nameEN).toList(),
                           onTapClicked: (index) {
                             final StudentExamController studentExamController = Get.find();

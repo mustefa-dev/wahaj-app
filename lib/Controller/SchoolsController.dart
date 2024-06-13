@@ -7,10 +7,10 @@ class SchoolsController extends GetxController {
   SchoolsAPI schoolsAPI = SchoolsAPI();
   List<Information> schools = [];
 
-  schoolsList() async {
-    if(schools.isNotEmpty) return;
+  schoolsList(String id) async {
+    schools = [];
 
-    await schoolsAPI.schools().then((response) async {
+    await schoolsAPI.schools(id).then((response) async {
       response.data.forEach((item) {
         schools.add(Information(id: item["id"].toString(), title: Get.locale!.languageCode == "ar" ? item["name_ar"] : item["name_en"]));
       });

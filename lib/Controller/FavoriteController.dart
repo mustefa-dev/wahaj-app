@@ -1,15 +1,17 @@
 import 'package:get/get_state_manager/get_state_manager.dart';
+import 'package:wahaj/Models/FavoriteList.dart';
 import 'package:wahaj/Services/API/favorite.dart';
 import 'package:wahaj/Models/CustomErrorException.dart';
 
 class FavoriteController extends GetxController {
   FavoriteAPI favoriteAPI = FavoriteAPI();
-  List<dynamic> list = [];
+  FavoriteListModal? favoriteList;
 
-  courses() async {
-    await favoriteAPI.courses().then((response) async {
-      // list = response.data;
-      // {"data":[],"pagination":{"total":0,"count":0,"per_page":15,"current_page":1,"total_pages":1}}
+  bool get hasData => (favoriteList != null && favoriteList!.data.isNotEmpty);
+
+  videos() async {
+    await favoriteAPI.videos().then((response) async {
+      favoriteList = FavoriteListModal.fromJson(favoriteList, response.data);
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });

@@ -74,8 +74,6 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const UpdatePasswordPage());
       case '/subjectExamResult':
         return MaterialPageRoute(builder: (_) => const SubjectExamResult());
-      case '/examResult':
-        return MaterialPageRoute(builder: (_) => const ExamResult());
       case '/paymentMethods':
         return MaterialPageRoute(builder: (_) => const PaymentMethods());
       case '/creditCardPayment':

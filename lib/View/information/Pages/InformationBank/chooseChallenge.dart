@@ -209,7 +209,7 @@ class _ChooseYourChallengeState extends State<ChooseYourChallenge> {
                         Row(
                           children: [
                             SizedBox(
-                              width: (difficulties.indexOf(difficulty) == 2) ? (size.width - 50) : (size.width / 2.1) * (difficulties.indexOf(difficulty)),
+                              width: (difficulties.indexOf(difficulty) == 2) ? (size.width - 50) : (size.width / 2.2) * (difficulties.indexOf(difficulty)),
                               child: Divider(
                                 color: Theme.of(context).primaryColor,
                                 thickness: 4,
@@ -224,7 +224,7 @@ class _ChooseYourChallengeState extends State<ChooseYourChallenge> {
                 ],
               ),
               PrimaryButton(title: "startChallenge", onTapFun: () {
-                Navigator.push(context, MaterialPageRoute(builder: (builder) => ChallengeQuestions(id: id, level: difficulty, count: step)));
+                Navigator.push(context, MaterialPageRoute(builder: (builder) => ChallengeQuestions(id: id, level: difficulty, count: step, title: 'generalCulture')));
               })
             ]
         ),

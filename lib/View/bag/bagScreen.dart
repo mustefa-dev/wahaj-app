@@ -105,7 +105,7 @@ class _BagScreenState extends State<BagScreen> {
                   },
                   child: Container(
                     padding: const EdgeInsets.all(24),
-                    margin: EdgeInsets.only(bottom: 8, right: list.indexOf(item) == 0 ? 8 : 0),
+                    margin: EdgeInsets.only(bottom: 8, right: Get.locale!.languageCode == 'en' ? list.indexOf(item) == 0 ? 8 : 0 : 0, left: Get.locale!.languageCode == 'ar' ? list.indexOf(item) == 0 ? 8 : 0 : 0),
                     decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(34),

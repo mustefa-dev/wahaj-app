@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
+import 'package:wahaj/Controller/UserSessionController.dart';
 import 'package:wahaj/Services/API/auth.dart';
 import 'package:wahaj/Models/CustomErrorException.dart';
 
@@ -76,6 +77,9 @@ class AuthorizationController extends GetxController {
           email = response.data["email"];
           id = response.data["id"].toString();
       });
+
+      final UserSessionController userSessionController = Get.find();
+      await userSessionController.create();
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     }).whenComplete(() {

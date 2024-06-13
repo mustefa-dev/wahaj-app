@@ -16,9 +16,9 @@ class ExamsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               TopThreeExamWidget(),
-              SizedBox(height: 20,),
+              SizedBox(height: 25,),
               LastExamResult(),
-              SizedBox(height: 20,),
+              SizedBox(height: 10,),
               ExamSubjectList()
             ],
           ),

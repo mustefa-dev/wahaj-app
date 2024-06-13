@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:video_player/video_player.dart';
+import 'package:wahaj/Models/CourseVideo.dart';
 import 'package:wahaj/View/Video/widget/toolbar.dart';
+import 'package:wahaj/View/widget/custom/image.dart';
 
 class FullScreenVideoMode extends StatefulWidget {
-  final String url;
-  const FullScreenVideoMode({super.key, required this.url});
+  final CourseVideo video;
+  const FullScreenVideoMode({
+    super.key,
+    required this.video,
+  });
 
   @override
   State<FullScreenVideoMode> createState() => _FullScreenVideoModeState();
@@ -18,7 +23,7 @@ class _FullScreenVideoModeState extends State<FullScreenVideoMode> {
   @override
   void initState() {
     _controller = VideoPlayerController.networkUrl(
-      Uri.parse(widget.url),
+      Uri.parse(widget.video.url),
     )..initialize().then((_) {
         setState(() {});
       });
@@ -44,7 +49,12 @@ class _FullScreenVideoModeState extends State<FullScreenVideoMode> {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      VideoPlayer(_controller),
+                      !_controller.value.isPlaying
+                          ? ImageWidget(
+                              image: widget.video.thumbnailPath,
+                              width: MediaQuery.of(context).size.width,
+                              height: 280)
+                          : VideoPlayer(_controller),
                       if (showControl)
                         Positioned(
                           left: 0,
@@ -124,13 +134,13 @@ class _FullScreenVideoModeState extends State<FullScreenVideoMode> {
                           ),
                         ),
                       VideoToolBar(
-                        title: '',
-                          description: '',
-                          controller: _controller,
-                          collapse: true,
-                          update: () {
-                            setState(() {});
-                          })
+                        video: widget.video,
+                        controller: _controller,
+                        collapse: true,
+                        update: () {
+                          setState(() {});
+                        },
+                      )
                     ],
                   ),
                 ),

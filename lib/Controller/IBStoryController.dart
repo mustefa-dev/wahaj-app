@@ -9,8 +9,6 @@ class IBStoryController extends GetxController {
   IBStoryExamModal? exam;
 
   startExam(String id) async {
-    if(exam != null) return;
-
     await ibStoryAPI.randomStory(id).then((response) async {
       exam = IBStoryExamModal.fromJson(response.data);
       }).catchError((onError) {

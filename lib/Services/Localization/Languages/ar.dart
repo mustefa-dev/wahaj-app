@@ -378,8 +378,9 @@ final Map<String, String> arIQ = {
   "weAreStillWorking": "ما زلنا نعمل على",
   "reviewsFeature": "ميزة المراجعات",
   "writeComment": "أكتب تعليق ...",
-  "privacyPolicy": "سياسة الخصوصية"
-
+  "privacyPolicy": "سياسة الخصوصية",
+"retry": "اعادة",
+  "deletedFavorites": "تم الحذف من المفضلة"
 
 
 };

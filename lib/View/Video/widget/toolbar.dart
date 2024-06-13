@@ -3,17 +3,17 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:video_player/video_player.dart';
+import 'package:wahaj/Models/CourseVideo.dart';
 import 'package:wahaj/Services/video.dart';
-import 'package:wahaj/View/video/fullScreen.dart';
+import 'package:wahaj/View/Video/fullScreen.dart';
 
 class VideoToolBar extends StatelessWidget {
-  final String title;
-  final String description;
   final VideoPlayerController controller;
   final VoidCallback update;
+  final String? title;
   final bool collapse;
-  final String? url;
-  const VideoToolBar({super.key, required this.controller, required this.update, this.url, required this.collapse, required this.title, required this.description});
+  final CourseVideo? video;
+  const VideoToolBar({super.key, this.video, this.title, required this.controller, required this.update,  required this.collapse,});
 
   @override
   Widget build(BuildContext context) {
@@ -29,18 +29,21 @@ class VideoToolBar extends StatelessWidget {
               crossAxisAlignment:
               CrossAxisAlignment.start,
               children: [
-                Wrap(
+                if(video != null) Wrap(
                   crossAxisAlignment:
                   WrapCrossAlignment.center,
                   children: [
                     Text(
-                     title,
+                     video!.title,
                       style: Theme.of(context)
                           .textTheme
                           .labelLarge,
                     ),
                     Text(
-                      description,
+                        Get.locale!.languageCode ==
+                            'ar'
+                            ? video!.descriptionAR
+                            : video!.descriptionEN,
                       style: Theme.of(context)
                           .textTheme
                           .bodySmall!
@@ -121,7 +124,7 @@ class VideoToolBar extends StatelessWidget {
                               if(collapse == false) {
                                 Navigator.push(context, MaterialPageRoute(
                                     builder: (builder) =>
-                                        FullScreenVideoMode(url: url!)));
+                                        FullScreenVideoMode(video: video!,  )));
                               } else {
                                 Navigator.pop(context);
                               }

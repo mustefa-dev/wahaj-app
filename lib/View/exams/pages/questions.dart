@@ -2,6 +2,7 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
+import 'package:wahaj/View/exams/pages/result.dart';
 import 'package:wahaj/View/exams/widget/custom/exit.dart';
 import 'package:wahaj/View/exams/widget/questions/singleChoice.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
@@ -178,38 +179,28 @@ class _ExamQuestionsState extends State<ExamQuestions> {
                         }
                       }),
                 ),
-                loading
+                if((currentStep ==
+                    (studentExamController.studentExam!.questions.multiChoice.length - 1))) loading
                     ? const CircularProgressIndicator.adaptive()
                     : Padding(
                         padding: const EdgeInsets.only(bottom: 24.0),
                         child: PrimaryButton(
-                            title: (currentStep <
-                                (studentExamController.studentExam!.questions.multiChoice.length - 1)) ? "nextQuestion" : "done",
+                            title: "done",
                             onTapFun: () async {
-                              if (currentStep <
-                                  (studentExamController.studentExam!.questions.multiChoice.length - 1)) {
-                                setState(() {
-                                  currentStep++;
-                                });
-                              } else {
-                                setState(() {
-                                  loading = true;
-                                });
+                              setState(() {
+                                loading = true;
+                              });
 
-                                await studentExamController
-                                    .checkExam()
-                                    .then((response) {
-                                  Navigator.of(context, rootNavigator: true)
-                                      .pushNamedAndRemoveUntil(
-                                          "/examResult", (r) => false);
-                                }).catchError((e) {
-                                  print(e);
-                                }).whenComplete(() {
-                                  setState(() {
-                                    loading = false;
-                                  });
+                              await studentExamController
+                                  .checkExam()
+                                  .then((response) {
+                                    Navigator.push(context, MaterialPageRoute(builder: (builder) => const ExamResult()));
+                              }).catchError((e) {
+                              }).whenComplete(() {
+                                setState(() {
+                                  loading = false;
                                 });
-                              }
+                              });
                             }),
                       )
               ],

@@ -15,7 +15,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
   final SettingController settingController = Get.find();
   Future? _future;
 
-  getSettingList() async => settingController.getSetting();
+  getSettingList() async => settingController.getSetting((Get.locale!.languageCode == 'ar' ? 'privacy_policy_ar' : 'privacy_policy_en'));
 
   @override
   void initState() {

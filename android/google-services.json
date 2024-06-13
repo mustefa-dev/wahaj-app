@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "576164316677",
+    "project_id": "wahaj-55b8e",
+    "storage_bucket": "wahaj-55b8e.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:576164316677:android:860dc8fdbe788b3e7c7e6c",
+        "android_client_info": {
+          "package_name": "com.wahaj"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVpJ-P6BHWDHZGZbZ27tMvymIzDMnoIqs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

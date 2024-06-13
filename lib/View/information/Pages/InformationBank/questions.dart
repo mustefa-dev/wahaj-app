@@ -2,25 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:wahaj/Controller/IBCategoryQuestions.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Models/ChallengeResult.dart';
+import 'package:wahaj/Models/Question.dart';
 import 'package:wahaj/View/information/Pages/result.dart';
 import 'package:wahaj/View/widget/appbars/appbarNoBG.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
-import 'package:wahaj/View/widget/custom/appbar.dart';
+import 'package:wahaj/View/widget/custom/image.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
 
 class ChallengeQuestions extends StatefulWidget {
+  final String title;
   final String id;
   final String? level;
   final int? count;
+  final List<Question>? list;
   const ChallengeQuestions(
-      {super.key, required this.id, this.level, this.count});
+      {super.key, required this.id, required this.title, this.level, this.count, this.list});
 
   @override
   State<ChallengeQuestions> createState() => _ChallengeQuestionsState();
 }
 
 class _ChallengeQuestionsState extends State<ChallengeQuestions> {
+  final StudentsController studentsController = Get.find();
   final IBQuestionsController ibQuestionsController = Get.find();
   ChallengeResultModal result = ChallengeResultModal(
       correct: 0,
@@ -37,12 +42,15 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
   String? answer;
   int current = 0;
   var startTime;
+  List<Question> questions = [];
 
   getCategoryAndLevelQuestion() async => ibQuestionsController
-      .categoryAndLevelQuestion(widget.id, widget.level!, widget.count!);
-
-  getQuestionList() async => ibQuestionsController.questions(widget.id);
-
+      .categoryAndLevelQuestion(widget.id, widget.level!, widget.count!).then((list) {
+        setState(() {
+          questions = list;
+        });
+  });
+  
   getTimeDifference(DateTime time1, DateTime time2) {
     final diff_hr = time1.difference(time2).inHours > -1
         ? time1.difference(time2).inHours
@@ -70,11 +78,13 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
     if (byLevel) {
       _future = getCategoryAndLevelQuestion();
     } else {
-      _future = getQuestionList();
+      print('object');
+      setState(() {
+        questions = widget.list!;
+      });
     }
     super.initState();
   }
-  // Reloaded 0 libraries in 186ms ("compile": 23 ms, "reload": 0 ms, "reassemble": 127 ms).
 
   @override
   Widget build(BuildContext context) {
@@ -83,10 +93,6 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
       backgroundColor: Theme.of(context).brightness == Brightness.light
           ? Theme.of(context).cardColor
           : Theme.of(context).primaryColorDark,
-      appBar: const PreferredSize(
-        preferredSize: Size.fromHeight(50),
-        child: CustomAppBar(title: 'storiesChallenge'),
-      ),
       body: FutureBuilder(
           future: _future,
           builder: (context, snapshot) {
@@ -104,13 +110,13 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        const Positioned(
+                        Positioned(
                           top: 0,
                           child: CustomAppBarWithNoBackground(
-                            title: 'generalCulture',
+                            title: widget.title
                           ),
                         ),
-                        if (ibQuestionsController.list.isNotEmpty)
+                        if (questions.isNotEmpty)
                           Positioned(
                             top: size.width > 415 ? 120 : 90,
                             right: 12,
@@ -164,7 +170,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                             children: [
                                               Expanded(
                                                 child: Text(
-                                                  "${current + 1}/ ${ibQuestionsController.list.length}",
+                                                  "${current + 1}/ ${questions.length}",
                                                   style: Theme.of(context)
                                                       .textTheme
                                                       .headlineSmall!
@@ -200,33 +206,31 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                       ),
                                     ),
                                   ),
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 16.0),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Image.asset(
-                                          "assets/images/avatar.png",
-                                          width: 40,
-                                        ),
-                                        Text(
-                                          "Student Name",
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
                                   Expanded(
                                     flex: 1,
-                                    child: (ibQuestionsController
-                                            .list.isNotEmpty)
-                                        ? Container(
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 16.0),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          ImageWidget(image: studentsController.student!.image, width: 50, height: 50, shape: BoxShape.circle,),
+                                          Text(
+                                            studentsController.student!.name,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  if(questions.length > 1) Expanded(
+                                    flex: 1,
+                                    child: Container(
                                             padding: const EdgeInsets.symmetric(
                                                 horizontal: 12, vertical: 4),
                                             decoration: BoxDecoration(
@@ -258,8 +262,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                                   children: [
                                                     Expanded(
                                                       child: Text(
-                                                        ibQuestionsController
-                                                            .list[current]
+                                                        questions[current]
                                                             .duration,
                                                         style: Theme.of(context)
                                                             .textTheme
@@ -296,8 +299,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                                 )
                                               ],
                                             ),
-                                          )
-                                        : const SizedBox(),
+                                          ),
                                   ),
                                 ],
                               ),
@@ -306,7 +308,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                       ],
                     ),
                   ),
-                  (ibQuestionsController.list.isEmpty)
+                  (questions.isEmpty)
                       ? const SafeArea(child: NoDataErrorException())
                       : Container(
                     width: MediaQuery.of(context).size.width,
@@ -327,15 +329,9 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                           children: [
                             if (byLevel &&
                                 (current <
-                                    ibQuestionsController
-                                        .list.length))
+                                    questions.length))
                               GestureDetector(
                                 onTap: () {
-                                  // showDialog(
-                                  //     context: context,
-                                  //     builder: (builder) {
-                                  //       return const ExitExamDialog();
-                                  //     });
                                   setState(() {
                                     current++;
                                     result.skip++;
@@ -384,16 +380,18 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                             Padding(
                               padding: const EdgeInsets.only(
                                   top: 15.0, bottom: 25),
-                              child: Text(ibQuestionsController.list[current].question,
+                              child: Text(questions[current].question,
                                   textAlign: TextAlign.start,
                                   style: Theme.of(context)
                                       .textTheme
                                       .displayMedium!
                                       .copyWith(fontSize: 19)),
                             ),
-                            ...ibQuestionsController.list[current].choices.map((choice) =>
+                            ...questions[current].choices.map((choice) =>
                                 GestureDetector(
                                   onTap: () {
+                                    if(answer != null) return;
+
                                     setState(() {
                                       answer = choice.id;
                                     });
@@ -437,29 +435,24 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                         ),
                         Padding(
                           padding: const EdgeInsets.only(
-                              bottom: 16.0),
+                              bottom: 80.0),
                           child: PrimaryButton(
                               title: (current <
-                                  ibQuestionsController
-                                      .list.length - 1)
+                                  (questions.length - 1))
                                   ? "next"
                                   : "done",
                               onTapFun: () {
                                 if (current <
-                                    ibQuestionsController
-                                        .list.length - 1 && answer != null) {
+                                    questions.length - 1 && answer != null) {
 
-                                  if (ibQuestionsController
-                                      .list[current].choices.firstWhere((element) => element.id == answer) ==
-                                      ibQuestionsController
-                                          .list[current]
+                                  if (questions[current].choices.firstWhere((element) => element.id == answer) ==
+                                      questions[current]
                                           .answer) {
                                     result.correct++;
                                     result.points = result
                                         .points +
                                         int.parse(
-                                            ibQuestionsController
-                                                .list[current]
+                                            questions[current]
                                                 .score);
                                   } else {
                                     result.wrong++;
@@ -478,8 +471,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                           startTime);
                                   result.timeOver = getTimeOver(
                                       DateTime.now(),
-                                      ibQuestionsController
-                                          .list[current]
+                                      questions[current]
                                           .duration);
 
                                   Navigator.pushReplacement(

@@ -1,0 +1,36 @@
+import 'package:wahaj/Models/Information.dart';
+
+class CourseSubscription {
+  final String id;
+  final String subscriptionPackageID;
+  final String subscriptionPackageNameEN;
+  final String subscriptionPackageNameAR;
+  final String status;
+  final String startDate;
+  final String endDate;
+  final List<Information> courses;
+
+  CourseSubscription({
+    required this.id,
+    required this.subscriptionPackageNameEN,
+    required this.subscriptionPackageNameAR,
+    required this.subscriptionPackageID,
+    required this.status,
+    required this.startDate,
+    required this.endDate,
+    required this.courses,
+  });
+
+  factory CourseSubscription.fromJson(Map<String, dynamic> json) {
+    return CourseSubscription(
+        id: json['id'].toString(),
+        subscriptionPackageID: json['subscription_package_id'].toString(),
+        subscriptionPackageNameAR: json['subscription_package_name_ar'],
+        subscriptionPackageNameEN: json['subscription_package_name_en'],
+        startDate: json['start_date'],
+        endDate: json['end_date'],
+        status: json['status'],
+        courses: json['courses'].map((element) => Information(id: element['id'].toString(), title: json['name']))
+    );
+  }
+}

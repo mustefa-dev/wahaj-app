@@ -15,8 +15,6 @@ class CourseVideo {
   String likeCount;
   final String viewCount;
   final List<File> files;
-  final List<Comment> comments;
-  final PaginationModal pagination;
 
   CourseVideo(
       {required this.id,
@@ -29,9 +27,7 @@ class CourseVideo {
       required this.descriptionAR,
       required this.likeCount,
       required this.viewCount,
-      required this.files,
-      required this.comments,
-      required this.pagination});
+      required this.files});
 
   factory CourseVideo.fromJson(Map<String, dynamic> json) {
     return CourseVideo(
@@ -46,7 +42,6 @@ class CourseVideo {
         likeCount: json['like_count'].toString(),
         viewCount: json['view_count'].toString(),
         files: getFilesList(json['files']),
-        comments: getCommentsList(json['comments']),
-        pagination: PaginationModal.fromJson(json['pagination']));
+      );
   }
 }

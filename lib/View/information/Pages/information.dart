@@ -1,4 +1,6 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -55,240 +57,250 @@ class _InformationScreenState extends State<InformationScreen> {
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (widget.type == ChallengeTypes.storiesChallenge)
-                IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    mainAxisSize: MainAxisSize.max,
-                    children: stories
-                        .map((e) => GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              language = e;
-                              _future = getTypes();
-                            });
-                          },
-                          child: Container(
-                            width: size.width / 2.2,
-                            height: 150,
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 20),
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 2),
-                            decoration: BoxDecoration(
-                                borderRadius:
-                                    BorderRadius.circular(14),
-                                border: language == e
-                                    ? Border.all(
-                                        width: 1.5,
-                                        color: Theme.of(context)
-                                            .primaryColor)
-                                    : Border.all(
-                                        width: 1,
-                                        color: Colors.grey.shade300)),
-                            child: Column(
-                              crossAxisAlignment:
-                                  CrossAxisAlignment.center,
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Image.asset(
-                                  "assets/images/$e.png",
-                                  width: 40,
-                                ),
-                                const SizedBox(
-                                  height: 15,
-                                ),
-                                Text(
-                                  e.tr,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ))
-                        .toList(),
-                  ),
-                ),
-              if (widget.type == ChallengeTypes.sciExperiments)
-                IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    mainAxisSize: MainAxisSize.max,
-                    children: experiment
-                        .map((e) => GestureDetector(
-                          onTap: () {
-                            print(e);
-                            setState(() {
-                              exp = e;
-                              _future = getTypes();
-                            });
-                          },
-                          child: Container(
-                            width: size.width / 2.2,
-                            height: 150,
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 20),
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 2),
-                            decoration: BoxDecoration(
-                                borderRadius:
-                                    BorderRadius.circular(14),
-                                border: exp == e
-                                    ? Border.all(
-                                        width: 1.5,
-                                        color: Theme.of(context)
-                                            .primaryColor)
-                                    : Border.all(
-                                        width: 1,
-                                        color: Colors.grey.shade300)),
-                            child: Column(
-                              crossAxisAlignment:
-                              CrossAxisAlignment.center,
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  e.tr,
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall,
-                                ),
-                                const SizedBox(
-                                  height: 5,
-                                ),
-                                Container(
-                                  padding: const EdgeInsets.all(12),
-                                  decoration: BoxDecoration(
-                                      color: Colors.grey.shade200,
-                                      shape: BoxShape.circle),
-                                  child: SvgPicture.asset(
-                                    "assets/svg/$e.svg",
-                                    width: 20,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (widget.type == ChallengeTypes.storiesChallenge)
+                      IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisSize: MainAxisSize.max,
+                          children: stories
+                              .map((e) => GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                language = e;
+                                _future = getTypes();
+                              });
+                            },
+                            child: Container(
+                              width: size.width / 2.2,
+                              height: 150,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 20),
+                              margin: const EdgeInsets.symmetric(
+                                  horizontal: 2),
+                              decoration: BoxDecoration(
+                                  borderRadius:
+                                  BorderRadius.circular(14),
+                                  border: language == e
+                                      ? Border.all(
+                                      width: 1.5,
+                                      color: Theme.of(context)
+                                          .primaryColor)
+                                      : Border.all(
+                                      width: 1,
+                                      color: Colors.grey.shade300)),
+                              child: Column(
+                                crossAxisAlignment:
+                                CrossAxisAlignment.center,
+                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Image.asset(
+                                    "assets/images/$e.png",
+                                    width: 40,
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(
+                                    height: 15,
+                                  ),
+                                  Text(
+                                    e.tr,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                        ))
-                        .toList(),
-                  ),
-                ),
-              if (widget.type != ChallengeTypes.informationBank)
-                const SizedBox(
-                  height: 20,
-                ),
-              Text(
-                "chooseYourChallenge".tr,
-                style: Theme.of(context)
-                    .textTheme
-                    .displayMedium!
-                    .copyWith(fontSize: 16),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              FutureBuilder(
-                  future: _future,
-                  builder: (ctx, snapshot) {
-                    if (snapshot.connectionState ==
-                        ConnectionState.waiting) {
-                      return const Center(
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(vertical: 15.0),
-                          child: CircularProgressIndicator.adaptive(),
+                          ))
+                              .toList(),
                         ),
-                      );
-                    } else if (snapshot.hasError) {
-                      print(snapshot.error);
-                      return const NoDataErrorException();
-                    }
-                    return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: (widget.type ==
-                                    ChallengeTypes.storiesChallenge
-                                ? language == 'arabic'
-                                    ? ibCategoryController.ar_stories
-                                    : ibCategoryController.en_stories
-                                : ibCategoryController.list)
-                            .map((e) => GestureDetector(
-                                  onTap: () {
-                                    setState(() {
-                                      id = e.id;
-                                    });
-                                  },
-                                  child: Container(
-                                    width: size.width,
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 12, vertical: 14),
-                                    margin:
-                                        const EdgeInsets.only(bottom: 10),
+                      ),
+                    if (widget.type == ChallengeTypes.sciExperiments)
+                      IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisSize: MainAxisSize.max,
+                          children: experiment
+                              .map((e) => GestureDetector(
+                            onTap: () {
+                              print(e);
+                              setState(() {
+                                exp = e;
+                                _future = getTypes();
+                              });
+                            },
+                            child: Container(
+                              width: size.width / 2.2,
+                              height: 150,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 20),
+                              margin: const EdgeInsets.symmetric(
+                                  horizontal: 2),
+                              decoration: BoxDecoration(
+                                  borderRadius:
+                                  BorderRadius.circular(14),
+                                  border: exp == e
+                                      ? Border.all(
+                                      width: 1.5,
+                                      color: Theme.of(context)
+                                          .primaryColor)
+                                      : Border.all(
+                                      width: 1,
+                                      color: Colors.grey.shade300)),
+                              child: Column(
+                                crossAxisAlignment:
+                                CrossAxisAlignment.center,
+                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    e.tr,
+                                    textAlign: TextAlign.center,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall,
+                                  ),
+                                  const SizedBox(
+                                    height: 5,
+                                  ),
+                                  Container(
+                                    padding: const EdgeInsets.all(12),
                                     decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(20),
-                                        border: Border.all(
-                                            width: 1,
-                                            color: id == e.id
-                                                ? Theme.of(context)
-                                                    .primaryColor
-                                                : Colors.grey.shade200)),
-                                    child: Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Container(
-                                          width: 52,
-                                          height: 52,
-                                          decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(
-                                                      12),
-                                              color:
-                                                  const Color(0xFF6ECED5),
-                                              image: const DecorationImage(
-                                                  image: AssetImage(
-                                                      "assets/images/subject-vector.png"),
-                                                  alignment: Alignment
-                                                      .bottomRight)),
-                                          child: SvgPicture.asset(
-                                            "assets/svg/test2.svg",
-                                            width: 20,
-                                            height: 20,
-                                            fit: BoxFit.scaleDown,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                        const SizedBox(
-                                          width: 15,
-                                        ),
-                                        Text(
-                                          Get.locale!.languageCode ==
-                                                  'ar'
-                                              ? e.nameAR
-                                              : e.nameEN,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall,
-                                        )
-                                      ],
+                                        color: Colors.grey.shade200,
+                                        shape: BoxShape.circle),
+                                    child: SvgPicture.asset(
+                                      "assets/svg/$e.svg",
+                                      width: 20,
                                     ),
                                   ),
-                                ))
-                            .toList());
-                  }),
+                                ],
+                              ),
+                            ),
+                          ))
+                              .toList(),
+                        ),
+                      ),
+                    if (widget.type != ChallengeTypes.informationBank)
+                      const SizedBox(
+                        height: 20,
+                      ),
+                    Text(
+                      "chooseYourChallenge".tr,
+                      style: Theme.of(context)
+                          .textTheme
+                          .displayMedium!
+                          .copyWith(fontSize: 16),
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    FutureBuilder(
+                        future: _future,
+                        builder: (ctx, snapshot) {
+                          if (snapshot.connectionState ==
+                              ConnectionState.waiting) {
+                            return const Center(
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(vertical: 15.0),
+                                child: CircularProgressIndicator.adaptive(),
+                              ),
+                            );
+                          } else if (snapshot.hasError) {
+                            print(snapshot.error);
+                            return const NoDataErrorException();
+                          }
+                          return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: (widget.type ==
+                                  ChallengeTypes.storiesChallenge
+                                  ? language == 'arabic'
+                                  ? ibCategoryController.ar_stories
+                                  : ibCategoryController.en_stories
+                                  : ibCategoryController.list)
+                                  .map((e) => GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    id = e.id;
+                                  });
+                                },
+                                child: Container(
+                                  width: size.width,
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 12, vertical: 14),
+                                  margin:
+                                  const EdgeInsets.only(bottom: 10),
+                                  decoration: BoxDecoration(
+                                      borderRadius:
+                                      BorderRadius.circular(20),
+                                      border: Border.all(
+                                          width: 1,
+                                          color: id == e.id
+                                              ? Theme.of(context)
+                                              .primaryColor
+                                              : Colors.grey.shade200)),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.center,
+                                    children: [
+                                      Container(
+                                        width: 52,
+                                        height: 52,
+                                        decoration: BoxDecoration(
+                                            borderRadius:
+                                            BorderRadius.circular(
+                                                12),
+                                            color:
+                                            const Color(0xFF6ECED5),
+                                            image: const DecorationImage(
+                                                image: AssetImage(
+                                                    "assets/images/subject-vector.png"),
+                                                alignment: Alignment
+                                                    .bottomRight)),
+                                        child: SvgPicture.asset(
+                                          "assets/svg/test2.svg",
+                                          width: 20,
+                                          height: 20,
+                                          fit: BoxFit.scaleDown,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        width: 15,
+                                      ),
+                                      Text(
+                                        Get.locale!.languageCode ==
+                                            'ar'
+                                            ? e.nameAR
+                                            : e.nameEN,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              ))
+                                  .toList());
+                        }),
+                  ],
+                ),
+              ),
+            ),
 
-              if (id != null)
-                PrimaryButton(
+            if (id != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 80.0),
+                child: PrimaryButton(
                     title: "startChallenge",
                     onTapFun: () {
                       if (widget.type == ChallengeTypes.informationBank) {
@@ -309,9 +321,8 @@ class _InformationScreenState extends State<InformationScreen> {
                                     ExperimentalDetails(id: id!, type: experiment.indexOf(exp).toString(),)));
                       }
                     }),
-              const SizedBox(height: 100,)
-            ],
-          ),
+              ),
+          ],
         ),
       ),
     );

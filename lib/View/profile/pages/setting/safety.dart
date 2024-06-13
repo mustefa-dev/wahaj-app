@@ -15,6 +15,8 @@ class SafetyPage extends StatefulWidget {
 class _SafetyPageState extends State<SafetyPage> {
   final UserSessionController userSessionController = Get.find();
   Future? _future;
+  bool loading = false;
+  String? selected;
 
   getUserSession() async => await userSessionController.getSessions();
 
@@ -60,84 +62,120 @@ class _SafetyPageState extends State<SafetyPage> {
                     const SizedBox(
                       height: 15,
                     ),
-                    ...List.generate(
-                        2,
-                        (index) => Padding(
-                              padding: const EdgeInsets.only(bottom: 10.0),
-                              child: IntrinsicHeight(
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: Container(
-                                          width: size.width,
-                                          padding: const EdgeInsets.symmetric(
-                                              vertical: 16, horizontal: 12),
-                                          decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(16),
-                                              color: const Color(0xFF099997)
-                                                  .withOpacity(0.07)),
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Row(
-                                                children: [
-                                                  SvgPicture.asset(
-                                                      "assets/svg/phone.svg"),
-                                                  const SizedBox(
-                                                    width: 8,
-                                                  ),
-                                                  Text(
-                                                    "samsung",
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displaySmall,
-                                                  ),
-                                                ],
-                                              ),
-                                              Text(
-                                                "Najaf, Iraq",
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .bodySmall,
-                                              ),
-                                            ],
-                                          )),
-                                    ),
-                                    const SizedBox(
-                                      width: 16,
-                                    ),
-                                    Container(
-                                      width: size.width * 0.15,
-                                      decoration: BoxDecoration(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .error
-                                              .withOpacity(0.07),
-                                          borderRadius:
-                                              BorderRadius.circular(16)),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceEvenly,
-                                        children: [
-                                          SvgPicture.asset(
-                                              "assets/svg/delete.svg"),
-                                          Text(
-                                            "delete".tr,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .labelSmall,
-                                          )
-                                        ],
+                    ...userSessionController.list.map((item) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10.0),
+                      child: IntrinsicHeight(
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Container(
+                                  width: size.width,
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 16, horizontal: 12),
+                                  decoration: BoxDecoration(
+                                      borderRadius:
+                                      BorderRadius.circular(16),
+                                      color: const Color(0xFF099997)
+                                          .withOpacity(0.07)),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Expanded(
+                                        flex: 2,
+                                        child: Row(
+                                          children: [
+                                            SvgPicture.asset(
+                                                "assets/svg/phone.svg"),
+                                            const SizedBox(
+                                              width: 8,
+                                            ),
+                                            Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  item.platform,
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displaySmall,
+                                                ),
+                                                Text(
+                                                  item.device,
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .bodySmall,
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
                                       ),
+                                      Expanded(
+                                        flex: 1,
+                                        child: Text(
+                                          item.location,
+                                          textAlign: TextAlign.center,
+                                          maxLines: 2,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
+                                        ),
+                                      ),
+                                    ],
+                                  )),
+                            ),
+                            const SizedBox(
+                              width: 12,
+                            ),
+                            (loading && selected == item.id) ? const Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 10.0),
+                              child: Center(child: CircularProgressIndicator.adaptive(),),
+                            ) : GestureDetector(
+                              onTap: () async {
+                                setState(() {
+                                  loading = true;
+                                  selected = item.id;
+                                });
+
+                                await userSessionController.delete(item.id).then((value) {
+                                }).catchError((error) {
+                                }).whenComplete(() {
+                                  setState(() {
+                                    loading = false;
+                                  });
+                                });
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10),
+                                decoration: BoxDecoration(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .error
+                                        .withOpacity(0.07),
+                                    borderRadius:
+                                    BorderRadius.circular(16)),
+                                child: Column(
+                                  crossAxisAlignment:
+                                  CrossAxisAlignment.center,
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    SvgPicture.asset(
+                                        "assets/svg/delete.svg", width: 20,),
+                                    Text(
+                                      "delete".tr,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall,
                                     )
                                   ],
                                 ),
                               ),
-                            )),
+                            )
+                          ],
+                        ),
+                      ),
+                    )),
                     const SizedBox(
                       height: 30,
                     ),

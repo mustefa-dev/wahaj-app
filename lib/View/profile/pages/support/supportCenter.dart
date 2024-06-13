@@ -19,6 +19,12 @@ class SupportCenter extends StatefulWidget {
 class _SupportCenterState extends State<SupportCenter> {
   final SettingController settingController = Get.find();
   List<SupportCenterQuestionItem> _data = [];
+  Future? _future;
+
+  requestQuestions() async => settingController.getSetting((Get.locale!.languageCode == 'ar' ? 'common_questions_ar' : 'common_questions_en')).then((value) {
+    getQuestions();
+  });
+
   getQuestions() {
     if (settingController.list
         .firstWhereOrNull((element) => element['key'] == (Get.locale!.languageCode == 'ar' ? 'common_questions_ar' : 'common_questions_en')) !=
@@ -52,7 +58,7 @@ class _SupportCenterState extends State<SupportCenter> {
 
   @override
   void initState() {
-    getQuestions();
+    _future = requestQuestions();
     super.initState();
   }
 
@@ -73,60 +79,71 @@ class _SupportCenterState extends State<SupportCenter> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Align(
-                  alignment: Alignment.center,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 15.0),
-                    child: Text("commonQuestions".tr, style: Theme.of(context).textTheme.displayMedium,),
-                  ),
-                ),
-                CustomTextField(controller: TextEditingController(), label: 'search', hint: 'searchInSupportCenter'),
-                Container(
-                    width: size.width,
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        color: const Color(0xFF099997).withOpacity(0.07)),
-                    child: ExpansionPanelList(
-                      elevation: 0,
-                      dividerColor: Colors.grey.shade400,
-                      expansionCallback: (int index, bool isExpanded) {
-                        setState(() {
-                          _data[index].isExpanded = isExpanded;
-                        });
-                      },
-                      children: _data.map<ExpansionPanel>((SupportCenterQuestionItem item) {
-                        return ExpansionPanel(
-                          backgroundColor: Colors.transparent,
-                          headerBuilder: (BuildContext context, bool isExpanded) {
-                            return GestureDetector(
-                              onTap: () {
-                                setState(() {
-                                  item.isExpanded = !item.isExpanded;
-                                });
-                              },
-                              child: ListTile(
-                                title: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Expanded(child: Text(item.headerValue, style: Theme.of(context).textTheme.displaySmall,)),
-                                    Icon(Icons.keyboard_arrow_down, color: Theme.of(context).disabledColor)
-                                  ],
-                                ),
-                              ),
-                            );
+            FutureBuilder(
+              future: _future,
+              builder: (context, snapshot) {
+                if(snapshot.connectionState == ConnectionState.waiting) {
+                  return const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 20.0),
+                    child: Center(child: CircularProgressIndicator.adaptive(),),
+                  );
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Align(
+                      alignment: Alignment.center,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 15.0),
+                        child: Text("commonQuestions".tr, style: Theme.of(context).textTheme.displayMedium,),
+                      ),
+                    ),
+                    CustomTextField(controller: TextEditingController(), label: 'search', hint: 'searchInSupportCenter'),
+                    Container(
+                        width: size.width,
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(16),
+                            color: const Color(0xFF099997).withOpacity(0.07)),
+                        child: ExpansionPanelList(
+                          elevation: 0,
+                          dividerColor: Colors.grey.shade400,
+                          expansionCallback: (int index, bool isExpanded) {
+                            setState(() {
+                              _data[index].isExpanded = isExpanded;
+                            });
                           },
-                          body: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 10),
-                              child: Text(item.expandedValue, textAlign: TextAlign.justify, style: Theme.of(context).textTheme.bodySmall,)),
-                          isExpanded: item.isExpanded,
-                        );
-                      }).toList(),
-                    )),
-              ],
+                          children: _data.map<ExpansionPanel>((SupportCenterQuestionItem item) {
+                            return ExpansionPanel(
+                              backgroundColor: Colors.transparent,
+                              headerBuilder: (BuildContext context, bool isExpanded) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      item.isExpanded = !item.isExpanded;
+                                    });
+                                  },
+                                  child: ListTile(
+                                    title: Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Expanded(child: Text(item.headerValue, style: Theme.of(context).textTheme.displaySmall,)),
+                                        Icon(Icons.keyboard_arrow_down, color: Theme.of(context).disabledColor)
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                              body: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                                  child: Text(item.expandedValue, textAlign: TextAlign.justify, style: Theme.of(context).textTheme.bodySmall,)),
+                              isExpanded: item.isExpanded,
+                            );
+                          }).toList(),
+                        )),
+                  ],
+                );
+              }
             ),
             const SizedBox(height: 40,),
             Column(children: [

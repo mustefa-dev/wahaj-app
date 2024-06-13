@@ -137,13 +137,18 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                                       Padding(
                                         padding: const EdgeInsets.symmetric(
                                             vertical:  4.0),
-                                        child: Text(
-                                          student.name,
-                                          textAlign: TextAlign.center,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall!.copyWith(
-                                              color: Theme.of(context).brightness == Brightness.light ? const Color(0xFF27272A) : Colors.black
+                                        child: SizedBox(
+                                          height: 40,
+                                          child: Text(
+                                            student.name,
+                                            textAlign: TextAlign.center,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall!.copyWith(
+                                                color: Theme.of(context).brightness == Brightness.light ? const Color(0xFF27272A) : Colors.black
+                                            ),
                                           ),
                                         ),
                                       ),

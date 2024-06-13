@@ -393,6 +393,8 @@ You will not be able to complete the test later""",
   "weAreStillWorking": "We are still working on",
   "reviewsFeature": "Reviews feature",
   "writeComment": "Write Comment ...",
-  "privacyPolicy": "Privacy Policy"
+  "privacyPolicy": "Privacy Policy",
+  "retry": "Retry",
+  "deletedFavorites": "Deleted from favorites"
 
 };

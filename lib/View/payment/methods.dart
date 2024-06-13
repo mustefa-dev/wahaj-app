@@ -163,80 +163,80 @@ class _PaymentMethodsState extends State<PaymentMethods> {
                                     method: method,
                                     match: (selected == method)),
                           ),
-                          if (method.id == 0)
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 5.0),
-                              child: Column(
-                                children: [
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: Text(
-                                          "method1Desc".tr,
-                                          maxLines: 3,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall,
-                                        ),
-                                      ),
-                                      Row(
-                                        children: [
-                                          Text(
-                                            "viewLocation".tr,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .headlineSmall,
-                                          ),
-                                          const SizedBox(
-                                            width: 5,
-                                          ),
-                                          Icon(
-                                            Icons.arrow_forward,
-                                            color:
-                                                Theme.of(context).primaryColor,
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                        top: 20.0, bottom: 8),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        SizedBox(
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width /
-                                                2.5,
-                                            child: Divider(
-                                              color: Colors.grey.shade200,
-                                              height: 10,
-                                            )),
-                                        Text(
-                                          'or'.tr,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall,
-                                        ),
-                                        SizedBox(
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width /
-                                                2.5,
-                                            child: Divider(
-                                              color: Colors.grey.shade200,
-                                              height: 10,
-                                            )),
-                                      ],
-                                    ),
-                                  )
-                                ],
-                              ),
-                            )
+                          // if (method.id == 0)
+                          //   Padding(
+                          //     padding:
+                          //         const EdgeInsets.symmetric(vertical: 5.0),
+                          //     child: Column(
+                          //       children: [
+                          //         Row(
+                          //           children: [
+                          //             Expanded(
+                          //               child: Text(
+                          //                 "method1Desc".tr,
+                          //                 maxLines: 3,
+                          //                 style: Theme.of(context)
+                          //                     .textTheme
+                          //                     .displaySmall,
+                          //               ),
+                          //             ),
+                          //             Row(
+                          //               children: [
+                          //                 Text(
+                          //                   "viewLocation".tr,
+                          //                   style: Theme.of(context)
+                          //                       .textTheme
+                          //                       .headlineSmall,
+                          //                 ),
+                          //                 const SizedBox(
+                          //                   width: 5,
+                          //                 ),
+                          //                 Icon(
+                          //                   Icons.arrow_forward,
+                          //                   color:
+                          //                       Theme.of(context).primaryColor,
+                          //                 ),
+                          //               ],
+                          //             ),
+                          //           ],
+                          //         ),
+                          //         Padding(
+                          //           padding: const EdgeInsets.only(
+                          //               top: 20.0, bottom: 8),
+                          //           child: Row(
+                          //             mainAxisAlignment:
+                          //                 MainAxisAlignment.spaceBetween,
+                          //             children: [
+                          //               SizedBox(
+                          //                   width: MediaQuery.of(context)
+                          //                           .size
+                          //                           .width /
+                          //                       2.5,
+                          //                   child: Divider(
+                          //                     color: Colors.grey.shade200,
+                          //                     height: 10,
+                          //                   )),
+                          //               Text(
+                          //                 'or'.tr,
+                          //                 style: Theme.of(context)
+                          //                     .textTheme
+                          //                     .bodySmall,
+                          //               ),
+                          //               SizedBox(
+                          //                   width: MediaQuery.of(context)
+                          //                           .size
+                          //                           .width /
+                          //                       2.5,
+                          //                   child: Divider(
+                          //                     color: Colors.grey.shade200,
+                          //                     height: 10,
+                          //                   )),
+                          //             ],
+                          //           ),
+                          //         )
+                          //       ],
+                          //     ),
+                          //   )
                         ],
                       ))
                 ],

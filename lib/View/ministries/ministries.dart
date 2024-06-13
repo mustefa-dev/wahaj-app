@@ -42,6 +42,7 @@ class _MinistriesScreenState extends State<MinistriesScreen> {
         return ministerialQuestionsController.list.isEmpty ? const NoDataErrorException() : SingleChildScrollView(
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
           child: CustomTabBar(
+            height: MediaQuery.of(context).size.height * 0.8,
             tabs: const ["ministriesQuestions", "ministriesQuestionsExamination"],
             children: [
               SavedFolders(list: ministerialQuestionsController.ministries),

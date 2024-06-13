@@ -1,6 +1,8 @@
 import 'package:wahaj/Models/City.dart';
+import 'package:wahaj/Models/CourseSubscription.dart';
 import 'package:wahaj/Models/Governorate.dart';
 import 'package:wahaj/Models/School.dart';
+import 'package:wahaj/Models/Services.dart';
 import 'package:wahaj/Models/Stage.dart';
 
 class StudentFullDetails {
@@ -17,7 +19,7 @@ class StudentFullDetails {
   final Stage stage;
   final Governorate governorate;
   final City city;
-  final List<dynamic> subscriptions;
+  final List<CourseSubscription> subscriptions;
 
   StudentFullDetails(
       {required this.id,
@@ -50,7 +52,7 @@ class StudentFullDetails {
       stage: Stage.fromJson(json['stage']),
       governorate: Governorate.fromJson(json['governorate']),
       city: City.fromJson(json['city']),
-      subscriptions: json['subscriptions'],
+      subscriptions: getCourseSubscriptionList(json['subscriptions']),
     );
   }
 

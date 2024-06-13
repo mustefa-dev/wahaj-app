@@ -10,10 +10,11 @@ class IBQuestionsController extends GetxController {
 
   categoryAndLevelQuestion(String id, String level, int? count) async {
     list = [];
-    await ibQuestionAPI.categoryAndLevel(id, level, count).then((response) async {
+    return await ibQuestionAPI.categoryAndLevel(id, level, count).then((response) async {
       response.data.forEach((item) {
         list.add(Question.fromJson(item));
       });
+      return list;
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });
