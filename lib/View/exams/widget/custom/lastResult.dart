@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
 import 'package:wahaj/Theme/constant.dart';
-import 'package:wahaj/View/widget/button/primaryButton.dart';
 
 class LastExamResult extends StatefulWidget {
   const LastExamResult({super.key});
@@ -111,7 +110,7 @@ class _LastExamResultState extends State<LastExamResult> {
                         lineWidth: 4.0,
                         backgroundWidth: 6.0,
                         backgroundColor: const Color(0xffF4F4F4),
-                        percent:(int.parse(studentExamController.lastResult!.examScore) / int.parse(studentExamController.lastResult!.studentScore) ) * 0.1,
+                        percent:(int.parse(studentExamController.lastResult!.studentScore) / int.parse(studentExamController.lastResult!.examScore) ) * 1.0,
                         center: Column(
                           mainAxisAlignment:
                           MainAxisAlignment.spaceBetween,

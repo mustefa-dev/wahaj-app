@@ -46,7 +46,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
   @override
   void initState() {
-    userSessionController.create();
     _controller = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 1000));
     _animation = Tween<double>(

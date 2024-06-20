@@ -10,12 +10,14 @@ class CustomTextField extends StatelessWidget {
   final Widget? icon;
   final Widget? suffix;
   final bool? notRequired;
-  const CustomTextField({super.key, required this.controller, required this.label, required this.hint, this.keyboard, this.icon, this.suffix, this.notRequired});
+  final Function(String)? onChanged;
+  const CustomTextField({super.key, required this.controller, required this.label, required this.hint, this.keyboard, this.icon, this.suffix, this.notRequired, this.onChanged});
 
   @override
   Widget build(BuildContext context) {
     return FieldContainer(
       controller: controller,
+      onChange: onChanged,
       hint: hint,
       label: label,
       icon: icon,

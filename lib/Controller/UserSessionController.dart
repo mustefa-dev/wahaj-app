@@ -28,11 +28,7 @@ class UserSessionController extends GetxController {
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     final deviceInfoData = await deviceInfo.deviceInfo;
     final allInfo = deviceInfoData.data;
-    print(allInfo['systemName']);
-    print(allInfo['name']);
     String? token = await FirebaseMessaging.instance.getToken();
-    print(token);
-
     await userSessionAPI.create(allInfo['systemName'], allInfo['name'], location, token).then((response) {
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();

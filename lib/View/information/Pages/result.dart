@@ -16,6 +16,7 @@ class ChallengeResult extends StatefulWidget {
 class _ChallengeResultState extends State<ChallengeResult> {
   bool expanded = false;
 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -370,11 +371,10 @@ class _ChallengeResultState extends State<ChallengeResult> {
             ),
             GestureDetector(
               onTap: () {
-                Navigator.pushAndRemoveUntil(
+                Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(
-                        builder: (builder) => const ChallengesScreen()),
-                    (r) => false);
+                        builder: (builder) => const ChallengesScreen()),);
               },
               child: Container(
                 width: MediaQuery.of(context).size.width,

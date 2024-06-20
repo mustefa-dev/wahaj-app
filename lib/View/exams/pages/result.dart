@@ -1,15 +1,16 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
+import 'package:wahaj/Models/ExamResultMarks.dart';
 import 'package:wahaj/Theme/constant.dart';
 import 'package:wahaj/View/exams/pages/questions.dart';
 import 'package:wahaj/View/exams/widget/custom/answerNumber.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 
 class ExamResult extends StatefulWidget {
-  const ExamResult({super.key,});
+  final ExamResultMark result;
+  const ExamResult({super.key, required this.result});
 
   @override
   State<ExamResult> createState() => _ExamResultState();
@@ -41,14 +42,14 @@ class _ExamResultState extends State<ExamResult> {
                 Column(
                   children: [
                     Text(
-                      "المادة",
+                      "subject".tr,
                       style: kCustomWhiteStyle2,
                     ),
                     const SizedBox(
                       height: 10,
                     ),
-                    const Text(
-                      "عربي",
+                    Text(
+                      widget.result.subject,
                       style: kCustomWhiteStyle1,
                     )
                   ],
@@ -56,26 +57,26 @@ class _ExamResultState extends State<ExamResult> {
                 Column(
                   children: [
                     Text(
-                      "الوقت",
+                      "time".tr,
                       style: kCustomWhiteStyle2,
                     ),
                     const SizedBox(
                       height: 10,
                     ),
-                    const Text("00:50", style: kCustomWhiteStyle1)
+                    Text(widget.result.time, style: kCustomWhiteStyle1)
                   ],
                 ),
                 Column(
                   children: [
                     Text(
-                      "عدد الاسئلة",
+                      "questionNumber".tr,
                       style: kCustomWhiteStyle2,
                     ),
                     const SizedBox(
                       height: 10,
                     ),
-                    const Text(
-                      "10",
+                    Text(
+                      widget.result.count,
                       style: kCustomWhiteStyle1,
                     )
                   ],
@@ -106,7 +107,7 @@ class _ExamResultState extends State<ExamResult> {
                         shape: BoxShape.circle,
                         color: Colors.white,
                       ),
-                      child: Text("73%",
+                      child: Text("${widget.result.score}%",
                           style: Theme.of(context)
                               .textTheme
                               .displayMedium!
@@ -114,20 +115,20 @@ class _ExamResultState extends State<ExamResult> {
                     ),
                     // progressColor: const Color(0xFFFAA42D)
                   ),
-                  const Row(
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       // Correct Answer
                       AnswerNumber(
                         type: "correctAnswer",
-                        number: "4",
-                        color: Color(0xFF099997),
+                        number: widget.result.correct.toString(),
+                        color: const Color(0xFF099997),
                       ),
                       // Wrong Answer
                       AnswerNumber(
                         type: "wrongAnswers",
-                        number: "6",
-                        color: Color(0xFFFAA42D),
+                        number: widget.result.wrong.toString(),
+                        color: const Color(0xFFFAA42D),
                       ),
                     ],
                   )
@@ -136,6 +137,7 @@ class _ExamResultState extends State<ExamResult> {
             ),
             Column(
               children: [
+                const SizedBox(height: 30,),
                 Text("reviewYourLesson".tr, style: Theme.of(context).textTheme.labelLarge,),
                 const SizedBox(height: 10,),
                 Text("increaseEffort".tr, style: kCustomWhiteStyle1,),
@@ -143,6 +145,7 @@ class _ExamResultState extends State<ExamResult> {
             ),
             Column(
               children: [
+                const SizedBox(height: 30,),
                 GestureDetector(
                   onTap: () {
                     Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/layout", (r)=> false);
@@ -160,7 +163,18 @@ class _ExamResultState extends State<ExamResult> {
                     child: Text("back".tr, style: Theme.of(context).textTheme.labelLarge ,),
                   ),
                 ),
-                GestureDetector(
+                if (message != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 15.0),
+                    child: Text(
+                      message!.tr,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.labelSmall,
+                    ),
+                  ),
+                loading ? const CircularProgressIndicator.adaptive() : GestureDetector(
                     onTap: () async {
                       final StudentExamController studentExamController = Get.find();
 
@@ -180,7 +194,6 @@ class _ExamResultState extends State<ExamResult> {
                           loading = false;
                         });
                       });
-                      // Navigator.pushReplacement(context, MaterialPageRoute(builder: (builder) => const ExamsScreen()));
                     },
                     child: Text("restartExam".tr, style: Theme.of(context).textTheme.labelLarge,))
               ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
 import 'package:wahaj/View/home/widget/course_statistics.dart';
 import 'package:wahaj/View/teacher/teacherProfile.dart';
@@ -16,6 +17,7 @@ class OurTeachersScreen extends StatefulWidget {
 
 class _OurTeachersScreenState extends State<OurTeachersScreen> {
   final SubjectController subjectController = Get.find();
+  final StudentsController studentsController = Get.find();
   Future? _future;
 
   getSubjects() async => await subjectController.getSubjectsList();
@@ -214,42 +216,47 @@ class _OurTeachersScreenState extends State<OurTeachersScreen> {
                                                                   ),
 
                                                                   // Subscribe Button
-                                                                  Container(
-                                                                    alignment:
-                                                                        Alignment
-                                                                            .center,
-                                                                    padding: const EdgeInsets
-                                                                        .symmetric(
-                                                                        horizontal:
-                                                                            8,
-                                                                        vertical:
-                                                                            6),
-                                                                    margin: const EdgeInsets
-                                                                        .symmetric(
-                                                                        vertical:
-                                                                            16),
-                                                                    decoration: BoxDecoration(
-                                                                        color: Theme.of(context)
-                                                                            .primaryColor
-                                                                            .withOpacity(
-                                                                                0.05),
-                                                                        borderRadius:
-                                                                            BorderRadius.circular(
-                                                                                18),
-                                                                        border: Border.all(
-                                                                            width:
-                                                                                1,
-                                                                            color:
-                                                                                Theme.of(context).primaryColor)),
-                                                                    child: Text(
-                                                                      "subscribe"
-                                                                          .tr,
-                                                                      style: Theme.of(
-                                                                              context)
-                                                                          .textTheme
-                                                                          .headlineSmall!
-                                                                          .copyWith(
-                                                                              fontWeight: FontWeight.normal),
+                                                                  if(!studentsController.subscribed(item.id)) GestureDetector(
+                                                                    onTap: () {
+                                                                      Navigator.of(context, rootNavigator: true).pushNamed("/paymentMethods");
+                                                                    },
+                                                                    child: Container(
+                                                                      alignment:
+                                                                          Alignment
+                                                                              .center,
+                                                                      padding: const EdgeInsets
+                                                                          .symmetric(
+                                                                          horizontal:
+                                                                              8,
+                                                                          vertical:
+                                                                              6),
+                                                                      margin: const EdgeInsets
+                                                                          .symmetric(
+                                                                          vertical:
+                                                                              16),
+                                                                      decoration: BoxDecoration(
+                                                                          color: Theme.of(context)
+                                                                              .primaryColor
+                                                                              .withOpacity(
+                                                                                  0.05),
+                                                                          borderRadius:
+                                                                              BorderRadius.circular(
+                                                                                  18),
+                                                                          border: Border.all(
+                                                                              width:
+                                                                                  1,
+                                                                              color:
+                                                                                  Theme.of(context).primaryColor)),
+                                                                      child: Text(
+                                                                        "subscribe"
+                                                                            .tr,
+                                                                        style: Theme.of(
+                                                                                context)
+                                                                            .textTheme
+                                                                            .headlineSmall!
+                                                                            .copyWith(
+                                                                                fontWeight: FontWeight.normal),
+                                                                      ),
                                                                     ),
                                                                   )
                                                                 ],

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:wahaj/Models/ExamData.dart';
 import 'package:wahaj/Models/ExamResult.dart';
+import 'package:wahaj/Models/ExamResultMarks.dart';
 import 'package:wahaj/Models/SubjectExams.dart';
 import 'package:wahaj/Services/API/studentExam.dart';
 import 'package:wahaj/Models/CustomErrorException.dart';
@@ -9,7 +10,6 @@ class StudentExamController extends GetxController {
   StudentExamAPI studentExamAPI = StudentExamAPI();
   List<SubjectExam> exams = [];
   ExamResultModal? lastResult;
-
   int? subjectID;
   int? examType;
   ExamData? studentExam;
@@ -46,7 +46,9 @@ class StudentExamController extends GetxController {
   }
 
 checkExam() async {
-    await studentExamAPI.checkExam(result).then((response) {}).catchError((onError) {
+    return await studentExamAPI.checkExam(studentExam!.studentExamID, result).then((response) {
+      return response;
+    }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });
   }

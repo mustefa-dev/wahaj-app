@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
+import 'package:wahaj/Models/ExamResultMarks.dart';
 import 'package:wahaj/View/exams/pages/result.dart';
 import 'package:wahaj/View/exams/widget/custom/exit.dart';
 import 'package:wahaj/View/exams/widget/questions/singleChoice.dart';
@@ -18,6 +21,49 @@ class _ExamQuestionsState extends State<ExamQuestions> {
   final StudentExamController studentExamController = Get.find();
   int currentStep = 0;
   bool loading = false;
+  ExamResultMark resultMark = ExamResultMark(correct: 0, wrong: 0, score: 0, subject: '', count: '', time: '');
+  Duration duration = const Duration();
+  Timer? timer;
+  String twoDigit(int n) => n.toString().padLeft(2, '0');
+  String get seconds => twoDigit(duration.inSeconds.remainder(60));
+  String get minutes => twoDigit(duration.inMinutes.remainder(60));
+  String get hours => twoDigit(duration.inHours);
+
+  addTime() {
+    if (!mounted) return;
+
+    setState(() {
+      int seconds = duration.inSeconds + 1;
+      duration = Duration(seconds: seconds);
+    });
+  }
+
+  checkResult() async {
+    setState(() {
+      loading = true;
+    });
+
+    resultMark.time = "$hours:$minutes:$seconds";
+    await studentExamController
+        .checkExam()
+        .then((response) {
+      resultMark.score = response.data['score'];
+      Navigator.push(context, MaterialPageRoute(builder: (builder) => ExamResult(result: resultMark,)));
+    }).catchError((e) {
+    }).whenComplete(() {
+      setState(() {
+        loading = false;
+      });
+    });
+  }
+
+  @override
+  void initState() {
+    timer = Timer.periodic(const Duration(seconds: 1), (_) => addTime());
+    resultMark.count = studentExamController.studentExam!.questions.multiChoice.length.toString();
+    resultMark.subject = Get.locale!.languageCode == 'ar' ? studentExamController.studentExam!.examNameAR : studentExamController.studentExam!.examNameEN;
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -171,11 +217,19 @@ class _ExamQuestionsState extends State<ExamQuestions> {
                 Expanded(
                   child: SingleChoiceQuestion(
                       index: currentStep,
-                      update: () {
+                      update: (value) {
+                        if(value) {
+                          resultMark.correct++;
+                        } else {
+                          resultMark.wrong++;
+                        }
+
                         if(currentStep < (studentExamController.studentExam!.questions.multiChoice.length - 1)) {
                           setState(() {
                             currentStep++;
                           });
+                        } else {
+                          checkResult();
                         }
                       }),
                 ),
@@ -186,22 +240,7 @@ class _ExamQuestionsState extends State<ExamQuestions> {
                         padding: const EdgeInsets.only(bottom: 24.0),
                         child: PrimaryButton(
                             title: "done",
-                            onTapFun: () async {
-                              setState(() {
-                                loading = true;
-                              });
-
-                              await studentExamController
-                                  .checkExam()
-                                  .then((response) {
-                                    Navigator.push(context, MaterialPageRoute(builder: (builder) => const ExamResult()));
-                              }).catchError((e) {
-                              }).whenComplete(() {
-                                setState(() {
-                                  loading = false;
-                                });
-                              });
-                            }),
+                            onTapFun: () => checkResult()),
                       )
               ],
             ),

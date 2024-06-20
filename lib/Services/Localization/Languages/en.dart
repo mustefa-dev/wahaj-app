@@ -395,6 +395,16 @@ You will not be able to complete the test later""",
   "writeComment": "Write Comment ...",
   "privacyPolicy": "Privacy Policy",
   "retry": "Retry",
-  "deletedFavorites": "Deleted from favorites"
-
+  "deletedFavorites": "Deleted from favorites",
+  "remaining": "Remaining",
+  "subscriptionExpires": "for subscription expires",
+"deleteReason1": "The application is not working properly",
+"deleteReason2": "Alerts distract me from studying",
+"deleteReason3": "I am not happy with my experience with this app",
+"deleteReason4": "My account has been hacked",
+"deleteReason5": "I have an issue with app privacy",
+"deleteReason6": "I want a break from studying",
+"deleteReason7": "I want to open a new account",
+"deleteReason8": "Other",
+  "back": "Back"
 };

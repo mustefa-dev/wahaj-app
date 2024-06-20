@@ -50,7 +50,7 @@ class _StudyPlanScreenState extends State<StudyPlanScreen> {
                   padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
                   margin: const EdgeInsets.only(bottom: 12),
                   decoration: BoxDecoration(
-                    border: Border.all(width: 1, color: Colors.grey.shade400),
+                    border: Border.all(width: 0.8, color: Colors.grey.shade400),
                     borderRadius: BorderRadius.circular(14)
                   ),
                   child: Column(

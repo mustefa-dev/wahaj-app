@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:wahaj/Services/API/setting.dart';
 import 'package:wahaj/Models/CustomErrorException.dart';
 

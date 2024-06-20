@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
+import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
+import 'package:wahaj/View/account/loginScreen.dart';
 
 class DioInterceptor extends Interceptor {
   @override
@@ -33,7 +35,8 @@ class DioInterceptor extends Interceptor {
         // TODO: FORWARD TO 404 PAGE (No Data Found Page)
       } else if ((err.response!.statusCode == 401 ||
           err.response!.statusCode == 403) && !err.requestOptions.path.endsWith('auth/login')) {
-        // TODO: FORWARD TO 403 PAGE (Login Page)
+        Get.offAll(() => const LoginScreen());
+        // login
       } else if (err.response!.statusCode == 000) {
         // TODO: FORWARD TO 000 PAGE (Maintenances Page)
       }

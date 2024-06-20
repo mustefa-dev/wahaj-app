@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -19,7 +20,22 @@ class SupportCenter extends StatefulWidget {
 class _SupportCenterState extends State<SupportCenter> {
   final SettingController settingController = Get.find();
   List<SupportCenterQuestionItem> _data = [];
+  TextEditingController controller = TextEditingController();
   Future? _future;
+
+  onSearchTextChanged()  {
+    List<SupportCenterQuestionItem> searched = [];
+
+    if (controller.text.isEmpty) {
+      return _data;
+    }
+    for (var userDetail in _data) {
+      if (userDetail.headerValue.contains(controller.text) || userDetail.expandedValue.contains(controller.text)) {
+        searched.add(userDetail);
+      }
+    }
+    return searched;
+  }
 
   requestQuestions() async => settingController.getSetting((Get.locale!.languageCode == 'ar' ? 'common_questions_ar' : 'common_questions_en')).then((value) {
     getQuestions();
@@ -98,7 +114,10 @@ class _SupportCenterState extends State<SupportCenter> {
                         child: Text("commonQuestions".tr, style: Theme.of(context).textTheme.displayMedium,),
                       ),
                     ),
-                    CustomTextField(controller: TextEditingController(), label: 'search', hint: 'searchInSupportCenter'),
+                    CustomTextField(controller: controller, label: 'search', hint: 'searchInSupportCenter', onChanged: (value) {
+                      setState(() {
+                      });
+                    },),
                     Container(
                         width: size.width,
                         padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -113,7 +132,7 @@ class _SupportCenterState extends State<SupportCenter> {
                               _data[index].isExpanded = isExpanded;
                             });
                           },
-                          children: _data.map<ExpansionPanel>((SupportCenterQuestionItem item) {
+                          children: onSearchTextChanged().map<ExpansionPanel>((SupportCenterQuestionItem item) {
                             return ExpansionPanel(
                               backgroundColor: Colors.transparent,
                               headerBuilder: (BuildContext context, bool isExpanded) {

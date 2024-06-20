@@ -29,8 +29,8 @@ class CourseSubscription {
         subscriptionPackageNameEN: json['subscription_package_name_en'],
         startDate: json['start_date'],
         endDate: json['end_date'],
-        status: json['status'],
-        courses: json['courses'].map((element) => Information(id: element['id'].toString(), title: json['name']))
+        status: json['status'].toString(),
+        courses: (json['courses'] as List<dynamic>).map((element) => Information(id: element['id'].toString(), title: element['title'])).toList()
     );
   }
 }

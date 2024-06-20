@@ -4,6 +4,7 @@ class Favorite {
   final String? courseTitle;
   final String? courseID;
 
+
   Favorite(
       {required this.id,
       required this.title,

@@ -117,7 +117,7 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: studentsController.topThree
+                        children: studentsController.topThree.sublist(0, 3)
                             .map((student) => Expanded(
                                   child: Column(
                                     children: [
@@ -198,7 +198,7 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceAround,
                                 crossAxisAlignment: CrossAxisAlignment.end,
-                                children: studentsController.topThree
+                                children: studentsController.topThree.sublist(0, 3)
                                     .map((e) => SvgPicture.asset(
                                         "assets/svg/${e.degree}.svg"))
                                     .toList()),

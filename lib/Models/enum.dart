@@ -29,3 +29,8 @@ enum ChallengeTypes {
   storiesChallenge,
   sciExperiments,
 }
+
+enum Challenge {
+  normal,
+  timeChallenge
+}

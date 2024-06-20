@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:wahaj/Models/enum.dart';
 import 'package:wahaj/View/information/Pages/InformationBank/questions.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
@@ -13,11 +14,7 @@ class ChooseYourChallenge extends StatefulWidget {
 }
 
 class _ChooseYourChallengeState extends State<ChooseYourChallenge> {
-  List<String> challenge = [
-    'normal',
-    'timeChallenge',
-  ];
-  String selected = 'normal';
+  Challenge selected = Challenge.normal;
 
   // NORMAL
   final List<int> steps = [5, 10, 15, 20];
@@ -27,6 +24,11 @@ class _ChooseYourChallengeState extends State<ChooseYourChallenge> {
   final List<String> difficulties = ['difficult', 'medium', 'easy'];
   String difficulty = 'medium';
 
+  @override
+  void initState() {
+
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +55,7 @@ class _ChooseYourChallengeState extends State<ChooseYourChallenge> {
                     children: List.generate(2, (index) => GestureDetector(
                       onTap: () {
                         setState(() {
-                          selected = challenge[index];
+                          selected = Challenge.values[index];
                         });
                       },
                       child: Container(
@@ -61,7 +63,7 @@ class _ChooseYourChallengeState extends State<ChooseYourChallenge> {
                         width: size.width / 2.2,
                         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
                         decoration: BoxDecoration(
-                            border: (selected == challenge[index]) ? Border.all(width: 1.5, color: Theme.of(context).primaryColor) : Border.all(width: 1, color: Colors.grey.shade300),
+                            border: (selected == Challenge.values[index]) ? Border.all(width: 1.5, color: Theme.of(context).primaryColor) : Border.all(width: 1, color: Colors.grey.shade300),
                             borderRadius: BorderRadius.circular(12)
                         ),
                         child: Column(
@@ -69,13 +71,13 @@ class _ChooseYourChallengeState extends State<ChooseYourChallenge> {
                           children: [
                             SvgPicture.asset("assets/svg/${index == 1 ? 'time' : 'quesAns'}.svg",),
                             const SizedBox(height: 15,),
-                            Text(challenge[index].tr, style: Theme.of(context).textTheme.displaySmall,)
+                            Text(Challenge.values[index].name.tr, style: Theme.of(context).textTheme.displaySmall,)
                           ],
                         ),
                       ),
                     )),
                   ),
-                  if(selected == 'normal') ...[
+                  if(selected == Challenge.normal) ...[
                     Padding(
                       padding: const EdgeInsets.only(top: 30.0, bottom: 12),
                       child: Text("questionNumber".tr, style: Theme.of(context).textTheme.displaySmall,),
@@ -224,7 +226,7 @@ class _ChooseYourChallengeState extends State<ChooseYourChallenge> {
                 ],
               ),
               PrimaryButton(title: "startChallenge", onTapFun: () {
-                Navigator.push(context, MaterialPageRoute(builder: (builder) => ChallengeQuestions(id: id, level: difficulty, count: step, title: 'generalCulture')));
+                Navigator.push(context, MaterialPageRoute(builder: (builder) => ChallengeQuestions(id: id, level: difficulty, count: step, challenge: selected, title: 'generalCulture')));
               })
             ]
         ),

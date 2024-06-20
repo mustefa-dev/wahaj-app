@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:wahaj/Services/API/DIO/interceptor.dart';
-import 'package:wahaj/utils/secrets.dart';
+import 'package:wahaj/Utils/secrets.dart';
 
 class DioClient  {
-  static const String baseURL = '${Secrets.SERVER_BASE_URL}/api/';
+  static const String baseURL = '${Secrets.UAT_SERVER_BASE_URL}/api/';
   Dio dio = Dio();
 
 
@@ -17,7 +17,6 @@ class DioClient  {
       ..options.headers = {
         'content-Type': 'application/json',
         'accept': 'application/json',
-        'Accept-Ranges': 'bytes'
       };
     dio.interceptors.add(DioInterceptor());
     if (kDebugMode) {

@@ -5,7 +5,7 @@ import 'package:wahaj/Models/ExamChoice.dart';
 
 class SingleChoiceQuestion extends StatefulWidget {
   final int index;
-  final VoidCallback update;
+  final Function(bool) update;
   const SingleChoiceQuestion({super.key, required this.update, required this.index});
 
   @override
@@ -35,14 +35,13 @@ class _SingleChoiceQuestionState extends State<SingleChoiceQuestion> {
               answer = option;
               studentExamController.result.add({
                 "exam_question_id": studentExamController.studentExam!.questions.multiChoice[widget.index].id,
-                "student_exam_id": studentExamController.studentExam!.examID,
                 "choice_id": answer!.id,
-                "score": studentExamController.studentExam!.questions.multiChoice[widget.index].score
               });
             });
 
             if(widget.index < studentExamController.studentExam!.questions.multiChoice.length) {
-              await Future.delayed(const Duration(seconds: 1), widget.update);
+              await Future.delayed(const Duration(seconds: 1));
+              widget.update(answer!.isTrue == "1");
 
               setState(() {
                 answer = null;
