@@ -1,9 +1,9 @@
 import 'dart:ui';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/CoursesController.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/teacher/widget/appbar.dart';
 import 'package:wahaj/View/teacher/widget/brief.dart';
 import 'package:wahaj/View/teacher/widget/file_tab_body.dart';
@@ -22,6 +22,7 @@ class TeacherProfile extends StatefulWidget {
 
 class _TeacherProfileState extends State<TeacherProfile> {
   final CoursesController coursesController = Get.find();
+  final StudentsController studentsController = Get.find();
   bool loading = true;
 
   getCoursesDetails() async =>
@@ -59,8 +60,9 @@ class _TeacherProfileState extends State<TeacherProfile> {
           : SingleChildScrollView(
               padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
               child: Column(
+                  mainAxisSize: MainAxisSize.min,
                 children: [
-                  GestureDetector(
+                  if(!studentsController.subscribed(widget.id!)) GestureDetector(
                     onTap: () {
                       showModalBottomSheet(
                         context: context,
@@ -164,9 +166,10 @@ class _TeacherProfileState extends State<TeacherProfile> {
                   const SizedBox(
                     height: 16,
                   ),
-                  const CustomTabBar(
-                    tabs: ["lectures", "folders", "syllabic", "brief"],
-                    children: [
+                  CustomTabBar(
+                    height: size.height * 0.6,
+                    tabs: const ["lectures", "folders", "syllabic", "brief"],
+                    children: const [
                       LecturerExpandedTabBody(),
                       FileExpandedTabBody(),
                       SyllabicWidget(),

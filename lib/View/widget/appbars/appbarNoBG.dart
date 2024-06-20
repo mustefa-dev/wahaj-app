@@ -40,14 +40,17 @@ class CustomAppBarWithNoBackground extends StatelessWidget {
                         color: Theme.of(context).disabledColor)),
                 child: Transform.flip(flipX: (Get.locale!.languageCode == "en"), child: SvgPicture.asset("assets/svg/arrow2.svg")),
               ),
-            ) : const SizedBox(width: 80,),
-            Padding(
-              padding: EdgeInsets.only(top: size.width > 415 ? 5 : 10.0),
-              child: Text(
-                title.tr,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelLarge,
+            ) : const SizedBox(width: 44,),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.only(top: size.width > 415 ? 5 : 10.0, right: 8, left: 8),
+                child: Text(
+                  title.tr,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.labelLarge!.copyWith(fontSize: 18),
+                ),
               ),
             ),
             trailing != null ? trailing! : const SizedBox(width: 44,)

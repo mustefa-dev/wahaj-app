@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import 'package:wahaj/Models/CustomErrorException.dart';
-import 'package:wahaj/Models/SubscriptionModal.dart';
 import 'package:wahaj/Models/SubscriptionPackage.dart';
 import 'package:wahaj/Services/API/subscriptions.dart';
 
@@ -23,13 +22,6 @@ class SubscriptionsController extends GetxController {
 
   subscribe(String code) async {
     await subscriptionsAPI.subscribe(code).then((response) {
-    }).catchError((onError) {
-      throw CustomErrorException(onError).toString();
-    });
-  }
-
-  subscriptionFeature(String id) async {
-    await subscriptionsAPI.features(id).then((response) {
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });

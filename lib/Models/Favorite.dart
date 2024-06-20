@@ -1,29 +1,22 @@
 class Favorite {
   final String id;
-  final int userId;
-  final String relatedTo;
-  final int relatedId;
+  final String title;
+  final String? courseTitle;
+  final String? courseID;
+
 
   Favorite(
       {required this.id,
-      required this.userId,
-      required this.relatedTo,
-      required this.relatedId});
+      required this.title,
+        required this.courseID,
+        required this.courseTitle,});
 
   factory Favorite.fromJson(Map<String, dynamic> json) {
     return Favorite(
         id: json['id'].toString(),
-        userId: json['user_id'],
-        relatedTo: json['related_to'],
-        relatedId: json['related_to_id']);
+        title: json['title'],
+        courseTitle: json['course_title'],
+        courseID: json['course_id'] != null ? json['course_id'].toString() : json['course_id'],);
   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'user_id': userId,
-      'related_to': relatedTo,
-      'related_to_id': relatedId
-    };
-  }
 }

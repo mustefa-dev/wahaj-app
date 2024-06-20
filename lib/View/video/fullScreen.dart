@@ -1,25 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:video_player/video_player.dart';
-import 'package:wahaj/View/video/widget/toolbar.dart';
+import 'package:wahaj/Models/CourseVideo.dart';
+import 'package:wahaj/View/Video/widget/toolbar.dart';
+import 'package:wahaj/View/widget/custom/image.dart';
 
-class VideoPlayerWidget extends StatefulWidget {
-  final String url;
-  const VideoPlayerWidget({super.key, required this.url});
+class FullScreenVideoMode extends StatefulWidget {
+  final CourseVideo video;
+  const FullScreenVideoMode({
+    super.key,
+    required this.video,
+  });
 
   @override
-  State<VideoPlayerWidget> createState() => _VideoPlayerWidgetState();
+  State<FullScreenVideoMode> createState() => _FullScreenVideoModeState();
 }
 
-class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
+class _FullScreenVideoModeState extends State<FullScreenVideoMode> {
   late VideoPlayerController _controller;
   bool showControl = false;
 
   @override
   void initState() {
-    _controller = VideoPlayerController.networkUrl(Uri.parse(widget.url),
-        formatHint: VideoFormat.hls)
-      ..initialize().then((_) {
+    _controller = VideoPlayerController.networkUrl(
+      Uri.parse(widget.video.url),
+    )..initialize().then((_) {
         setState(() {});
       });
 
@@ -30,9 +35,8 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-        height: 240,
-        width: MediaQuery.of(context).size.width,
+    return Scaffold(
+      body: Center(
         child: _controller.value.isInitialized
             ? GestureDetector(
                 onTap: () {
@@ -45,7 +49,12 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      VideoPlayer(_controller),
+                      !_controller.value.isPlaying
+                          ? ImageWidget(
+                              image: widget.video.thumbnailPath,
+                              width: MediaQuery.of(context).size.width,
+                              height: 280)
+                          : VideoPlayer(_controller),
                       if (showControl)
                         Positioned(
                           left: 0,
@@ -125,23 +134,25 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
                           ),
                         ),
                       VideoToolBar(
-                          title: '',
-                          description: '',
-                          controller: _controller,
-                          collapse: false,
-                          url: widget.url,
-                          update: () {
-                            setState(() {});
-                          })
+                        video: widget.video,
+                        controller: _controller,
+                        collapse: true,
+                        update: () {
+                          setState(() {});
+                        },
+                      )
                     ],
                   ),
                 ),
               )
-            : const Center(child: CircularProgressIndicator.adaptive()));
+            : const Center(child: CircularProgressIndicator.adaptive()),
+      ),
+    );
   }
 
   @override
   void dispose() {
+    // await ScreenProtector.protectDataLeakageOn();
     _controller.dispose();
     super.dispose();
   }

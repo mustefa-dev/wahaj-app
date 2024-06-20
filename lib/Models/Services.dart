@@ -1,11 +1,17 @@
 import 'package:wahaj/Models/Choice.dart';
 import 'package:wahaj/Models/Chapter.dart';
 import 'package:wahaj/Models/Comment.dart';
+import 'package:wahaj/Models/CommentList.dart';
+import 'package:wahaj/Models/CourseSubscription.dart';
 import 'package:wahaj/Models/Exam.dart';
 import 'package:wahaj/Models/ExamChoice.dart';
 import 'package:wahaj/Models/ExamQuestion.dart';
+import 'package:wahaj/Models/Favorite.dart';
+import 'package:wahaj/Models/FavoriteList.dart';
 import 'package:wahaj/Models/IBScientificExperiment.dart';
+import 'package:wahaj/Models/MatchExam.dart';
 import 'package:wahaj/Models/MatchQuestion.dart';
+import 'package:wahaj/Models/Question.dart';
 import 'package:wahaj/Models/Review.dart';
 import 'package:wahaj/Models/ReviewList.dart';
 import 'package:wahaj/Models/SubjectCourse.dart';
@@ -119,6 +125,18 @@ List<MatchQuestion> getMatchQuestionList(List<dynamic> items) {
   return list;
 }
 
+List<Question> getChallengeQuestionList(List<dynamic> items) {
+  List<Question> list = [];
+  for (var element in items) {
+    try {
+      Question modal = Question.fromJson(element);
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
+  return list;
+}
 
 List<Choice> getChoicesList(List<dynamic> items) {
   List<Choice> list = [];
@@ -146,7 +164,6 @@ List<ExamChoice> getExamChoiceList(List<dynamic> items) {
   return list;
 }
 
-
 List<Review> getReviewList(ReviewListModal? item, List<dynamic> items) {
   List<Review> list = (item != null) ? item.data : [];
   for (var element in items) {
@@ -157,7 +174,32 @@ List<Review> getReviewList(ReviewListModal? item, List<dynamic> items) {
       print(e);
     }
   }
-  print(list);
+  return list;
+}
+
+List<Comment> getCommentList(CommentListModal? item, List<dynamic> items) {
+  List<Comment> list = (item != null) ? item.data : [];
+  for (var element in items) {
+    try {
+      Comment modal = Comment.fromJson(element);
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
+  return list;
+}
+
+List<Favorite> getFavoriteList(FavoriteListModal? item, List<dynamic> items) {
+  List<Favorite> list = (item != null) ? item.data : [];
+  for (var element in items) {
+    try {
+      Favorite modal = Favorite.fromJson(element);
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
   return list;
 }
 
@@ -174,6 +216,21 @@ List<IBScientificExperiment> getIBScientificExperimentList(
   }
   return list;
 }
+
+List<CourseSubscription> getCourseSubscriptionList(
+    List<dynamic> items) {
+  List<CourseSubscription> list = [];
+  for (var element in items) {
+    try {
+      CourseSubscription modal = CourseSubscription.fromJson(element);
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
+  return list;
+}
+
 
 List<Exam> getExamsList(List<dynamic> items) {
   List<Exam> list = [];
@@ -200,5 +257,21 @@ List<SubscriptionModal> getSubscriptionPackage(
     }
   }
   print(list);
+  return list;
+}
+
+List<MatchExam> getMatchPagesList(List<dynamic> items){
+  List<MatchExam> list = [];
+  for (var element in items) {
+    try {
+      MatchExam modal = MatchExam.fromJson({
+        'questions': element['questions'],
+        'choices': element['choices'],
+      });
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
   return list;
 }

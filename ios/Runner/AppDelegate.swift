@@ -1,6 +1,7 @@
 import UIKit
 import Flutter
 import flutter_downloader
+import FirebaseCore
 
 @UIApplicationMain
 @objc class AppDelegate: FlutterAppDelegate {

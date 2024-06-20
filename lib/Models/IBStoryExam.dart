@@ -1,3 +1,6 @@
+import 'package:wahaj/Models/Question.dart';
+import 'package:wahaj/Models/Services.dart';
+
 class IBStoryExamModal {
   final String id;
   final String language;
@@ -5,7 +8,7 @@ class IBStoryExamModal {
   final String body;
   final String image;
   final String categoryID;
-  final List<dynamic> questions;
+  final List<Question> questions;
 
   IBStoryExamModal(
       {required this.id, required this.language, required this.title, required this.body, required this.image, required this.categoryID,
@@ -19,7 +22,7 @@ class IBStoryExamModal {
       body: json['body'],
       image: json['image'],
       categoryID: json['category_id'].toString(),
-      questions: json['questions'],
+      questions: getChallengeQuestionList(json['questions']),
     );
   }
 }

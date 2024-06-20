@@ -18,7 +18,7 @@ class AuthorizationAPI {
     form.fields.add(MapEntry('phone_number', phone));
     form.fields.add(MapEntry('password', password));
 
-    return await dioClient.dio.post('login', data: form);
+    return await dioClient.dio.post('login/student', data: form);
   }
 
   Future logout() async {
@@ -63,7 +63,7 @@ class AuthorizationAPI {
   }
 
   Future delete() async {
-    return await dioClient.dio.delete('auth-user/delete');
+    return await dioClient.dio.delete('my-profile/delete');
   }
 
 }

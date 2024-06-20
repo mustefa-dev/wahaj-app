@@ -1,8 +1,7 @@
 import 'package:get/get.dart';
-import 'package:wahaj/Models/Exam.dart';
+import 'package:wahaj/Models/ExamData.dart';
 import 'package:wahaj/Models/ExamResult.dart';
-import 'package:wahaj/Models/Question.dart';
-import 'package:wahaj/Models/StudentExam.dart';
+import 'package:wahaj/Models/ExamResultMarks.dart';
 import 'package:wahaj/Models/SubjectExams.dart';
 import 'package:wahaj/Services/API/studentExam.dart';
 import 'package:wahaj/Models/CustomErrorException.dart';
@@ -11,10 +10,9 @@ class StudentExamController extends GetxController {
   StudentExamAPI studentExamAPI = StudentExamAPI();
   List<SubjectExam> exams = [];
   ExamResultModal? lastResult;
-
   int? subjectID;
   int? examType;
-  StudentExam? studentExam;
+  ExamData? studentExam;
   List<dynamic> result = [];
 
   lastExam() async {
@@ -41,14 +39,16 @@ class StudentExamController extends GetxController {
 
   startExam(String id) async {
     await studentExamAPI.startExam(examType ?? 1, subjectID!, id).then((response) {
-      studentExam = StudentExam.fromJson(response.data);
+      studentExam = ExamData.fromJson(response.data);
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });
   }
 
 checkExam() async {
-    await studentExamAPI.checkExam(result).then((response) {}).catchError((onError) {
+    return await studentExamAPI.checkExam(studentExam!.studentExamID, result).then((response) {
+      return response;
+    }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });
   }

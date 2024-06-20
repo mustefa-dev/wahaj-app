@@ -38,17 +38,19 @@ class PaymentStatus extends StatelessWidget {
                   child: Icon(Icons.close, color: Theme.of(context).colorScheme.error, size: 25,),
                 ),
                 Text(status.name.tr, style: Theme.of(context).textTheme.displayMedium,),
-                Text("successDesc".tr, textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall,)
-              ],),
-
-              if(status == PaymentProcessStatus.success) Column(children: [
-                SvgPicture.asset("assets/svg/payment_success.svg"),
-                const SizedBox(height: 20,),
-                Text(status.name.tr, style: Theme.of(context).textTheme.displayMedium,),
                 Text("failDesc".tr, textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall,)
               ],),
 
-              PrimaryButton(title: 'backToPayment', onTapFun: () {})
+              if(status == PaymentProcessStatus.success) Column(children: [
+                SvgPicture.asset("assets/svg/payment_success.svg", width: 200,),
+                const SizedBox(height: 20,),
+                Text(status.name.tr, style: Theme.of(context).textTheme.displayMedium,),
+                Text("successDesc".tr, textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall,)
+              ],),
+
+              PrimaryButton(title: 'backToPayment', onTapFun: () {
+                Navigator.of(context).pushNamedAndRemoveUntil("/layout",(r) => false);
+              })
             ],
           ),
         ),

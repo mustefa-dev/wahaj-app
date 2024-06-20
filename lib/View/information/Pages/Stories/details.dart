@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/IBStoryController.dart';
@@ -112,13 +111,15 @@ class _StoriesDetailsState extends State<StoriesDetails> {
                           ],
                         ),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 75.0),
+                      if(ibStoryController.exam!.questions.isNotEmpty) Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 80.0),
                         child: PrimaryButton(
                             title: "startChallenge",
                             onTapFun: () {
                               Navigator.push(context, MaterialPageRoute(builder: (builder) => ChallengeQuestions(
                                 id: widget.id,
+                                title: ibStoryController.exam!.title,
+                                list: ibStoryController.exam!.questions,
                               )));
                             }),
                       )

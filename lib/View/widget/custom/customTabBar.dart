@@ -6,10 +6,12 @@ class CustomTabBar extends StatefulWidget {
   final List<String> tabs;
   final List<Widget> children;
   final Function(int)? onTapClicked;
+  final double height;
   const CustomTabBar(
       {super.key,
       required this.tabs,
       required this.children,
+        required this.height,
       this.onTapClicked});
 
   @override
@@ -50,7 +52,6 @@ class _CustomTabBarState extends State<CustomTabBar>
               color: Theme.of(context).cardColor,
             ),
             onTap: (value) {
-              print("object");
               setState(() {
                 _tabController!.animateTo(value);
               });
@@ -81,7 +82,7 @@ class _CustomTabBarState extends State<CustomTabBar>
           ),
         ),
         SizedBox(
-          height: double.maxFinite,
+          height: widget.height,
           child: TabBarView(
             controller: _tabController,
             children: widget.children,

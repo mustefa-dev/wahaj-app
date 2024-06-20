@@ -26,7 +26,7 @@ class ImageWidget extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(radius ?? 0),
           child: CachedNetworkImage(
-            imageUrl: image.contains("http") ? image : "${Secrets.SERVER_BASE_URL}/$image",
+            imageUrl: image.contains("http") ? image : "${Secrets.UAT_SERVER_BASE_URL}/$image",
             imageBuilder: (context, imageProvider) => Container(
               decoration: BoxDecoration(
                 shape: shape ?? BoxShape.rectangle,

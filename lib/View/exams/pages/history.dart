@@ -40,134 +40,133 @@ class _SubjectExamResultState extends State<SubjectExamResult> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
           child: Column(
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 24),
-                margin: const EdgeInsets.symmetric(vertical: 10),
-                decoration: BoxDecoration(
-                    color: Theme.of(context).cardColor,
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: [kBoxShadow]),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Container(
-                                  width: 8,
-                                  height: 8,
-                                  decoration: const BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: Colors.black
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                                  child: Text(
-                                    "testNumber".tr,
-                                    style: Theme.of(context).textTheme.bodySmall,
-                                  ),
-                                ),
-                                Text(
-                                  "2/20",
-                                  style:
-                                  Theme.of(context).textTheme.displaySmall!.copyWith(
-                                      fontWeight: FontWeight.w600
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 15,),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Container(
-                                  width: 8,
-                                  height: 8,
-                                  decoration: const BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: Color(0xFF099997)
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                                  child: Text(
-                                    "correctAnswers".tr,
-                                    style: Theme.of(context).textTheme.bodySmall,
-                                  ),
-                                ),
-                                Text(
-                                  "2/20",
-                                  style:
-                                  Theme.of(context).textTheme.displaySmall!.copyWith(
-                                      fontWeight: FontWeight.w600
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 15,),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Container(
-                                  width: 8,
-                                  height: 8,
-                                  decoration: const BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: Color(0xFFFAA42D)
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                                  child: Text(
-                                    "wrongAnswers".tr,
-                                    style: Theme.of(context).textTheme.bodySmall,
-                                  ),
-                                ),
-                                Text(
-                                  "2/20",
-                                  style:
-                                  Theme.of(context).textTheme.displaySmall!.copyWith(
-                                      fontWeight: FontWeight.w600
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        CircularPercentIndicator(
-                          radius: 45.0,
-                          lineWidth: 17.0,
-                          backgroundWidth: 12.0,
-                          backgroundColor: const Color(0xffF4F4F4),
-                          percent: 0.65,
-                          linearGradient: const LinearGradient(
-                              colors: [Color(0xFFFAA42D), Color(0xFF099997)],
-                              stops: [0.5, 0.7]
-                          ),
-                          rotateLinearGradient: true,
-                          center: Text(
-                              "73%",
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall!
-                                  .copyWith(
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 16
-                              )),
-                          // progressColor: const Color(0xFFFAA42D)
-                        )
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-
+              // Container(
+              //   padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 24),
+              //   margin: const EdgeInsets.symmetric(vertical: 10),
+              //   decoration: BoxDecoration(
+              //       color: Theme.of(context).cardColor,
+              //       borderRadius: BorderRadius.circular(16),
+              //       boxShadow: [kBoxShadow]),
+              //   child: Column(
+              //     children: [
+              //       Row(
+              //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //         children: [
+              //           Column(
+              //             crossAxisAlignment: CrossAxisAlignment.start,
+              //             children: [
+              //               Row(
+              //                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //                 children: [
+              //                   Container(
+              //                     width: 8,
+              //                     height: 8,
+              //                     decoration: const BoxDecoration(
+              //                         shape: BoxShape.circle,
+              //                         color: Colors.black
+              //                     ),
+              //                   ),
+              //                   Padding(
+              //                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              //                     child: Text(
+              //                       "testNumber".tr,
+              //                       style: Theme.of(context).textTheme.bodySmall,
+              //                     ),
+              //                   ),
+              //                   Text(
+              //                     "2/20",
+              //                     style:
+              //                     Theme.of(context).textTheme.displaySmall!.copyWith(
+              //                         fontWeight: FontWeight.w600
+              //                     ),
+              //                   ),
+              //                 ],
+              //               ),
+              //               const SizedBox(height: 15,),
+              //               Row(
+              //                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //                 children: [
+              //                   Container(
+              //                     width: 8,
+              //                     height: 8,
+              //                     decoration: const BoxDecoration(
+              //                         shape: BoxShape.circle,
+              //                         color: Color(0xFF099997)
+              //                     ),
+              //                   ),
+              //                   Padding(
+              //                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              //                     child: Text(
+              //                       "correctAnswers".tr,
+              //                       style: Theme.of(context).textTheme.bodySmall,
+              //                     ),
+              //                   ),
+              //                   Text(
+              //                     "2/20",
+              //                     style:
+              //                     Theme.of(context).textTheme.displaySmall!.copyWith(
+              //                         fontWeight: FontWeight.w600
+              //                     ),
+              //                   ),
+              //                 ],
+              //               ),
+              //               const SizedBox(height: 15,),
+              //               Row(
+              //                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //                 children: [
+              //                   Container(
+              //                     width: 8,
+              //                     height: 8,
+              //                     decoration: const BoxDecoration(
+              //                         shape: BoxShape.circle,
+              //                         color: Color(0xFFFAA42D)
+              //                     ),
+              //                   ),
+              //                   Padding(
+              //                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              //                     child: Text(
+              //                       "wrongAnswers".tr,
+              //                       style: Theme.of(context).textTheme.bodySmall,
+              //                     ),
+              //                   ),
+              //                   Text(
+              //                     "2/20",
+              //                     style:
+              //                     Theme.of(context).textTheme.displaySmall!.copyWith(
+              //                         fontWeight: FontWeight.w600
+              //                     ),
+              //                   ),
+              //                 ],
+              //               ),
+              //             ],
+              //           ),
+              //           CircularPercentIndicator(
+              //             radius: 45.0,
+              //             lineWidth: 17.0,
+              //             backgroundWidth: 12.0,
+              //             backgroundColor: const Color(0xffF4F4F4),
+              //             percent: 0.65,
+              //             linearGradient: const LinearGradient(
+              //                 colors: [Color(0xFFFAA42D), Color(0xFF099997)],
+              //                 stops: [0.5, 0.7]
+              //             ),
+              //             rotateLinearGradient: true,
+              //             center: Text(
+              //                 "73%",
+              //                 style: Theme.of(context)
+              //                     .textTheme
+              //                     .displaySmall!
+              //                     .copyWith(
+              //                     fontWeight: FontWeight.w800,
+              //                     fontSize: 16
+              //                 )),
+              //             // progressColor: const Color(0xFFFAA42D)
+              //           )
+              //         ],
+              //       ),
+              //     ],
+              //   ),
+              // ),
               FutureBuilder(
                 future: _future,
                 builder: (context, snapshot) {
@@ -180,13 +179,14 @@ class _SubjectExamResultState extends State<SubjectExamResult> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                     Padding(
-                        padding: const EdgeInsets.only(top: 25.0, bottom: 15),
+                        padding: const EdgeInsets.only(bottom: 15),
                         child: Text(
                           "subjectTests".tr,
                           style: Theme.of(context).textTheme.displaySmall,
                         ),
                       ),
                       CustomTabBar(
+                          height: MediaQuery.of(context).size.height,
                           tabs: studentExamController.exams.map((e) => Get.locale!.languageCode == 'ar' ? e.nameAR : e.nameEN).toList(),
                           onTapClicked: (index) {
                             final StudentExamController studentExamController = Get.find();

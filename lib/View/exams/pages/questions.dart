@@ -1,15 +1,17 @@
+import 'dart:async';
+
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
-import 'package:wahaj/Models/Exam.dart';
+import 'package:wahaj/Models/ExamResultMarks.dart';
+import 'package:wahaj/View/exams/pages/result.dart';
 import 'package:wahaj/View/exams/widget/custom/exit.dart';
 import 'package:wahaj/View/exams/widget/questions/singleChoice.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 
 class ExamQuestions extends StatefulWidget {
-  final Exam exam;
-  const ExamQuestions({super.key, required this.exam});
+  const ExamQuestions({super.key});
 
   @override
   State<ExamQuestions> createState() => _ExamQuestionsState();
@@ -19,6 +21,49 @@ class _ExamQuestionsState extends State<ExamQuestions> {
   final StudentExamController studentExamController = Get.find();
   int currentStep = 0;
   bool loading = false;
+  ExamResultMark resultMark = ExamResultMark(correct: 0, wrong: 0, score: 0, subject: '', count: '', time: '');
+  Duration duration = const Duration();
+  Timer? timer;
+  String twoDigit(int n) => n.toString().padLeft(2, '0');
+  String get seconds => twoDigit(duration.inSeconds.remainder(60));
+  String get minutes => twoDigit(duration.inMinutes.remainder(60));
+  String get hours => twoDigit(duration.inHours);
+
+  addTime() {
+    if (!mounted) return;
+
+    setState(() {
+      int seconds = duration.inSeconds + 1;
+      duration = Duration(seconds: seconds);
+    });
+  }
+
+  checkResult() async {
+    setState(() {
+      loading = true;
+    });
+
+    resultMark.time = "$hours:$minutes:$seconds";
+    await studentExamController
+        .checkExam()
+        .then((response) {
+      resultMark.score = response.data['score'];
+      Navigator.push(context, MaterialPageRoute(builder: (builder) => ExamResult(result: resultMark,)));
+    }).catchError((e) {
+    }).whenComplete(() {
+      setState(() {
+        loading = false;
+      });
+    });
+  }
+
+  @override
+  void initState() {
+    timer = Timer.periodic(const Duration(seconds: 1), (_) => addTime());
+    resultMark.count = studentExamController.studentExam!.questions.multiChoice.length.toString();
+    resultMark.subject = Get.locale!.languageCode == 'ar' ? studentExamController.studentExam!.examNameAR : studentExamController.studentExam!.examNameEN;
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +122,7 @@ class _ExamQuestionsState extends State<ExamQuestions> {
                                   color: Theme.of(context).disabledColor,
                                 )),
                           ),
-                          Expanded(child: Text(Get.locale!.languageCode == 'ar' ? widget.exam.nameAR : widget.exam.nameEN,
+                          Expanded(child: Text(Get.locale!.languageCode == 'ar' ? studentExamController.studentExam!.examNameAR : studentExamController.studentExam!.examNameEN,
                               textAlign: TextAlign.center,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
@@ -109,7 +154,7 @@ class _ExamQuestionsState extends State<ExamQuestions> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: List.generate(
-                          (studentExamController.studentExam!.multiChoice.length),
+                          (studentExamController.studentExam!.questions.multiChoice.length),
                           (index) => DottedBorder(
                                 color: Theme.of(context).primaryColor,
                                 borderType: BorderType.Circle,
@@ -123,7 +168,7 @@ class _ExamQuestionsState extends State<ExamQuestions> {
                                   alignment: Alignment.center,
                                   margin: EdgeInsets.symmetric(
                                       horizontal: (size.width /
-                                          (studentExamController.studentExam!.multiChoice.length)) *
+                                          (studentExamController.studentExam!.questions.multiChoice.length)) *
                                           0.3),
                                   padding: const EdgeInsets.only(top: 2),
                                   decoration: BoxDecoration(
@@ -170,61 +215,32 @@ class _ExamQuestionsState extends State<ExamQuestions> {
             child: Column(
               children: [
                 Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        SingleChoiceQuestion(
-                            index: currentStep,
-                            id: widget.exam.id,
-                            update: () {
-                              print("cccc $currentStep");
-                              print("lllll ${(studentExamController.studentExam!.multiChoice.length)}");
+                  child: SingleChoiceQuestion(
+                      index: currentStep,
+                      update: (value) {
+                        if(value) {
+                          resultMark.correct++;
+                        } else {
+                          resultMark.wrong++;
+                        }
 
-                              if(currentStep < (studentExamController.studentExam!.multiChoice.length)) {
-                                setState(() {
-                                  currentStep++;
-                                });
-                              }
-                            }),
-                      ],
-                    ),
-                  ),
+                        if(currentStep < (studentExamController.studentExam!.questions.multiChoice.length - 1)) {
+                          setState(() {
+                            currentStep++;
+                          });
+                        } else {
+                          checkResult();
+                        }
+                      }),
                 ),
-                loading
+                if((currentStep ==
+                    (studentExamController.studentExam!.questions.multiChoice.length - 1))) loading
                     ? const CircularProgressIndicator.adaptive()
                     : Padding(
                         padding: const EdgeInsets.only(bottom: 24.0),
                         child: PrimaryButton(
-                            title: "nextQuestion",
-                            onTapFun: () async {
-                              // int.parse(widget.exam.questionCount)
-                              print("cccc $currentStep");
-                              print("lllll ${(studentExamController.studentExam!.multiChoice.length)}");
-                              if (currentStep <
-                                  (studentExamController.studentExam!.multiChoice.length)) {
-                                setState(() {
-                                  currentStep++;
-                                });
-                              } else {
-                                setState(() {
-                                  loading = true;
-                                });
-
-                                await studentExamController
-                                    .checkExam()
-                                    .then((response) {
-                                  Navigator.of(context, rootNavigator: true)
-                                      .pushNamedAndRemoveUntil(
-                                          "/examResult", (r) => false);
-                                }).catchError((e) {
-                                  print(e);
-                                }).whenComplete(() {
-                                  setState(() {
-                                    loading = false;
-                                  });
-                                });
-                              }
-                            }),
+                            title: "done",
+                            onTapFun: () => checkResult()),
                       )
               ],
             ),

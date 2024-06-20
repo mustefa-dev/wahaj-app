@@ -1,4 +1,4 @@
-package com.example.wahaj
+package com.wahaj
 
 import io.flutter.embedding.android.FlutterActivity
 

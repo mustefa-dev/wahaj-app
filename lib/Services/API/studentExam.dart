@@ -19,8 +19,9 @@ class StudentExamAPI {
     });
   }
 
-  Future checkExam(dynamic body) async {
+  Future checkExam(String id, dynamic body) async {
     return await dioClient.dio.post('student-exam/check-exam', data: {
+      "student_exam_id": id,
       "exam_questions": body
     });
   }

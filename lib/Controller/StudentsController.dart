@@ -4,6 +4,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
+import 'package:wahaj/Models/CourseSubscription.dart';
+import 'package:wahaj/Models/StudentCourse.dart';
 import 'package:wahaj/Models/StudentRank.dart';
 import 'package:wahaj/Services/API/students.dart';
 import 'package:wahaj/Models/CustomErrorException.dart';
@@ -17,6 +19,7 @@ class StudentsController extends GetxController {
   final AuthorizationController authorizationController = Get.find();
   List<TopThreeModal> topThree = [];
   List<StudentRank> ranking = [];
+  List<StudentCourse> course = [];
   TextEditingController name = TextEditingController();
   TextEditingController email = TextEditingController();
   Information? governorate;
@@ -25,6 +28,33 @@ class StudentsController extends GetxController {
   Information? stage;
   File? image;
   int? selected;
+
+  getRecentSubscribed() {
+    String date = student!.subscriptions.isEmpty ? '' : student!.subscriptions[0].endDate;
+    String name = student!.subscriptions.isEmpty ? '' : Get.locale!.languageCode == 'ar' ? student!.subscriptions[0].subscriptionPackageNameAR :  student!.subscriptions[0].subscriptionPackageNameEN;
+
+    for(CourseSubscription course in student!.subscriptions) {
+      DateTime lastDate = DateTime.parse(date);
+      DateTime courseDate = DateTime.parse(course.endDate);
+     if(lastDate.isBefore(courseDate) ) {
+       date = course.endDate;
+       name = Get.locale!.languageCode == 'ar' ? course.subscriptionPackageNameAR : course.subscriptionPackageNameEN;
+     }
+    }
+
+    return {'date': date, 'name': name };
+  }
+
+  bool subscribed(id) {
+    for(CourseSubscription item in student!.subscriptions) {
+      for(Information course in item.courses) {
+        if(course.id == id) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
 
   set select(File i) {
     image = i;
@@ -62,8 +92,6 @@ class StudentsController extends GetxController {
       } else {
         student = StudentFullDetails.fromJson(json.decode(info));
       }
-
-      print(student);
     });
   }
 
@@ -128,8 +156,11 @@ class StudentsController extends GetxController {
     if(selected == id) return;
 
     selected = id;
+    course = [];
     await studentsAPI.courses(id).then((response) async {
-
+      response.data.forEach((item) {
+        course.add(StudentCourse.fromJson(item));
+      });
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     }).whenComplete(() {});

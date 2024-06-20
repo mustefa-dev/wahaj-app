@@ -40,9 +40,9 @@ class _TopThreeExamWidgetState extends State<TopThreeExamWidget> {
         );
       } else if (snapshot.hasError) {
         print(snapshot.error);
-        return const NoDataErrorException();
+        return const SizedBox();
       }
-      return studentsController.topThree.isEmpty ? const NoDataErrorException() : Container(
+      return studentsController.topThree.isEmpty ? const SizedBox() : Container(
         width: size.width,
         height: 250,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),

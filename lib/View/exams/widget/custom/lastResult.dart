@@ -4,8 +4,6 @@ import 'package:get/get.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
 import 'package:wahaj/Theme/constant.dart';
-import 'package:wahaj/View/widget/button/primaryButton.dart';
-import 'package:wahaj/View/widget/custom/noData.dart';
 
 class LastExamResult extends StatefulWidget {
   const LastExamResult({super.key});
@@ -112,7 +110,7 @@ class _LastExamResultState extends State<LastExamResult> {
                         lineWidth: 4.0,
                         backgroundWidth: 6.0,
                         backgroundColor: const Color(0xffF4F4F4),
-                        percent: 0.25,
+                        percent:(int.parse(studentExamController.lastResult!.studentScore) / int.parse(studentExamController.lastResult!.examScore) ) * 1.0,
                         center: Column(
                           mainAxisAlignment:
                           MainAxisAlignment.spaceBetween,
@@ -124,19 +122,22 @@ class _LastExamResultState extends State<LastExamResult> {
                                 "assets/svg/test2.svg"),
                             Container(
                               padding: const EdgeInsets.only(
-                                  top: 6,
+                                  top: 3,
                                   right: 8,
                                   left: 8,
-                                  bottom: 2),
-                              margin: const EdgeInsets.only(
-                                  bottom: 5),
+                              bottom: 3),
                               decoration: const BoxDecoration(
                                   color: Color(0xFFF4F4F4),
                                   borderRadius: BorderRadius.only(
                                       topLeft:
                                       Radius.circular(20),
                                       topRight:
-                                      Radius.circular(20))),
+                                      Radius.circular(20),
+                                    bottomRight:
+                                      Radius.circular(20),
+                                    bottomLeft:
+                                    Radius.circular(20),
+                                  )),
                               child: Text(
                                 "${studentExamController.lastResult!.examScore}%",
                                 style: Theme.of(context)
@@ -153,15 +154,15 @@ class _LastExamResultState extends State<LastExamResult> {
                         progressColor: const Color(0xFFFAA42D))
                   ],
                 ),
-                const SizedBox(
-                  height: 30,
-                ),
-                PrimaryButton(
-                    title: "seeTestResult",
-                    onTapFun: () {
-                      Navigator.of(context, rootNavigator: true)
-                          .pushNamed("/examResult");
-                    })
+                // const SizedBox(
+                //   height: 30,
+                // ),
+                // PrimaryButton(
+                //     title: "seeTestResult",
+                //     onTapFun: () {
+                //       Navigator.of(context, rootNavigator: true)
+                //           .pushNamed("/examResult");
+                //     })
               ],
             ),
           ),

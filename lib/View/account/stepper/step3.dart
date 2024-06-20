@@ -17,12 +17,14 @@ class ThirdStep extends StatefulWidget {
 class _ThirdStepState extends State<ThirdStep> {
   final SchoolsController schoolsController = Get.find();
   final StagesController stagesController = Get.find();
+  final StudentsController studentsController = Get.find();
   Future? _future;
 
-  getSchoolList() async =>
-      await schoolsController.schoolsList().whenComplete(() async {
-        await stagesController.stageList();
-      });
+  getSchoolList() async {
+    return await schoolsController.schoolsList(studentsController.district!.id).whenComplete(() async {
+      await stagesController.stageList();
+    });
+  }
 
   @override
   void initState() {

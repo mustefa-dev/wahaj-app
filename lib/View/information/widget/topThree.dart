@@ -117,7 +117,7 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: studentsController.topThree
+                        children: studentsController.topThree.sublist(0, 3)
                             .map((student) => Expanded(
                                   child: Column(
                                     children: [
@@ -137,13 +137,18 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                                       Padding(
                                         padding: const EdgeInsets.symmetric(
                                             vertical:  4.0),
-                                        child: Text(
-                                          student.name,
-                                          textAlign: TextAlign.center,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall!.copyWith(
-                                              color: Theme.of(context).brightness == Brightness.light ? const Color(0xFF27272A) : Colors.black
+                                        child: SizedBox(
+                                          height: 40,
+                                          child: Text(
+                                            student.name,
+                                            textAlign: TextAlign.center,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall!.copyWith(
+                                                color: Theme.of(context).brightness == Brightness.light ? const Color(0xFF27272A) : Colors.black
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -193,7 +198,7 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceAround,
                                 crossAxisAlignment: CrossAxisAlignment.end,
-                                children: studentsController.topThree
+                                children: studentsController.topThree.sublist(0, 3)
                                     .map((e) => SvgPicture.asset(
                                         "assets/svg/${e.degree}.svg"))
                                     .toList()),

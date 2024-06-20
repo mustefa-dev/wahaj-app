@@ -175,7 +175,7 @@ final Map<String, String> enUS = {
   "monthly": "Monthly",
   "all": "All",
   "examNote1": "You can show the correct solution during the test.",
-  "examNote2": "Test is multiple choice.ة",
+  "examNote2": "Test is multiple choice.",
   "examNote3": "Final result appears upon submitting the test.",
   "examNote4":
       "If you have problems with the answer, you can review the material.",
@@ -393,6 +393,18 @@ You will not be able to complete the test later""",
   "weAreStillWorking": "We are still working on",
   "reviewsFeature": "Reviews feature",
   "writeComment": "Write Comment ...",
-  "privacyPolicy": "Privacy Policy"
-
+  "privacyPolicy": "Privacy Policy",
+  "retry": "Retry",
+  "deletedFavorites": "Deleted from favorites",
+  "remaining": "Remaining",
+  "subscriptionExpires": "for subscription expires",
+"deleteReason1": "The application is not working properly",
+"deleteReason2": "Alerts distract me from studying",
+"deleteReason3": "I am not happy with my experience with this app",
+"deleteReason4": "My account has been hacked",
+"deleteReason5": "I have an issue with app privacy",
+"deleteReason6": "I want a break from studying",
+"deleteReason7": "I want to open a new account",
+"deleteReason8": "Other",
+  "back": "Back"
 };

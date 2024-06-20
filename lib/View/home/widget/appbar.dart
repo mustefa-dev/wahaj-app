@@ -44,7 +44,7 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return SizedBox(
-      height: size.width > 415 ? 350 : 300,
+      height: oapsController.list.isNotEmpty ? size.width > 415 ? 350 : 300 : 280,
       child: Stack(
         children: [
           Container(
@@ -112,28 +112,28 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                               child: SvgPicture.asset(
                                   "assets/svg/notification.svg"),
                             ),
-                            Positioned(
-                              top: 0,
-                              child: Container(
-                                width: 20,
-                                height: 20,
-                                alignment: Alignment.center,
-                                padding: const EdgeInsets.only(top: 2),
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Color(0xFFFCDAD7),
-                                ),
-                                child: Text(
-                                  '1',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelSmall!
-                                      .copyWith(
-                                          fontWeight: FontWeight.w800,
-                                          fontSize: 14),
-                                ),
-                              ),
-                            ),
+                            // Positioned(
+                            //   top: 0,
+                            //   child: Container(
+                            //     width: 20,
+                            //     height: 20,
+                            //     alignment: Alignment.center,
+                            //     padding: const EdgeInsets.only(top: 2),
+                            //     decoration: const BoxDecoration(
+                            //       shape: BoxShape.circle,
+                            //       color: Color(0xFFFCDAD7),
+                            //     ),
+                            //     child: Text(
+                            //       '1',
+                            //       style: Theme.of(context)
+                            //           .textTheme
+                            //           .labelSmall!
+                            //           .copyWith(
+                            //               fontWeight: FontWeight.w800,
+                            //               fontSize: 14),
+                            //     ),
+                            //   ),
+                            // ),
                           ],
                         ),
                       ),
@@ -168,16 +168,12 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(
                     child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 15.0),
+                      padding: EdgeInsets.symmetric(vertical: 10.0),
                       child: CircularProgressIndicator.adaptive(),
                     ),
                   );
                 } else if (snapshot.hasError) {
-                  print(snapshot.error);
-                  return const Padding(
-                    padding: EdgeInsets.only(top: 90.0),
-                    child: NoDataErrorException(),
-                  );
+                  return const NoDataErrorException();
                 }
                 return oapsController.list.isEmpty
                     ? const NoDataErrorException()

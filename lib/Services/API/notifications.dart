@@ -1,3 +1,4 @@
+import 'package:wahaj/Models/Comment.dart';
 import 'package:wahaj/Services/API/DIO/client.dart';
 
 class NotificationAPI {
@@ -7,3 +8,5 @@ class NotificationAPI {
     return await dioClient.dio.get('notifications/for-auth-user');
   }
 }
+
+

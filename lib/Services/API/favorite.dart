@@ -7,6 +7,10 @@ class FavoriteAPI {
     return await dioClient.dio.get('courses/favored');
   }
 
+  Future videos() async {
+    return await dioClient.dio.get('videos/auth/favored');
+  }
+
   Future file(String id) async {
     return await dioClient.dio.post('files/$id/toggle-favorite');
   }

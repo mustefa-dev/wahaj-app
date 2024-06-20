@@ -1,6 +1,10 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:jiffy/jiffy.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Models/BagSection.dart';
 
 class BagScreen extends StatefulWidget {
@@ -11,15 +15,15 @@ class BagScreen extends StatefulWidget {
 }
 
 class _BagScreenState extends State<BagScreen> {
-  List<BagSectionModal> list = [
-    BagSectionModal(name: "plans", description: "plansDesc", route: "/studyPlanScreen"),
-    BagSectionModal(name: "ministries", description: "ministriesDesc", route: "/ministriesScreen"),
-  ];
-
+  final StudentsController studentsController = Get.find();
   List<BagSectionModal> sections = [
     BagSectionModal(name: "downloads", icon: "downloads", route: "/downloadedScreen"),
     BagSectionModal(name: "favorites", icon: "favorites", route: "/favoriteCourses"),
     BagSectionModal(name: "reviews", icon: "reviews", route: "/comingSoonScreen"),
+  ];
+  List<BagSectionModal> list = [
+    BagSectionModal(name: "plans", description: "plansDesc", route: "/studyPlanScreen"),
+    BagSectionModal(name: "ministries", description: "ministriesDesc", route: "/ministriesScreen"),
   ];
 
   @override
@@ -47,50 +51,50 @@ class _BagScreenState extends State<BagScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text("myCourse".tr, style: Theme.of(context).textTheme.displaySmall,),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8.0),
-                        child: Text("مشترك في 5 مواد وباقي يومان  \nعلى انتهاء اشتراك مادة الكيمياء  ",
-                          softWrap: true,
-                          maxLines: 2,
-                          style: Theme.of(context).textTheme.bodySmall,),
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.of(context, rootNavigator: true).pushNamed("/bagSubscriptions");
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(23),
-                              border: Border.all(width: 1, color: Theme.of(context).primaryColor)
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                  "learnMore".tr,
-                                  style: Theme.of(context).textTheme.headlineSmall
-                              ),
-                              const SizedBox(width: 5,),
-                              Icon(Icons.arrow_forward, color: Theme.of(context).primaryColor, size: 15,)
-                            ],
-                          ),
-                        ),
-                      )
-                    ],
-                  ),
                   Expanded(
-                    child: SizedBox(
-                        width: size.width * 0.3,
-                        child: Image.asset("assets/images/courses.png")),
-                  )
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text("myCourse".tr, style: Theme.of(context).textTheme.displaySmall,),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8.0),
+                          child: Text("${"remaining".tr} ${Jiffy.parse(studentsController.getRecentSubscribed()['date']).fromNow()}${"subscriptionExpires".tr} ${studentsController.getRecentSubscribed()['name']}",
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.bodySmall,),
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.of(context, rootNavigator: true).pushNamed("/bagSubscriptions");
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(23),
+                                border: Border.all(width: 1, color: Theme.of(context).primaryColor)
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                    "learnMore".tr,
+                                    style: Theme.of(context).textTheme.headlineSmall
+                                ),
+                                const SizedBox(width: 5,),
+                                Icon(Icons.arrow_forward, color: Theme.of(context).primaryColor, size: 15,)
+                              ],
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                      width: size.width * 0.25,
+                      child: Image.asset("assets/images/courses.png"))
 
                 ],
               )
@@ -105,7 +109,7 @@ class _BagScreenState extends State<BagScreen> {
                   },
                   child: Container(
                     padding: const EdgeInsets.all(24),
-                    margin: EdgeInsets.only(bottom: 8, right: list.indexOf(item) == 0 ? 8 : 0),
+                    margin: EdgeInsets.only(bottom: 8, right: Get.locale!.languageCode == 'en' ? list.indexOf(item) == 0 ? 8 : 0 : 0, left: Get.locale!.languageCode == 'ar' ? list.indexOf(item) == 0 ? 8 : 0 : 0),
                     decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(34),

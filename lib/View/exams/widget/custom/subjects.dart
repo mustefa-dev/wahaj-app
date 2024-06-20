@@ -53,7 +53,7 @@ class _ExamSubjectListState extends State<ExamSubjectList> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.only(top: 15.0, bottom: 10),
+                padding: const EdgeInsets.symmetric(vertical: 10),
                 child: Text(
                   "subjects".tr,
                   style: Theme.of(context).textTheme.displaySmall,

@@ -214,16 +214,16 @@ final Map<String, String> arIQ = {
   "secureCode": "الرمز السري",
   "enterKey": "أدخل مفتاح الإشتراك",
   "enterKeyDesc": "يتكون من احرف انكليزية وارقام فقط.",
-  "qrHintScan": "او قم بتصوير رمز الQR CODE",
+  "qrHintScan": "او قم بتصوير رمز QR CODE",
   "qrHintScanHint": 'قم بمسح رمز QR CODE',
   "completePayment": "اتمام عملية الدفع",
   "inProgress": "جاري التحقق",
   "inProgressDesc": "الرجاء انتظار الانتهاء من الدفع قبل أغلاق التطبيق.",
-  "success": "لم تنجح عملية الدفع",
-  "successDesc":
-      "لم تكتمل عملية الدفع بسبب خطأ ما, الرجاء اعادة المحاول او التأكد من ان البطاقة فعالة وتحتوي على رصيد.",
+  "success": "تم الدفع بنجاح",
+  "successDesc": "تم تفعيل الإشتراك. الرجاء العودة الى الرئيسية",
   "fail": "لم تنجح عملية الدفع",
-  "failDesc": "تم تفعيل الإشتراك. الرجاء العودة الى الرئيسية",
+  "failDesc":
+  "لم تكتمل عملية الدفع بسبب خطأ ما, الرجاء اعادة المحاول او التأكد من ان البطاقة فعالة وتحتوي على رصيد.",
   "backToPayment": "العودة الى عملية الدفع",
   "lastExamResult": "نتيجة اخر اختبار",
   "discountDesc": "اشترك بإستخدام مفتاح التفعيل واحسن مستواك الدراسي بنسة /0%.",
@@ -378,9 +378,20 @@ final Map<String, String> arIQ = {
   "weAreStillWorking": "ما زلنا نعمل على",
   "reviewsFeature": "ميزة المراجعات",
   "writeComment": "أكتب تعليق ...",
-  "privacyPolicy": "سياسة الخصوصية"
-
-
+  "privacyPolicy": "سياسة الخصوصية",
+  "retry": "اعادة",
+  "deletedFavorites": "تم الحذف من المفضلة",
+  "remaining": "متبقي",
+  "subscriptionExpires": "على انتهاء اشتراك",
+  "deleteReason1": "التطبيق لا يعمل بشكل صحيح",
+  "deleteReason2": "التنبيهات تلهيني عن الدراسة",
+  "deleteReason3": "انا غير سعيد بترجبتي في هذا التطبيق",
+  "deleteReason4": "تم تهكير حسابي",
+  "deleteReason5": "لدي مشكلة في خصوصية التطبيق",
+  "deleteReason6": "اريد استراحة من الدراسة",
+  "deleteReason7": "اريد ان افتج حساب جديد",
+  "deleteReason8": "اخرى",
+  "back": "عودة"
 
 };
 

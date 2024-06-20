@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:wahaj/Services/permission.dart';
 import 'package:wahaj/View/downloads/pages/video.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
+import 'package:wahaj/View/widget/custom/image.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
 
 class DownloadedScreen extends StatefulWidget {
@@ -31,13 +32,13 @@ class _DownloadedScreenState extends State<DownloadedScreen> {
 
   @pragma('vm:entry-point')
   static void downloadCallback(
-    String id,
-    int status,
-    int progress,
-  ) {
+      String id,
+      int status,
+      int progress,
+      ) {
     print(
       'Callback on background isolate: '
-      'task ($id) is in status ($status) and process ($progress)',
+          'task ($id) is in status ($status) and process ($progress)',
     );
 
     IsolateNameServer.lookupPortByName('downloader_send_port')
@@ -53,6 +54,8 @@ class _DownloadedScreenState extends State<DownloadedScreen> {
     }
 
     for (final task in tasks) {
+      task.thumbnail = task.filename!.substring(task.filename!.indexOf('-') + 1, task.filename!.length);
+      task.filename = task.filename!.substring(0, task.filename!.indexOf('-'));
       _items.add(task);
     }
     setState(() {});
@@ -83,102 +86,97 @@ class _DownloadedScreenState extends State<DownloadedScreen> {
         child: _items.isEmpty ? const NoDataErrorException() : Column(
             children: _items
                 .map((item) => GestureDetector(
-                      onTap: () async {
-                        Navigator.push(context, MaterialPageRoute(builder: (builder) => ViewDownloadedVideo(url: item.url)));
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        margin: const EdgeInsets.only(bottom: 10),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
+              onTap: () async {
+                Navigator.push(context, MaterialPageRoute(builder: (builder) => ViewDownloadedVideo(url: item.url, title: item.filename!, thumbnail: item.thumbnail!,)));
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                margin: const EdgeInsets.only(bottom: 10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Row(
+                        children: [
+                          if(item.thumbnail != null) Padding(
+                              padding: EdgeInsets.only(
+                                  left: Get.locale!.languageCode == 'ar'
+                                      ? 8.0
+                                      : 0,
+                                  right:
+                                  Get.locale!.languageCode == 'en'
+                                      ? 8.0
+                                      : 0),
+                              child: ImageWidget(
+                                width: 42,
+                                height: 42,
+                                shape: BoxShape.circle,
+                                image: item.thumbnail!,
+                              )),
+                          if (item.filename != null)
                             Expanded(
-                              child: Row(
-                                children: [
-                                  Padding(
-                                      padding: EdgeInsets.only(
-                                          left: Get.locale!.languageCode == 'ar'
-                                              ? 8.0
-                                              : 0,
-                                          right:
-                                              Get.locale!.languageCode == 'en'
-                                                  ? 8.0
-                                                  : 0),
-                                      child: Container(
-                                        width: 42,
-                                        height: 42,
-                                        decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(16),
-                                            image: const DecorationImage(
-                                                    image: AssetImage(
-                                                        "assets/images/review-bg.png"),
-                                                    fit: BoxFit.fill)),
-                                      )),
-                                  if (item.filename != null)
-                                    Expanded(
-                                      child: Text(
-                                        item.filename!.replaceAll('_', ' '),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall,
-                                      ),
-                                    ),
-                                ],
+                              child: Text(
+                                item.filename!.replaceAll('_', ' '),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall,
                               ),
                             ),
-                            GestureDetector(
-                              onTap: () async {
-                                setState(() {
-                                  delete = true;
-                                });
-                                await _delete(item.taskId);
-                              },
-                              child: delete
-                                  ? const Center(
-                                      child:
-                                          CircularProgressIndicator.adaptive())
-                                  : Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 5, horizontal: 10),
-                                      margin: const EdgeInsets.symmetric(horizontal: 5),
-                                      decoration: BoxDecoration(
-                                          color:
-                                              Theme.of(context).disabledColor,
-                                          borderRadius:
-                                              BorderRadius.circular(16)),
-                                      child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          SvgPicture.asset(
-                                            "assets/svg/close.svg",
-                                            width: 14,
-                                            height: 14,
-                                          ),
-                                          const SizedBox(
-                                            width: 4,
-                                          ),
-                                          Text(
-                                            "delete".tr,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall!
-                                                .copyWith(fontSize: 14),
-                                          )
-                                        ],
-                                      ),
-                                    ),
+                        ],
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () async {
+                        setState(() {
+                          delete = true;
+                        });
+                        await _delete(item.taskId);
+                      },
+                      child: delete
+                          ? const Center(
+                          child:
+                          CircularProgressIndicator.adaptive())
+                          : Container(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 5, horizontal: 10),
+                        margin: const EdgeInsets.symmetric(horizontal: 5),
+                        decoration: BoxDecoration(
+                            color:
+                            Theme.of(context).disabledColor,
+                            borderRadius:
+                            BorderRadius.circular(16)),
+                        child: Row(
+                          crossAxisAlignment:
+                          CrossAxisAlignment.center,
+                          children: [
+                            SvgPicture.asset(
+                              "assets/svg/close.svg",
+                              width: 14,
+                              height: 14,
                             ),
+                            const SizedBox(
+                              width: 4,
+                            ),
+                            Text(
+                              "delete".tr,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall!
+                                  .copyWith(fontSize: 14),
+                            )
                           ],
                         ),
                       ),
-                    ))
+                    ),
+                  ],
+                ),
+              ),
+            ))
                 .toList()),
       ),
     );

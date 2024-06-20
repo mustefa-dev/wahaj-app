@@ -20,6 +20,8 @@ class ComingSoonScreen extends StatelessWidget {
           SvgPicture.asset("assets/svg/CS3.svg"),
           Positioned(
               bottom: 0,
+              right: 0,
+              left: 0,
               child: SvgPicture.asset(
                 "assets/svg/CS1.svg",
                 height: 500,
@@ -46,6 +48,7 @@ class ComingSoonScreen extends StatelessWidget {
                         )),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Container(
                             padding: const EdgeInsets.symmetric(

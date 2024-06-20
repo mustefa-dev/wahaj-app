@@ -32,6 +32,7 @@ class _SecondStepState extends State<SecondStep> {
             onChanged: (item) {
               setState(() {
                 studentsController.governorate = item;
+                studentsController.district = null;
               });
             },
           ),
