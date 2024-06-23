@@ -137,11 +137,11 @@ class _StoriesDetailsState extends State<StoriesDetails> {
                       ),
                       const SizedBox(height: 100,),
                       if(ibStoryController.exam!.questions.isNotEmpty) Padding(
-                        padding: const EdgeInsets.only(bottom: 90.0),
+                        padding: const EdgeInsets.only(bottom: 85.0),
                         child: PrimaryButton(
                             title: "startChallenge",
                             onTapFun: () {
-                              Navigator.push(context, MaterialPageRoute(builder: (builder) => ChallengeQuestions(
+                              Navigator.of(context, rootNavigator: true).push(MaterialPageRoute(builder: (builder) => ChallengeQuestions(
                                 id: widget.id,
                                 title: ibStoryController.exam!.title,
                                 list: ibStoryController.exam!.questions,

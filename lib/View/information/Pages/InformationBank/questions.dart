@@ -428,7 +428,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                     padding: const EdgeInsets.only(
                                         top: 15.0, bottom: 25),
                                     child: Text(questions[current].question,
-                                        textAlign: TextAlign.start,
+                                        textAlign: TextAlign.center,
                                         style: Theme.of(context)
                                             .textTheme
                                             .displayMedium!
@@ -461,6 +461,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                                           .disabledColor)),
                                           child: Text(
                                             choice.choice,
+                                            textAlign: TextAlign.center,
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .displaySmall,

@@ -60,7 +60,7 @@ class _InformationScreenState extends State<InformationScreen> {
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: 80),
+                padding: const EdgeInsets.only(bottom: 85),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -298,7 +298,7 @@ class _InformationScreenState extends State<InformationScreen> {
 
             if (id != null)
               Padding(
-                padding: const EdgeInsets.only(bottom: 80.0),
+                padding: const EdgeInsets.only(bottom: 85.0),
                 child: PrimaryButton(
                     title: "startChallenge",
                     onTapFun: () {
