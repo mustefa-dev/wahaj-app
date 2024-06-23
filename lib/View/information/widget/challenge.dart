@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Models/ChallengeInformation.dart';
+import 'package:wahaj/View/comingSoon.dart';
 import 'package:wahaj/View/information/Pages/information.dart';
 
 class ChallengeWidget extends StatelessWidget {
@@ -13,11 +14,15 @@ class ChallengeWidget extends StatelessWidget {
     final size = MediaQuery.of(context).size;
     return InkWell(
       onTap: () {
-        Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (builder) =>
-                    InformationScreen(type: item.type)));
+        if(item.id == 3) {
+          Navigator.push(context, MaterialPageRoute(builder: (builder) => const ComingSoonScreen(title: "sciExperiments")));
+        } else {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (builder) =>
+                      InformationScreen(type: item.type)));
+        }
       },
       child: Container(
         width:

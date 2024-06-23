@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/information/widget/challenge.dart';
 import 'package:wahaj/View/information/widget/topThree.dart';
 import 'package:wahaj/Models/ChallengeInformation.dart';
@@ -12,6 +14,7 @@ class ChallengesScreen extends StatefulWidget {
 }
 
 class _ChallengesScreenState extends State<ChallengesScreen> {
+  final StudentsController studentsController = Get.find();
   List<ChallengeModal> list = [
     ChallengeModal(
         id: 1,
@@ -40,11 +43,19 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
+            // show 2 width
+            // not show 2 width
             SizedBox(
-              height: size.width > 415 ? 430 : 400,
-              child: const TopThreeStudentWidget(),
+              height: studentsController.show ? size.width > 415 ? 430 : 400 :
+              size.width > 415 ? 110 : 80,
+              child: TopThreeStudentWidget(
+                update: () {
+                  setState(() {
+                  });
+                }
+              ),
             ),
-            Padding(
+              Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
               child: Column(
                 children: [

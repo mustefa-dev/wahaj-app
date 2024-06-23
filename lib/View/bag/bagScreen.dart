@@ -1,11 +1,10 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Models/BagSection.dart';
+import 'package:wahaj/View/comingSoon.dart';
 
 class BagScreen extends StatefulWidget {
   const BagScreen({super.key});
@@ -39,7 +38,7 @@ class _BagScreenState extends State<BagScreen> {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12.0),
           child: Column(children: [
-            Container(
+            if(studentsController.getRecentSubscribed()['date'].toString().isNotEmpty) Container(
               width: size.width,
               padding: const EdgeInsets.all(24),
               margin: const EdgeInsets.only(bottom: 12),
@@ -156,8 +155,12 @@ class _BagScreenState extends State<BagScreen> {
                 children: sections.map((e) => Expanded(
                   child: GestureDetector(
                     onTap: () {
-                      Navigator.of(context, rootNavigator: true).pushNamed(e.route);
-                    },
+                      if(e.name == "reviews") {
+                        Navigator.push(context, MaterialPageRoute(builder: (builder) => const ComingSoonScreen(title: "reviewsFeature")));
+                      } else {
+                        Navigator.of(context, rootNavigator: true).pushNamed(e.route);
+                      }
+                      },
                     child: Container(
                       padding: const EdgeInsets.all(18),
                       margin: const EdgeInsets.only(bottom: 8, right: 5),

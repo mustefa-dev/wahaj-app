@@ -7,10 +7,8 @@ import 'package:wahaj/View/account/setupNewPassword.dart';
 import 'package:wahaj/View/account/signupScreen.dart';
 import 'package:wahaj/View/account/verifyOTP.dart';
 import 'package:wahaj/View/bag/subscription.dart';
-import 'package:wahaj/View/comingSoon.dart';
 import 'package:wahaj/View/downloads/downloaded.dart';
 import 'package:wahaj/View/exams/pages/history.dart';
-import 'package:wahaj/View/exams/pages/result.dart';
 import 'package:wahaj/View/favorite/favoriteCourses.dart';
 import 'package:wahaj/View/home/home.dart';
 import 'package:wahaj/View/information/Pages/InformationBank/chooseChallenge.dart';
@@ -19,7 +17,6 @@ import 'package:wahaj/View/layout/layoutScreen.dart';
 import 'package:wahaj/View/ministries/ministries.dart';
 import 'package:wahaj/View/notification/notifications.dart';
 import 'package:wahaj/View/payment/card.dart';
-import 'package:wahaj/View/payment/methods.dart';
 import 'package:wahaj/View/payment/scan.dart';
 import 'package:wahaj/View/plans/studyPlan.dart';
 import 'package:wahaj/View/profile/pages/account/information.dart';
@@ -74,8 +71,6 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const UpdatePasswordPage());
       case '/subjectExamResult':
         return MaterialPageRoute(builder: (_) => const SubjectExamResult());
-      case '/paymentMethods':
-        return MaterialPageRoute(builder: (_) => const PaymentMethods());
       case '/creditCardPayment':
         return MaterialPageRoute(builder: (_) => const CreditCardPayment());
       case '/supportCenter':
@@ -114,8 +109,6 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const ContactWithUs());
       case '/QRCodeScanning':
         return MaterialPageRoute(builder: (_) => const QRCodeScanning());
-      case '/comingSoonScreen':
-        return MaterialPageRoute(builder: (_) => const ComingSoonScreen());
       case '/privacyPolicy':
         return MaterialPageRoute(builder: (_) => const PrivacyPolicy());
       default:

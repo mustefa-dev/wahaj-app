@@ -85,11 +85,11 @@ final Map<String, String> arIQ = {
   "experienceYears": "سنوات الخبرة",
   "lectureNumber": "عدد المحاضرات",
   "subscribeWithTeacher": "اشترك مع الاستاذ",
-  "lectures": "المحاظرات",
+  "lectures": "المحاضرات",
   "folders": "الملفات",
   "syllabic": "المنهاج",
   "brief": "نبذة عن الاستاذ",
-  "specialDiscount": "اشترك لمشاهدة المحاظرات",
+  "specialDiscount": "اشترك لمشاهدة المحاضرات",
   "subscribeNow100": "ادخل مفتاح التفعيل",
   "subscribeNow": "اشترك الان",
   "more": "المزید",
@@ -226,7 +226,7 @@ final Map<String, String> arIQ = {
   "لم تكتمل عملية الدفع بسبب خطأ ما, الرجاء اعادة المحاول او التأكد من ان البطاقة فعالة وتحتوي على رصيد.",
   "backToPayment": "العودة الى عملية الدفع",
   "lastExamResult": "نتيجة اخر اختبار",
-  "discountDesc": "اشترك بإستخدام مفتاح التفعيل واحسن مستواك الدراسي بنسة /0%.",
+  "discountDesc": "اشترك بإستخدام مفتاح التفعيل وحسن مستواك الدراسي.",
   "selectCorrectAnswers": "اختر الاجابات الصائبة",
   "fillBlank": "املئ الفراغ التالي",
   "selectCorrectAnswer": "اختر الاجابة الصائبة",
@@ -391,7 +391,11 @@ final Map<String, String> arIQ = {
   "deleteReason6": "اريد استراحة من الدراسة",
   "deleteReason7": "اريد ان افتج حساب جديد",
   "deleteReason8": "اخرى",
-  "back": "عودة"
+  "back": "عودة",
+  "viewSubscriptions": "عرض الاشتراكات",
+  "price": "السعر",
+  "expirationDate": "متوفر لغاية",
+  "selectDeleteReason": "يرجى اختيار سبب حذف الحساب"
 
 };
 

@@ -470,7 +470,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                 ],
                               ),
                               Padding(
-                                padding: const EdgeInsets.only(bottom: 25.0),
+                                padding: const EdgeInsets.only(bottom: 85.0),
                                 child: PrimaryButton(
                                     title: (current < (questions.length - 1))
                                         ? "next"

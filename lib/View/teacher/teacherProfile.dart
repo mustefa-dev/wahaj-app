@@ -129,8 +129,9 @@ class _TeacherProfileState extends State<TeacherProfile> {
                                     ),
                                   ),
                                   PrimaryButton(
-                                      title: "subscribeNow100", onTapFun: () {
-                                        Navigator.of(context, rootNavigator: true).pushNamed("/paymentMethods");
+                                      title: "viewSubscriptions", onTapFun: () {
+                                        ////
+                                        Navigator.of(context, rootNavigator: true).pushNamed("/subscriptions");
                                   })
                                 ],
                               ),

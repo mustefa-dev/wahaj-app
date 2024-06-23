@@ -34,7 +34,7 @@ class _SubjectWidgetState extends State<SubjectWidget> {
             return const Center(
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: 15.0),
-                child: CircularProgressIndicator.adaptive(),
+                child: SizedBox()
               ),
             );
           } else if (snapshot.hasError) {

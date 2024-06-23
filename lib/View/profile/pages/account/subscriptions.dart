@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/SubscriptionsController.dart';
 import 'package:wahaj/Services/utils.dart';
-import 'package:wahaj/View/payment/qr_code.dart';
+import 'package:wahaj/View/payment/methods.dart';
 import 'package:wahaj/View/widget/appbars/appbarNoBG.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
@@ -21,8 +21,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
   bool loadingMore = false;
   String expanded = "";
 
-  getSubscriptionList() async =>
-      await subscriptionsController.getSubscriptionList().whenComplete(() {
+  getSubscriptionList() async => subscriptionsController.getSubscriptionList().whenComplete(() {
         setState(() {
           loadingMore = false;
         });
@@ -410,10 +409,12 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                               height: 10,
                             ),
                             if(subscriptionsController.hasMore) loadingMore ? const Center(child: CircularProgressIndicator.adaptive(),) : SecondaryButton(title: 'loadMore', onTapFun: () async {
+                              print("object");
                               setState(() {
                                 loadingMore = true;
                               });
-                              await getSubscriptionList();
+                              getSubscriptionList();
+
                             }),
                             const SizedBox(height: 10,),
                             if(expanded.isNotEmpty) PrimaryButton(
@@ -421,7 +422,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                 onTapFun: () {
                                   Navigator.of(context).push(MaterialPageRoute(
                                       builder: (builder) =>
-                                          const QRCodeMethod()));
+                                          PaymentMethods(subscription: subscriptionsController.subscriptionPackage!.subscriptions.firstWhere((element) => element.id == expanded),)));
                                 }),
 
                             const SizedBox(height: 350,)

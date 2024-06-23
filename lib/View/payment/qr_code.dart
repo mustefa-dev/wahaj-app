@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/SubscriptionsController.dart';
+import 'package:wahaj/Models/SubscriptionModal.dart';
 import 'package:wahaj/Models/enum.dart';
 import 'package:wahaj/Services/permission.dart';
 import 'package:wahaj/Theme/constant.dart';

@@ -4,10 +4,10 @@ import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/widget/appbars/appbarNoBG.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
-import 'package:wahaj/View/widget/custom/noData.dart';
 
 class TopThreeStudentWidget extends StatefulWidget {
-  const TopThreeStudentWidget({super.key});
+  final VoidCallback update;
+  const TopThreeStudentWidget({super.key, required this.update});
 
   @override
   State<TopThreeStudentWidget> createState() => _TopThreeStudentWidgetState();
@@ -17,7 +17,9 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
   final StudentsController studentsController = Get.find();
   Future? _future;
 
-  getThreeStudent() async => studentsController.topThreeStudents();
+  getThreeStudent() async => studentsController.topThreeStudents().then((value) {
+    widget.update();
+  });
 
   @override
   void initState() {
@@ -32,23 +34,19 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
         future: _future,
         builder: (ctx, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: Padding(
-                padding: EdgeInsets.symmetric(vertical: 15.0),
-                child: CircularProgressIndicator.adaptive(),
+            return const SafeArea(
+              child: Center(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 20.0),
+                  child: CircularProgressIndicator.adaptive(),
+                ),
               ),
             );
           } else if (snapshot.hasError) {
             print(snapshot.error);
-            return const Padding(
-              padding: EdgeInsets.only(top: 150.0),
-              child: NoDataErrorException(),
-            );
+            return const SizedBox();
           }
-          return studentsController.topThree.isEmpty ? const Padding(
-            padding: EdgeInsets.only(top: 150.0),
-            child: NoDataErrorException(),
-          ) : Stack(
+          return Stack(
             fit: StackFit.expand,
             children: [
               Positioned(
@@ -56,6 +54,7 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                 child: CustomAppBarWithNoBackground(
                   title: 'information',
                   trailing: Container(
+                    margin: EdgeInsets.only(top: size.width > 415 ? 6 : 10),
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
                     decoration: BoxDecoration(
@@ -65,7 +64,7 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                     child: Row(
                       children: [
                         Text(
-                          '3',
+                          studentsController.student!.ibPoints,
                           style: Theme.of(context)
                               .textTheme
                               .displaySmall!
@@ -87,7 +86,7 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                   ),
                 ),
               ),
-              Positioned(
+              if(studentsController.show) Positioned(
                 top: size.width > 415 ? 110 : 70,
                 right: 12,
                 left: 12,

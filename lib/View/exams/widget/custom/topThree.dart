@@ -35,7 +35,7 @@ class _TopThreeExamWidgetState extends State<TopThreeExamWidget> {
         return const Center(
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: 15.0),
-            child: CircularProgressIndicator.adaptive(),
+            child: SizedBox()
           ),
         );
       } else if (snapshot.hasError) {

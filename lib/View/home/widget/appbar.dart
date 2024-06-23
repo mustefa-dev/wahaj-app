@@ -11,7 +11,6 @@ import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/profile/profileScreen.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
-import 'package:wahaj/View/widget/custom/noData.dart';
 
 class LayoutHeaderWidget extends StatefulWidget {
   const LayoutHeaderWidget({super.key});
@@ -44,11 +43,11 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return SizedBox(
-      height: oapsController.list.isNotEmpty ? size.width > 415 ? 350 : 300 : 280,
+      height: oapsController.list.isNotEmpty ? size.width > 415 ? 350 : 300 : 160,
       child: Stack(
         children: [
           Container(
-            height: 240,
+            height: oapsController.list.isEmpty ? 160 : 240,
             color: Theme.of(context).primaryColor,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             child: SafeArea(
@@ -104,7 +103,7 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                             Container(
                               width: 50,
                               height: 50,
-                              padding: const EdgeInsets.all(10),
+                              padding: const EdgeInsets.symmetric(horizontal: 10),
                               decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: Color.fromRGBO(255, 255, 255, 0.15),
@@ -148,7 +147,7 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                         child: Container(
                           width: 50,
                           height: 50,
-                          padding: const EdgeInsets.all(10),
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
                           decoration: const BoxDecoration(
                             shape: BoxShape.circle,
                             color: Color.fromRGBO(255, 255, 255, 0.15),
@@ -166,17 +165,19 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
               future: _future,
               builder: (ctx, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 10.0),
-                      child: CircularProgressIndicator.adaptive(),
+                  return const SafeArea(
+                    child: Center(
+                      child: Padding(
+                        padding: EdgeInsets.only(top: 45.0),
+                        child: CircularProgressIndicator.adaptive(),
+                      ),
                     ),
                   );
                 } else if (snapshot.hasError) {
-                  return const NoDataErrorException();
+                  return const SizedBox();
                 }
                 return oapsController.list.isEmpty
-                    ? const NoDataErrorException()
+                    ? const SizedBox()
                     : Positioned(
                         bottom: 0,
                         right: 0,

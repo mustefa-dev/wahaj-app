@@ -179,7 +179,7 @@ final Map<String, String> enUS = {
   "examNote3": "Final result appears upon submitting the test.",
   "examNote4":
       "If you have problems with the answer, you can review the material.",
-  "examStart": "Exam Start",
+  "examStart": "Start Exam",
   "report": "Report",
   "save": "Save",
   "displayAnswer": "Display Answer",
@@ -236,7 +236,7 @@ You will not be able to complete the test later""",
       "The subscription has been activated. Please return to the main page",
   "backToPayment": "Back to the payment process",
   "discountDesc":
-      "Subscribe using the activation key and improve your academic level by 0%.",
+      "Subscribe using the activation key and improve your academic level.",
   "selectCorrectAnswers": "Choose the correct answers",
   "fillBlank": "Fill in the following blank",
   "selectCorrectAnswer": "Choose the correct answer",
@@ -406,5 +406,9 @@ You will not be able to complete the test later""",
 "deleteReason6": "I want a break from studying",
 "deleteReason7": "I want to open a new account",
 "deleteReason8": "Other",
-  "back": "Back"
+  "back": "Back",
+  "viewSubscriptions": "View Subscriptions",
+  "price": "Price",
+  "expirationDate": "Available till",
+  "selectDeleteReason": "Please select the reason to delete your account"
 };

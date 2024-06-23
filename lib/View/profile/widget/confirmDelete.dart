@@ -3,7 +3,8 @@ import 'package:get/get.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
 
 class ConfirmAccountDeleteDialog extends StatefulWidget {
-  const ConfirmAccountDeleteDialog({super.key,});
+  final String selected;
+  const ConfirmAccountDeleteDialog({super.key, required this.selected});
 
   @override
   State<ConfirmAccountDeleteDialog> createState() => _ConfirmAccountDeleteDialogState();
@@ -39,7 +40,7 @@ class _ConfirmAccountDeleteDialogState extends State<ConfirmAccountDeleteDialog>
                     });
 
                     await authorizationController
-                        .delete()
+                        .delete(widget.selected)
                         .then((v) {
                       Navigator.of(context,
                           rootNavigator: true)

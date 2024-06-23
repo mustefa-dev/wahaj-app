@@ -218,7 +218,7 @@ class _OurTeachersScreenState extends State<OurTeachersScreen> {
                                                                   // Subscribe Button
                                                                   if(!studentsController.subscribed(item.id)) GestureDetector(
                                                                     onTap: () {
-                                                                      Navigator.of(context, rootNavigator: true).pushNamed("/paymentMethods");
+                                                                      Navigator.of(context, rootNavigator: true).pushNamed("/subscriptions");
                                                                     },
                                                                     child: Container(
                                                                       alignment:

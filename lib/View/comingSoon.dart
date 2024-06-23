@@ -3,7 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 class ComingSoonScreen extends StatelessWidget {
-  const ComingSoonScreen({super.key});
+  final String title;
+  const ComingSoonScreen({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +75,7 @@ class ComingSoonScreen extends StatelessWidget {
                           width: 5,
                         ),
                         Text(
-                          "reviewsFeature".tr,
+                          title.tr,
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context)
                               .textTheme
