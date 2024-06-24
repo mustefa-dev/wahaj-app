@@ -10,12 +10,22 @@ class AuthorizationAPI {
       "otp": otp
     });
   }
-  ///auth-user/delete
+
+  String replaceArabicNumber(String input) {
+    const english = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+    const arabic = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+    for (int i = 0; i < english.length; i++) {
+      input = input.replaceAll(arabic[i], english[i]);
+    }
+    return input;
+  }
+
   Future login(
       String phone,
       String password,) async {
     FormData form = FormData();
-    form.fields.add(MapEntry('phone_number', phone));
+    form.fields.add(MapEntry('phone_number', replaceArabicNumber(phone)));
     form.fields.add(MapEntry('password', password));
 
     return await dioClient.dio.post('login/student', data: form);

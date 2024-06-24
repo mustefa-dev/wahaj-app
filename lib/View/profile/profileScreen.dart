@@ -59,8 +59,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               title: '',
               bottom: Positioned(
                 top: size.width > 415 ? 120 : 80,
-                right: 0,
-                left: 0,
+                right: 150,
+                left: 150,
                 child: ImageWidget(
                   width: 90,
                   height: 90,
@@ -146,7 +146,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                         },
                                         child: Padding(
                                           padding: EdgeInsets.only(
-                                              top: item.list.indexOf(e) == 0
+                                              top: (item.list.indexOf(e) == 0)
                                                   ? 9
                                                   : 0,
                                               right: 12,

@@ -28,7 +28,7 @@ class TabRecord extends StatelessWidget {
         enabled: checkEnable != null ? (children.isNotEmpty) : true,
         iconColor: Theme.of(context).disabledColor,
         collapsedIconColor: Theme.of(context).disabledColor,
-        initiallyExpanded: initiallyExpanded ?? true,
+        initiallyExpanded: initiallyExpanded ?? false,
         childrenPadding: const EdgeInsets.symmetric(
             vertical: 16, horizontal: 12),
         onExpansionChanged: (v) {

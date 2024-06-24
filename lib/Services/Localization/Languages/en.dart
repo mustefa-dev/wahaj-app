@@ -228,12 +228,11 @@ You will not be able to complete the test later""",
   "inProgress": "Verifying",
   "inProgressDesc":
       "Please wait for payment to complete before closing the application.",
-  "success": "The payment was not successful",
-  "successDesc":
-      "The payment process was not completed due to an error. Please try again or make sure that the card is active and has a balance.",
   "fail": "The payment was not successful",
   "failDesc":
-      "The subscription has been activated. Please return to the main page",
+      "The payment process was not completed due to an error. Please try again or make sure that the card is active and has a balance.",
+  "success": "The payment was successfully complete",
+  "successDesc": "The subscription has been activated. Please return to the main page",
   "backToPayment": "Back to the payment process",
   "discountDesc":
       "Subscribe using the activation key and improve your academic level.",

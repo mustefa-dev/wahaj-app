@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/SubscriptionsController.dart';
-import 'package:wahaj/Models/SubscriptionModal.dart';
-import 'package:wahaj/Models/enum.dart';
 import 'package:wahaj/Services/permission.dart';
 import 'package:wahaj/Theme/constant.dart';
 import 'package:wahaj/View/payment/status.dart';
@@ -156,23 +154,7 @@ class _QRCodeMethodState extends State<QRCodeMethod> {
                   loading  ? const Center(child: CircularProgressIndicator.adaptive(),) : PrimaryButton(title: "completePayment", onTapFun: () async {
                     if(controller.text.isEmpty) return;
 
-                    setState(() {
-                      loading = true;
-                      message = null;
-                    });
-
-                    await subscriptionsController.subscribe(controller.text).then((value) {
-                      Navigator.push(context, MaterialPageRoute(builder: (builder) => const PaymentStatus(status: PaymentProcessStatus.success)));
-                    }).catchError((e) {
-                      setState(() {
-                        message = e;
-                        loading = false;
-                      });
-                    }).whecComplete(() {
-                      setState(() {
-                        loading = false;
-                      });
-                    });
+                    Navigator.push(context, MaterialPageRoute(builder: (builder) => PaymentStatus(code: controller.text)));
                   })
                 ],
               )
