@@ -234,7 +234,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                 flex: 1,
                                 child: Column(
                                   children: [
-                                    Text("false".tr,
+                                    Text("wrongAnswer".tr,
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodySmall),
@@ -262,7 +262,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                 child: Column(
                                   children: [
                                     Text(
-                                      "correct".tr,
+                                      "correctAnswer".tr,
                                       style:
                                           Theme.of(context).textTheme.bodySmall,
                                     ),
@@ -318,7 +318,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                 flex: 1,
                                 child: Column(
                                   children: [
-                                    Text("timeOver".tr,
+                                    Text("timeTaken".tr,
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodySmall),
@@ -346,7 +346,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                 child: Column(
                                   children: [
                                     Text(
-                                      "time".tr,
+                                      "examDuration".tr,
                                       style:
                                           Theme.of(context).textTheme.bodySmall,
                                     ),

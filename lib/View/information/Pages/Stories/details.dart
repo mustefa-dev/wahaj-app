@@ -58,7 +58,7 @@ class _StoriesDetailsState extends State<StoriesDetails> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       SizedBox(
-                        height: 580,
+                        height: 320,
                         child: Stack(
                           alignment: Alignment.topCenter,
                           children: [
@@ -68,6 +68,7 @@ class _StoriesDetailsState extends State<StoriesDetails> {
                                 width: size.width,
                                 height: 350,
                                 image: ibStoryController.exam!.image,
+                                radius: 0,
                               ),
                             ),
                             Positioned(
@@ -75,48 +76,72 @@ class _StoriesDetailsState extends State<StoriesDetails> {
                               right: 0,
                               left: 0,
                               child: Container(
-                                height: 200,
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 14, vertical: 16),
+                                height: 100,
                                 decoration: BoxDecoration(
                                     color: Theme.of(context).cardColor,
                                     borderRadius: BorderRadius.circular(16),
                                     border: Border.all(
                                         width: 1, color: Colors.grey.shade300)),
-                                child: SingleChildScrollView(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        ibStoryController.exam!.title,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displayMedium,
-                                      ),
-                                      const SizedBox(
-                                        height: 20,
-                                      ),
-                                      Text(
-                                        ibStoryController.exam!.body,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displayMedium!
-                                            .copyWith(fontSize: 16),
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                                child: const SizedBox()
                               ),
                             )
                           ],
                         ),
                       ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 16),
+                        decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            borderRadius: const BorderRadius.only(bottomRight: Radius.circular(16), bottomLeft: Radius.circular(16)),
+                            border: Border(
+                              right: BorderSide(
+                                color: Colors.grey.shade300,
+                                width: 1.0,
+                              ),
+                              left: BorderSide(
+                                color: Colors.grey.shade300,
+                                width: 1.0,
+                              ),
+                              bottom: BorderSide(
+                              color: Colors.grey.shade300,
+                              width: 1.0,
+                            ),
+                            )
+                        ),
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                ibStoryController.exam!.title,
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displayMedium,
+                              ),
+                              const SizedBox(
+                                height: 20,
+                              ),
+                              Text(
+                                ibStoryController.exam!.body,
+                                textAlign: TextAlign.justify,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displayMedium!
+                                    .copyWith(fontSize: 16),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 100,),
                       if(ibStoryController.exam!.questions.isNotEmpty) Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 80.0),
+                        padding: const EdgeInsets.only(bottom: 85.0),
                         child: PrimaryButton(
                             title: "startChallenge",
                             onTapFun: () {
-                              Navigator.push(context, MaterialPageRoute(builder: (builder) => ChallengeQuestions(
+                              Navigator.of(context, rootNavigator: true).push(MaterialPageRoute(builder: (builder) => ChallengeQuestions(
                                 id: widget.id,
                                 title: ibStoryController.exam!.title,
                                 list: ibStoryController.exam!.questions,

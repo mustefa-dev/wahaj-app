@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:wahaj/Controller/StudentExamController.dart';
-import 'package:wahaj/Theme/constant.dart';
 import 'package:wahaj/View/exams/pages/notes.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/customTabBar.dart';

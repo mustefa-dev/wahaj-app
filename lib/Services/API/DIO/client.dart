@@ -4,15 +4,15 @@ import 'package:wahaj/Services/API/DIO/interceptor.dart';
 import 'package:wahaj/Utils/secrets.dart';
 
 class DioClient  {
-  static const String baseURL = '${Secrets.UAT_SERVER_BASE_URL}/api/';
+  static const String baseURL = '${Secrets.PROD_SERVER_BASE_URL}/api/';
   Dio dio = Dio();
 
 
   DioClient() {
     dio
       ..options.baseUrl = baseURL
-      ..options.connectTimeout = const Duration(minutes: 10)
-      ..options.receiveTimeout = const Duration(minutes: 10)
+      // ..options.connectTimeout = const Duration(minutes: 10)
+      // ..options.receiveTimeout = const Duration(minutes: 10)
       ..httpClientAdapter
       ..options.headers = {
         'content-Type': 'application/json',

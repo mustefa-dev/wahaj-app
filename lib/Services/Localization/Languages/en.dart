@@ -179,7 +179,7 @@ final Map<String, String> enUS = {
   "examNote3": "Final result appears upon submitting the test.",
   "examNote4":
       "If you have problems with the answer, you can review the material.",
-  "examStart": "Exam Start",
+  "examStart": "Start Exam",
   "report": "Report",
   "save": "Save",
   "displayAnswer": "Display Answer",
@@ -228,15 +228,14 @@ You will not be able to complete the test later""",
   "inProgress": "Verifying",
   "inProgressDesc":
       "Please wait for payment to complete before closing the application.",
-  "success": "The payment was not successful",
-  "successDesc":
-      "The payment process was not completed due to an error. Please try again or make sure that the card is active and has a balance.",
   "fail": "The payment was not successful",
   "failDesc":
-      "The subscription has been activated. Please return to the main page",
+      "The payment process was not completed due to an error. Please try again or make sure that the card is active and has a balance.",
+  "success": "The payment was successfully complete",
+  "successDesc": "The subscription has been activated. Please return to the main page",
   "backToPayment": "Back to the payment process",
   "discountDesc":
-      "Subscribe using the activation key and improve your academic level by 0%.",
+      "Subscribe using the activation key and improve your academic level.",
   "selectCorrectAnswers": "Choose the correct answers",
   "fillBlank": "Fill in the following blank",
   "selectCorrectAnswer": "Choose the correct answer",
@@ -406,5 +405,11 @@ You will not be able to complete the test later""",
 "deleteReason6": "I want a break from studying",
 "deleteReason7": "I want to open a new account",
 "deleteReason8": "Other",
-  "back": "Back"
+  "back": "Back",
+  "viewSubscriptions": "View Subscriptions",
+  "price": "Price",
+  "expirationDate": "Available till",
+  "selectDeleteReason": "Please select the reason to delete your account",
+  "examDuration": "Exam Duration",
+  "timeTaken": "Time taken"
 };

@@ -105,32 +105,15 @@ class _ExamSubjectListState extends State<ExamSubjectList> {
                                 color: Colors.white,
                               ),
                             ),
-                            Expanded(
-                              child: Row(
-                                mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      Get.locale!.languageCode == 'ar' ? e.nameAR : e.nameEN,
-                                      maxLines: 2,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall!
-                                          .copyWith(fontSize: 12),
-                                      overflow: TextOverflow.ellipsis,
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ),
-                                  Text(
-                                    "${e.courses.length} ${"chapters".tr}",
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodySmall!
-                                        .copyWith(fontSize: 12),
-                                  ),
-                                ],
-                              ),
+                            Text(
+                              Get.locale!.languageCode == 'ar' ? e.nameAR : e.nameEN,
+                              maxLines: 2,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall!
+                                  .copyWith(fontSize: 12),
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.center,
                             )
                           ],
                         ),

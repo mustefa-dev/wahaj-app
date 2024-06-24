@@ -29,6 +29,8 @@ class StudentsController extends GetxController {
   File? image;
   int? selected;
 
+  bool get show => (topThree.isNotEmpty && topThree.length == 3);
+
   getRecentSubscribed() {
     String date = student!.subscriptions.isEmpty ? '' : student!.subscriptions[0].endDate;
     String name = student!.subscriptions.isEmpty ? '' : Get.locale!.languageCode == 'ar' ? student!.subscriptions[0].subscriptionPackageNameAR :  student!.subscriptions[0].subscriptionPackageNameEN;
@@ -41,7 +43,6 @@ class StudentsController extends GetxController {
        name = Get.locale!.languageCode == 'ar' ? course.subscriptionPackageNameAR : course.subscriptionPackageNameEN;
      }
     }
-
     return {'date': date, 'name': name };
   }
 
@@ -132,6 +133,9 @@ class StudentsController extends GetxController {
 
     topThree = [];
     await studentsAPI.topThree().then((response) {
+      List<dynamic> data = response.data;
+      if(data.length != 3) return;
+
       topThree.insert(0, TopThreeModal(id: response.data[1]['id'].toString(), name: response.data[1]['name'], ibPoints: response.data[1]['ib_points'].toString(), cup: "grey", degree: "2", image: response.data[1]['image']));
       topThree.insert(1, TopThreeModal(id: response.data[0]['id'].toString(), name: response.data[0]['name'], ibPoints: response.data[0]['ib_points'].toString(), cup: "gold", degree: "1", image: response.data[0]['image']));
       topThree.insert(2, TopThreeModal(id: response.data[2]['id'].toString(), name: response.data[2]['name'], ibPoints: response.data[2]['ib_points'].toString(), cup: "bronze", degree: "3", image: response.data[2]['image']));

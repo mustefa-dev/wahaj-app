@@ -11,9 +11,9 @@ class SubscriptionsController extends GetxController {
   bool get hasMore => (subscriptionPackage != null && subscriptionPackage!.pagination.currentPage < subscriptionPackage!.pagination.totalPage);
 
   getSubscriptionList() async {
-    if(subscriptionPackage != null) return;
+    if(subscriptionPackage != null && !hasMore) return;
 
-    await subscriptionsAPI.subscriptionsDetails().then((response) {
+    await subscriptionsAPI.subscriptionsDetails(subscriptionPackage == null ? 1 : (subscriptionPackage!.pagination.currentPage + 1)).then((response) {
       subscriptionPackage = SubscriptionPackage.fromJson(subscriptionPackage, response.data);
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();

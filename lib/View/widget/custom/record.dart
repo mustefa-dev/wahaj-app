@@ -10,7 +10,8 @@ class TabRecord extends StatelessWidget {
   final Widget? icon;
   final Widget? leading;
   final VoidCallback? onPressed;
-  const TabRecord({super.key, required this.title, required this.description, required this.children, this.icon, this.leading, this.onPressed, this.initiallyExpanded});
+  final bool? checkEnable;
+  const TabRecord({super.key, required this.title, required this.description, required this.children, this.icon, this.leading, this.onPressed, this.initiallyExpanded, this.checkEnable});
 
   @override
   Widget build(BuildContext context) {
@@ -23,10 +24,11 @@ class TabRecord extends StatelessWidget {
         collapsedShape: RoundedRectangleBorder(
             side: BorderSide(color: Colors.grey.shade300, width: 0.5),
             borderRadius: const BorderRadius.all(Radius.circular(20))),
-        trailing: icon ?? SvgPicture.asset("assets/svg/arrow3.svg"),
+        trailing: icon ?? (children.isEmpty ? null : SvgPicture.asset("assets/svg/arrow3.svg")),
+        enabled: checkEnable != null ? (children.isNotEmpty) : true,
         iconColor: Theme.of(context).disabledColor,
         collapsedIconColor: Theme.of(context).disabledColor,
-        initiallyExpanded: initiallyExpanded ?? true,
+        initiallyExpanded: initiallyExpanded ?? false,
         childrenPadding: const EdgeInsets.symmetric(
             vertical: 16, horizontal: 12),
         onExpansionChanged: (v) {

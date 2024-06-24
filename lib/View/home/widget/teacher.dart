@@ -6,7 +6,6 @@ import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/home/widget/course_statistics.dart';
 import 'package:wahaj/View/teacher/teacherProfile.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
-import 'package:wahaj/View/widget/custom/noData.dart';
 
 class TeacherWidget extends StatefulWidget {
   const TeacherWidget({super.key});
@@ -43,11 +42,11 @@ class _TeacherWidgetState extends State<TeacherWidget> {
             );
           } else if (snapshot.hasError) {
             print(snapshot.error);
-            return const NoDataErrorException();
+            return const SizedBox();
           }
 
           return coursesController.courses.isEmpty
-              ? const NoDataErrorException()
+              ? const SizedBox()
               : Column(
                   children: [
                     Padding(
@@ -105,7 +104,7 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                                   },
                                   child: Container(
                                     width: 247,
-                                    margin: const EdgeInsets.only(left: 16),
+                                    margin: EdgeInsets.only(left: Get.locale!.languageCode == 'en' ? 16 : 0, right: Get.locale!.languageCode == 'ar' ? 16 : 0),
                                     decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(32),
                                         border: Border.all(
@@ -218,7 +217,7 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                                               // Subscribe Button
                                               if(!studentsController.subscribed(item.id)) GestureDetector(
                                                 onTap: () {
-                                                  Navigator.of(context, rootNavigator: true).pushNamed("/paymentMethods");
+                                                  Navigator.of(context, rootNavigator: true).pushNamed("/subscriptions");
                                                 },
                                                 child: Container(
                                                   alignment: Alignment.center,

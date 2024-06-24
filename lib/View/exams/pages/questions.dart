@@ -8,7 +8,6 @@ import 'package:wahaj/Models/ExamResultMarks.dart';
 import 'package:wahaj/View/exams/pages/result.dart';
 import 'package:wahaj/View/exams/widget/custom/exit.dart';
 import 'package:wahaj/View/exams/widget/questions/singleChoice.dart';
-import 'package:wahaj/View/widget/button/primaryButton.dart';
 
 class ExamQuestions extends StatefulWidget {
   const ExamQuestions({super.key});
@@ -212,38 +211,27 @@ class _ExamQuestionsState extends State<ExamQuestions> {
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
             ),
-            child: Column(
-              children: [
-                Expanded(
-                  child: SingleChoiceQuestion(
-                      index: currentStep,
-                      update: (value) {
-                        if(value) {
-                          resultMark.correct++;
-                        } else {
-                          resultMark.wrong++;
-                        }
+            child: SingleChoiceQuestion(
+                index: currentStep,
+                update: (value) {
+                  print(studentExamController.studentExam!.questions.multiChoice.length);
+                  print(studentExamController.result.length);
 
-                        if(currentStep < (studentExamController.studentExam!.questions.multiChoice.length - 1)) {
-                          setState(() {
-                            currentStep++;
-                          });
-                        } else {
-                          checkResult();
-                        }
-                      }),
-                ),
-                if((currentStep ==
-                    (studentExamController.studentExam!.questions.multiChoice.length - 1))) loading
-                    ? const CircularProgressIndicator.adaptive()
-                    : Padding(
-                        padding: const EdgeInsets.only(bottom: 24.0),
-                        child: PrimaryButton(
-                            title: "done",
-                            onTapFun: () => checkResult()),
-                      )
-              ],
-            ),
+                  if(value) {
+                    resultMark.correct++;
+                  } else {
+                    resultMark.wrong++;
+                  }
+
+                  if(currentStep < (studentExamController.studentExam!.questions.multiChoice.length - 1)) {
+                    setState(() {
+                      currentStep++;
+                    });
+                  } else {
+
+                    checkResult();
+                  }
+                }),
           )
         ],
       ),

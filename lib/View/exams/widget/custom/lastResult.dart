@@ -31,7 +31,7 @@ class _LastExamResultState extends State<LastExamResult> {
         return const Center(
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: 15.0),
-            child: CircularProgressIndicator.adaptive(),
+            child: SizedBox()
           ),
         );
       } else if (snapshot.hasError) {

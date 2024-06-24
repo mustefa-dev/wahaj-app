@@ -23,7 +23,7 @@ class _SingleChoiceQuestionState extends State<SingleChoiceQuestion> {
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: 50),
-          child: Text(studentExamController.studentExam!.questions.multiChoice[widget.index].question, textAlign: TextAlign.start, style: Theme.of(context).textTheme.displayMedium!.copyWith(
+          child: Text(studentExamController.studentExam!.questions.multiChoice[widget.index].question, textAlign: TextAlign.center, style: Theme.of(context).textTheme.displayMedium!.copyWith(
             fontSize: 19
           )),
         ),
@@ -58,7 +58,7 @@ class _SingleChoiceQuestionState extends State<SingleChoiceQuestion> {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(width: 1.6, color: (answer == option) ? ( (answer!.isTrue == "1") ? Theme.of(context).primaryColor : Theme.of(context).colorScheme.error ) : Theme.of(context).disabledColor)
             ),
-            child: Text(option.answer, style: Theme.of(context).textTheme.displaySmall,),
+            child: Text(option.answer, textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall,),
           ),
         )),
 

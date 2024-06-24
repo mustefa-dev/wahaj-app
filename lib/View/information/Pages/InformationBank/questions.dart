@@ -92,6 +92,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
   void checkResult() async {
     if(answer == null) {
       result.skip++;
+      answers.add(null);
     } else if (questions[current]
         .choices
         .firstWhere((element) => element.id == answer)
@@ -104,12 +105,8 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
       answers.add(false);
     }
 
-    if (current < (questions.length - 1) && answer != null) {
-      setState(() {
-        current++;
-        answer = null;
-      });
-    } else {
+
+    if (current == questions.length - 1) {
       result.time = questions[current].duration;
       result.timeOver = "$hours:$minutes:$seconds";
 
@@ -123,8 +120,15 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
           context,
           MaterialPageRoute(
               builder: (builder) => ChallengeResult(result: result)));
+    } else {
+      setState(() {
+        current++;
+        answer = null;
+      });
     }
   }
+
+
 
   @override
   void initState() {
@@ -428,7 +432,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                     padding: const EdgeInsets.only(
                                         top: 15.0, bottom: 25),
                                     child: Text(questions[current].question,
-                                        textAlign: TextAlign.start,
+                                        textAlign: TextAlign.center,
                                         style: Theme.of(context)
                                             .textTheme
                                             .displayMedium!
@@ -461,6 +465,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                                           .disabledColor)),
                                           child: Text(
                                             choice.choice,
+                                            textAlign: TextAlign.center,
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .displaySmall,
@@ -470,7 +475,7 @@ class _ChallengeQuestionsState extends State<ChallengeQuestions> {
                                 ],
                               ),
                               Padding(
-                                padding: const EdgeInsets.only(bottom: 25.0),
+                                padding: const EdgeInsets.only(bottom: 85.0),
                                 child: PrimaryButton(
                                     title: (current < (questions.length - 1))
                                         ? "next"

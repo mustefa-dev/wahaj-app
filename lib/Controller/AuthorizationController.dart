@@ -170,8 +170,8 @@ class AuthorizationController extends GetxController {
     });
   }
 
-  delete() async {
-    await authorizationAPI.delete().then((response) async {
+  delete(String reason) async {
+    await authorizationAPI.delete(reason).then((response) async {
       await StreamingSharedPreferences.instance.then((prefs) {
         prefs.clear();
         _token = null;

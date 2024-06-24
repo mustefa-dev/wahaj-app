@@ -9,10 +9,6 @@ class Video {
   final String viewCount;
   final int? percentage;
 
-  // {id: 75, duration: null, is_free: 1, like_count: 0, view_count: 0, percentage: 0}]
-  // {id: 85, url: https://test.wepback.com/videos/vjSGbQz6GvARYBgQ4b1S/manifest.mpd, duration: 00:00:05, is_free: 1,
-  // description_en: تجربة: تأثير الضوء على معدل التمثيل الضوئي في النبات, description_ar: تجربة: تأثير الضوء على معدل التمثيل الضوئي في النبات, like_count: 0, view_count: 0}
-
   Video({
     required this.id,
     required this.duration,

@@ -129,8 +129,9 @@ class _TeacherProfileState extends State<TeacherProfile> {
                                     ),
                                   ),
                                   PrimaryButton(
-                                      title: "subscribeNow100", onTapFun: () {
-                                        Navigator.of(context, rootNavigator: true).pushNamed("/paymentMethods");
+                                      title: "viewSubscriptions", onTapFun: () {
+                                        ////
+                                        Navigator.of(context, rootNavigator: true).pushNamed("/subscriptions");
                                   })
                                 ],
                               ),
@@ -169,11 +170,11 @@ class _TeacherProfileState extends State<TeacherProfile> {
                   CustomTabBar(
                     height: size.height * 0.6,
                     tabs: const ["lectures", "folders", "syllabic", "brief"],
-                    children: const [
-                      LecturerExpandedTabBody(),
-                      FileExpandedTabBody(),
-                      SyllabicWidget(),
-                      BriefAboutTeacher()
+                    children: [
+                      LecturerExpandedTabBody(subscribed: studentsController.subscribed(widget.id!),),
+                      const FileExpandedTabBody(),
+                      const SyllabicWidget(),
+                      const BriefAboutTeacher()
                     ],
                   ),
                 ],
