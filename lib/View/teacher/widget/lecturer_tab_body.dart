@@ -157,6 +157,7 @@ class LecturerExpandedTabBody extends StatelessWidget {
                                         maxLines: 3,
                                       ),
                                     ),
+                                    const SizedBox(height: 14,),
                                     ...topic.videos.map(
                                       (video) => VideoRecordRow(
                                         video: video,

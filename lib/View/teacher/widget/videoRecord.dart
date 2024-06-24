@@ -15,7 +15,7 @@ class VideoRecordRow extends StatelessWidget {
     final platform = Theme.of(context).platform;
     return GestureDetector(
       onTap: () {
-        if (subscribed && video.isFree == "1") {
+        if (subscribed || video.isFree == "1") {
           Navigator.push(
               context,
               MaterialPageRoute(
@@ -48,7 +48,7 @@ class VideoRecordRow extends StatelessWidget {
                             context)
                             .disabledColor)),
                 child: SvgPicture.asset(
-                  "assets/svg/${(subscribed && video.isFree == "1" )? 'play' : 'lock'}.svg",
+                  "assets/svg/${(subscribed || video.isFree == "1" )? 'play' : 'lock'}.svg",
                   width: 17,
                   height: 17,
                 ),
