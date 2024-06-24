@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/View/lecturer/lecturerPage.dart';
+import 'package:wahaj/View/teacher/widget/videoRecord.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
 import 'package:wahaj/View/widget/custom/record.dart';
 
@@ -68,7 +69,7 @@ class LecturerExpandedTabBody extends StatelessWidget {
                                               width: 1.2,
                                               color: const Color(0xFFFD8A02))),
                                       child: SvgPicture.asset(
-                                        "assets/svg/${(subscribed && video.isFree == "1" )? 'play' : 'lock'}.svg",
+                                        "assets/svg/${(subscribed && video.isFree == "1") ? 'play' : 'lock'}.svg",
                                         color: const Color(0xFFFD8A02),
                                         width: 17,
                                         height: 17,
@@ -114,151 +115,67 @@ class LecturerExpandedTabBody extends StatelessWidget {
               // Chapters topics section
               ...coursesController.courseDetails!.subject.chapters.map(
                   (chapter) => TabRecord(
-                      checkEnable: true,
-                      title: "${"chapter".tr} ${chapter.sequence}",
-                      description: Get.locale!.languageCode == "ar"
-                          ? chapter.nameAR
-                          : chapter.nameEN,
-                      children: chapter.topics.where((element) => element.videos.isNotEmpty)
-                          .map((topic) => Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.max,
-                                children: [
-                                  // Topics videos sections
-                                  Align(
-                                    alignment: Get.locale!.languageCode == 'ar'
-                                        ? Alignment.centerRight
-                                        : Alignment.centerLeft,
-                                    child: Text(
-                                      Get.locale!.languageCode == "ar"
-                                          ? topic.nameAR
-                                          : topic.nameEN,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .displaySmall,
-                                      overflow: TextOverflow.ellipsis,
-                                      maxLines: 3,
+                          checkEnable: true,
+                          subscribed: subscribed,
+                          title: "${"chapter".tr} ${chapter.sequence}",
+                          description: Get.locale!.languageCode == "ar"
+                              ? chapter.nameAR
+                              : chapter.nameEN,
+                          children: [
+                            // Chapter videos
+                            ...chapter.videos.map(
+                              (video) => VideoRecordRow(
+                                video: video,
+                                subscribed: subscribed,
+                                lastIndex: (chapter.videos.indexOf(video) !=
+                                    (chapter.videos.length - 1)),
+                              ),
+                            ),
+
+                            // Topics videos
+                            ...(chapter.topics.where((element) =>
+                                element
+                                    .videos.isNotEmpty)).map((topic) => Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.max,
+                                  children: [
+                                    // Topics videos sections
+                                    Align(
+                                      alignment:
+                                          Get.locale!.languageCode == 'ar'
+                                              ? Alignment.centerRight
+                                              : Alignment.centerLeft,
+                                      child: Text(
+                                        Get.locale!.languageCode == "ar"
+                                            ? topic.nameAR
+                                            : topic.nameEN,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displaySmall,
+                                        overflow: TextOverflow.ellipsis,
+                                        maxLines: 3,
+                                      ),
                                     ),
-                                  ),
-                                  ...topic.videos.map((video) =>
-                                      GestureDetector(
-                                        onTap: () {
-                                          if (subscribed && video.isFree == "1") {
-                                            Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                    builder: (builder) =>
-                                                        LecturerPage(
-                                                          id: video.id,
-                                                          platform: platform,
-                                                        )));
-                                          }
-                                        },
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Expanded(
-                                              child: Row(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Column(
-                                                    children: [
-                                                      Container(
-                                                        width: 35,
-                                                        height: 35,
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(7),
-                                                        decoration: BoxDecoration(
-                                                            shape:
-                                                                BoxShape.circle,
-                                                            border: Border.all(
-                                                                width: 1.2,
-                                                                color: Theme.of(
-                                                                        context)
-                                                                    .disabledColor)),
-                                                        child: SvgPicture.asset(
-                                                          "assets/svg/${(subscribed && video.isFree == "1" )? 'play' : 'lock'}.svg",
-                                                          width: 17,
-                                                          height: 17,
-                                                        ),
-                                                      ),
-                                                      if (topic.videos
-                                                              .indexOf(video) !=
-                                                          (topic.videos.length -
-                                                              1))
-                                                        SizedBox(
-                                                          width: 20,
-                                                          height: 31,
-                                                          child:
-                                                              VerticalDivider(
-                                                            width: 10,
-                                                            thickness: 1,
-                                                            color: Theme.of(
-                                                                    context)
-                                                                .disabledColor,
-                                                          ),
-                                                        )
-                                                    ],
-                                                  ),
-                                                  const SizedBox(
-                                                    width: 14,
-                                                  ),
-                                                  Expanded(
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        if (video.descriptionEN !=
-                                                                null &&
-                                                            video.descriptionAR !=
-                                                                null)
-                                                          Text(
-                                                            Get.locale!.languageCode ==
-                                                                    "ar"
-                                                                ? video
-                                                                    .descriptionAR!
-                                                                : video
-                                                                    .descriptionEN!,
-                                                            style: Theme.of(
-                                                                    context)
-                                                                .textTheme
-                                                                .bodySmall,
-                                                            overflow:
-                                                                TextOverflow
-                                                                    .ellipsis,
-                                                            maxLines: 3,
-                                                          ),
-                                                        Text(
-                                                          "learnItWithMe".tr,
-                                                          style:
-                                                              Theme.of(context)
-                                                                  .textTheme
-                                                                  .bodySmall,
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  )
-                                                ],
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      )),
-                                  if (chapter.topics.indexOf(topic) !=
-                                      (chapter.topics.length - 1))
-                                    Divider(
-                                      height: 20,
-                                      thickness: 0.7,
-                                      color: Colors.grey.shade300,
-                                    )
-                                ],
-                              ))
-                          .toList())),
+                                    ...topic.videos.map(
+                                      (video) => VideoRecordRow(
+                                        video: video,
+                                        subscribed: subscribed,
+                                        lastIndex:
+                                            (topic.videos.indexOf(video) !=
+                                                (topic.videos.length - 1)),
+                                      ),
+                                    ),
+                                    if (chapter.topics.indexOf(topic) !=
+                                        (chapter.topics.length - 1))
+                                      Divider(
+                                        height: 20,
+                                        thickness: 0.7,
+                                        color: Colors.grey.shade300,
+                                      )
+                                  ],
+                                )),
+                          ])),
               const SizedBox(
                 height: 150,
               ),

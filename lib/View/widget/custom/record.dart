@@ -10,8 +10,9 @@ class TabRecord extends StatelessWidget {
   final Widget? icon;
   final Widget? leading;
   final VoidCallback? onPressed;
+  final bool? subscribed;
   final bool? checkEnable;
-  const TabRecord({super.key, required this.title, required this.description, required this.children, this.icon, this.leading, this.onPressed, this.initiallyExpanded, this.checkEnable});
+  const TabRecord({super.key, required this.title, required this.description, required this.children, this.icon, this.leading, this.onPressed, this.initiallyExpanded, this.subscribed, this.checkEnable});
 
   @override
   Widget build(BuildContext context) {
@@ -42,10 +43,10 @@ class TabRecord extends StatelessWidget {
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(width: 1.2, color: Theme.of(context).primaryColor)
+              border: Border.all(width: 1.2, color: subscribed == false ? Theme.of(context).disabledColor : Theme.of(context).primaryColor)
           ),
           child: SvgPicture.asset(
-            "assets/svg/play.svg",
+            "assets/svg/${subscribed == false ? 'lock' : 'play'}.svg",
             width: 20,
             height: 20,
           ),

@@ -74,7 +74,7 @@ class _BagScreenState extends State<BagScreen> {
                               padding:
                                   const EdgeInsets.symmetric(vertical: 8.0),
                               child: Text(
-                                "${"remaining".tr} ${Jiffy.parse(studentsController.getRecentSubscribed()['date']).fromNow()}${"subscriptionExpires".tr} ${studentsController.getRecentSubscribed()['name']}",
+                                "${"remaining".tr} ${Jiffy.parse(studentsController.getRecentSubscribed()['date']).fromNow()} ${"subscriptionExpires".tr} ${studentsController.getRecentSubscribed()['name']}",
                                 maxLines: 3,
                                 overflow: TextOverflow.ellipsis,
                                 style: Theme.of(context).textTheme.bodySmall,

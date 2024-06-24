@@ -6,7 +6,7 @@ class AuthorizationAPI {
 
   Future pre_register(String phone, String otp) async {
     return await dioClient.dio.post('pre-register', data: {
-      "phone_number": phone,
+      "phone_number": replaceArabicNumber(phone),
       "otp": otp
     });
   }
@@ -25,6 +25,8 @@ class AuthorizationAPI {
       String phone,
       String password,) async {
     FormData form = FormData();
+    print(phone);
+    print(replaceArabicNumber(phone));
     form.fields.add(MapEntry('phone_number', replaceArabicNumber(phone)));
     form.fields.add(MapEntry('password', password));
 
@@ -37,31 +39,31 @@ class AuthorizationAPI {
 
   Future send_whatsapp_otp(String phone) async {
     return await dioClient.dio.post('send-whatsapp-otp-register', data: {
-      "phone_number": phone,
+      "phone_number": replaceArabicNumber(phone),
     });
   }
 
   Future send_sms_otp(String phone) async {
     return await dioClient.dio.post('send-sms-otp', data: {
-      "phone_number": phone,
+      "phone_number": replaceArabicNumber(phone),
     });
   }
 
   Future password_send_sms_otp(String phone) async {
     return await dioClient.dio.post('password-reset/send-otp-sms', data: {
-      "phone_number": phone,
+      "phone_number": replaceArabicNumber(phone),
     });
   }
 
   Future password_send_whatsapp_otp(String phone) async {
     return await dioClient.dio.post('password-reset/send-otp-whatsapp', data: {
-      "phone_number": phone,
+      "phone_number": replaceArabicNumber(phone),
     });
   }
 
   Future password_reset_pre(String phone, String otp) async {
     return await dioClient.dio.post('password-reset/pre', data: {
-      "phone_number": phone,
+      "phone_number": replaceArabicNumber(phone),
       "otp": otp
     });
   }
