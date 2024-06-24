@@ -17,7 +17,7 @@ class SavedFolders extends StatelessWidget {
           onTap: () {
             Navigator.push(context, MaterialPageRoute(builder: (builder) => PDFViewerScreen(
               title: item.title,
-              path: "http://www.pdf995.com/samples/pdf.pdf"
+              path: item.path
             )));
           },
           child: Container(

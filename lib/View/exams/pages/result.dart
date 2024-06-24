@@ -135,7 +135,7 @@ class _ExamResultState extends State<ExamResult> {
                 ],
               ),
             ),
-            Column(
+            if(widget.result.score < 80) Column(
               children: [
                 const SizedBox(height: 30,),
                 Text("reviewYourLesson".tr, style: Theme.of(context).textTheme.labelLarge,),

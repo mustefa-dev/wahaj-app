@@ -64,8 +64,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: ImageWidget(
                   width: 90,
                   height: 90,
-                  shape: BoxShape.circle,
                   image: studentFullDetails.student!.image,
+                  shape: BoxShape.circle,
                 ),
               ))),
       body: SingleChildScrollView(

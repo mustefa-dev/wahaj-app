@@ -151,8 +151,7 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                                           },
                                           child: Container(
                                             width: 247,
-                                            margin: const EdgeInsets.only(
-                                                left: 16, top: 20),
+                                            margin: EdgeInsets.only(top: 20, left: Get.locale!.languageCode == 'en' ? 16 : 0, right: Get.locale!.languageCode == 'ar' ? 16 : 0),
                                             decoration: BoxDecoration(
                                                 borderRadius:
                                                     BorderRadius.circular(32),

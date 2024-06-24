@@ -190,7 +190,7 @@ final Map<String, String> arIQ = {
   "restartExam": "إعادة الاختبار",
   "viewMore": "هل ترغب بعرض المزيد من الاعلانات ؟",
   "loadMore": "تحميل المزيد",
-  "method1": "مفتاح الشتراك",
+  "method1": "مفتاح الاشتراك",
   "method1Desc":
       "مفتاح الاشتراك لا تعرف ماهو مفتاح الاشتراك؟ تعرف على المزيد حول",
   "viewLocation": "عرض المواقع",
@@ -311,7 +311,7 @@ final Map<String, String> arIQ = {
   "skip": "تخطي",
   "false": "خاطئة",
   "correct": "الصحیحة",
-  "continuingCorrectAnswers": "اجابات صحيحة ممتالية",
+  "continuingCorrectAnswers": "اجابات صحيحة متتالية",
   "timeOver": "إنتهى الوقت",
   "playAgain": "العب مرة اخرى",
   "views": "عدد المشاهدات",
@@ -395,7 +395,9 @@ final Map<String, String> arIQ = {
   "viewSubscriptions": "عرض الاشتراكات",
   "price": "السعر",
   "expirationDate": "متوفر لغاية",
-  "selectDeleteReason": "يرجى اختيار سبب حذف الحساب"
+  "selectDeleteReason": "يرجى اختيار سبب حذف الحساب",
+  "examDuration": "مدة الامتحان",
+  "timeTaken": "الوقت المستغرق"
 
 };
 

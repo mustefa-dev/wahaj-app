@@ -410,5 +410,7 @@ You will not be able to complete the test later""",
   "viewSubscriptions": "View Subscriptions",
   "price": "Price",
   "expirationDate": "Available till",
-  "selectDeleteReason": "Please select the reason to delete your account"
+  "selectDeleteReason": "Please select the reason to delete your account",
+  "examDuration": "Exam Duration",
+  "timeTaken": "Time taken"
 };

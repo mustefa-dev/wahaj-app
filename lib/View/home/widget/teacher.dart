@@ -104,7 +104,7 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                                   },
                                   child: Container(
                                     width: 247,
-                                    margin: const EdgeInsets.only(left: 16),
+                                    margin: EdgeInsets.only(left: Get.locale!.languageCode == 'en' ? 16 : 0, right: Get.locale!.languageCode == 'ar' ? 16 : 0),
                                     decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(32),
                                         border: Border.all(
