@@ -113,7 +113,6 @@ class _ExamResultState extends State<ExamResult> {
                               .displayMedium!
                               .copyWith(fontWeight: FontWeight.w600)),
                     ),
-                    // progressColor: const Color(0xFFFAA42D)
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,

@@ -1,6 +1,7 @@
 class Favorite {
   final String id;
   final String title;
+  final String thumbnail;
   final String? courseTitle;
   final String? courseID;
 
@@ -8,6 +9,7 @@ class Favorite {
   Favorite(
       {required this.id,
       required this.title,
+        required this.thumbnail,
         required this.courseID,
         required this.courseTitle,});
 
@@ -15,7 +17,8 @@ class Favorite {
     return Favorite(
         id: json['id'].toString(),
         title: json['title'],
-        courseTitle: json['course_title'],
+      thumbnail: json['thumbnail'],
+      courseTitle: json['course_title'],
         courseID: json['course_id'] != null ? json['course_id'].toString() : json['course_id'],);
   }
 

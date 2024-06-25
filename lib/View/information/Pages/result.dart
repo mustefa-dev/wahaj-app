@@ -47,26 +47,8 @@ class _ChallengeResultState extends State<ChallengeResult> {
                             color: Colors.white.withOpacity(0.7),
                             borderRadius: BorderRadius.circular(26)),
                         child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            Align(
-                              alignment: Alignment.topRight,
-                              child: Container(
-                                padding: const EdgeInsets.all(6),
-                                margin:
-                                    const EdgeInsets.only(bottom: 20, top: 20),
-                                decoration: BoxDecoration(
-                                    border: Border.all(
-                                        width: 1,
-                                        color: Theme.of(context).primaryColor),
-                                    borderRadius: BorderRadius.circular(10)),
-                                child: Icon(
-                                  Icons.share,
-                                  color: Theme.of(context).primaryColor,
-                                  size: 18,
-                                ),
-                              ),
-                            ),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceAround,
                               children: [
@@ -76,6 +58,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                     children: [
                                       Text(
                                         "correctAnswer".tr,
+                                        textAlign: TextAlign.center,
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodySmall,
@@ -97,6 +80,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                   child: Column(
                                     children: [
                                       Text("wrongAnswer".tr,
+                                          textAlign: TextAlign.center,
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodySmall),
@@ -118,6 +102,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                     children: [
                                       Text(
                                         "points".tr,
+                                        textAlign: TextAlign.center,
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodySmall,
@@ -164,7 +149,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                       expanded
                                           ? Icons.keyboard_arrow_up
                                           : Icons.keyboard_arrow_down_rounded,
-                                      color: Colors.grey.shade300,
+                                      color: Colors.grey.shade600,
                                     )
                                   ],
                                 ),
@@ -235,6 +220,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                 child: Column(
                                   children: [
                                     Text("wrongAnswer".tr,
+                                        textAlign: TextAlign.center,
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodySmall),
@@ -242,7 +228,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                       height: 10,
                                     ),
                                     Text(
-                                      widget.result.falseAns.toString(),
+                                      widget.result.wrong.toString(),
                                       style: Theme.of(context)
                                           .textTheme
                                           .displaySmall,
@@ -263,6 +249,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                   children: [
                                     Text(
                                       "correctAnswer".tr,
+                                      textAlign: TextAlign.center,
                                       style:
                                           Theme.of(context).textTheme.bodySmall,
                                     ),
@@ -270,7 +257,8 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                       height: 10,
                                     ),
                                     Text(
-                                      widget.result.correctAns.toString(),
+                                      widget.result.correct.toString(),
+
                                       style: Theme.of(context)
                                           .textTheme
                                           .displaySmall,
@@ -319,6 +307,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                 child: Column(
                                   children: [
                                     Text("timeTaken".tr,
+                                        textAlign: TextAlign.center,
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodySmall),
@@ -347,6 +336,7 @@ class _ChallengeResultState extends State<ChallengeResult> {
                                   children: [
                                     Text(
                                       "examDuration".tr,
+                                      textAlign: TextAlign.center,
                                       style:
                                           Theme.of(context).textTheme.bodySmall,
                                     ),

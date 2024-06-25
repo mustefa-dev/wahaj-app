@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/FavoriteController.dart';
+import 'package:wahaj/View/lecturer/lecturerPage.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
+import 'package:wahaj/View/widget/custom/image.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
 
 class FavoriteCourses extends StatefulWidget {
@@ -29,6 +31,7 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
 
   @override
   Widget build(BuildContext context) {
+    final platform = Theme.of(context).platform;
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(60),
@@ -57,12 +60,12 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
                           children: favoriteController.favoriteList!.data
                               .map((item) => GestureDetector(
                                     onTap: () {
-                                      // Navigator.push(
-                                      //     context,
-                                      //     MaterialPageRoute(
-                                      //         builder: (builder) =>
-                                      //             LecturerPage(
-                                      //               id: video.id, platform: platform,)));
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (builder) =>
+                                                  LecturerPage(
+                                                    id: item.id, platform: platform,)));
                                     },
                                     child: Padding(
                                       padding:
@@ -73,9 +76,11 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.center,
                                         children: [
-                                          Image.asset(
-                                            "assets/images/frame.png",
+                                          ImageWidget(
+                                            height: 50,
                                             width: 50,
+                                            image: item.thumbnail,
+                                            radius: 16,
                                           ),
                                           const SizedBox(
                                             width: 16,

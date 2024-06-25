@@ -157,6 +157,7 @@ class _CompleteSignUpStepperState extends State<CompleteSignUpStepper> {
                       final AuthorizationController authorizationController = Get.find();
 
                       await authorizationController.initialPreferencesValue().then((v) async {
+
                         await studentController.fullDetails().then((value) {
                           if(studentController.student != null){
                             authorizationController.clearAccount();

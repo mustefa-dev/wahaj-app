@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
@@ -24,13 +25,46 @@ class UserSessionController extends GetxController {
   create() async {
     await requestLocationPermissions();
     final position = await determinePosition();
-    String? location = await getAddressName(position.latitude, position.longitude);
+    String? location =
+        await getAddressName(position.latitude, position.longitude);
+
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-    final deviceInfoData = await deviceInfo.deviceInfo;
-    final allInfo = deviceInfoData.data;
-    String? token = await FirebaseMessaging.instance.getToken();
-    await userSessionAPI.create(allInfo['systemName'], allInfo['name'], location, token).then((response) {
-    }).catchError((onError) {
+    String? name, platform;
+    if (Platform.isIOS) {
+      final deviceInfoData = await deviceInfo.deviceInfo;
+      final allInfo = deviceInfoData.data;
+      platform = allInfo['systemName'];
+      name = allInfo['name'];
+    } else {
+      AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+      name = androidInfo.device;
+      platform = androidInfo.manufacturer;
+    }
+
+    final FirebaseMessaging messaging = FirebaseMessaging.instance;
+
+    await messaging
+        .setForegroundNotificationPresentationOptions(
+      alert: true,
+      badge: true,
+      sound: true,
+    );
+
+    await messaging.requestPermission(
+      alert: true,
+      announcement: true,
+      badge: true,
+      carPlay: false,
+      criticalAlert: false,
+      provisional: false,
+      sound: true,
+    );
+
+    String? fcmToken = await messaging.getToken();
+    await userSessionAPI
+        .create(platform, name, location, fcmToken)
+        .then((response) {})
+        .catchError((onError) {
       throw CustomErrorException(onError).toString();
     });
   }
@@ -42,5 +76,4 @@ class UserSessionController extends GetxController {
       throw CustomErrorException(onError).toString();
     });
   }
-
 }

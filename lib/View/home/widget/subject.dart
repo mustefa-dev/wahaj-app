@@ -38,7 +38,6 @@ class _SubjectWidgetState extends State<SubjectWidget> {
               ),
             );
           } else if (snapshot.hasError) {
-            print(snapshot.error);
             return const NoDataErrorException();
           }
           return subjectController.subjects.isEmpty
@@ -52,7 +51,7 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                           left: Get.locale!.languageCode == "en" ? 15 : 0,
                           right: Get.locale!.languageCode == "ar" ? 15 : 0),
                       decoration: BoxDecoration(
-                          color: Theme.of(context).disabledColor,
+                          color: Theme.of(context).brightness == Brightness.light ? Theme.of(context).disabledColor : Theme.of(context).cardColor,
                           borderRadius: BorderRadius.horizontal(
                             left: Get.locale!.languageCode == "en"
                                 ? const Radius.circular(20)
@@ -157,8 +156,8 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                                                     BorderRadius.circular(32),
                                                 border: Border.all(
                                                     width: 1,
-                                                    color: const Color(
-                                                        0xFFF4F4F4))),
+                                                    color: Theme.of(context).brightness == Brightness.light ? const Color(
+                                                        0xFFF4F4F4) : Colors.grey.shade700 )),
                                             child: Stack(
                                               children: [
                                                 Padding(
@@ -175,7 +174,7 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                                                             .center,
                                                     children: [
                                                       // Teacher information
-                                                      Text(course.teacherName,
+                                                      if(course.teacherName != null) Text(course.teacherName!,
                                                           style: Theme.of(
                                                                   context)
                                                               .textTheme
@@ -183,7 +182,7 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                                                               .copyWith(
                                                                   fontWeight:
                                                                       FontWeight
-                                                                          .w600)),
+                                                                          .w600)) else const SizedBox(height: 10,),
 
                                                       Padding(
                                                         padding:

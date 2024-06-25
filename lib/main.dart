@@ -37,35 +37,34 @@ import 'package:wahaj/Services/Localization/service.dart';
 import 'package:wahaj/Theme/dark.dart';
 import 'package:wahaj/Theme/light.dart';
 import 'package:wahaj/View/splashScreen.dart';
+import 'package:wahaj/firebase_options.dart';
 import 'package:wahaj/routes/routes.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform
+  );
   await FlutterDownloader.initialize(debug: true, ignoreSsl: true);
 
-  runApp(
-    MultiProvider(providers: [
-      ChangeNotifierProvider(
-        create: (_) => TimerProvider(),
-        lazy: true,
-      ),
-      ChangeNotifierProvider(
-        create: (_) => LocaleProvider(),
-        lazy: true,
-      ),
-      ChangeNotifierProvider(
-        create: (_) => ThemeProvider(),
-        lazy: true,
-      ),
-    ],
-    child: const MainApp())
-  );
+  runApp(MultiProvider(providers: [
+    ChangeNotifierProvider(
+      create: (_) => TimerProvider(),
+      lazy: true,
+    ),
+    ChangeNotifierProvider(
+      create: (_) => LocaleProvider(),
+      lazy: true,
+    ),
+    ChangeNotifierProvider(
+      create: (_) => ThemeProvider(),
+      lazy: true,
+    ),
+  ], child: const MainApp()));
 }
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
-
 
   @override
   Widget build(BuildContext context) {
@@ -73,46 +72,45 @@ class MainApp extends StatelessWidget {
     var theme = Provider.of<ThemeProvider>(context, listen: true);
     return ShowCaseWidget(
       builder: Builder(
-          builder : (context)=> GetMaterialApp(
-            debugShowCheckedModeBanner: false,
-            translationsKeys: AppTranslation.translationsKeys,
-            locale: provider.locale,
-            fallbackLocale: const Locale('en', 'US'),
-            onGenerateRoute: AppRoutes.generateRoute,
-            initialBinding: BindingsBuilder(() {
-              Get.lazyPut(() => AuthorizationController());
-              Get.lazyPut(() => SchoolsController());
-              Get.lazyPut(() => StudentsController());
-              Get.lazyPut(() => SettingController());
-              Get.lazyPut(() => StagesController());
-              Get.lazyPut(() => CoursesController());
-              Get.lazyPut(() => UsersController());
-              Get.lazyPut(() => SubjectController());
-              Get.lazyPut(() => OAPSController());
-              Get.lazyPut(() => StudentExamController());
-              Get.lazyPut(() => UserSessionController());
-              Get.lazyPut(() => ExamsController());
-              Get.lazyPut(() => IBCategoryController());
-              Get.lazyPut(() => IBQuestionsController());
-              Get.lazyPut(() => IBStoryController());
-              Get.lazyPut(() => NotificationsController());
-              Get.lazyPut(() => FavoriteController());
-              Get.lazyPut(() => SubscriptionsController());
-              Get.lazyPut(() => StudySchedulesController());
-              Get.lazyPut(() => MinisterialQuestionsController());
-              Get.lazyPut(() => StudentVideoExamController());
-              Get.lazyPut(() => ReviewsController());
-              Get.lazyPut(() => VideoController());
-              Get.put(GovernoratesController());
-              Get.lazyPut(() => ProfileController());
-              Get.lazyPut(() => CommentsController());
-            }),
-            themeMode: theme.isDarkMode ? ThemeMode.dark : ThemeMode.light,
-            theme: lightTheme,
-            darkTheme: darkTheme,
-            home: const SplashScreen(),
-          )
-      ),
+          builder: (context) => GetMaterialApp(
+                debugShowCheckedModeBanner: false,
+                translationsKeys: AppTranslation.translationsKeys,
+                locale: provider.locale,
+                fallbackLocale: const Locale('en', 'US'),
+                onGenerateRoute: AppRoutes.generateRoute,
+                initialBinding: BindingsBuilder(() {
+                  Get.lazyPut(() => AuthorizationController());
+                  Get.lazyPut(() => SchoolsController());
+                  Get.lazyPut(() => StudentsController());
+                  Get.lazyPut(() => SettingController());
+                  Get.lazyPut(() => StagesController());
+                  Get.lazyPut(() => CoursesController());
+                  Get.lazyPut(() => UsersController());
+                  Get.lazyPut(() => SubjectController());
+                  Get.lazyPut(() => OAPSController());
+                  Get.lazyPut(() => StudentExamController());
+                  Get.lazyPut(() => UserSessionController());
+                  Get.lazyPut(() => ExamsController());
+                  Get.lazyPut(() => IBCategoryController());
+                  Get.lazyPut(() => IBQuestionsController());
+                  Get.lazyPut(() => IBStoryController());
+                  Get.lazyPut(() => NotificationsController());
+                  Get.lazyPut(() => FavoriteController());
+                  Get.lazyPut(() => SubscriptionsController());
+                  Get.lazyPut(() => StudySchedulesController());
+                  Get.lazyPut(() => MinisterialQuestionsController());
+                  Get.lazyPut(() => StudentVideoExamController());
+                  Get.lazyPut(() => ReviewsController());
+                  Get.lazyPut(() => VideoController());
+                  Get.put(GovernoratesController());
+                  Get.lazyPut(() => ProfileController());
+                  Get.lazyPut(() => CommentsController());
+                }),
+                themeMode: theme.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+                theme: lightTheme,
+                darkTheme: darkTheme,
+                home: const SplashScreen(),
+              )),
     );
   }
 }

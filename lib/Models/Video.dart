@@ -1,6 +1,7 @@
 
 class Video {
   final String id;
+  final String? title;
   final String? duration;
   final String isFree;
   final String? descriptionEN;
@@ -11,6 +12,7 @@ class Video {
 
   Video({
     required this.id,
+    required this.title,
     required this.duration,
     required this.isFree,
     required this.descriptionEN,
@@ -23,6 +25,7 @@ class Video {
   factory Video.fromJson(Map<String, dynamic> json) {
     return Video(
       id: json['id'].toString(),
+      title: json['title'],
       duration: json['duration'],
       descriptionEN: json['description_en'],
       descriptionAR: json['description_ar'],

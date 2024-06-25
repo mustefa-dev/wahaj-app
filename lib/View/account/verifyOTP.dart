@@ -84,9 +84,7 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
                         highlightAnimationEndColor:
                         Theme.of(context).secondaryHeaderColor,
                         pinTextStyle: Theme.of(context).textTheme.displayMedium,
-                        onTextChanged: (text) {
-                          // TODO: Implement on text change function
-                        },
+                        onTextChanged: (text) {},
                         wrapAlignment: WrapAlignment.center,
                         pinBoxDecoration:
                         ProvidedPinBoxDecoration.defaultPinBoxDecoration,

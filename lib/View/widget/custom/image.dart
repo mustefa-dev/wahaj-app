@@ -9,13 +9,17 @@ class ImageWidget extends StatelessWidget {
   final String image;
   final double? radius;
   final BoxShape? shape;
+  final BoxFit? fit;
+  final Alignment? alignment;
   const ImageWidget(
       {super.key,
         required this.image,
         required this.width,
         required this.height,
         this.radius,
-        this.shape
+        this.shape,
+        this.alignment,
+        this.fit
       });
 
   @override
@@ -32,8 +36,8 @@ class ImageWidget extends StatelessWidget {
                 shape: shape ?? BoxShape.rectangle,
                 image: DecorationImage(
                   image: imageProvider,
-                  fit: BoxFit.fill,
-                  alignment: Alignment.center
+                  fit: fit ?? BoxFit.cover,
+                  alignment: alignment ?? Alignment.center
                 ),
               ),
             ),

@@ -1,11 +1,11 @@
+import 'package:wahaj/Models/Course.dart';
 import 'package:wahaj/Models/Services.dart';
-import 'package:wahaj/Models/SubjectCourse.dart';
 
 class Subject {
   final int id;
   final String nameEN;
   final String nameAR;
-  final List<SubjectCourse> courses;
+  final List<Course> courses;
 
   Subject({
     required this.id,
@@ -19,7 +19,7 @@ class Subject {
       id: json['subject_id'],
       nameEN: json['name_en'],
       nameAR: json['name_ar'],
-      courses: getCoursesList(json['courses']),
+      courses: getCoursesList(json['courses'], json['name_en'], json['name_ar']),
     );
   }
 }

@@ -2,7 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
+import 'package:wahaj/Models/enum.dart';
 import 'package:wahaj/View/account/loginScreen.dart';
+import 'package:wahaj/View/exception.dart';
 
 class DioInterceptor extends Interceptor {
   @override
@@ -17,7 +19,7 @@ class DioInterceptor extends Interceptor {
 
     await InternetConnectionChecker().hasConnection.then((value) {
       if (!value) {
-        // TODO: FORWARD TO No Internet Connection Page
+        Get.offAll(() => const ExceptionScreen(status: Exceptions.connectionError,));
       }
     });
     return super.onRequest(options, handler);
@@ -30,15 +32,15 @@ class DioInterceptor extends Interceptor {
     }
     if(err.response != null) {
       if (err.response!.statusCode == 500) {
-        // TODO: FORWARD TO 500 PAGE (Updating Page)
+        Get.offAll(() => const ExceptionScreen(status: Exceptions.internalServerError,));
       } else if (err.response!.statusCode == 404) {
-        // TODO: FORWARD TO 404 PAGE (No Data Found Page)
+        Get.offAll(() => const ExceptionScreen(status: Exceptions.notFound,));
       } else if ((err.response!.statusCode == 401 ||
           err.response!.statusCode == 403) && !err.requestOptions.path.endsWith('auth/login')) {
         Get.offAll(() => const LoginScreen());
         // login
       } else if (err.response!.statusCode == 000) {
-        // TODO: FORWARD TO 000 PAGE (Maintenances Page)
+        Get.offAll(() => const ExceptionScreen(status: Exceptions.maintenance,));
       }
     }
     return super.onError(err, handler);

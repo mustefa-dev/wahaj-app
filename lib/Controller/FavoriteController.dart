@@ -46,6 +46,15 @@ class FavoriteController extends GetxController {
     });
   }
 
+  // Like Videos
+  likeVideo(String id) async {
+    return await favoriteAPI.like(id).then((response) async {
+      return response.data;
+    }).catchError((onError) {
+      throw CustomErrorException(onError).toString();
+    });
+  }
+
   // Favorite videos end points
   makeVideoFavorite(String id) async {
     return await favoriteAPI.video(id).then((response) async {
