@@ -77,6 +77,17 @@ class VideoRecordRow extends StatelessWidget {
               CrossAxisAlignment
                   .start,
               children: [
+                if(video.title != null) Text(
+                  video.title!,
+                  style: Theme.of(
+                      context)
+                      .textTheme
+                      .displaySmall,
+                  overflow:
+                  TextOverflow
+                      .ellipsis,
+                  maxLines: 1,
+                ) else const SizedBox(),
                 if (video.descriptionEN !=
                     null &&
                     video.descriptionAR !=
@@ -95,9 +106,8 @@ class VideoRecordRow extends StatelessWidget {
                     overflow:
                     TextOverflow
                         .ellipsis,
-                    maxLines: 3,
-                  ) else const SizedBox(height: 10,),
-                Text(
+                    maxLines: 1,
+                  ) else Text(
                   "learnItWithMe".tr,
                   style:
                   Theme.of(context)

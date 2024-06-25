@@ -51,7 +51,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
         ? const Center(child: CircularProgressIndicator.adaptive())
         : PersistentTabView(context,
         controller: controller,
-        // backgroundColor: Theme.of(context).cardColor,
+        backgroundColor: Theme.of(context).cardColor,
         padding: const NavBarPadding.only(bottom: 20),
         navBarHeight: 80,
         screens: const [

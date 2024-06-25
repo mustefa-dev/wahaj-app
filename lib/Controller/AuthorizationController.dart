@@ -146,12 +146,8 @@ class AuthorizationController extends GetxController {
 
   updatePassword() async {
     await authorizationAPI.update_password(password.text).then((response) async {
-      // _token = response.data["auth_token"];
-      // _phone = response.data["phone_number"];
-      await StreamingSharedPreferences.instance.then((prefs) {
-        // prefs.setString("token", response.data["auth_token"]);
-        // prefs.setString("phone_number", response.data["phone_number"]);
-      });
+      final UserSessionController userSessionController = Get.find();
+      await userSessionController.create();
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     }).whenComplete(() {

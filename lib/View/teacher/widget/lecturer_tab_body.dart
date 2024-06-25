@@ -83,6 +83,17 @@ class LecturerExpandedTabBody extends StatelessWidget {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
+                                          if (video.title != null)
+                                            Text(
+                                              video.title!,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displaySmall,
+                                              overflow: TextOverflow.ellipsis,
+                                              maxLines: 1,
+                                            )
+                                          else
+                                            const SizedBox(),
                                           if (video.descriptionEN != null &&
                                               video.descriptionAR != null)
                                             Text(
@@ -93,14 +104,15 @@ class LecturerExpandedTabBody extends StatelessWidget {
                                                   .textTheme
                                                   .bodySmall,
                                               overflow: TextOverflow.ellipsis,
-                                              maxLines: 3,
+                                              maxLines: 1,
+                                            )
+                                          else
+                                            Text(
+                                              "learnItWithMe".tr,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodySmall,
                                             ),
-                                          Text(
-                                            "learnItWithMe".tr,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall,
-                                          ),
                                         ],
                                       ),
                                     )
@@ -157,7 +169,9 @@ class LecturerExpandedTabBody extends StatelessWidget {
                                         maxLines: 3,
                                       ),
                                     ),
-                                    const SizedBox(height: 14,),
+                                    const SizedBox(
+                                      height: 14,
+                                    ),
                                     ...topic.videos.map(
                                       (video) => VideoRecordRow(
                                         video: video,

@@ -15,6 +15,8 @@ import 'package:wahaj/Controller/VideoController.dart';
 import 'package:wahaj/Models/CourseVideo.dart';
 import 'package:wahaj/Models/ItemHolder.dart';
 import 'package:wahaj/View/Video/widget/toolbar.dart';
+import 'package:wahaj/View/favorite/widget/favorite.dart';
+import 'package:wahaj/View/favorite/widget/like.dart';
 import 'package:wahaj/View/lecturer/widget/attachments.dart';
 import 'package:wahaj/View/lecturer/widget/comments.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
@@ -501,72 +503,27 @@ class _LecturerPageState extends State<LecturerPage> {
                                       ),
                                       Row(
                                         children: [
-                                          GestureDetector(
-                                            onTap: () async {
+                                          LikeVideoWidget(
+                                            id: video!.id,
+                                            likeCount: video!.likeCount,
+                                            update: (value) {
                                               setState(() {
-                                                loading = true;
+                                                video!.likeCount = value[
+                                                'likeCount']
+                                                    .toString();
                                               });
-
-                                              await favoriteController
-                                                  .makeVideoFavorite(widget.id)
-                                                  .then((value) {
-                                                    setState(() {
-                                                      video!.likeCount = value[
-                                                              'Favorite Count']
-                                                          .toString();
-                                                    });
-                                                  })
-                                                  .catchError((e) {})
-                                                  .whenComplete(() {
-                                                    setState(() {
-                                                      loading = false;
-                                                    });
-                                                  });
                                             },
-                                            child: loading
-                                                ? const Center(
-                                                    child:
-                                                        CircularProgressIndicator
-                                                            .adaptive(),
-                                                  )
-                                                : Container(
-                                                    padding: const EdgeInsets
-                                                        .symmetric(
-                                                        vertical: 5,
-                                                        horizontal: 10),
-                                                    decoration: BoxDecoration(
-                                                        color: Theme.of(context)
-                                                            .disabledColor,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(16)),
-                                                    child: Row(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .end,
-                                                      children: [
-                                                        SvgPicture.asset(
-                                                          "assets/svg/heart2.svg",
-                                                          width: 18,
-                                                          height: 18,
-                                                        ),
-                                                        const SizedBox(
-                                                          width: 4,
-                                                        ),
-                                                        Text(
-                                                          video!.likeCount,
-                                                          style:
-                                                              Theme.of(context)
-                                                                  .textTheme
-                                                                  .displaySmall!
-                                                                  .copyWith(
-                                                                      fontSize:
-                                                                          14),
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ),
                                           ),
+                                          const SizedBox(
+                                            width: 8,
+                                          ),
+                                          FavoriteVideoWidget(favoriteCount: video!.favoriteCount, id: video!.id, update: (value){
+                                            setState(() {
+                                              video!.favoriteCount = value[
+                                              'Favorite Count']
+                                                  .toString();
+                                            });
+                                          }),
                                           const SizedBox(
                                             width: 8,
                                           ),
@@ -612,7 +569,7 @@ class _LecturerPageState extends State<LecturerPage> {
                                                   if (!pending)
                                                     SvgPicture.asset(
                                                       "assets/svg/${completed ? 'checkmark' : isDownloaded ? 'pause' : retry ? 'refresh' : resume ? 'play' : 'arrow_down'}.svg",
-                                                      color: Colors.black54,
+                                                      color:  Theme.of(context).brightness == Brightness.light ? Colors.black : Colors.grey,
                                                       width: 18,
                                                       height: 18,
                                                     ),

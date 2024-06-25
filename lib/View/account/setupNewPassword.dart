@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_utils/get_utils.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/form/passwordField.dart';
@@ -71,9 +72,14 @@ class _SetupNewPasswordState extends State<SetupNewPassword> {
                       });
                       await authorizationController
                           .updatePassword()
-                          .then((value) {
-                        Navigator.of(context, rootNavigator: true)
-                            .pushNamed("/layout");
+                          .then((value) async {
+                        final StudentsController studentController = Get.find();
+                        await studentController.fullDetails().then((value) {
+                          if(studentController.student != null){
+                            authorizationController.clearAccount();
+                            Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/layout", (r)=> false);
+                          }
+                        });
                       }).catchError((error) {
                         setState(() {
                           message = error;

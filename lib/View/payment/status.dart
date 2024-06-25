@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Controller/SubscriptionsController.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/Models/enum.dart';
@@ -82,11 +83,14 @@ class _PaymentStatusState extends State<PaymentStatus> {
               ],),
 
               if(status != PaymentProcessStatus.inProgress) PrimaryButton(
-                  title:status == PaymentProcessStatus.fail ? 'backToPayment' : 'done', onTapFun: () {
+                  title:status == PaymentProcessStatus.fail ? 'backToPayment' : 'done', onTapFun: () async {
                     if(status == PaymentProcessStatus.fail) {
                       Navigator.pop(context);
                     } else {
-                      Navigator.of(context).pushNamedAndRemoveUntil("/layout",(r) => false);
+                      final StudentsController studentController = Get.find();
+                      await studentController.fullDetails(true).then((value) {
+                        Navigator.of(context).pushNamedAndRemoveUntil("/layout",(r) => false);
+                      });
                     }
               }) else const SizedBox()
             ],

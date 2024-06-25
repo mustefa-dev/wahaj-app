@@ -25,8 +25,6 @@ class AuthorizationAPI {
       String phone,
       String password,) async {
     FormData form = FormData();
-    print(phone);
-    print(replaceArabicNumber(phone));
     form.fields.add(MapEntry('phone_number', replaceArabicNumber(phone)));
     form.fields.add(MapEntry('password', password));
 

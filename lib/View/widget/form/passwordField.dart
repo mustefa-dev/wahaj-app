@@ -94,6 +94,9 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
 
               if (!mounted) return null;
 
+              if(validation.where((element) => element['value'] == false).isNotEmpty) {
+                return 'notAValidPassword'.tr;
+              }
               return null;
             },
           onChange: (v){

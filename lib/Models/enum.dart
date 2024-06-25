@@ -34,3 +34,10 @@ enum Challenge {
   normal,
   timeChallenge
 }
+
+enum Exceptions {
+  notFound,
+  internalServerError,
+  maintenance,
+  connectionError
+}

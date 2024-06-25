@@ -2,6 +2,7 @@ import 'package:wahaj/Models/Choice.dart';
 import 'package:wahaj/Models/Chapter.dart';
 import 'package:wahaj/Models/Comment.dart';
 import 'package:wahaj/Models/CommentList.dart';
+import 'package:wahaj/Models/Course.dart';
 import 'package:wahaj/Models/CourseSubscription.dart';
 import 'package:wahaj/Models/Exam.dart';
 import 'package:wahaj/Models/ExamChoice.dart';
@@ -14,18 +15,20 @@ import 'package:wahaj/Models/MatchQuestion.dart';
 import 'package:wahaj/Models/Question.dart';
 import 'package:wahaj/Models/Review.dart';
 import 'package:wahaj/Models/ReviewList.dart';
-import 'package:wahaj/Models/SubjectCourse.dart';
 import 'package:wahaj/Models/SubscriptionModal.dart';
 import 'package:wahaj/Models/SubscriptionPackage.dart';
 import 'package:wahaj/Models/Topic.dart';
 import 'package:wahaj/Models/Video.dart';
 import 'package:wahaj/Models/File.dart';
 
-List<SubjectCourse> getCoursesList(List<dynamic> items) {
-  List<SubjectCourse> list = [];
+List<Course> getCoursesList(List<dynamic> items, String name_EN, String name_AR) {
+  List<Course> list = [];
   for (var element in items) {
+    element['subject_name_ar'] = name_AR;
+    element['subject_name_en'] = name_EN;
+    element['last_update_date'] = element['last_updated_at'];
     try {
-      SubjectCourse modal = SubjectCourse.fromJson(element);
+      Course modal = Course.fromJson(element);
       list.add(modal);
     } catch (e) {
       print(e);

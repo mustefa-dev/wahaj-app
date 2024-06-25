@@ -22,7 +22,9 @@ class _RequestResetPasswordState extends State<RequestResetPassword> {
 
   @override
   void initState() {
-    authorizationController.clearAccount();
+    WidgetsBinding.instance.addPostFrameCallback((_){
+      authorizationController.clearAccount();
+    });
     super.initState();
   }
 

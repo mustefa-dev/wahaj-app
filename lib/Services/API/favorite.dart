@@ -31,6 +31,10 @@ class FavoriteAPI {
     return await dioClient.dio.post('videos/$id/toggle-favorite');
   }
 
+  Future like(String id) async {
+    return await dioClient.dio.post('videos/$id/toggle-like');
+  }
+
   Future videoBySubject(String id) async {
     return await dioClient.dio.get('subjects/$id/favored-videos');
   }

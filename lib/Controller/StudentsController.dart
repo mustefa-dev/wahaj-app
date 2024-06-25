@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
+import 'package:wahaj/Controller/UserSessionController.dart';
 import 'package:wahaj/Models/CourseSubscription.dart';
 import 'package:wahaj/Models/StudentCourse.dart';
 import 'package:wahaj/Models/StudentRank.dart';
@@ -47,6 +48,8 @@ class StudentsController extends GetxController {
   }
 
   bool subscribed(id) {
+    if(student == null) return false;
+
     for(CourseSubscription item in student!.subscriptions) {
       for(Information course in item.courses) {
         if(course.id == id) {
@@ -73,17 +76,19 @@ class StudentsController extends GetxController {
             school!.id.toString(),
             stage!.id.toString())
         .then((response) async {
+      final UserSessionController userSessionController = Get.find();
+      await userSessionController.create();
       clearAccount();
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     }).whenComplete(() {});
   }
 
-  fullDetails() async {
+  fullDetails([bool? update]) async {
     await StreamingSharedPreferences.instance.then((prefs) async {
       String info = prefs.getString("student", defaultValue: '').getValue();
 
-      if(info.isEmpty == true) {
+      if(info.isEmpty == true || update != null) {
         await studentsAPI.details().then((response) async {
           prefs.setString("student", json.encode(response.data));
           student = StudentFullDetails.fromJson(response.data);

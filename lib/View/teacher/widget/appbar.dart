@@ -132,6 +132,8 @@ class TeacherProfileAppBar extends StatelessWidget {
                         width: 106,
                         height: 106,
                         image: image!,
+                        fit: BoxFit.cover,
+                        alignment: Alignment.centerLeft,
                         shape: BoxShape.circle,
                       ) : const SizedBox(),
                       ),

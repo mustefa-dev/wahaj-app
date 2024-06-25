@@ -8,11 +8,11 @@ class UserSessionAPI {
     return await dioClient.dio.get('user-sessions/for-auth-user');
   }
 
-  Future create(String platform, String device, String location, String? token) async {
+  Future create(String? platform, String? device, String? location, String? token) async {
     FormData form = FormData();
-    form.fields.add(MapEntry('platform', platform));
-    form.fields.add(MapEntry('device', device));
-    form.fields.add(MapEntry('location', location));
+    if(platform != null) form.fields.add(MapEntry('platform', platform));
+    if(device != null) form.fields.add(MapEntry('device', device));
+    if(location != null) form.fields.add(MapEntry('location', location));
     if(token != null) form.fields.add(MapEntry('device_token', token));
     return await dioClient.dio.post('user-sessions/update-or-create', data: form);
   }

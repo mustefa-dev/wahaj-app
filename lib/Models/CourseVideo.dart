@@ -13,6 +13,7 @@ class CourseVideo {
   final String descriptionEN;
   final String descriptionAR;
   String likeCount;
+  String favoriteCount;
   final String viewCount;
   final List<File> files;
 
@@ -27,21 +28,23 @@ class CourseVideo {
       required this.descriptionAR,
       required this.likeCount,
       required this.viewCount,
+      required this.favoriteCount,
       required this.files});
 
   factory CourseVideo.fromJson(Map<String, dynamic> json) {
     return CourseVideo(
-        id: json['id'].toString(),
-        url: json['url'],
-        title: json['title'],
-        thumbnailPath: json['thumbnail_path'],
-        duration: json['duration'],
-        descriptionAR: json['description_ar'],
-        descriptionEN: json['description_en'],
-        isFree: json['is_free'].toString(),
-        likeCount: json['like_count'].toString(),
-        viewCount: json['view_count'].toString(),
-        files: getFilesList(json['files']),
-      );
+      id: json['id'].toString(),
+      url: json['url'],
+      title: json['title'],
+      thumbnailPath: json['thumbnail_path'],
+      duration: json['duration'],
+      descriptionAR: json['description_ar'],
+      descriptionEN: json['description_en'],
+      isFree: json['is_free'].toString(),
+      likeCount: json['like_count'].toString(),
+      favoriteCount: json['favorite_count'].toString(),
+      viewCount: json['view_count'].toString(),
+      files: getFilesList(json['files']),
+    );
   }
 }
