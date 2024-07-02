@@ -416,7 +416,11 @@ You will not be able to complete the test later""",
   "notFound": "The requested information is not available at the moment, please try again later",
   "internalServerError": "The server is currently under maintenance, please wait and try again later",
   "maintenance": "To ensure providing the best services, we are updating the system, please wait and try again later",
-  "connectionError": "There is no internet connection available at the moment, please make sure you are connected to the network and try again"
+  "connectionError": "There is no internet connection available at the moment, please make sure you are connected to the network and try again",
+  "replay": "Replay",
+  "view": "View",
+  "replays": "Replays",
+  "writeReplay": "Write Replay ..."
 };
 
 

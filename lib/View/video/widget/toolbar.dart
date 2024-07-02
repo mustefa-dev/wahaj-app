@@ -29,7 +29,7 @@ class VideoToolBar extends StatelessWidget {
               crossAxisAlignment:
               CrossAxisAlignment.start,
               children: [
-                if(video != null) Wrap(
+                if(video != null && collapse != true) Wrap(
                   crossAxisAlignment:
                   WrapCrossAlignment.center,
                   children: [
@@ -122,9 +122,7 @@ class VideoToolBar extends StatelessWidget {
                           GestureDetector(
                             onTap: () {
                               if(collapse == false) {
-                                Navigator.push(context, MaterialPageRoute(
-                                    builder: (builder) =>
-                                        FullScreenVideoMode(video: video!,  )));
+                                Navigator.of(context, rootNavigator: true).push(MaterialPageRoute(builder: (builder) => FullScreenVideoMode(video: video!,  )));
                               } else {
                                 Navigator.pop(context);
                               }

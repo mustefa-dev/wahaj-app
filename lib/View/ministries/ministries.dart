@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/MinisterialQuestionsController.dart';
-import 'package:wahaj/View/favorite/widget/savedFolder.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/customTabBar.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
+
+import 'widget/savedFolder.dart';
 
 class MinistriesScreen extends StatefulWidget {
   const MinistriesScreen({super.key});

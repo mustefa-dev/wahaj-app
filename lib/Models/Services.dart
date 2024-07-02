@@ -8,11 +8,15 @@ import 'package:wahaj/Models/Exam.dart';
 import 'package:wahaj/Models/ExamChoice.dart';
 import 'package:wahaj/Models/ExamQuestion.dart';
 import 'package:wahaj/Models/Favorite.dart';
+import 'package:wahaj/Models/FavoriteFile.dart';
+import 'package:wahaj/Models/FavoriteFileList.dart';
 import 'package:wahaj/Models/FavoriteList.dart';
 import 'package:wahaj/Models/IBScientificExperiment.dart';
 import 'package:wahaj/Models/MatchExam.dart';
 import 'package:wahaj/Models/MatchQuestion.dart';
 import 'package:wahaj/Models/Question.dart';
+import 'package:wahaj/Models/Replay.dart';
+import 'package:wahaj/Models/ReplayList.dart';
 import 'package:wahaj/Models/Review.dart';
 import 'package:wahaj/Models/ReviewList.dart';
 import 'package:wahaj/Models/SubscriptionModal.dart';
@@ -193,11 +197,24 @@ List<Comment> getCommentList(CommentListModal? item, List<dynamic> items) {
   return list;
 }
 
-List<Favorite> getFavoriteList(FavoriteListModal? item, List<dynamic> items) {
-  List<Favorite> list = (item != null) ? item.data : [];
+List<FavoriteVideo> getFavoriteVideoList(FavoriteVideoListModal? item, List<dynamic> items) {
+  List<FavoriteVideo> list = (item != null) ? item.data : [];
   for (var element in items) {
     try {
-      Favorite modal = Favorite.fromJson(element);
+      FavoriteVideo modal = FavoriteVideo.fromJson(element);
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
+  return list;
+}
+
+List<FavoriteFile> getFavoriteFileList(FavoriteFileListModal? item, List<dynamic> items) {
+  List<FavoriteFile> list = (item != null) ? item.data : [];
+  for (var element in items) {
+    try {
+      FavoriteFile modal = FavoriteFile.fromJson(element);
       list.add(modal);
     } catch (e) {
       print(e);
@@ -271,6 +288,19 @@ List<MatchExam> getMatchPagesList(List<dynamic> items){
         'questions': element['questions'],
         'choices': element['choices'],
       });
+      list.add(modal);
+    } catch (e) {
+      print(e);
+    }
+  }
+  return list;
+}
+
+List<Replay> getReplayList(ReplayListModal? item, List<dynamic> items) {
+  List<Replay> list = (item != null) ? item.data : [];
+  for (var element in items) {
+    try {
+      Replay modal = Replay.fromJson(element);
       list.add(modal);
     } catch (e) {
       print(e);

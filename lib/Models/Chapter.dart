@@ -23,6 +23,7 @@ class Chapter {
   });
 
   factory Chapter.fromJson(Map<String, dynamic> json) {
+    print(json['files']);
     return Chapter(
       nameEN: json['name_en'],
       nameAR: json['name_ar'],

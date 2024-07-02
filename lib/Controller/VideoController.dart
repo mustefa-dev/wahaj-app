@@ -12,6 +12,7 @@ class VideoController extends GetxController {
 
   video(String id) async {
     return await videosAPI.video(id).then((response) async {
+      commentList = null;
       await comments(id);
      return CourseVideo.fromJson(response.data);
     }).catchError((onError) {

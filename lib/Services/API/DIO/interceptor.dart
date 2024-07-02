@@ -36,9 +36,8 @@ class DioInterceptor extends Interceptor {
       } else if (err.response!.statusCode == 404) {
         Get.offAll(() => const ExceptionScreen(status: Exceptions.notFound,));
       } else if ((err.response!.statusCode == 401 ||
-          err.response!.statusCode == 403) && !err.requestOptions.path.endsWith('auth/login')) {
+          err.response!.statusCode == 403) && !err.requestOptions.path.endsWith('login/student')) {
         Get.offAll(() => const LoginScreen());
-        // login
       } else if (err.response!.statusCode == 000) {
         Get.offAll(() => const ExceptionScreen(status: Exceptions.maintenance,));
       }

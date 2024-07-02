@@ -5,7 +5,7 @@ class Comment {
   final String userImage;
   final String videoId;
   final String videoTitle;
-  final String repliesCount;
+  String repliesCount;
   final String text;
   final String updatedAt;
 

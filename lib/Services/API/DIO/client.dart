@@ -13,7 +13,7 @@ class DioClient  {
       ..options.baseUrl = baseURL
       ..httpClientAdapter
       ..options.headers = {
-        'content-Type': 'application/json',
+        // 'content-Type': 'application/json',
         'accept': 'application/json',
       };
     dio.interceptors.add(DioInterceptor());

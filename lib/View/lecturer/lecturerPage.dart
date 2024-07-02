@@ -342,14 +342,7 @@ class _LecturerPageState extends State<LecturerPage> {
                                   child: Stack(
                                     fit: StackFit.expand,
                                     children: [
-                                      !_controller.value.isPlaying
-                                          ? ImageWidget(
-                                              image: video!.thumbnailPath,
-                                              width: MediaQuery.of(context)
-                                                  .size
-                                                  .width,
-                                              height: 280)
-                                          : VideoPlayer(_controller),
+                                      VideoPlayer(_controller),
                                       if (showControl)
                                         Positioned(
                                           left: 0,
@@ -462,11 +455,12 @@ class _LecturerPageState extends State<LecturerPage> {
                                   ),
                                 ),
                               )
-                            : const SizedBox(
-                          height: 240,
-                              child: Center(
-                                  child: CircularProgressIndicator.adaptive()),
-                            ),
+                            : ImageWidget(
+                            image: video!.thumbnailPath,
+                            width: MediaQuery.of(context)
+                                .size
+                                .width,
+                            height: 250),
                         const SizedBox(
                           height: 16,
                         ),

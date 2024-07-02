@@ -16,4 +16,15 @@ class CommentsAPI {
     return await dioClient.dio.post('comments', data: form);
   }
 
+  Future replays(String id) async {
+    return await dioClient.dio.get('comment-replays/$id/comments');
+  }
+
+  Future replay(String text, String id) async {
+    FormData form = FormData();
+    form.fields.add(MapEntry('text', text));
+    form.fields.add(MapEntry('user_comment_id', id));
+    return await dioClient.dio.post('comment-replays', data: form);
+  }
+
 }

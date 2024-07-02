@@ -1,20 +1,19 @@
-class Favorite {
+class FavoriteVideo {
   final String id;
   final String title;
   final String thumbnail;
   final String? courseTitle;
   final String? courseID;
 
-
-  Favorite(
+  FavoriteVideo(
       {required this.id,
       required this.title,
         required this.thumbnail,
         required this.courseID,
         required this.courseTitle,});
 
-  factory Favorite.fromJson(Map<String, dynamic> json) {
-    return Favorite(
+  factory FavoriteVideo.fromJson(Map<String, dynamic> json) {
+    return FavoriteVideo(
         id: json['id'].toString(),
         title: json['title'],
       thumbnail: json['thumbnail'],
