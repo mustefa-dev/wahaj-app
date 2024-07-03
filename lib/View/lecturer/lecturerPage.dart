@@ -108,7 +108,7 @@ class _LecturerPageState extends State<LecturerPage> {
 
   @override
   void dispose() {
-    // _controller.dispose();
+    _controller.dispose();
     _unbindBackgroundIsolate();
     super.dispose();
   }
