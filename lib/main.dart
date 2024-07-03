@@ -48,6 +48,13 @@ void main() async {
   );
   await FlutterDownloader.initialize(debug: true, ignoreSsl: true);
 
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.landscapeRight,
+    DeviceOrientation.landscapeLeft,
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown
+  ]);
+
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(
       create: (_) => TimerProvider(),

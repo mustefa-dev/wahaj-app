@@ -5,7 +5,7 @@ import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:video_player/video_player.dart';
 import 'package:wahaj/Models/CourseVideo.dart';
 import 'package:wahaj/Services/video.dart';
-import 'package:wahaj/View/Video/fullScreen.dart';
+import 'package:wahaj/View/video/fullScreen.dart';
 
 class VideoToolBar extends StatelessWidget {
   final VideoPlayerController controller;
@@ -122,7 +122,7 @@ class VideoToolBar extends StatelessWidget {
                           GestureDetector(
                             onTap: () {
                               if(collapse == false) {
-                                Navigator.of(context, rootNavigator: true).push(MaterialPageRoute(builder: (builder) => FullScreenVideoMode(video: video!,  )));
+                                Navigator.of(context, rootNavigator: true).push(MaterialPageRoute(builder: (builder) => FullScreenVideoMode(video: video!, controller: controller, )));
                               } else {
                                 Navigator.pop(context);
                               }

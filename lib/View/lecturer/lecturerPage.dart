@@ -80,7 +80,9 @@ class _LecturerPageState extends State<LecturerPage> {
         );
 
         _controller.addListener(() {
-          setState(() {});
+          if (mounted) {
+            setState(() {});
+          }
         });
         _controller.setLooping(true);
         _controller.initialize();
@@ -106,7 +108,7 @@ class _LecturerPageState extends State<LecturerPage> {
 
   @override
   void dispose() {
-    _controller.dispose();
+    // _controller.dispose();
     _unbindBackgroundIsolate();
     super.dispose();
   }
@@ -266,7 +268,8 @@ class _LecturerPageState extends State<LecturerPage> {
       return;
     }
 
-    _task = TaskInfo(name: video!.title, link: video!.url, thumbnail: video!.thumbnailPath);
+    _task = TaskInfo(
+        name: video!.title, link: video!.url, thumbnail: video!.thumbnailPath);
 
     for (final task in tasks) {
       final info = _task;
@@ -456,11 +459,9 @@ class _LecturerPageState extends State<LecturerPage> {
                                 ),
                               )
                             : ImageWidget(
-                            image: video!.thumbnailPath,
-                            width: MediaQuery.of(context)
-                                .size
-                                .width,
-                            height: 250),
+                                image: video!.thumbnailPath,
+                                width: MediaQuery.of(context).size.width,
+                                height: 250),
                         const SizedBox(
                           height: 16,
                         ),
@@ -502,22 +503,26 @@ class _LecturerPageState extends State<LecturerPage> {
                                             likeCount: video!.likeCount,
                                             update: (value) {
                                               setState(() {
-                                                video!.likeCount = value[
-                                                'likeCount']
-                                                    .toString();
+                                                video!.likeCount =
+                                                    value['likeCount']
+                                                        .toString();
                                               });
                                             },
                                           ),
                                           const SizedBox(
                                             width: 8,
                                           ),
-                                          FavoriteVideoWidget(favoriteCount: video!.favoriteCount, id: video!.id, update: (value){
-                                            setState(() {
-                                              video!.favoriteCount = value[
-                                              'Favorite Count']
-                                                  .toString();
-                                            });
-                                          }),
+                                          FavoriteVideoWidget(
+                                              favoriteCount:
+                                                  video!.favoriteCount,
+                                              id: video!.id,
+                                              update: (value) {
+                                                setState(() {
+                                                  video!.favoriteCount =
+                                                      value['Favorite Count']
+                                                          .toString();
+                                                });
+                                              }),
                                           const SizedBox(
                                             width: 8,
                                           ),
@@ -563,7 +568,11 @@ class _LecturerPageState extends State<LecturerPage> {
                                                   if (!pending)
                                                     SvgPicture.asset(
                                                       "assets/svg/${completed ? 'checkmark' : isDownloaded ? 'pause' : retry ? 'refresh' : resume ? 'play' : 'arrow_down'}.svg",
-                                                      color:  Theme.of(context).brightness == Brightness.light ? Colors.black : Colors.grey,
+                                                      color: Theme.of(context)
+                                                                  .brightness ==
+                                                              Brightness.light
+                                                          ? Colors.black
+                                                          : Colors.grey,
                                                       width: 18,
                                                       height: 18,
                                                     ),
@@ -625,7 +634,8 @@ class _LecturerPageState extends State<LecturerPage> {
                                   ),
                                   CustomTabBar(
                                     tabs: const ["comments", "attachment"],
-                                    height: MediaQuery.of(context).size.height * 0.7,
+                                    height: MediaQuery.of(context).size.height *
+                                        0.7,
                                     children: [
                                       LecturerCommentsWidget(id: video!.id),
                                       LecturerAttachmentsWidget(

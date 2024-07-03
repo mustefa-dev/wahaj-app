@@ -17,6 +17,12 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
   final FavoriteController favoriteController = Get.find();
 
   @override
+  void initState() {
+    favoriteController.clear();
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const PreferredSize(

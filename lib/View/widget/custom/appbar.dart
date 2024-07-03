@@ -59,20 +59,22 @@ class CustomAppBar extends StatelessWidget {
                 : const SizedBox(
                     width: 80,
                   ),
-            Padding(
-              padding: const EdgeInsets.only(top: 10.0,),
+            SizedBox(
+              width: size.width * 0.6,
               child: Text(
                 title.tr,
                 overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                maxLines: 2,
                 style: bgDefault != null
                     ? Theme.of(context)
                         .textTheme
                         .labelLarge!
-                        .copyWith(color: Colors.white)
+                        .copyWith(color: Colors.white, fontSize: 15)
                     : Theme.of(context)
                         .textTheme
                         .displaySmall!
-                        .copyWith(fontSize: 18),
+                        .copyWith(fontSize: 15),
               ),
             ),
             const SizedBox(

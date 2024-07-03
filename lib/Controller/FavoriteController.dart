@@ -15,8 +15,13 @@ class FavoriteController extends GetxController {
   bool get hasFile => (fileList != null && fileList!.data.isNotEmpty);
   bool get hasMoreFile => (fileList != null && fileList!.pagination.currentPage < fileList!.pagination.totalPage);
 
+  clear() {
+    favoriteList = null;
+    fileList = null;
+  }
+
   videos() async {
-    if(favoriteList != null && !hasMore) return;
+    if(fileList != null && !hasMore) return;
 
     await favoriteAPI.videos().then((response) async {
       favoriteList = FavoriteVideoListModal.fromJson(favoriteList, response.data);
