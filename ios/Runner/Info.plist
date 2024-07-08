@@ -58,7 +58,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>This app needs camera access to scan QR codes</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app needs access to location when open.</string>
+	<string>Allow access to location to save your login session information.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Allow Wahaj to access your Camera and Galley to get a better experience</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
