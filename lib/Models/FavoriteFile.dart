@@ -7,10 +7,11 @@ class FavoriteFile {
 
   FavoriteFile(
       {required this.id,
-        required this.name,
-        required this.url,
-        required this.descriptionEN,
-        required this.descriptionAR,});
+      required this.name,
+      required this.url,
+      required this.descriptionEN,
+      required this.descriptionAR
+      });
 
   factory FavoriteFile.fromJson(Map<String, dynamic> json) {
     return FavoriteFile(
@@ -18,8 +19,7 @@ class FavoriteFile {
       name: json['name'],
       url: json['url'],
       descriptionEN: json['description_en'],
-      descriptionAR: json['description_ar']
+      descriptionAR: json['description_ar'],
     );
   }
-
 }

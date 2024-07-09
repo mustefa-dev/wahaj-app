@@ -384,11 +384,17 @@ class _LecturerPageState extends State<LecturerPage> {
                                               favoriteCount:
                                                   video!.favoriteCount,
                                               id: video!.id,
+                                              isFavorite: (video!.isFavorite == "1"),
                                               update: (value) {
                                                 setState(() {
                                                   video!.favoriteCount =
                                                       value['Favorite Count']
                                                           .toString();
+                                                  if(video!.isFavorite == "0") {
+                                                    video!.isFavorite = "1";
+                                                  } else {
+                                                    video!.isFavorite = "0";
+                                                  }
                                                 });
                                               }),
                                           const SizedBox(

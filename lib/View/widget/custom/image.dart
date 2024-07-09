@@ -36,7 +36,7 @@ class ImageWidget extends StatelessWidget {
                 shape: shape ?? BoxShape.rectangle,
                 image: DecorationImage(
                   image: imageProvider,
-                  fit: fit ?? BoxFit.cover,
+                  fit: fit ?? BoxFit.fill,
                   alignment: alignment ?? Alignment.center
                 ),
               ),

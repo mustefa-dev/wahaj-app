@@ -122,6 +122,7 @@ class _LecturerAttachmentsWidgetState extends State<LecturerAttachmentsWidget> {
                       ),
                       GestureDetector(
                         onTap: () async {
+                          print(file.isFavorite);
                           setState(() {
                             loading = true;
                             selected = file.id;
@@ -133,6 +134,11 @@ class _LecturerAttachmentsWidgetState extends State<LecturerAttachmentsWidget> {
                               .whenComplete(() {
                                 setState(() {
                                   loading = false;
+                                  if(file.isFavorite == "0") {
+                                    file.isFavorite = "1";
+                                  } else {
+                                    file.isFavorite = "0";
+                                  }
                                 });
                               });
                         },
@@ -146,9 +152,10 @@ class _LecturerAttachmentsWidgetState extends State<LecturerAttachmentsWidget> {
                                   width: 1,
                                   color: Theme.of(context).disabledColor)),
                           child: SvgPicture.asset(
-                            "assets/svg/archive.svg",
-                            color: Colors.black54,
-                            width: 18,
+                            "assets/svg/${file.isFavorite == "1" ? 'saved' : 'archive'}.svg",
+                            color: file.isFavorite == "1" ? null : Colors.black54,
+                            width: 17,
+                            height: 17,
                           ),
                         ),
                       )

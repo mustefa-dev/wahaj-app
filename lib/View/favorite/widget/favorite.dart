@@ -7,7 +7,8 @@ class FavoriteVideoWidget extends StatefulWidget {
   final String id;
   final String favoriteCount;
   final Function(dynamic) update;
-  const FavoriteVideoWidget({Key? key, required this.favoriteCount, required this.id, required this.update}) : super(key: key);
+  final bool isFavorite;
+  const FavoriteVideoWidget({Key? key, required this.favoriteCount, required this.id, required this.update, required this.isFavorite}) : super(key: key);
 
   @override
   State<FavoriteVideoWidget> createState() => _FavoriteVideoWidgetState();
@@ -60,10 +61,10 @@ class _FavoriteVideoWidgetState extends State<FavoriteVideoWidget> {
               .end,
           children: [
             SvgPicture.asset(
-              "assets/svg/archive.svg",
-              color:  Theme.of(context).brightness == Brightness.light ? Colors.black : Colors.grey,
-              width: 18,
-              height: 18,
+              "assets/svg/${widget.isFavorite ? 'saved' : 'archive'}.svg",
+              color: widget.isFavorite ? null : Theme.of(context).brightness == Brightness.light ? Colors.black : Colors.grey,
+              width: 17,
+              height: 17,
             ),
             const SizedBox(
               width: 4,
