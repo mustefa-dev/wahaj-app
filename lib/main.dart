@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
@@ -46,6 +47,13 @@ void main() async {
       options: DefaultFirebaseOptions.currentPlatform
   );
   await FlutterDownloader.initialize(debug: true, ignoreSsl: true);
+
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.landscapeRight,
+    DeviceOrientation.landscapeLeft,
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown
+  ]);
 
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(

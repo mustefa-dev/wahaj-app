@@ -13,6 +13,7 @@ class FieldContainer extends StatelessWidget {
   final Widget? suffix;
   final Widget? icon;
   final Function(String)? onChange;
+  final bool? hideLabel;
   const FieldContainer({
     super.key,
     required this.hint,
@@ -24,7 +25,8 @@ class FieldContainer extends StatelessWidget {
     this.inputFormatters,
     this.suffix,
     this.onChange,
-    this.icon
+    this.icon,
+    this.hideLabel
   });
 
   @override
@@ -32,13 +34,15 @@ class FieldContainer extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label.tr,
-          style: Theme.of(context).textTheme.displaySmall,
-        ),
-        const SizedBox(
-          height: 8,
-        ),
+        if(hideLabel == null) ...[
+          Text(
+            label.tr,
+            style: Theme.of(context).textTheme.displaySmall,
+          ),
+          const SizedBox(
+            height: 8,
+          ),
+        ] else const SizedBox(height: 5,),
         TextFormField(
           autovalidateMode: AutovalidateMode.onUserInteraction,
           keyboardType: keyboardType,
@@ -72,7 +76,7 @@ class FieldContainer extends StatelessWidget {
           onChanged: onChange,
         ),
         const SizedBox(
-          height: 16,
+          height: 12,
         )
       ],
     );
