@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/FavoriteController.dart';
@@ -148,7 +146,7 @@ class _FavoriteFilesState extends State<FavoriteFiles> {
                                                       .disabledColor)),
                                           child: SvgPicture.asset(
                                             "assets/svg/saved.svg",
-                                            width: 18,
+                                            width: 17,
                                           ),
                                         ),
                                       ),

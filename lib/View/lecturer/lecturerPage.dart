@@ -1,27 +1,25 @@
 import 'dart:io' show Directory, Platform;
 import 'dart:isolate';
 import 'dart:ui';
+import 'package:better_player/better_player.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_downloader/flutter_downloader.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:video_player/video_player.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wahaj/Controller/CoursesController.dart';
-import 'package:wahaj/Controller/FavoriteController.dart';
 import 'package:wahaj/Controller/VideoController.dart';
 import 'package:wahaj/Models/CourseVideo.dart';
 import 'package:wahaj/Models/ItemHolder.dart';
-import 'package:wahaj/View/Video/widget/toolbar.dart';
 import 'package:wahaj/View/favorite/widget/favorite.dart';
 import 'package:wahaj/View/favorite/widget/like.dart';
 import 'package:wahaj/View/lecturer/widget/attachments.dart';
 import 'package:wahaj/View/lecturer/widget/comments.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/customTabBar.dart';
-import 'package:wahaj/View/widget/custom/image.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
 
 class LecturerPage extends StatefulWidget with WidgetsBindingObserver {
@@ -38,14 +36,10 @@ class LecturerPage extends StatefulWidget with WidgetsBindingObserver {
 class _LecturerPageState extends State<LecturerPage> {
   final VideoController videoController = Get.find();
   final CoursesController coursesController = Get.find();
-  final FavoriteController favoriteController = Get.find();
-  late VideoPlayerController _controller;
-
+  late BetterPlayerController _controller;
   Future? _future;
   CourseVideo? video;
-  bool showControl = true;
   bool showExam = true;
-  bool loading = false;
 
   TaskInfo? _task;
   bool? _showContent;
@@ -74,21 +68,17 @@ class _LecturerPageState extends State<LecturerPage> {
       await videoController.video(widget.id).then((value) {
         video = value;
 
-        _controller = VideoPlayerController.networkUrl(
-          Uri.parse(video!.url),
-          videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true),
+        BetterPlayerConfiguration betterPlayerConfiguration =
+        const BetterPlayerConfiguration(
+          aspectRatio: 16 / 9,
+          fit: BoxFit.contain,
         );
-
-        _controller.addListener(() {
-          if (mounted) {
-            setState(() {});
-          }
-        });
-        _controller.setLooping(true);
-        _controller.initialize();
-
-        setState(() {});
-
+        BetterPlayerDataSource dataSource = BetterPlayerDataSource(
+          BetterPlayerDataSourceType.network,
+          video!.url,
+        );
+        _controller = BetterPlayerController(betterPlayerConfiguration);
+        _controller.setupDataSource(dataSource);
         _bindBackgroundIsolate();
 
         FlutterDownloader.registerCallback(downloadCallback, step: 1);
@@ -99,16 +89,19 @@ class _LecturerPageState extends State<LecturerPage> {
         _prepare();
       });
 
+
+
   @override
   void initState() {
-    super.initState();
-
     _future = getVideoDetails();
+    super.initState();
   }
 
   @override
   void dispose() {
     _controller.dispose();
+    SystemChrome.setPreferredOrientations(
+        [DeviceOrientation.portraitDown, DeviceOrientation.portraitUp]);
     _unbindBackgroundIsolate();
     super.dispose();
   }
@@ -333,135 +326,10 @@ class _LecturerPageState extends State<LecturerPage> {
                 ? SingleChildScrollView(
                     child: Column(
                       children: [
-                        _controller.value.isInitialized
-                            ? GestureDetector(
-                                onTap: () {
-                                  setState(() {
-                                    showControl = !showControl;
-                                  });
-                                },
-                                child: AspectRatio(
-                                  aspectRatio: _controller.value.aspectRatio,
-                                  child: Stack(
-                                    fit: StackFit.expand,
-                                    children: [
-                                      VideoPlayer(_controller),
-                                      if (showControl)
-                                        Positioned(
-                                          left: 0,
-                                          right: 0,
-                                          bottom: 0,
-                                          top: 0,
-                                          child: Row(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              GestureDetector(
-                                                onTap: () {
-                                                  Duration currentPosition =
-                                                      _controller
-                                                          .value.position;
-                                                  Duration targetPosition =
-                                                      currentPosition -
-                                                          const Duration(
-                                                              seconds: 10);
-                                                  _controller
-                                                      .seekTo(targetPosition);
-                                                  _controller.play();
-                                                  setState(() {});
-                                                },
-                                                child: Container(
-                                                  width: 32,
-                                                  height: 32,
-                                                  padding:
-                                                      const EdgeInsets.all(4),
-                                                  decoration:
-                                                      const BoxDecoration(
-                                                          shape:
-                                                              BoxShape.circle,
-                                                          color:
-                                                              Colors.white38),
-                                                  child: SvgPicture.asset(
-                                                      "assets/svg/backward_10s.svg"),
-                                                ),
-                                              ),
-                                              GestureDetector(
-                                                onTap: () {
-                                                  setState(() {
-                                                    _controller.value.isPlaying
-                                                        ? _controller.pause()
-                                                        : _controller.play();
-                                                  });
-                                                },
-                                                child: Container(
-                                                  width: 56,
-                                                  height: 56,
-                                                  padding:
-                                                      const EdgeInsets.all(16),
-                                                  margin: const EdgeInsets
-                                                      .symmetric(
-                                                      horizontal: 16),
-                                                  decoration:
-                                                      const BoxDecoration(
-                                                          shape:
-                                                              BoxShape.circle,
-                                                          color:
-                                                              Colors.white38),
-                                                  child: SvgPicture.asset(
-                                                    "assets/svg/${_controller.value.isPlaying ? 'pause' : 'play'}.svg",
-                                                    color: Colors.white,
-                                                  ),
-                                                ),
-                                              ),
-                                              GestureDetector(
-                                                onTap: () {
-                                                  Duration currentPosition =
-                                                      _controller
-                                                          .value.position;
-                                                  Duration targetPosition =
-                                                      currentPosition +
-                                                          const Duration(
-                                                              seconds: 10);
-                                                  _controller
-                                                      .seekTo(targetPosition);
-                                                  _controller.play();
-                                                  setState(() {});
-                                                },
-                                                child: Container(
-                                                  width: 32,
-                                                  height: 32,
-                                                  padding:
-                                                      const EdgeInsets.all(4),
-                                                  decoration:
-                                                      const BoxDecoration(
-                                                          shape:
-                                                              BoxShape.circle,
-                                                          color:
-                                                              Colors.white38),
-                                                  child: SvgPicture.asset(
-                                                      "assets/svg/forward_10s.svg"),
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      VideoToolBar(
-                                          video: video!,
-                                          controller: _controller,
-                                          collapse: false,
-                                          update: () {
-                                            setState(() {});
-                                          })
-                                    ],
-                                  ),
-                                ),
-                              )
-                            : ImageWidget(
-                                image: video!.thumbnailPath,
-                                width: MediaQuery.of(context).size.width,
-                                height: 250),
+                       AspectRatio(
+                          aspectRatio:  16 / 9,
+                          child: BetterPlayer(controller: _controller),
+                        ),
                         const SizedBox(
                           height: 16,
                         ),
@@ -516,11 +384,17 @@ class _LecturerPageState extends State<LecturerPage> {
                                               favoriteCount:
                                                   video!.favoriteCount,
                                               id: video!.id,
+                                              isFavorite: (video!.isFavorite == "1"),
                                               update: (value) {
                                                 setState(() {
                                                   video!.favoriteCount =
                                                       value['Favorite Count']
                                                           .toString();
+                                                  if(video!.isFavorite == "0") {
+                                                    video!.isFavorite = "1";
+                                                  } else {
+                                                    video!.isFavorite = "0";
+                                                  }
                                                 });
                                               }),
                                           const SizedBox(

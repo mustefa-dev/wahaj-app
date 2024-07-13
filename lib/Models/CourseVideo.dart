@@ -16,6 +16,7 @@ class CourseVideo {
   String favoriteCount;
   final String viewCount;
   final List<File> files;
+  String isFavorite;
 
   CourseVideo(
       {required this.id,
@@ -29,7 +30,8 @@ class CourseVideo {
       required this.likeCount,
       required this.viewCount,
       required this.favoriteCount,
-      required this.files});
+      required this.files,
+      required this.isFavorite});
 
   factory CourseVideo.fromJson(Map<String, dynamic> json) {
     return CourseVideo(
@@ -45,6 +47,7 @@ class CourseVideo {
       favoriteCount: json['favorite_count'].toString(),
       viewCount: json['view_count'].toString(),
       files: getFilesList(json['files']),
+      isFavorite: json['is_favorite'].toString()
     );
   }
 }

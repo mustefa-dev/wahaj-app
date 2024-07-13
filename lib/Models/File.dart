@@ -6,6 +6,7 @@ class File {
   final String descriptionEN;
   final String type;
   final String? isFree;
+  String isFavorite;
 
   File({
     required this.id,
@@ -15,6 +16,7 @@ class File {
     required this.descriptionEN,
     required this.type,
     required this.isFree,
+    required this.isFavorite
   });
 
   factory File.fromJson(Map<String, dynamic> json) {
@@ -26,7 +28,7 @@ class File {
       descriptionAR: json['description_ar'],
       type: json['type'],
       isFree: json['is_free'].toString(),
-
+      isFavorite: json['is_favorite'].toString(),
     );
   }
 

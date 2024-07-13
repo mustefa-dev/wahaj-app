@@ -39,11 +39,31 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
     super.initState();
   }
 
+  double getWidth(Size size) {
+    if(size.width > 600) {
+      return 380;
+    } else if(size.width > 415) {
+      return 350;
+    }
+    return 300;
+  }
+
+  double getImageWidth(Size size) {
+    if(size.width > 600) {
+      return 280;
+    } else if(size.width > 415) {
+      return 210;
+    }
+    return 200;
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return SizedBox(
-      height: oapsController.list.isNotEmpty ? size.width > 415 ? 350 : 300 : 160,
+      height: oapsController.list.isNotEmpty
+          ? getWidth(size)
+          : 160,
       child: Stack(
         children: [
           Container(
@@ -58,7 +78,10 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                   if (studentFullDetails.student != null)
                     GestureDetector(
                       onTap: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (builder) => const ProfileScreen()));
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (builder) => const ProfileScreen()));
                       },
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,14 +100,12 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                             children: [
                               Text(
                                 "welcome".tr,
-                                style:
-                                    Theme.of(context).textTheme.labelMedium,
+                                style: Theme.of(context).textTheme.labelMedium,
                               ),
                               if (studentFullDetails.student != null)
                                 Text(
                                   studentFullDetails.student!.name,
-                                  style:
-                                      Theme.of(context).textTheme.labelLarge,
+                                  style: Theme.of(context).textTheme.labelLarge,
                                 ),
                             ],
                           )
@@ -103,7 +124,8 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                             Container(
                               width: 50,
                               height: 50,
-                              padding: const EdgeInsets.symmetric(horizontal: 10),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 10),
                               decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: Color.fromRGBO(255, 255, 255, 0.15),
@@ -184,9 +206,9 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                         left: 0,
                         child: CarouselSlider(
                             options: CarouselOptions(
-                              height: size.width > 415 ? 210 : 200,
+                              height: getImageWidth(size),
                               initialPage: current,
-                              viewportFraction: 0.9,
+                              viewportFraction: (getImageWidth(size) > 210) ? 0.75 : 0.9,
                               pageSnapping: true,
                               padEnds: true,
                               autoPlay: true,
@@ -205,7 +227,8 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                                                 LaunchMode.externalApplication);
                                       },
                                       child: Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 5.0),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 5.0),
                                         child: ImageWidget(
                                           width: size.width,
                                           image: item.image,

@@ -23,7 +23,7 @@ class CustomAppBar extends StatelessWidget {
       ),
       child: SafeArea(
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             (Navigator.canPop(context))
@@ -65,16 +65,16 @@ class CustomAppBar extends StatelessWidget {
                 title.tr,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                maxLines: 2,
+                maxLines: 1,
                 style: bgDefault != null
                     ? Theme.of(context)
                         .textTheme
                         .labelLarge!
-                        .copyWith(color: Colors.white, fontSize: 15)
+                        .copyWith(color: Colors.white, fontSize: 16)
                     : Theme.of(context)
                         .textTheme
                         .displaySmall!
-                        .copyWith(fontSize: 15),
+                        .copyWith(fontSize: 16),
               ),
             ),
             const SizedBox(
