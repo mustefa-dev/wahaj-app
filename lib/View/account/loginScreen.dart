@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
+import 'package:wahaj/Services/permission.dart';
 import 'package:wahaj/View/account/widget/accountContainer.dart';
 import 'package:wahaj/View/account/widget/alreadyHaveAccount.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
@@ -61,30 +63,38 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           loading ? const Center(child: CircularProgressIndicator.adaptive(),) : PrimaryButton(title: "login".tr, onTapFun: () async {
             if (formKey.currentState!.validate()) {
-              setState(() {
-                loading = true;
-                message = null;
-              });
-              await authorizationController.login().then((value) async {
-                // GET STUDENT DETAILS AFTER LOGIN
+              await requestNotificationPermissions();
+              await requestLocationPermissions();
 
-                final StudentsController studentController = Get.find();
-                await studentController.fullDetails().then((value) {
-                  if(studentController.student != null){
-                    authorizationController.clearAccount();
-                    Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil("/layout", (r)=> false);
-                  }
+              if (await isLocationPermissionsGrand() &&
+                  await isNotificationPermissionsGrand()) {
+                setState(() {
+                  loading = true;
+                  message = null;
                 });
+                await authorizationController.login().then((value) async {
+                  // GET STUDENT DETAILS AFTER LOGIN
 
-              }).catchError((error) {
-                setState(() {
-                  message = error;
+                  final StudentsController studentController = Get.find();
+                  await studentController.fullDetails().then((value) {
+                    if (studentController.student != null) {
+                      authorizationController.clearAccount();
+                      Navigator.of(context, rootNavigator: true)
+                          .pushNamedAndRemoveUntil("/layout", (r) => false);
+                    }
+                  });
+                }).catchError((error) {
+                  setState(() {
+                    message = error;
+                  });
+                }).whenComplete(() {
+                  setState(() {
+                    loading = false;
+                  });
                 });
-              }).whenComplete(() {
-                setState(() {
-                  loading = false;
-                });
-              });
+              }  else {
+                openAppSettings();
+              }
             }
           }),
           AlreadyHaveAnAccountCheck(press: () {
