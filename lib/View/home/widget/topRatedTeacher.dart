@@ -3,19 +3,16 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
-import 'package:wahaj/View/home/widget/course_statistics.dart';
-import 'package:wahaj/View/teacher/teacherProfile.dart';
 import 'package:wahaj/View/teacher/widget/teacherInfo.dart';
-import 'package:wahaj/View/widget/custom/image.dart';
 
-class TeacherWidget extends StatefulWidget {
-  const TeacherWidget({super.key});
+class TopRatedTeacherWidget extends StatefulWidget {
+  const TopRatedTeacherWidget({super.key});
 
   @override
-  State<TeacherWidget> createState() => _TeacherWidgetState();
+  State<TopRatedTeacherWidget> createState() => _TopRatedTeacherWidgetState();
 }
 
-class _TeacherWidgetState extends State<TeacherWidget> {
+class _TopRatedTeacherWidgetState extends State<TopRatedTeacherWidget> {
   final CoursesController coursesController = Get.find();
   final StudentsController studentsController = Get.find();
 
@@ -57,7 +54,7 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "ourTeacher".tr,
+                            "highRatedTeachers".tr,
                             style: Theme.of(context).textTheme.displayMedium,
                           ),
                           GestureDetector(
@@ -95,7 +92,7 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         mainAxisSize: MainAxisSize.max,
                         children: coursesController.courses
-                            .map((item) => TeacherInformationWidget(item: item))
+                            .map((item) => TeacherInformationWidget(item: item, topRated: true,))
                             .toList(),
                       ),
                     ),

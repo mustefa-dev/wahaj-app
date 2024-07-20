@@ -22,6 +22,7 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
   GlobalKey<FormState> formKey = GlobalKey();
   bool loading = false;
   String? message;
+  String hint = "otpCodeHadSendWhatsapp";
 
   @override
   void initState() {
@@ -70,10 +71,10 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
                         autofocus: false,
                         isCupertino: false,
                         maxLength: 6,
-                        pinBoxRadius: 20,
+                        pinBoxRadius: size.width > 415 ? 20 : 14,
                         pinBoxBorderWidth: 1,
-                        pinBoxWidth: size.width > 415 ? 58 : 50,
-                        pinBoxHeight: size.width > 415 ? 58 : 50,
+                        pinBoxWidth: size.width > 415 ? 52 : 42,
+                        pinBoxHeight: size.width > 415 ? 52 : 42,
                         pinBoxColor: Colors.transparent,
                         highlightColor: Theme.of(context).primaryColor,
                         defaultBorderColor: Theme.of(context).colorScheme.outline,
@@ -102,7 +103,7 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
                   TextSpan(
                     children: [
                       TextSpan(
-                          text: "otpCodeHadSend".tr,
+                          text: "${hint.tr} ",
                           style: Theme.of(context).textTheme.bodySmall),
                       TextSpan(
                           text: authorizationController.mobile,
@@ -125,6 +126,7 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
                           setState(() {
                             message = null;
                             loading = true;
+                            hint = "otpCodeHadSendSMS";
                           });
                           Future? resend;
 
@@ -165,6 +167,7 @@ class _VerifyOTPCodeState extends State<VerifyOTPCode> {
                           setState(() {
                             message = null;
                             loading = true;
+                            hint = "otpCodeHadSendWhatsapp";
                           });
                           Future? resend;
 

@@ -27,7 +27,8 @@ final Map<String, String> arIQ = {
   "verifyMobileNumber": "تأكيد رقم الهاتف",
   "verifyMobileNumberSignupDescription":
       "إدخل رمز التأكيد المرسل لكي تقوم بإنشاء حساب جديد",
-  "otpCodeHadSend": "تم ارسال رمز الى ",
+  "otpCodeHadSendWhatsapp": "تم ارسال رمز على الواتساب الى ",
+  "otpCodeHadSendSMS": "تم ارسال رمز برسالة نصية الى ",
   "resendOtpCode": "اعادة ارسال الرمز عن طريق",
   "verifyOtpCode": "تاكيد الرقم",
   "backToSignUp": "الرجوع الى إنشاء حساب",
@@ -285,9 +286,9 @@ final Map<String, String> arIQ = {
   "subscribed": "مشترك",
   "topWeek": "الإوائل هذا الأسبوع",
   "points": "النقاط",
-  "informationBank": "بنك المعلومات",
+  "informationBank": "ثقافة عامة",
   "informationBankDesc": "اختبر معلوماتك بمجموعة من المواضيع كالفن والعلوم",
-  "storiesChallenge": "تحدي قصص صغيرة",
+  "storiesChallenge": "قصص قصيرة",
   "storiesChallengeDesc": "دع الصور تتكلم لتريك الاجابة الصحيحة.",
   "sciExperiments": "تجارب علمية",
   "sciExperimentsDesc":
@@ -406,7 +407,8 @@ final Map<String, String> arIQ = {
   "connectionError": "لا يتوفر اتصال بالانترنت في الوقت الحالي، يرجى التأكد من الاتصال بالشبكة واعادة المحاولة",
   "replay": "رد",
   "view": "مشاهدة",
-  "replays": "الردود"
+  "replays": "الردود",
+  "highRatedTeachers": "الاساتذة الاعلى تقيماً"
 };
 
 
