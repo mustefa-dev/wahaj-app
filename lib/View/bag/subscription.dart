@@ -40,7 +40,6 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(50),

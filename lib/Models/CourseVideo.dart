@@ -1,6 +1,4 @@
-import 'package:wahaj/Models/Comment.dart';
 import 'package:wahaj/Models/File.dart';
-import 'package:wahaj/Models/Pagination.dart';
 import 'package:wahaj/Models/Services.dart';
 
 class CourseVideo {

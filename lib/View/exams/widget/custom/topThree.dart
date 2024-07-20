@@ -1,12 +1,9 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/ranking/ranking.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
-import 'package:wahaj/View/widget/custom/noData.dart';
 
 class TopThreeExamWidget extends StatefulWidget {
   const TopThreeExamWidget({super.key});

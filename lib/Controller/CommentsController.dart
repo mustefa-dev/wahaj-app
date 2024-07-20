@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Models/Comment.dart';
-import 'package:wahaj/Models/Replay.dart';
 import 'package:wahaj/Models/ReplayList.dart';
 import 'package:wahaj/Services/API/comments.dart';
 import 'package:wahaj/Models/CustomErrorException.dart';
