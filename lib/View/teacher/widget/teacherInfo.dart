@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Models/Course.dart';
-import 'package:wahaj/View/home/widget/course_statistics.dart';
+import 'package:wahaj/View/home/widget/courseStatistics.dart';
 import 'package:wahaj/View/teacher/teacherProfile.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
 
 class TeacherInformationWidget extends StatelessWidget {
   final Course item;
-  const TeacherInformationWidget({super.key, required this.item});
+  final bool topRated;
+  const TeacherInformationWidget({super.key, required this.item, required this.topRated});
 
   @override
   Widget build(BuildContext context) {
@@ -143,7 +144,7 @@ class TeacherInformationWidget extends StatelessWidget {
             ),
 
             // Highest rate container
-            Positioned(
+            if(topRated) Positioned(
               top: 0,
               left: 0,
               child: Container(

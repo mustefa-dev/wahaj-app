@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
-import 'package:wahaj/View/home/widget/course_statistics.dart';
+import 'package:wahaj/View/home/widget/courseStatistics.dart';
 import 'package:wahaj/View/teacher/teacherProfile.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
 

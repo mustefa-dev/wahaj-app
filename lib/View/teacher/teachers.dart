@@ -88,7 +88,7 @@ class _OurTeachersScreenState extends State<OurTeachersScreen> {
                                             mainAxisAlignment:
                                                 MainAxisAlignment.start,
                                             children: subject.courses
-                                                .map((item) => TeacherInformationWidget(item: item))
+                                                .map((item) => TeacherInformationWidget(item: item, topRated: false,))
                                                 .toList(),
                                           ),
                                         ),

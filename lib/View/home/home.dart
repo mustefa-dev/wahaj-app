@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wahaj/View/home/widget/subject.dart';
-import 'package:wahaj/View/home/widget/teacher.dart';
+import 'package:wahaj/View/home/widget/topRatedTeacher.dart';
 import 'package:wahaj/View/home/widget/appbar.dart';
 
 class HomePage extends StatelessWidget {
@@ -15,9 +15,9 @@ class HomePage extends StatelessWidget {
             LayoutHeaderWidget(),
             // Section Body
             SizedBox(height: 25,),
-            TeacherWidget(),
-            SizedBox(height: 25,),
             SubjectWidget(),
+            SizedBox(height: 25,),
+            TopRatedTeacherWidget(),
             SizedBox(height: 200,),
           ],
         ),

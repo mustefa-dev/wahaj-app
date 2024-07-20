@@ -5,14 +5,14 @@ import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/teacher/widget/teacherInfo.dart';
 
-class TeacherWidget extends StatefulWidget {
-  const TeacherWidget({super.key});
+class TopRatedTeacherWidget extends StatefulWidget {
+  const TopRatedTeacherWidget({super.key});
 
   @override
-  State<TeacherWidget> createState() => _TeacherWidgetState();
+  State<TopRatedTeacherWidget> createState() => _TopRatedTeacherWidgetState();
 }
 
-class _TeacherWidgetState extends State<TeacherWidget> {
+class _TopRatedTeacherWidgetState extends State<TopRatedTeacherWidget> {
   final CoursesController coursesController = Get.find();
   final StudentsController studentsController = Get.find();
 
@@ -92,7 +92,7 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         mainAxisSize: MainAxisSize.max,
                         children: coursesController.courses
-                            .map((item) => TeacherInformationWidget(item: item))
+                            .map((item) => TeacherInformationWidget(item: item, topRated: true,))
                             .toList(),
                       ),
                     ),
