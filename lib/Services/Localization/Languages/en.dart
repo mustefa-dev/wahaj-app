@@ -27,7 +27,8 @@ final Map<String, String> enUS = {
   "verifyMobileNumber": "Verify phone number",
   "verifyMobileNumberSignupDescription":
       "Enter the confirmation code sent to create a new account",
-  "otpCodeHadSend": "A code has been sent to ",
+  "otpCodeHadSendWhatsapp": "A code has been sent on Whatsapp to ",
+  "otpCodeHadSendSMS": "A code has been sent on SMS message to ",
   "resendOtpCode": "Resend the code by",
   "verifyOtpCode": "Verify number",
   "backToSignUp": "Back to Sign Up",
@@ -294,10 +295,10 @@ You will not be able to complete the test later""",
   "subscribed": "Subscribed",
   "topWeek": "Top this week",
   "points": "Points",
-  "informationBank": "Information bank",
+  "informationBank": "General culture",
   "informationBankDesc":
       "Test your knowledge on a range of topics such as art and science",
-  "storiesChallenge": "Stories challenge",
+  "storiesChallenge": "Short stories",
   "storiesChallengeDesc":
       "Let the pictures speak to show you the correct answer",
   "sciExperiments": "Scientific experiments",
@@ -420,7 +421,8 @@ You will not be able to complete the test later""",
   "replay": "Replay",
   "view": "View",
   "replays": "Replays",
-  "writeReplay": "Write Replay ..."
+  "writeReplay": "Write Replay ...",
+  "highRatedTeachers": "Highest rated teachers"
 };
 
 

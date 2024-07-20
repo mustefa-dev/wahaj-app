@@ -3,10 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/CoursesController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
-import 'package:wahaj/View/home/widget/course_statistics.dart';
-import 'package:wahaj/View/teacher/teacherProfile.dart';
 import 'package:wahaj/View/teacher/widget/teacherInfo.dart';
-import 'package:wahaj/View/widget/custom/image.dart';
 
 class TeacherWidget extends StatefulWidget {
   const TeacherWidget({super.key});
@@ -57,7 +54,7 @@ class _TeacherWidgetState extends State<TeacherWidget> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "ourTeacher".tr,
+                            "highRatedTeachers".tr,
                             style: Theme.of(context).textTheme.displayMedium,
                           ),
                           GestureDetector(

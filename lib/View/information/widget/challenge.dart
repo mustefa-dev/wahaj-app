@@ -7,7 +7,7 @@ import 'package:wahaj/View/information/Pages/information.dart';
 
 class ChallengeWidget extends StatelessWidget {
   final ChallengeModal item;
-  const ChallengeWidget({Key? key, required this.item}) : super(key: key);
+  const ChallengeWidget({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +73,7 @@ class ChallengeWidget extends StatelessWidget {
             const SizedBox(
               height: 12,
             ),
-            Align(
+            if(item.id != 3) Align(
               alignment: Get.locale!.languageCode == 'ar' ? Alignment.bottomLeft : Alignment.bottomRight,
               child: Container(
                 width: 120,

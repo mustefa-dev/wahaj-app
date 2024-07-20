@@ -23,16 +23,16 @@ class _LayoutScreenState extends State<LayoutScreen> {
       "title": "home",
     },
     {
-      "icon": "book",
-      "title": "information",
+      "icon": "work",
+      "title": "bag",
     },
     {
       "icon": "test",
       "title": "exam",
     },
     {
-      "icon": "work",
-      "title": "bag",
+      "icon": "book",
+      "title": "information",
     },
     {
       "icon": "user",
