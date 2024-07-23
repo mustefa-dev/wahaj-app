@@ -408,7 +408,11 @@ final Map<String, String> arIQ = {
   "replay": "رد",
   "view": "مشاهدة",
   "replays": "الردود",
-  "highRatedTeachers": "الاساتذة الاعلى تقيماً"
+  "highRatedTeachers": "الاساتذة الاعلى تقيماً",
+  "articles": "المقالات",
+  "read": "قرأة",
+  "articlesDescription": "تعلم محتوى جديد وطرق دراسية حديثه مع  مقالات وهج",
+  "recentArticles": "احدث المقالات"
 };
 
 

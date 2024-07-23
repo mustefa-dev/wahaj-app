@@ -7,6 +7,7 @@ import 'package:wahaj/View/account/setupNewPassword.dart';
 import 'package:wahaj/View/account/signupScreen.dart';
 import 'package:wahaj/View/account/verifyOTP.dart';
 import 'package:wahaj/View/bag/subscription.dart';
+import 'package:wahaj/View/blog/blogs.dart';
 import 'package:wahaj/View/downloads/downloaded.dart';
 import 'package:wahaj/View/exams/pages/history.dart';
 import 'package:wahaj/View/favorite/favoriteCourses.dart';
@@ -111,6 +112,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const QRCodeScanning());
       case '/privacyPolicy':
         return MaterialPageRoute(builder: (_) => const PrivacyPolicy());
+      case '/blogScreen':
+        return MaterialPageRoute(builder: (_) => const BlogsScreen());
       default:
         return _errorRoute();
     }

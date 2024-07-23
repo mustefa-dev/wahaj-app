@@ -14,7 +14,6 @@ class TeacherInformationWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final StudentsController studentsController = Get.find();
-    ;
     return GestureDetector(
       onTap: () {
         Navigator.push(

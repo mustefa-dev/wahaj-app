@@ -422,7 +422,11 @@ You will not be able to complete the test later""",
   "view": "View",
   "replays": "Replays",
   "writeReplay": "Write Replay ...",
-  "highRatedTeachers": "Highest rated teachers"
+  "highRatedTeachers": "Highest rated teachers",
+  "articles": "Articles",
+  "read": "Read",
+  "articlesDescription": "Learn new content and modern study methods with Wahaj articles",
+  "recentArticles": "Recent Articles",
 };
 
 
