@@ -21,5 +21,13 @@ class SubjectController extends GetxController {
     });
   }
 
+  getFavoriteFiles(int id) async {
+    await subjectsAPI.favoredFiles(id.toString()).then((response) {
+    }).catchError((onError) {
+      throw CustomErrorException(onError).toString();
+    });
+  }
+
+
 
 }

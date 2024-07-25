@@ -20,9 +20,8 @@ class _SubjectSelectListFieldState extends State<SubjectSelectListField> {
     final size = MediaQuery.of(context).size;
     return Container(
       width: size.width,
-      padding:
-      const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
-      margin: const EdgeInsets.only(bottom: 25),
+      padding:const EdgeInsets.symmetric(horizontal: 12),
+      margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border:
@@ -30,7 +29,7 @@ class _SubjectSelectListFieldState extends State<SubjectSelectListField> {
       child: Row(
         children: [
           SizedBox(
-              width: size.width * 0.2,
+              width: size.width * 0.4,
               child: Text(
                 "${'subject'.tr} : ",
                 textAlign: TextAlign.end,

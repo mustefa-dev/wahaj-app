@@ -21,6 +21,13 @@ class CoursesController extends GetxController {
     });
   }
 
+  addCourseToFavorite(String id) async {
+    await coursesAPI.courseFavorite(id).then((response) {
+    }).catchError((onError) {
+      throw CustomErrorException(onError).toString();
+    });
+  }
+
   courseWithDetails(String id) async {
     await coursesAPI.courseWithDetails(id).then((response) {
       courseDetails = CourseDetails.fromJson(response.data);

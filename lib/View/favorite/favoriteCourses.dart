@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/FavoriteController.dart';
+import 'package:wahaj/Controller/SubjectController.dart';
+import 'package:wahaj/Models/Subject.dart';
 import 'package:wahaj/View/favorite/widget/favoriteFiles.dart';
-import 'package:wahaj/View/favorite/widget/savedVideo.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
-import 'package:wahaj/View/widget/custom/customTabBar.dart';
+import 'package:wahaj/View/widget/custom/subjectSelectField.dart';
 
 class FavoriteCourses extends StatefulWidget {
   const FavoriteCourses({super.key});
@@ -15,10 +17,38 @@ class FavoriteCourses extends StatefulWidget {
 
 class _FavoriteCoursesState extends State<FavoriteCourses> {
   final FavoriteController favoriteController = Get.find();
+  final SubjectController subjectController = Get.find();
+  List<String> list = [
+    "lectures",
+    "video",
+    "attachment",
+  ];
+  Future? _future;
+  Subject? selected;
+  String tab = "lectures";
+
+  getSubjectList() async =>
+      await subjectController.getSubjectsList().then((value) {
+        setState(() {
+          selected = subjectController.subjects[0];
+        });
+      });
+
+  getFavoriteFun() async {
+    switch (tab) {
+      case "":
+        return null;
+      case "video":
+        return null;
+      case "attachment":
+        return await subjectController.getFavoriteFiles(selected!.id);
+    }
+  }
 
   @override
   void initState() {
     favoriteController.clear();
+    _future = getSubjectList();
     super.initState();
   }
 
@@ -31,10 +61,110 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
       ),
       body: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-          child: CustomTabBar(
-            tabs: const ["video", "attachment"],
-            height: MediaQuery.of(context).size.height * 0.7,
-            children: const [SavedVideos(), FavoriteFiles()],
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).disabledColor,
+                  borderRadius: BorderRadius.circular(
+                    18.0,
+                  ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: list
+                      .map((e) => Expanded(
+                            child: GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  tab = e;
+                                });
+                              },
+                              child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10, vertical: 10),
+                                  margin:
+                                      const EdgeInsets.symmetric(horizontal: 2),
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: tab == e
+                                        ? Theme.of(context).cardColor
+                                        : Theme.of(context).disabledColor,
+                                    borderRadius: BorderRadius.circular(
+                                      12.0,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      SvgPicture.asset(
+                                        "assets/svg/clipboard.svg",
+                                        color: tab == e
+                                            ? Theme.of(context).primaryColor
+                                            : null,
+                                      ),
+                                      const SizedBox(
+                                        width: 10,
+                                      ),
+                                      Text(
+                                        e.tr,
+                                        style: tab == e
+                                            ? Theme.of(context)
+                                                .textTheme
+                                                .headlineSmall!
+                                                .copyWith(
+                                                    fontWeight:
+                                                        FontWeight.normal)
+                                            : Theme.of(context)
+                                                .textTheme
+                                                .bodySmall,
+                                      ),
+                                    ],
+                                  )),
+                            ),
+                          ))
+                      .toList(),
+                ),
+              ),
+              FutureBuilder(
+                  future: _future,
+                  builder: (builder, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const CircularProgressIndicator.adaptive();
+                    } else {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: SubjectSelectListField(
+                          selected: selected,
+                          list: subjectController.subjects,
+                          onChange: (value) {
+                            favoriteController.clear();
+
+                            setState(() {
+                              selected = value;
+                            });
+                          },
+                        ),
+                      );
+                    }
+                  }),
+              FavoriteFiles(),
+              // FutureBuilder(
+              //     future: getFavoriteFun(),
+              //     builder: (builder, snapshot) {
+              //       if (snapshot.connectionState == ConnectionState.waiting) {
+              //         return const CircularProgressIndicator.adaptive();
+              //       } else {
+              //         return const SizedBox();
+              //         // if (tab == "lectures") return const FavoriteFiles();
+              //         // // if (tab == "video") const SavedVideos(id: selected!.id);
+              //         // if (tab == "attachment") const FavoriteFiles();
+              //       }
+              //     }),
+            ],
           )),
     );
   }

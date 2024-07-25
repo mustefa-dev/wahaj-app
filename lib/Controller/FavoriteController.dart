@@ -31,6 +31,7 @@ class FavoriteController extends GetxController {
   }
 
   files() async {
+    print("object");
     if(fileList != null && !hasMoreFile) return;
 
     await favoriteAPI.files().then((response) async {

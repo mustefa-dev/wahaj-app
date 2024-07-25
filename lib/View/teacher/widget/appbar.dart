@@ -5,13 +5,13 @@ import 'package:wahaj/View/widget/custom/image.dart';
 
 class TeacherProfileAppBar extends StatelessWidget {
   final String name;
-  final String lectureNumber;
+  final String subject;
   final String stage;
   final String? image;
   const TeacherProfileAppBar(
       {super.key,
       required this.name,
-      required this.lectureNumber,
+      required this.subject,
       required this.stage,
       required this.image});
 
@@ -24,7 +24,7 @@ class TeacherProfileAppBar extends StatelessWidget {
         Positioned(
           top: 0,
           child: Container(
-            height: size.width > 415 ? 180 : 150,
+            height: size.width > 415 ? 170 : 140,
             width: size.width,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: const BoxDecoration(
@@ -79,13 +79,13 @@ class TeacherProfileAppBar extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10.0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 SizedBox(
-                  width: (size.width / 2) - 78,
+                  width: (size.width / 2) - 100,
                   child: Row(
                     children: [
-                      SvgPicture.asset("assets/svg/watch.svg"),
+                      SvgPicture.asset("assets/svg/stage.svg"),
                       const SizedBox(
                         width: 8,
                       ),
@@ -137,11 +137,40 @@ class TeacherProfileAppBar extends StatelessWidget {
                         shape: BoxShape.circle,
                       ) : const SizedBox(),
                       ),
-                Expanded(
-                  child: SizedBox(
-                    width: (size.width / 2) - 78,
+                SizedBox(
+                  width: (size.width / 2) - 100,
+                  child: Row(
+                    children: [
+                      SvgPicture.asset("assets/svg/eye2.svg"),
+                      const SizedBox(
+                        width: 8,
+                      ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "subject".tr,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelMedium!
+                                  .copyWith(fontSize: 12),
+                            ),
+                            Text(
+                              subject,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall!
+                                  .copyWith(fontSize: 12),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                )
+                ),
               ],
             ),
           ),

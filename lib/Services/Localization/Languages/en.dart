@@ -427,6 +427,7 @@ You will not be able to complete the test later""",
   "read": "Read",
   "articlesDescription": "Learn new content and modern study methods with Wahaj articles",
   "recentArticles": "Recent Articles",
+  "subscribedNow": "You are subscribe Now"
 };
 
 

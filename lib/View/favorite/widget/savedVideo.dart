@@ -9,7 +9,8 @@ import 'package:wahaj/View/widget/custom/image.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
 
 class SavedVideos extends StatefulWidget {
-  const SavedVideos({super.key});
+  final int id;
+  const SavedVideos({super.key, required this.id});
 
   @override
   State<SavedVideos> createState() => _SavedVideosState();
