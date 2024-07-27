@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:wahaj/Controller/FavoriteController.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
 import 'package:wahaj/Models/Subject.dart';
+import 'package:wahaj/Models/enum.dart';
 import 'package:wahaj/View/favorite/widget/favoriteFiles.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/subjectSelectField.dart';
@@ -18,14 +19,9 @@ class FavoriteCourses extends StatefulWidget {
 class _FavoriteCoursesState extends State<FavoriteCourses> {
   final FavoriteController favoriteController = Get.find();
   final SubjectController subjectController = Get.find();
-  List<String> list = [
-    "lectures",
-    "video",
-    "attachment",
-  ];
+  FavoriteType tab = FavoriteType.lectures;
   Future? _future;
   Subject? selected;
-  String tab = "lectures";
 
   getSubjectList() async =>
       await subjectController.getSubjectsList().then((value) {
@@ -36,11 +32,11 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
 
   getFavoriteFun() async {
     switch (tab) {
-      case "":
+      case FavoriteType.lectures:
         return null;
-      case "video":
+      case FavoriteType.video:
         return null;
-      case "attachment":
+      case FavoriteType.attachment:
         return await subjectController.getFavoriteFiles(selected!.id);
     }
   }
@@ -73,7 +69,7 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: list
+                  children: FavoriteType.values
                       .map((e) => Expanded(
                             child: GestureDetector(
                               onTap: () {
@@ -110,7 +106,7 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
                                         width: 10,
                                       ),
                                       Text(
-                                        e.tr,
+                                        e.name.tr,
                                         style: tab == e
                                             ? Theme.of(context)
                                                 .textTheme
@@ -151,19 +147,37 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
                       );
                     }
                   }),
-              FavoriteFiles(),
-              // FutureBuilder(
-              //     future: getFavoriteFun(),
-              //     builder: (builder, snapshot) {
-              //       if (snapshot.connectionState == ConnectionState.waiting) {
-              //         return const CircularProgressIndicator.adaptive();
-              //       } else {
-              //         return const SizedBox();
-              //         // if (tab == "lectures") return const FavoriteFiles();
-              //         // // if (tab == "video") const SavedVideos(id: selected!.id);
-              //         // if (tab == "attachment") const FavoriteFiles();
-              //       }
-              //     }),
+              // FavoriteFiles(),
+              FutureBuilder(
+                  future: getFavoriteFun(),
+                  builder: (builder, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const CircularProgressIndicator.adaptive();
+                    } else {
+                      if(tab == FavoriteType.attachment) return const FavoriteFiles();
+                      // if (tab == "lectures") return const FavoriteFiles();
+                      // // if (tab == "video") const SavedVideos(id: selected!.id);
+                      // if (tab == "attachment") const FavoriteFiles();
+                    }
+                    return const SizedBox();
+                  }),
+
+              // const SizedBox(
+              //   height: 20,
+              // ),
+              // if (favoriteController.hasMore)
+              //   loadingMore
+              //       ? const Center(
+              //     child: CircularProgressIndicator.adaptive(),
+              //   )
+              //       : SecondaryButton(
+              //       title: 'loadMore',
+              //       onTapFun: () async {
+              //         setState(() {
+              //           loadingMore = true;
+              //         });
+              //         getSavedList();
+              //       }),
             ],
           )),
     );
