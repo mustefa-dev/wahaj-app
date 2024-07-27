@@ -22,7 +22,8 @@ class CoursesController extends GetxController {
   }
 
   addCourseToFavorite(String id) async {
-    await coursesAPI.courseFavorite(id).then((response) {
+    return await coursesAPI.courseFavorite(id).then((response) {
+      return response.data['Favorite Count'].toString();
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });

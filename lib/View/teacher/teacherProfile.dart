@@ -15,7 +15,7 @@ import 'package:wahaj/View/widget/custom/noData.dart';
 
 class TeacherProfile extends StatefulWidget {
   final String id;
-  const TeacherProfile({super.key,required this.id});
+  const TeacherProfile({super.key, required this.id});
 
   @override
   State<TeacherProfile> createState() => _TeacherProfileState();
@@ -28,7 +28,9 @@ class _TeacherProfileState extends State<TeacherProfile> {
   bool loading = false;
 
   getCoursesDetails() async =>
-      await coursesController.courseWithDetails(widget.id);
+      await coursesController.courseWithDetails(widget.id).whenComplete(() {
+        setState(() {});
+      });
 
   @override
   void initState() {
@@ -46,18 +48,22 @@ class _TeacherProfileState extends State<TeacherProfile> {
               ? const SizedBox()
               : TeacherProfileAppBar(
                   name: coursesController.courseDetails!.teacherName,
-            subject:
-                      coursesController.courseDetails!.courseDescription,
-                  stage: Get.locale!.languageCode == 'ar' ? coursesController.courseDetails!.studentStageAR : coursesController.courseDetails!.studentStageEN,
-            image: coursesController.courseDetails!.teacherImage,
+                  subject: coursesController.courseDetails!.courseDescription,
+                  stage: Get.locale!.languageCode == 'ar'
+                      ? coursesController.courseDetails!.studentStageAR
+                      : coursesController.courseDetails!.studentStageEN,
+                  image: coursesController.courseDetails!.teacherImage,
                 )),
       body: FutureBuilder(
         future: _future,
         builder: (context, snapshot) {
-          if(snapshot.connectionState == ConnectionState.waiting) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator.adaptive());
           } else if (snapshot.hasError) {
-            return const NoDataErrorException();
+            return const Padding(
+              padding: EdgeInsets.only(top: 50.0),
+              child: NoDataErrorException(),
+            );
           }
           return SingleChildScrollView(
             padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
@@ -69,22 +75,24 @@ class _TeacherProfileState extends State<TeacherProfile> {
                     Expanded(
                       child: GestureDetector(
                         onTap: () {
-                          if(!studentsController.subscribed(widget.id)) {
+                          if (!studentsController.subscribed(widget.id)) {
                             showModalBottomSheet(
                               context: context,
                               backgroundColor: Colors.transparent,
                               builder: (context) => BackdropFilter(
-                                  filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                                  filter:
+                                      ImageFilter.blur(sigmaX: 8, sigmaY: 8),
                                   child: Container(
                                     height: 320,
                                     padding: const EdgeInsets.all(16),
                                     decoration: BoxDecoration(
                                         color: Theme.of(context).cardColor,
-                                        borderRadius: const BorderRadius.vertical(
-                                            top: Radius.circular(32))),
+                                        borderRadius:
+                                            const BorderRadius.vertical(
+                                                top: Radius.circular(32))),
                                     child: Column(
                                       mainAxisAlignment:
-                                      MainAxisAlignment.start,
+                                          MainAxisAlignment.start,
                                       children: [
                                         GestureDetector(
                                           onTap: () {
@@ -110,7 +118,8 @@ class _TeacherProfileState extends State<TeacherProfile> {
                                         ),
                                         Divider(
                                           height: 8,
-                                          color: Theme.of(context).disabledColor,
+                                          color:
+                                              Theme.of(context).disabledColor,
                                           thickness: 1,
                                         ),
                                         Padding(
@@ -125,20 +134,25 @@ class _TeacherProfileState extends State<TeacherProfile> {
                                               ),
                                               Expanded(
                                                   child: Text(
-                                                    "discountDesc".tr,
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displaySmall,
-                                                  )),
-                                              const SizedBox(height: 50,)
+                                                "discountDesc".tr,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displaySmall,
+                                              )),
+                                              const SizedBox(
+                                                height: 50,
+                                              )
                                             ],
                                           ),
                                         ),
                                         PrimaryButton(
-                                            title: "viewSubscriptions", onTapFun: () {
-                                          ////
-                                          Navigator.of(context, rootNavigator: true).pushNamed("/subscriptions");
-                                        })
+                                            title: "viewSubscriptions",
+                                            onTapFun: () {
+                                              ////
+                                              Navigator.of(context,
+                                                      rootNavigator: true)
+                                                  .pushNamed("/subscriptions");
+                                            })
                                       ],
                                     ),
                                   )),
@@ -158,51 +172,68 @@ class _TeacherProfileState extends State<TeacherProfile> {
                             crossAxisAlignment: CrossAxisAlignment.center,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              SvgPicture.asset("assets/svg/${studentsController.subscribed(widget.id) ? 'checkmark' : 'key'}.svg", color: Theme.of(context).primaryColor,),
+                              SvgPicture.asset(
+                                "assets/svg/${studentsController.subscribed(widget.id) ? 'checkmark' : 'key'}.svg",
+                                color: Theme.of(context).primaryColor,
+                              ),
                               const SizedBox(
                                 width: 8,
                               ),
                               Text(
-                                studentsController.subscribed(widget.id) ? "subscribedNow".tr : "subscribeWithTeacher".tr,
-                                style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 16, fontWeight: FontWeight.normal),
+                                studentsController.subscribed(widget.id)
+                                    ? "subscribedNow".tr
+                                    : "subscribeWithTeacher".tr,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineMedium!
+                                    .copyWith(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.normal),
                               ),
                             ],
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10,),
-                    loading ? const CircularProgressIndicator.adaptive() : GestureDetector(
-                      onTap: () async {
-                        setState(() {
-                          loading = true;
-                        });
-                        coursesController.addCourseToFavorite(widget.id).then((value) {
-
-                        }).catchError((e) {})
-                        .whenComplete(() {
-                          setState(() {
-                            loading = false;
-                          });
-                        });
-                      },
-                      child: Container(
-                        alignment: Alignment.center,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 13, vertical: 12),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
-                          color: const Color(0xFF099997).withOpacity(0.1),
-                        ),
-                        child: SvgPicture.asset(
-                          // "assets/svg/${file.isFavorite == "1" ? 'saved' : 'archive'}.svg",
-                          "assets/svg/archive.svg",
-                          // color: file.isFavorite == "1" ? null : Colors.black54,
-                          width: 17,
-                          height: 17,
-                        ),
-                      ),
+                    const SizedBox(
+                      width: 10,
                     ),
+                    loading
+                        ? const CircularProgressIndicator.adaptive()
+                        : GestureDetector(
+                            onTap: () async {
+                              setState(() {
+                                loading = true;
+                              });
+                              coursesController
+                                  .addCourseToFavorite(widget.id)
+                                  .then((value) {
+                                    setState(() {
+                                      coursesController.courseDetails!.isFavored = value;
+                                    });
+                                  })
+                                  .catchError((e) {})
+                                  .whenComplete(() {
+                                setState(() {
+                                  loading = false;
+                                });
+                              });
+                            },
+                            child: Container(
+                              alignment: Alignment.center,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 13, vertical: 12),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(16),
+                                color: const Color(0xFF099997).withOpacity(0.1),
+                              ),
+                              child: SvgPicture.asset(
+                                "assets/svg/${coursesController.courseDetails!.isFavored == "1" ? 'saved' : 'archive'}.svg",
+                                width: 17,
+                                height: 17,
+                              ),
+                            ),
+                          ),
                   ],
                 ),
                 const SizedBox(
@@ -212,7 +243,9 @@ class _TeacherProfileState extends State<TeacherProfile> {
                   height: size.height * 0.6,
                   tabs: const ["lectures", "folders", "syllabic", "brief"],
                   children: [
-                    LecturerExpandedTabBody(subscribed: studentsController.subscribed(widget.id),),
+                    LecturerExpandedTabBody(
+                      subscribed: studentsController.subscribed(widget.id),
+                    ),
                     const FileExpandedTabBody(),
                     const SyllabicWidget(),
                     const BriefAboutTeacher()

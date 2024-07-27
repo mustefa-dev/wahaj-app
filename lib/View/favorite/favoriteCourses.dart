@@ -6,6 +6,7 @@ import 'package:wahaj/Controller/SubjectController.dart';
 import 'package:wahaj/Models/Subject.dart';
 import 'package:wahaj/Models/enum.dart';
 import 'package:wahaj/View/favorite/widget/favoriteFiles.dart';
+import 'package:wahaj/View/favorite/widget/savedVideo.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/subjectSelectField.dart';
 
@@ -31,6 +32,7 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
       });
 
   getFavoriteFun() async {
+    favoriteController.clear();
     switch (tab) {
       case FavoriteType.lectures:
         return null;
@@ -125,28 +127,29 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
                       .toList(),
                 ),
               ),
-              FutureBuilder(
-                  future: _future,
-                  builder: (builder, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.waiting) {
-                      return const CircularProgressIndicator.adaptive();
-                    } else {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: SubjectSelectListField(
-                          selected: selected,
-                          list: subjectController.subjects,
-                          onChange: (value) {
-                            favoriteController.clear();
-
-                            setState(() {
-                              selected = value;
-                            });
-                          },
-                        ),
-                      );
-                    }
-                  }),
+              const SizedBox(height: 20,),
+              // FutureBuilder(
+              //     future: _future,
+              //     builder: (builder, snapshot) {
+              //       if (snapshot.connectionState == ConnectionState.waiting) {
+              //         return const CircularProgressIndicator.adaptive();
+              //       } else {
+              //         return Padding(
+              //           padding: const EdgeInsets.symmetric(vertical: 10),
+              //           child: SubjectSelectListField(
+              //             selected: selected,
+              //             list: subjectController.subjects,
+              //             onChange: (value) {
+              //               favoriteController.clear();
+              //
+              //               setState(() {
+              //                 selected = value;
+              //               });
+              //             },
+              //           ),
+              //         );
+              //       }
+              //     }),
               // FavoriteFiles(),
               FutureBuilder(
                   future: getFavoriteFun(),
@@ -156,7 +159,7 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
                     } else {
                       if(tab == FavoriteType.attachment) return const FavoriteFiles();
                       // if (tab == "lectures") return const FavoriteFiles();
-                      // // if (tab == "video") const SavedVideos(id: selected!.id);
+                      if (tab == FavoriteType.video) return const SavedVideos();
                       // if (tab == "attachment") const FavoriteFiles();
                     }
                     return const SizedBox();

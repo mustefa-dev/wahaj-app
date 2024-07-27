@@ -11,6 +11,7 @@ class CourseDetails {
   final String courseDescription;
   final String videoCount;
   final CourseSubject subject;
+  String isFavored;
 
   CourseDetails({
     required this.teacherName,
@@ -23,6 +24,7 @@ class CourseDetails {
     required this.courseDescription,
     required this.videoCount,
     required this.subject,
+    required this.isFavored
   });
 
   factory CourseDetails.fromJson(Map<String, dynamic> json) {
@@ -37,7 +39,8 @@ class CourseDetails {
         courseDuration: json['course_duration'],
         courseDescription: json['course_description'],
         videoCount: json['videos_count'].toString(),
-        subject: CourseSubject.fromJson(json['subject'])
+        subject: CourseSubject.fromJson(json['subject']),
+      isFavored: json['is_favored'].toString()
     );
   }
 }
