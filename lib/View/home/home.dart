@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wahaj/View/home/widget/blog.dart';
 import 'package:wahaj/View/home/widget/subject.dart';
 import 'package:wahaj/View/home/widget/topRatedTeacher.dart';
 import 'package:wahaj/View/home/widget/appbar.dart';
@@ -18,6 +19,8 @@ class HomePage extends StatelessWidget {
             SubjectWidget(),
             SizedBox(height: 25,),
             TopRatedTeacherWidget(),
+            SizedBox(height: 25,),
+            RecentBlogsWidget(),
             SizedBox(height: 200,),
           ],
         ),
