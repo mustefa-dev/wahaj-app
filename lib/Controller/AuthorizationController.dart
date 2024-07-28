@@ -184,4 +184,11 @@ class AuthorizationController extends GetxController {
     otp.clear();
     _token = null;
   }
+
+  deleteData() async {
+    await StreamingSharedPreferences.instance.then((value) {
+      value.clear();
+      _token = null;
+    });
+  }
 }

@@ -37,7 +37,7 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
             return const SafeArea(
               child: Center(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 20.0),
+                  padding: EdgeInsets.symmetric(vertical: 8.0),
                   child: CircularProgressIndicator.adaptive(),
                 ),
               ),
@@ -63,24 +63,13 @@ class _TopThreeStudentWidgetState extends State<TopThreeStudentWidget> {
                     ),
                     child: Row(
                       children: [
-                        Text(
-                          studentsController.student!.ibPoints,
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall!
-                              .copyWith(color: Colors.white),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 5.0),
-                          child: Text(
-                            'points'.tr,
-                            style: Theme.of(context)
-                                .textTheme
-                                .displaySmall!
-                                .copyWith(color:  Colors.white),
-                          ),
-                        ),
-                        SvgPicture.asset("assets/svg/gold.svg")
+                        SvgPicture.asset("assets/svg/rank.svg", width: 16,),
+                        const SizedBox(width: 5,),
+                        Text("studentClassification".tr,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                              fontSize: 12
+                          ),)
                       ],
                     ),
                   ),

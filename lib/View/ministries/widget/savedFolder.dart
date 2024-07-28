@@ -31,55 +31,65 @@ class SavedFolders extends StatelessWidget {
                   borderRadius: BorderRadius.circular(24)),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisSize: MainAxisSize.max,
                 children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        width: 25,
-                        height: 25,
-                        child: SvgPicture.asset("assets/svg/pdf.svg"),
-                      ),
-                      const SizedBox(
-                        width: 16,
-                      ),
-                      Column(
-                        crossAxisAlignment:
-                        CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            item.title,
-                            style: Theme.of(context)
-                                .textTheme
-                                .displaySmall,
-                          ),
-                          Text(
-                            item.description,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall,
-                          ),
-                          if(item.subtitle != null) Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(16),
-                                border: Border.all(width: 1, color: Colors.grey.shade400)
-                            ),
-                            child: Row(
-                              children: [
-                                SvgPicture.asset("assets/svg/book.svg", color: Theme.of(context).primaryColor, width: 20,),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 5.0),
-                                  child: Text("academicYear".tr, style: Theme.of(context).textTheme.bodySmall,),
+                  Expanded(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          width: 25,
+                          height: 25,
+                          child: SvgPicture.asset("assets/svg/pdf.svg"),
+                        ),
+                        const SizedBox(
+                          width: 16,
+                        ),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment:
+                            CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                item.title,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall,
+                              ),
+                              Text(
+                                item.description,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall,
+                              ),
+                              if(item.subtitle != null) Container(
+                                width: MediaQuery.of(context).size.width * 0.55,
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(width: 1, color: Colors.grey.shade400)
                                 ),
-                                Text(item.subtitle!, style: Theme.of(context).textTheme.headlineSmall,),
-                              ],
-                            ),
-                          )
-                        ],
-                      )
-                    ],
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    SvgPicture.asset("assets/svg/book.svg", color: Theme.of(context).primaryColor, width: 20,),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 5.0),
+                                      child: Text("academicYear".tr, style: Theme.of(context).textTheme.bodySmall,),
+                                    ),
+                                    Text(item.subtitle!, overflow: TextOverflow.ellipsis, maxLines: 1, style: Theme.of(context).textTheme.headlineSmall,),
+                                  ],
+                                ),
+                              )
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
                   ),
+
                   if(item.favorite) Container(
                     height: 40,
                     width: 40,

@@ -41,3 +41,9 @@ enum Exceptions {
   maintenance,
   connectionError
 }
+
+enum FavoriteType {
+  // lectures,
+  video,
+  attachment
+}

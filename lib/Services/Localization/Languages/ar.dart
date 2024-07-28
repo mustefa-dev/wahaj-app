@@ -412,7 +412,8 @@ final Map<String, String> arIQ = {
   "articles": "المقالات",
   "read": "قرأة",
   "articlesDescription": "تعلم محتوى جديد وطرق دراسية حديثه مع  مقالات وهج",
-  "recentArticles": "احدث المقالات"
+  "recentArticles": "احدث المقالات",
+  "subscribedNow": "انت مشترك الان"
 };
 
 
