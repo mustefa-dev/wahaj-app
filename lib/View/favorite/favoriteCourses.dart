@@ -8,7 +8,6 @@ import 'package:wahaj/Models/enum.dart';
 import 'package:wahaj/View/favorite/widget/favoriteFiles.dart';
 import 'package:wahaj/View/favorite/widget/savedVideo.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
-import 'package:wahaj/View/widget/custom/subjectSelectField.dart';
 
 class FavoriteCourses extends StatefulWidget {
   const FavoriteCourses({super.key});
@@ -20,7 +19,7 @@ class FavoriteCourses extends StatefulWidget {
 class _FavoriteCoursesState extends State<FavoriteCourses> {
   final FavoriteController favoriteController = Get.find();
   final SubjectController subjectController = Get.find();
-  FavoriteType tab = FavoriteType.lectures;
+  FavoriteType tab = FavoriteType.video;
   Future? _future;
   Subject? selected;
 
@@ -34,8 +33,8 @@ class _FavoriteCoursesState extends State<FavoriteCourses> {
   getFavoriteFun() async {
     favoriteController.clear();
     switch (tab) {
-      case FavoriteType.lectures:
-        return null;
+      // case FavoriteType.lectures:
+      //   return null;
       case FavoriteType.video:
         return null;
       case FavoriteType.attachment:

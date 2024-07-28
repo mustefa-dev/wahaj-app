@@ -90,21 +90,17 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
                           : Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  "${"articleReviews".tr} ${Get.locale!.languageCode}" ==
-                                          'ar'
-                                      ? selected!.nameAR
-                                      : selected!.nameEN,
-                                  style:
-                                      Theme.of(context).textTheme.displaySmall,
-                                ),
                                 const SizedBox(
                                   height: 12,
                                 ),
                                 ...studentsController.course.map((e) =>
                                     GestureDetector(
                                       onTap: () {
-                                        Navigator.push(context, MaterialPageRoute(builder: (builder) => TeacherProfile(id: e.id)));
+                                        Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (builder) =>
+                                                    TeacherProfile(id: e.id)));
                                       },
                                       child: Container(
                                         padding: const EdgeInsets.all(8),
@@ -129,7 +125,8 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
                                                     shape: BoxShape.circle,
                                                     image: e.teacherImage,
                                                     fit: BoxFit.cover,
-                                                    alignment: Alignment.centerLeft,
+                                                    alignment:
+                                                        Alignment.centerLeft,
                                                   ),
                                                   const SizedBox(
                                                     width: 12,
@@ -150,9 +147,9 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
                                                         Text(
                                                           e.title,
                                                           style:
-                                                          Theme.of(context)
-                                                              .textTheme
-                                                              .bodySmall,
+                                                              Theme.of(context)
+                                                                  .textTheme
+                                                                  .bodySmall,
                                                         ),
                                                         Text.rich(
                                                           textAlign:

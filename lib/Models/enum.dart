@@ -43,7 +43,7 @@ enum Exceptions {
 }
 
 enum FavoriteType {
-  lectures,
+  // lectures,
   video,
   attachment
 }

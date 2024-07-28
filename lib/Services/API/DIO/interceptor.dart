@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:streaming_shared_preferences/streaming_shared_preferences.dart';
+import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Models/enum.dart';
 import 'package:wahaj/View/account/loginScreen.dart';
 import 'package:wahaj/View/exception.dart';
@@ -37,6 +38,8 @@ class DioInterceptor extends Interceptor {
         Get.offAll(() => const ExceptionScreen(status: Exceptions.notFound,));
       } else if ((err.response!.statusCode == 401 ||
           err.response!.statusCode == 403) && !err.requestOptions.path.endsWith('login/student')) {
+        final AuthorizationController authorizationController = Get.find();
+        authorizationController.deleteData();
         Get.offAll(() => const LoginScreen());
       } else if (err.response!.statusCode == 000) {
         Get.offAll(() => const ExceptionScreen(status: Exceptions.maintenance,));

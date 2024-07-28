@@ -13,6 +13,7 @@ import 'package:wahaj/View/exams/pages/history.dart';
 import 'package:wahaj/View/favorite/favoriteCourses.dart';
 import 'package:wahaj/View/home/home.dart';
 import 'package:wahaj/View/information/Pages/InformationBank/chooseChallenge.dart';
+import 'package:wahaj/View/intro/loginOrRegister.dart';
 import 'package:wahaj/View/intro/sliderScreen.dart';
 import 'package:wahaj/View/layout/layoutScreen.dart';
 import 'package:wahaj/View/ministries/ministries.dart';
@@ -114,6 +115,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const PrivacyPolicy());
       case '/blogScreen':
         return MaterialPageRoute(builder: (_) => const BlogsScreen());
+      case '/LoginRegisterScreen':
+        return MaterialPageRoute(builder: (_) => const LoginRegisterScreen());
       default:
         return _errorRoute();
     }
