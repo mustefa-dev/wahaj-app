@@ -52,7 +52,14 @@
       "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi''; dotnet ef migrations add AddOapsTable --context AppDbContext 2>&1\")",
       "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi''; dotnet ef migrations remove --context AppDbContext --force 2>&1\")",
       "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi''; dotnet build 2>&1 | Select-Object -First 20\")",
-      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi''; dotnet build 2>&1 | Select-Object -First 30\")"
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi''; dotnet build 2>&1 | Select-Object -First 30\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj''; C:\\\\flutter\\\\bin\\\\flutter.bat analyze 2>&1 | Select-String -Pattern ''error'' -Context 0,0\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj''; C:\\\\flutter\\\\bin\\\\flutter.bat analyze 2>&1 | Select-String -Pattern ''^  error''\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj''; C:\\\\flutter\\\\bin\\\\flutter.bat analyze 2>&1 | Select-Object -Last 10\")",
+      "Bash(powershell.exe -Command \"Write-Host ''=== Flutter Bundle.dart ==='' -ForegroundColor Green; Get-Content ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj\\\\lib\\\\Models\\\\Bundle.dart'' | Select-Object -First 65\")",
+      "Bash(powershell.exe -Command \"Write-Host ''=== teacherInfo.dart \\(lines 44-85\\) ==='' -ForegroundColor Green; Get-Content ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj\\\\lib\\\\View\\\\teacher\\\\widget\\\\teacherInfo.dart'' | Select-Object -Skip 43 -First 42\")",
+      "Bash(powershell.exe -Command \"Write-Host ''=== BundleService Top-Rated \\(lines 1145-1175\\) ==='' -ForegroundColor Green; Get-Content ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi\\\\Services\\\\BundleService.cs'' | Select-Object -Skip 1144 -First 30\")",
+      "Bash(powershell.exe -Command \"Write-Host ''=== BundleService Create \\(lines 313-325\\) ==='' -ForegroundColor Green; Get-Content ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi\\\\Services\\\\BundleService.cs'' | Select-Object -Skip 312 -First 15\")"
     ]
   }
 }

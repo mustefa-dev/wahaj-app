@@ -6,7 +6,7 @@ import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
 
 class ReviewScreen extends StatefulWidget {
-  final int id;
+  final String id;
   const ReviewScreen({super.key, required this.id});
 
   @override

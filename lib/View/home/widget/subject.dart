@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
 import 'package:wahaj/View/home/widget/bundleStatistics.dart';
 import 'package:wahaj/View/teacher/teacherProfile.dart';
-import 'package:wahaj/View/widget/custom/noData.dart';
+import 'package:wahaj/View/widget/shimmer/shimmerWidgets.dart';
 
 class SubjectWidget extends StatefulWidget {
   const SubjectWidget({super.key});
@@ -25,24 +25,67 @@ class _SubjectWidgetState extends State<SubjectWidget> {
     super.initState();
   }
 
+  Widget _buildShimmerContent() {
+    return Column(
+      children: [
+        const ShimmerSubjectTabs(),
+        const SizedBox(height: 20),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: List.generate(3, (_) => const ShimmerBundleCard()),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPlaceholderContent() {
+    return Column(
+      children: [
+        Opacity(
+          opacity: 0.4,
+          child: const ShimmerSubjectTabs(showShimmer: false),
+        ),
+        const SizedBox(height: 20),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: List.generate(
+              3,
+              (_) => Opacity(
+                opacity: 0.4,
+                child: const ShimmerBundleCard(showShimmer: false),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
         future: _future,
         builder: (ctx, snapshot) {
+          // Loading state - show shimmer
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: Padding(
-                padding: EdgeInsets.symmetric(vertical: 15.0),
-                child: SizedBox()
-              ),
-            );
-          } else if (snapshot.hasError) {
-            return const NoDataErrorException();
+            return _buildShimmerContent();
           }
-          return subjectController.subjects.isEmpty
-              ? const NoDataErrorException()
-              : Column(
+
+          // Error state - show placeholder
+          if (snapshot.hasError) {
+            return _buildPlaceholderContent();
+          }
+
+          // Empty state - show placeholder
+          if (subjectController.subjects.isEmpty) {
+            return _buildPlaceholderContent();
+          }
+
+          // Data loaded - show actual content
+          return Column(
                   children: [
                     Container(
                       width: MediaQuery.of(context).size.width,
@@ -130,42 +173,15 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                                     element.id == subjectController.selected)
                                 .bundles
                                 .isEmpty)
-                            ? Container(
-                                width: MediaQuery.of(context).size.width - 32,
-                                height: 200,
-                                margin: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context).cardColor,
-                                  borderRadius: BorderRadius.circular(16),
-                                  border: Border.all(
-                                    color: Theme.of(context).dividerColor,
-                                    width: 1,
-                                  ),
-                                ),
-                                child: Center(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        Icons.school_outlined,
-                                        size: 48,
-                                        color: Colors.grey.shade400,
-                                      ),
-                                      const SizedBox(height: 12),
-                                      Text(
-                                        "noBundlesAvailable".tr,
-                                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                          color: Colors.grey.shade500,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        "checkBackLater".tr,
-                                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                          color: Colors.grey.shade400,
-                                        ),
-                                      ),
-                                    ],
+                            ? Padding(
+                                padding: const EdgeInsets.only(top: 20),
+                                child: Row(
+                                  children: List.generate(
+                                    3,
+                                    (_) => Opacity(
+                                      opacity: 0.4,
+                                      child: const ShimmerBundleCard(showShimmer: false),
+                                    ),
                                   ),
                                 ),
                               )

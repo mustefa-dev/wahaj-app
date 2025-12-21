@@ -30,7 +30,7 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
         });
       });
 
-  getBundleList(int? id) async => await studentsController.myBundles(id!);
+  getBundleList(String? id) async => await studentsController.myBundles(id!);
 
   @override
   void initState() {

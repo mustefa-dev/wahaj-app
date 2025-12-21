@@ -11,6 +11,7 @@ import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/profile/profileScreen.dart';
 import 'package:wahaj/View/widget/button/secondaryButton.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
+import 'package:wahaj/View/widget/shimmer/shimmerWidgets.dart';
 
 class LayoutHeaderWidget extends StatefulWidget {
   const LayoutHeaderWidget({super.key});
@@ -26,10 +27,12 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
   int current = 0;
   List<int> items = [1, 2, 3, 4];
   bool loading = false;
+  bool isLoading = true;
 
   getActiveAds() async => await oapsController.getAdsData().whenComplete(() {
         setState(() {
           loading = false;
+          isLoading = false;
         });
       });
 
@@ -60,14 +63,14 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    // Show full height during loading or when data exists
+    final showBanner = isLoading || oapsController.list.isNotEmpty;
     return SizedBox(
-      height: oapsController.list.isNotEmpty
-          ? getWidth(size)
-          : 160,
+      height: showBanner ? getWidth(size) : 160,
       child: Stack(
         children: [
           Container(
-            height: oapsController.list.isEmpty ? 160 : 240,
+            height: showBanner ? 240 : 160,
             color: Theme.of(context).primaryColor,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             child: SafeArea(
@@ -186,21 +189,23 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
           FutureBuilder(
               future: _future,
               builder: (ctx, snapshot) {
+                // Loading state - show shimmer
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const SafeArea(
-                    child: Center(
-                      child: Padding(
-                        padding: EdgeInsets.only(top: 45.0),
-                        child: CircularProgressIndicator.adaptive(),
-                      ),
-                    ),
+                  return Positioned(
+                    bottom: 0,
+                    right: 0,
+                    left: 0,
+                    child: ShimmerBannerCarousel(),
                   );
-                } else if (snapshot.hasError) {
+                }
+
+                // Error or empty state - show placeholder
+                if (snapshot.hasError || oapsController.list.isEmpty) {
                   return const SizedBox();
                 }
-                return oapsController.list.isEmpty
-                    ? const SizedBox()
-                    : Positioned(
+
+                // Data loaded - show carousel
+                return Positioned(
                         bottom: 0,
                         right: 0,
                         left: 0,
@@ -221,11 +226,14 @@ class _LayoutHeaderWidgetState extends State<LayoutHeaderWidget> {
                                 return Builder(
                                   builder: (BuildContext context) {
                                     return GestureDetector(
-                                      onTap: () async {
-                                        await launchUrl(Uri.parse(item.url),
-                                            mode:
-                                                LaunchMode.externalApplication);
-                                      },
+                                      onTap: item.url.isNotEmpty ? () async {
+                                        try {
+                                          await launchUrl(Uri.parse(item.url),
+                                              mode: LaunchMode.externalApplication);
+                                        } catch (e) {
+                                          // Ignore invalid URLs
+                                        }
+                                      } : null,
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 5.0),

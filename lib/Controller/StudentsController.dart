@@ -28,7 +28,7 @@ class StudentsController extends GetxController {
   Information? school;
   Information? stage;
   File? image;
-  int? selected;
+  String? selected;
 
   bool get show => (topThree.isNotEmpty && topThree.length == 3);
 
@@ -161,7 +161,7 @@ class StudentsController extends GetxController {
     }).whenComplete(() {});
   }
 
-  myBundles(int id) async {
+  myBundles(String id) async {
     if(selected == id) return;
 
     selected = id;

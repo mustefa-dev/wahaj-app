@@ -28,9 +28,11 @@ import 'package:wahaj/Models/File.dart';
 List<Bundle> getBundlesList(List<dynamic> items, String name_EN, String name_AR) {
   List<Bundle> list = [];
   for (var element in items) {
-    element['subject_name_ar'] = name_AR;
-    element['subject_name_en'] = name_EN;
-    element['last_update_date'] = element['last_updated_at'];
+    // Only set subject names if not already provided by backend
+    element['subject_name_ar'] ??= name_AR;
+    element['subject_name_en'] ??= name_EN;
+    // Handle both field names for compatibility
+    element['last_update_date'] ??= element['last_updated_at'] ?? '';
     try {
       Bundle modal = Bundle.fromJson(element);
       list.add(modal);

@@ -1,6 +1,5 @@
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:wahaj/Services/API/oaps.dart';
-import 'package:wahaj/Models/CustomErrorException.dart';
 import 'package:wahaj/Models/Oaps.dart';
 import 'package:wahaj/Models/Pagination.dart';
 
@@ -8,6 +7,7 @@ class OAPSController extends GetxController {
   OapsAPI oapsAPI = OapsAPI();
   List<OapsModal> list = [];
   PaginationModal? paginagtion;
+  bool hasError = false;
 
   OAPSController() {
     if (list.isNotEmpty) return;
@@ -15,23 +15,28 @@ class OAPSController extends GetxController {
   }
 
   getAdsData() async {
-    await oapsAPI.oaps().then((response) async {
-      response.data['data'].forEach((item) {
-        list.add(OapsModal.fromJson(item));
-      });
-      // list.add(OapsModal(
-      //     id: "id",
-      //     buttonTextEN: "buttonTextEN",
-      //     buttonTextAR: "buttonTextAR",
-      //     url: "url",
-      //     image:
-      //         "https://images.news18.com/ibnlive/uploads/2024/06/happy-fathers-day-2024-wishes-quotes-messages-2024-06-f1e157131d75f2eefc9952092fda98f1.jpg?impolicy=website&width=640&height=480",
-      //     status: "status",
-      //     createdAt: "createdAt",
-      //     updatedAt: "updatedAt"));
-      paginagtion = PaginationModal.fromJson(response.data['pagination']);
-    }).catchError((onError) {
-      throw CustomErrorException(onError).toString();
-    });
+    hasError = false;
+    try {
+      final response = await oapsAPI.oaps();
+      final data = response.data;
+
+      if (data != null && data['data'] != null) {
+        final items = data['data'] as List;
+        for (var item in items) {
+          // Avoid duplicates when loading more
+          final oap = OapsModal.fromJson(item);
+          if (!list.any((existing) => existing.id == oap.id)) {
+            list.add(oap);
+          }
+        }
+      }
+
+      if (data != null && data['pagination'] != null) {
+        paginagtion = PaginationModal.fromJson(data['pagination']);
+      }
+    } catch (e) {
+      hasError = true;
+      print('OAPSController error: $e');
+    }
   }
 }

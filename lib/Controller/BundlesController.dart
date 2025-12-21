@@ -10,15 +10,18 @@ class BundlesController extends GetxController {
   BundleDetails? bundleDetails;
 
   topRatedBundlesList() async {
-    if(bundles.isNotEmpty) return;
+    if (bundles.isNotEmpty) return;
 
-    await bundlesAPI.topRated().then((response) {
-      response.data.forEach((item) {
-        bundles.add(Bundle.fromJson(item));
-      });
-    }).catchError((onError) {
-      throw CustomErrorException(onError).toString();
-    });
+    try {
+      final response = await bundlesAPI.topRated();
+      if (response.data != null) {
+        for (var item in response.data) {
+          bundles.add(Bundle.fromJson(item));
+        }
+      }
+    } catch (e) {
+      print('BundlesController error: $e');
+    }
   }
 
   addBundleToFavorite(String id) async {

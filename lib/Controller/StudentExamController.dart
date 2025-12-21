@@ -9,7 +9,7 @@ class StudentExamController extends GetxController {
   StudentExamAPI studentExamAPI = StudentExamAPI();
   List<SubjectExam> exams = [];
   ExamResultModal? lastResult;
-  int? subjectID;
+  String? subjectID;
   int? examType;
   ExamData? studentExam;
   List<dynamic> result = [];

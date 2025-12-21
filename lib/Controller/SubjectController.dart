@@ -2,8 +2,8 @@ import 'package:get/get.dart';
 import 'package:wahaj/Models/FavoriteFileList.dart';
 import 'package:wahaj/Models/FavoriteList.dart';
 import 'package:wahaj/Services/API/subjects.dart';
-import 'package:wahaj/Models/CustomErrorException.dart';
 import 'package:wahaj/Models/Subject.dart';
+import 'package:wahaj/Models/CustomErrorException.dart';
 
 class SubjectController extends GetxController {
   SubjectsAPI subjectsAPI = SubjectsAPI();
@@ -17,23 +17,26 @@ class SubjectController extends GetxController {
   bool get hasFile => (fileList != null && fileList!.data.isNotEmpty);
   bool get hasMoreFile => (fileList != null && fileList!.pagination.currentPage < fileList!.pagination.totalPage);
 
-  int selected = 0;
+  String selected = '';
 
   getSubjectsList() async {
-    if(subjects.isNotEmpty) return;
+    if (subjects.isNotEmpty) return;
 
-    await subjectsAPI.subjectsWithBundles().then((response) {
-      response.data.forEach((item) {
-        subjects.add(Subject.fromJson(item));
-      });
-      selected = subjects.isNotEmpty ? subjects[0].id : 0;
-    }).catchError((onError) {
-      throw CustomErrorException(onError).toString();
-    });
+    try {
+      final response = await subjectsAPI.subjectsWithBundles();
+      if (response.data != null) {
+        for (var item in response.data) {
+          subjects.add(Subject.fromJson(item));
+        }
+        selected = subjects.isNotEmpty ? subjects[0].id : '';
+      }
+    } catch (e) {
+      print('SubjectController error: $e');
+    }
   }
 
-  getFavoriteFiles(int id) async {
-    await subjectsAPI.favoredFiles(id.toString()).then((response) {
+  getFavoriteFiles(String id) async {
+    await subjectsAPI.favoredFiles(id).then((response) {
       fileList = FavoriteFileListModal.fromJson(fileList, response.data['files']);
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();

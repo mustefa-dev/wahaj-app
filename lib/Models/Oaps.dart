@@ -21,14 +21,14 @@ class OapsModal {
 
   factory OapsModal.fromJson(Map<String, dynamic> json) {
     return OapsModal(
-      id: json['id'].toString(),
-      buttonTextEN: json['button_text_en'],
-      buttonTextAR: json['button_text_ar'],
-      url: json['url'],
-      image: json['image'],
-      status: json['status'].toString(),
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
+      id: json['id']?.toString() ?? '',
+      buttonTextEN: json['button_text_en'] ?? '',
+      buttonTextAR: json['button_text_ar'] ?? '',
+      url: json['url'] ?? '',
+      image: json['image'] ?? '',
+      status: json['status']?.toString() ?? 'active',
+      createdAt: json['created_at'] ?? '',
+      updatedAt: json['updated_at'] ?? '',
     );
   }
 }

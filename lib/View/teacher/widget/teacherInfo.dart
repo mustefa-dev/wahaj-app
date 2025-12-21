@@ -46,7 +46,7 @@ class TeacherInformationWidget extends StatelessWidget {
                     width: 235.603,
                     height: 157.029,
                     radius: 30,
-                    image: item.teacherImage!,
+                    image: item.teacherImage ?? item.thumbnailUrl ?? '',
                   ),
 
                   // Teacher information
@@ -60,13 +60,20 @@ class TeacherInformationWidget extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              if (item.teacherName != null) ...[
+                              if (item.hasValidTeacherName) ...[
                                 Text("lectureTeacher".tr,
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodySmall!
                                         .copyWith(fontSize: 11)),
                                 Text(item.teacherName!,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall!
+                                        .copyWith(fontSize: 11))
+                              ] else ...[
+                                // Show title if no valid teacher name
+                                Text(item.getTitle(Get.locale?.languageCode ?? 'ar'),
                                     style: Theme.of(context)
                                         .textTheme
                                         .displaySmall!

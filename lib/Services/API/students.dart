@@ -35,7 +35,7 @@ class StudentsAPI {
     return await dioClient.dio.get('students/student-ranking');
   }
 
-  Future bundles(int id) async {
+  Future bundles(String id) async {
     return await dioClient.dio.get('students/my-courses?subject_id=$id');
   }
 
