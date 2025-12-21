@@ -9,45 +9,63 @@ class ReplayRowWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10.0),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade50,
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              ImageWidget(
-                width: 27,
-                height: 27,
-                shape: BoxShape.circle,
-                image: replay.userImage,
+              Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: Colors.grey.shade300,
+                    width: 1.5,
+                  ),
+                ),
+                child: ImageWidget(
+                  width: 32,
+                  height: 32,
+                  shape: BoxShape.circle,
+                  image: replay.userImage,
+                ),
               ),
-              const SizedBox(
-                width: 8,
-              ),
-              Text.rich(
-                textAlign: TextAlign.start,
-                TextSpan(
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    TextSpan(
-                      text: "${replay.userName} ",
-                      style: Theme.of(context).textTheme.displaySmall,
+                    Text(
+                      replay.userName,
+                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                    TextSpan(
-                      text: " ${Jiffy.parse(replay.updateAt).fromNow()}",
-                      style: Theme.of(context).textTheme.bodySmall,
+                    Text(
+                      Jiffy.parse(replay.updateAt).fromNow(),
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                        color: Colors.grey,
+                        fontSize: 11,
+                      ),
                     ),
                   ],
                 ),
               ),
             ],
           ),
-          const SizedBox(
-            height: 8,
-          ),
-          Text(
-            replay.text,
-            style: Theme.of(context).textTheme.displaySmall,
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.only(left: 42),
+            child: Text(
+              replay.text,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           ),
         ],
       ),

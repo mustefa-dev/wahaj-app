@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Models/Bundle.dart';
 import 'package:wahaj/View/home/widget/bundleStatistics.dart';
-import 'package:wahaj/View/teacher/teacherProfile.dart';
+import 'package:wahaj/View/bundle/bundleDetailPage.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
 
 class TeacherInformationWidget extends StatelessWidget {
@@ -19,7 +19,7 @@ class TeacherInformationWidget extends StatelessWidget {
         Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (builder) => TeacherProfile(id: item.id)));
+                builder: (builder) => BundleDetailPage(bundleId: item.id)));
       },
       child: Container(
         width: 247,

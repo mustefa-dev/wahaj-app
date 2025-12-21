@@ -3,7 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
 import 'package:wahaj/View/home/widget/bundleStatistics.dart';
-import 'package:wahaj/View/teacher/teacherProfile.dart';
+import 'package:wahaj/View/bundle/bundleDetailPage.dart';
 import 'package:wahaj/View/widget/shimmer/shimmerWidgets.dart';
 
 class SubjectWidget extends StatefulWidget {
@@ -197,8 +197,8 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                                                 context,
                                                 MaterialPageRoute(
                                                     builder: (builder) =>
-                                                        TeacherProfile(
-                                                            id: bundle.id)));
+                                                        BundleDetailPage(
+                                                            bundleId: bundle.id)));
                                           },
                                           child: Container(
                                             width: 247,

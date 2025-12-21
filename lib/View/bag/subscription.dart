@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
 import 'package:wahaj/Models/Subject.dart';
-import 'package:wahaj/View/teacher/teacherProfile.dart';
+import 'package:wahaj/View/bundle/bundleDetailPage.dart';
 import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
@@ -100,7 +100,7 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
                                             context,
                                             MaterialPageRoute(
                                                 builder: (builder) =>
-                                                    TeacherProfile(id: e.id)));
+                                                    BundleDetailPage(bundleId: e.id)));
                                       },
                                       child: Container(
                                         padding: const EdgeInsets.all(8),
