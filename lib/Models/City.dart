@@ -6,17 +6,21 @@ class City {
 
   City({
     required this.id,
-    required this.nameAR,
-    required this.nameEN,
-    required this.governorateId
-  });
+    String? name,
+    String? nameAR,
+    String? nameEN,
+    String? governorateID,
+    String? governorateId,
+  })  : nameAR = nameAR ?? name ?? '',
+        nameEN = nameEN ?? name ?? '',
+        governorateId = governorateId ?? governorateID ?? '';
 
   factory City.fromJson(Map<String, dynamic> json) {
     return City(
-        id: json['id'].toString(),
-        nameAR: json['name_ar'],
-        nameEN: json['name_en'],
-        governorateId: json['governorate_id'].toString()
+      id: json['id']?.toString() ?? '',
+      nameAR: json['name_ar'] ?? json['nameAr'] ?? json['name'] ?? '',
+      nameEN: json['name_en'] ?? json['nameEn'] ?? json['name'] ?? '',
+      governorateId: json['governorate_id']?.toString() ?? json['governorateId']?.toString() ?? '',
     );
   }
 

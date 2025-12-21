@@ -20,15 +20,17 @@ class UsersController extends GetxController {
     });
   }
 
-  changeEmail() async {
-    await usersAPI.changeEmail(email.text).then((response) {
-    }).catchError((onError) {
-      throw CustomErrorException(onError).toString();
-    });
-  }
-
-  changeMobile() async {
-    await usersAPI.changePhoneNumber(mobile.text).then((response) {
+  // Update profile (name, email, phone, etc.)
+  updateProfile({
+    String? fullName,
+    String? phoneNumber,
+    String? emailAddress,
+  }) async {
+    await usersAPI.updateProfile(
+      fullName: fullName,
+      phoneNumber: phoneNumber,
+    ).then((response) {
+      // Profile updated
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });

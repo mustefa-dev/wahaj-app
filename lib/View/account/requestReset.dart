@@ -1,10 +1,9 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/View/account/widget/alreadyHaveAccount.dart';
 import 'package:wahaj/View/widget/button/primaryButton.dart';
-import 'package:wahaj/View/widget/form/mobileField.dart';
+import 'package:wahaj/View/widget/form/textField.dart';
 import 'package:wahaj/Models/enum.dart';
 
 class RequestResetPassword extends StatefulWidget {
@@ -19,6 +18,7 @@ class _RequestResetPasswordState extends State<RequestResetPassword> {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   bool loading = false;
   String? message;
+  bool success = false;
 
   @override
   void initState() {
@@ -65,9 +65,42 @@ class _RequestResetPasswordState extends State<RequestResetPassword> {
                         children: [
                           Text("forgetYourPassword".tr, style: Theme.of(context).textTheme.displayLarge,),
                           const SizedBox(height: 8,),
-                          Text("weWillSendYouOTP".tr, style: Theme.of(context).textTheme.bodyMedium,),
+                          Text("resetPasswordEmailDesc".tr, style: Theme.of(context).textTheme.bodyMedium,),
                           const SizedBox(height: 53,),
-                          CustomMobileNumberField(controller: authorizationController.phone)
+                          if (success)
+                            Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: Colors.green.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Column(
+                                children: [
+                                  const Icon(Icons.check_circle, color: Colors.green, size: 48),
+                                  const SizedBox(height: 12),
+                                  Text(
+                                    "resetEmailSent".tr,
+                                    textAlign: TextAlign.center,
+                                    style: Theme.of(context).textTheme.bodyMedium,
+                                  ),
+                                ],
+                              ),
+                            )
+                          else
+                            CustomTextField(
+                              controller: authorizationController.emailController,
+                              label: "email".tr,
+                              hint: "emailHint".tr,
+                              keyboard: TextInputType.emailAddress,
+                            ),
+                          if (message != null)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 16),
+                              child: Text(
+                                message!,
+                                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.red),
+                              ),
+                            ),
                         ],
                       ),
                     ),
@@ -75,26 +108,31 @@ class _RequestResetPasswordState extends State<RequestResetPassword> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      loading ? const CircularProgressIndicator.adaptive() : PrimaryButton(title: "send".tr, onTapFun: () async {
-                        if(formKey.currentState!.validate()) {
-                          setState(() {
-                            message = null;
-                            loading = true;
-                          });
+                      if (!success)
+                        loading
+                          ? const CircularProgressIndicator.adaptive()
+                          : PrimaryButton(title: "send".tr, onTapFun: () async {
+                              if(formKey.currentState!.validate()) {
+                                setState(() {
+                                  message = null;
+                                  loading = true;
+                                });
 
-                          await authorizationController.requestWhatsappPasswordReset().then((value) {
-                            Navigator.of(context, rootNavigator: false).pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.resetPassword});
-                          }).catchError((error) {
-                            setState(() {
-                              message = error;
-                            });
-                          }).whenComplete(() {
-                            setState(() {
-                              loading = false;
-                            });
-                          });
-                        }
-                      }),
+                                await authorizationController.forgotPassword().then((value) {
+                                  setState(() {
+                                    success = true;
+                                  });
+                                }).catchError((error) {
+                                  setState(() {
+                                    message = error?.toString() ?? "unknownError".tr;
+                                  });
+                                }).whenComplete(() {
+                                  setState(() {
+                                    loading = false;
+                                  });
+                                });
+                              }
+                            }),
                       AlreadyHaveAnAccountCheck(
                           status: AccountBackRoute.forgetPassword,
                           press: () {
@@ -111,4 +149,3 @@ class _RequestResetPasswordState extends State<RequestResetPassword> {
     );
   }
 }
-

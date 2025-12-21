@@ -39,7 +39,20 @@
       "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj''; C:\\\\flutter\\\\bin\\\\flutter.bat build apk 2>&1 | Select-Object -First 150\")",
       "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj''; C:\\\\flutter\\\\bin\\\\flutter.bat clean 2>&1\")",
       "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj\\\\android''; Remove-Item -Recurse -Force .gradle -ErrorAction SilentlyContinue; Remove-Item -Recurse -Force build -ErrorAction SilentlyContinue; Remove-Item -Recurse -Force app\\\\build -ErrorAction SilentlyContinue; Write-Host ''Cleaned android build directories''\")",
-      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj''; C:\\\\flutter\\\\bin\\\\flutter.bat build apk 2>&1 | Select-Object -First 200\")"
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj''; C:\\\\flutter\\\\bin\\\\flutter.bat build apk 2>&1 | Select-Object -First 200\")",
+      "Bash(powershell.exe -Command \"Remove-Item ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi\\\\Models\\\\UserSession.cs'' -ErrorAction SilentlyContinue; Remove-Item ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi\\\\DTOs\\\\UserSessions'' -Recurse -ErrorAction SilentlyContinue; Remove-Item ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi\\\\Controllers\\\\UserSessionsController.cs'' -ErrorAction SilentlyContinue; Write-Host ''Files removed''\")",
+      "Bash(dir \"C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi\\\\Migrations\" /b)",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi''; dotnet ef migrations list --context AppDbContext 2>&1\")",
+      "Bash(powershell.exe -Command \"Remove-Item ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi\\\\Migrations\\\\20251221143000_AddMissingColumnsAndUserSessions.cs'' -ErrorAction SilentlyContinue; Write-Host ''Removed manual migration file''\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi''; dotnet ef migrations add AddUserSessionsAndMissingColumns --context AppDbContext 2>&1\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi''; dotnet ef database drop --context AppDbContext --force 2>&1\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi''; dotnet ef migrations add AddBilingualBundleColumns --context AppDbContext 2>&1\")",
+      "Bash(powershell.exe -Command \"Remove-Item -Recurse -Force ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi\\\\Migrations''; Write-Host ''Migrations directory removed''\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi''; dotnet ef migrations add InitialCreate --context AppDbContext 2>&1\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi''; dotnet ef migrations add AddOapsTable --context AppDbContext 2>&1\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi''; dotnet ef migrations remove --context AppDbContext --force 2>&1\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi''; dotnet build 2>&1 | Select-Object -First 20\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi''; dotnet build 2>&1 | Select-Object -First 30\")"
     ]
   }
 }

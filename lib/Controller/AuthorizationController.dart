@@ -10,8 +10,11 @@ class AuthorizationController extends GetxController {
   TextEditingController phone = TextEditingController();
   TextEditingController password = TextEditingController();
   TextEditingController confirm = TextEditingController();
-  TextEditingController otp = TextEditingController();
+  TextEditingController fullName = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+
   String? _token;
+  String? _refreshToken;
   String? id;
   String? email;
   String? name;
@@ -19,8 +22,12 @@ class AuthorizationController extends GetxController {
   String? image;
 
   String get mobile {
-    String data = phone.text.isEmpty ? _phone! : phone.text;
-    return (data.substring( (!data.contains('7') ? data.indexOf('٧') : data.indexOf('7')), data.length));
+    String data = phone.text.isEmpty ? (_phone ?? '') : phone.text;
+    if (data.isEmpty) return '';
+    int idx = data.indexOf('7');
+    if (idx == -1) idx = data.indexOf('٧');
+    if (idx == -1) return data;
+    return data.substring(idx, data.length);
   }
 
   bool get logged => (_token != null && _token!.isNotEmpty);
@@ -28,167 +35,161 @@ class AuthorizationController extends GetxController {
   initialPreferencesValue() async {
     await StreamingSharedPreferences.instance.then((prefs) {
       _token = prefs.getString('token', defaultValue: '').getValue();
+      _refreshToken = prefs.getString('refresh_token', defaultValue: '').getValue();
       name = prefs.getString('name', defaultValue: '').getValue();
       _phone = prefs.getString('phone_number', defaultValue: '').getValue();
       email = prefs.getString('email', defaultValue: '').getValue();
-      id = prefs.getString('id', defaultValue: "0").getValue();
+      id = prefs.getString('id', defaultValue: "").getValue();
       image = prefs.getString('image', defaultValue: '').getValue();
     });
   }
 
-  changeName(String name) async {
+  changeName(String newName) async {
     await StreamingSharedPreferences.instance.then((prefs) {
-      prefs.setString("name", name);
-      name = name;
+      prefs.setString("name", newName);
+      name = newName;
     });
   }
 
-  changePhoneNumber(String phone) async {
+  changePhoneNumber(String newPhone) async {
     await StreamingSharedPreferences.instance.then((prefs) {
-      prefs.setString("phone_number", phone);
-      _phone = phone;
+      prefs.setString("phone_number", newPhone);
+      _phone = newPhone;
     });
   }
 
   changeEmail(String value) async {
     await StreamingSharedPreferences.instance.then((prefs) {
-      prefs.setString("name", value);
-      name = value;
+      prefs.setString("email", value);
+      email = value;
     });
   }
 
+  // Save auth response to preferences
+  Future<void> _saveAuthResponse(Map<String, dynamic> data) async {
+    final user = data["user"];
+    await StreamingSharedPreferences.instance.then((prefs) {
+      prefs.setString("id", user["id"].toString());
+      prefs.setString("name", user["fullName"] ?? '');
+      prefs.setString("phone_number", user["phoneNumber"] ?? '');
+      prefs.setString("email", user["email"] ?? '');
+      prefs.setString("image", user["imageUrl"] ?? '');
+      prefs.setString("token", data["accessToken"]);
+      prefs.setString("refresh_token", data["refreshToken"]);
+
+      _token = data["accessToken"];
+      _refreshToken = data["refreshToken"];
+      name = user["fullName"];
+      _phone = user["phoneNumber"];
+      email = user["email"];
+      id = user["id"].toString();
+      image = user["imageUrl"];
+    });
+  }
+
+  // Login with phone/email and password
   login() async {
     await authorizationAPI.login(mobile, password.text).then((response) async {
-      await StreamingSharedPreferences.instance.then((prefs) {
-          prefs.setString("id", response.data["id"].toString());
-          prefs.setString("name", response.data["name"]);
-          prefs.setString("phone_number", response.data["phone_number"]);
-          prefs.setString("email", response.data["email"]);
-          prefs.setString(
-              "is_email_verified", response.data["is_email_verified"].toString());
-          prefs.setString("status", response.data["status"].toString());
-          prefs.setString("image", response.data["image"]);
-          prefs.setString("city_id", response.data["city_id"].toString());
-          prefs.setString("governorate_id", response.data["governorate_id"].toString());
-          prefs.setString("token", response.data["auth_token"]);
-          _token = response.data["auth_token"];
-          name = response.data["name"];
-          _phone = response.data["phone_number"];
-          email = response.data["email"];
-          id = response.data["id"].toString();
-      });
+      await _saveAuthResponse(response.data);
 
       final UserSessionController userSessionController = Get.find();
       await userSessionController.create();
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
-    }).whenComplete(() {
     });
   }
 
-  pre_register() async {
-    await authorizationAPI.pre_register(mobile, otp.text).then((response) async {
-      _token = response.data["auth_token"];
-      await StreamingSharedPreferences.instance.then((prefs) {
-        prefs.setString("token", response.data["auth_token"]);
-      });
-    }).catchError((onError) {
-      throw CustomErrorException(onError).toString();
-    }).whenComplete(() {
-    });
-  }
+  // Register new account
+  register() async {
+    await authorizationAPI.register(
+      fullName: fullName.text,
+      email: emailController.text,
+      phone: mobile,
+      password: password.text,
+    ).then((response) async {
+      await _saveAuthResponse(response.data);
 
-  send_whatsapp_otp() async {
-    await authorizationAPI.send_whatsapp_otp(mobile).then((response) async {
-    }).catchError((onError) {
-      throw CustomErrorException(onError).toString();
-    }).whenComplete(() {
-    });
-  }
-
-  send_sms_otp() async {
-    await authorizationAPI.send_sms_otp(mobile).then((response) async {
-    }).catchError((onError) {
-      throw CustomErrorException(onError).toString();
-    }).whenComplete(() {
-    });
-  }
-
-  requestWhatsappPasswordReset() async {
-    await authorizationAPI.password_send_whatsapp_otp(mobile).then((response) async {
-    }).catchError((onError) {
-      throw CustomErrorException(onError).toString();
-    }).whenComplete(() {
-    });
-  }
-
-  requestSMSPasswordReset() async {
-    await authorizationAPI.password_send_sms_otp(mobile).then((response) async {
-    }).catchError((onError) {
-      throw CustomErrorException(onError).toString();
-    }).whenComplete(() {
-    });
-  }
-
-  passwordResetPre() async {
-    await authorizationAPI.password_reset_pre(mobile, otp.text).then((response) async {
-      _token = response.data["auth_token"];
-      _phone = response.data["phone_number"];
-      await StreamingSharedPreferences.instance.then((prefs) {
-        prefs.setString("token", response.data["auth_token"]);
-        prefs.setString("phone_number", response.data["phone_number"]);
-      });
-    }).catchError((onError) {
-      throw CustomErrorException(onError).toString();
-    }).whenComplete(() {
-    });
-  }
-
-  updatePassword() async {
-    await authorizationAPI.update_password(password.text).then((response) async {
       final UserSessionController userSessionController = Get.find();
       await userSessionController.create();
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
-    }).whenComplete(() {
     });
   }
 
+  // Forgot password - request reset
+  forgotPassword() async {
+    await authorizationAPI.forgotPassword(emailController.text).then((response) async {
+      // Reset email sent
+    }).catchError((onError) {
+      throw CustomErrorException(onError).toString();
+    });
+  }
+
+  // Change password (authenticated)
+  changePassword(String currentPassword, String newPassword) async {
+    await authorizationAPI.changePassword(currentPassword, newPassword).then((response) async {
+      // Password changed
+    }).catchError((onError) {
+      throw CustomErrorException(onError).toString();
+    });
+  }
+
+  // Logout
   logout() async {
-    await authorizationAPI.logout().then((response) async {
-      await StreamingSharedPreferences.instance.then((prefs) {
-        prefs.clear();
-        _token = null;
-      });
-    }).catchError((onError) {
-      throw CustomErrorException(onError).toString();
-    }).whenComplete(() {
+    try {
+      if (_refreshToken != null && _refreshToken!.isNotEmpty) {
+        await authorizationAPI.logout(_refreshToken!);
+      }
+    } catch (e) {
+      // Ignore logout errors
+    }
+    await StreamingSharedPreferences.instance.then((prefs) {
+      prefs.clear();
+      _token = null;
+      _refreshToken = null;
     });
   }
 
-  delete(String reason) async {
-    await authorizationAPI.delete(reason).then((response) async {
+  // Delete account
+  delete() async {
+    await authorizationAPI.delete().then((response) async {
       await StreamingSharedPreferences.instance.then((prefs) {
         prefs.clear();
         _token = null;
+        _refreshToken = null;
       });
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
-    }).whenComplete(() {
+    });
+  }
+
+  // Refresh token
+  refreshAuthToken() async {
+    if (_refreshToken == null || _refreshToken!.isEmpty) return;
+
+    await authorizationAPI.refreshToken(_refreshToken!).then((response) async {
+      await _saveAuthResponse(response.data);
+    }).catchError((onError) {
+      // Token refresh failed, logout
+      logout();
     });
   }
 
   clearAccount() {
     phone.clear();
     password.clear();
-    otp.clear();
+    confirm.clear();
+    fullName.clear();
+    emailController.clear();
     _token = null;
+    _refreshToken = null;
   }
 
   deleteData() async {
     await StreamingSharedPreferences.instance.then((value) {
       value.clear();
       _token = null;
+      _refreshToken = null;
     });
   }
 }

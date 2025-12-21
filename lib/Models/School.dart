@@ -5,21 +5,27 @@ class School {
   final String address;
   final String cityId;
 
+  // Simple constructor for creating with just name
   School({
     required this.id,
-    required this.nameAR,
-    required this.nameEN,
-    required this.address,
-    required this.cityId
-});
+    String? name,
+    String? nameAR,
+    String? nameEN,
+    String? address,
+    String? cityId,
+  })  : nameAR = nameAR ?? name ?? '',
+        nameEN = nameEN ?? name ?? '',
+        address = address ?? '',
+        cityId = cityId ?? '';
 
   factory School.fromJson(Map<String, dynamic> json) {
     return School(
-        id: json['id'].toString(),
-        nameAR: json['name_ar'],
-        nameEN: json['name_en'],
-        address: json['address'],
-        cityId: json['city_id'].toString());
+      id: json['id']?.toString() ?? '',
+      nameAR: json['name_ar'] ?? json['nameAr'] ?? json['name'] ?? '',
+      nameEN: json['name_en'] ?? json['nameEn'] ?? json['name'] ?? '',
+      address: json['address'] ?? '',
+      cityId: json['city_id']?.toString() ?? json['cityId']?.toString() ?? '',
+    );
   }
 
   Map<String, dynamic> toJson() {

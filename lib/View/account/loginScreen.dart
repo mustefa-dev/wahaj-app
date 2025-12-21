@@ -85,7 +85,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   });
                 }).catchError((error) {
                   setState(() {
-                    message = error;
+                    message = error?.toString() ?? "unknownError";
                   });
                 }).whenComplete(() {
                   setState(() {

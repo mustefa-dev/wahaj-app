@@ -4,14 +4,14 @@ class BundlesAPI {
   DioClient dioClient = DioClient();
 
   Future topRated() async {
-    return await dioClient.dio.get('courses/with-filters?filters=top');
+    return await dioClient.dio.get('bundles/top-rated');
   }
 
   Future bundleWithDetails(String id) async {
-    return await dioClient.dio.get('courses/$id/course-with-details');
+    return await dioClient.dio.get('bundles/$id/content');
   }
 
   Future bundleFavorite(String id) async {
-    return await dioClient.dio.post('courses/$id/toggle-favorite');
+    return await dioClient.dio.post('bundles/$id/toggle-favorite');
   }
 }

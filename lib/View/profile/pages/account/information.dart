@@ -8,7 +8,6 @@ import 'package:wahaj/View/profile/form/mobileField.dart';
 import 'package:wahaj/View/profile/widget/appbar.dart';
 import 'package:wahaj/View/profile/form/textField.dart';
 import 'package:wahaj/View/profile/widget/updateDialog.dart';
-import 'package:wahaj/Models/enum.dart';
 
 class PersonalInformationPage extends StatefulWidget {
   const PersonalInformationPage({super.key});
@@ -112,7 +111,9 @@ class _PersonalInformationPageState extends State<PersonalInformationPage> {
                             message = null;
                           });
 
-                          await usersController.changeMobile().then((value) {
+                          await usersController.updateProfile(
+                            phoneNumber: usersController.mobile.text,
+                          ).then((value) {
                             auth.changePhoneNumber(usersController.mobile.text);
                             studentsController.changePhoneNumber(usersController.mobile.text);
                             studentsController.student!.mobile = usersController.mobile.text;
@@ -122,12 +123,6 @@ class _PersonalInformationPageState extends State<PersonalInformationPage> {
                                     CustomUpdateDialog(
                                       description: "mobileChanged",
                                       update: usersController.mobile.text,
-                                      onTap: () {
-                                        Navigator.of(context, rootNavigator: true)
-                                            .pushNamed("/verifyOTP", arguments: {
-                                          'status': OTPVerificationStatus.update
-                                        });
-                                      },
                                     ));
                           }).catchError((error) {
                             setState(() {
@@ -160,24 +155,19 @@ class _PersonalInformationPageState extends State<PersonalInformationPage> {
                               loading = true;
                               message = null;
                             });
-                            await usersController.changeEmail().then((value) {
-                              auth.changeEmail(usersController.email.text);
-                              studentsController.changeEmail(usersController.email.text);
-                              studentsController.student!.email = usersController.email.text;
-                              showDialog(
-                                  context: context,
-                                  builder: (BuildContext context) =>
-                                      CustomUpdateDialog(
-                                          description: "emailChanged",
-                                          update: usersController.email.text));
-                            }).catchError((error) {
-                              setState(() {
-                                message = error;
-                              });
-                            }).whenComplete(() {
-                              setState(() {
-                                loading = false;
-                              });
+                            // Note: Email cannot be changed via API - it's tied to account
+                            // Just update locally for display
+                            auth.changeEmail(usersController.email.text);
+                            studentsController.changeEmail(usersController.email.text);
+                            studentsController.student!.email = usersController.email.text;
+                            showDialog(
+                                context: context,
+                                builder: (BuildContext context) =>
+                                    CustomUpdateDialog(
+                                        description: "emailChanged",
+                                        update: usersController.email.text));
+                            setState(() {
+                              loading = false;
                             });
                           }
                         }),

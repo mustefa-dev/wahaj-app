@@ -90,7 +90,7 @@ class _UpdatePasswordPageState extends State<UpdatePasswordPage> {
                         });
                       }).catchError((error) {
                         setState(() {
-                          message = error;
+                          message = error?.toString() ?? "unknownError";
                         });
                       }).whenComplete(() {
                         setState(() {

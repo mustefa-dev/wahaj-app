@@ -1,35 +1,40 @@
-import 'package:dio/dio.dart';
 import 'package:wahaj/Services/API/DIO/client.dart';
 
 class UsersAPI {
   DioClient dioClient = DioClient();
 
-  Future changePassword(String previous, String password) async {
-    FormData form = FormData();
-    form.fields.add(MapEntry('new_password', password));
-    form.fields.add(MapEntry('old_password', previous));
-    return await dioClient.dio.post('users/change-password', data: form);
+  // Change password (authenticated user)
+  Future changePassword(String currentPassword, String newPassword) async {
+    return await dioClient.dio.post('auth/change-password', data: {
+      "currentPassword": currentPassword,
+      "newPassword": newPassword,
+    });
   }
 
-  Future changeEmail(String email) async {
-    FormData form = FormData();
-    form.fields.add(MapEntry('email', email));
-    return await dioClient.dio.post('users/change-email', data: form);
+  // Update profile
+  Future updateProfile({
+    String? fullName,
+    String? phoneNumber,
+    String? imageUrl,
+    String? stageId,
+    String? governorateId,
+    String? cityId,
+    String? schoolId,
+  }) async {
+    final data = <String, dynamic>{};
+    if (fullName != null) data["fullName"] = fullName;
+    if (phoneNumber != null) data["phoneNumber"] = phoneNumber;
+    if (imageUrl != null) data["imageUrl"] = imageUrl;
+    if (stageId != null) data["stageId"] = stageId;
+    if (governorateId != null) data["governorateId"] = governorateId;
+    if (cityId != null) data["cityId"] = cityId;
+    if (schoolId != null) data["schoolId"] = schoolId;
+
+    return await dioClient.dio.put('auth/profile', data: data);
   }
 
-  Future changePhoneNumber(String mobile) async {
-    FormData form = FormData();
-    form.fields.add(MapEntry('phone_number', mobile));
-    return await dioClient.dio.post('change-phone-number/send-whatsapp-otp', data: form);
+  // Get profile
+  Future getProfile() async {
+    return await dioClient.dio.get('auth/profile');
   }
-
-  Future verifyChangedPhoneNumber(String mobile, String otp) async {
-    FormData form = FormData();
-    form.fields.add(MapEntry('phone_number', mobile));
-    form.fields.add(MapEntry('otp', otp));
-    return await dioClient.dio.post('change-phone-number/verify-and-change-phone-number', data: form);
-  }
-
-
 }
-

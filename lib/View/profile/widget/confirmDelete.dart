@@ -40,7 +40,7 @@ class _ConfirmAccountDeleteDialogState extends State<ConfirmAccountDeleteDialog>
                     });
 
                     await authorizationController
-                        .delete(widget.selected)
+                        .delete()
                         .then((v) {
                       Navigator.of(context,
                           rootNavigator: true)

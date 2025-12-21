@@ -6,17 +6,19 @@ class Governorate {
 
   Governorate({
     required this.id,
-    required this.nameAR,
-    required this.nameEN,
-    required this.cities
-});
+    String? name,
+    String? nameAR,
+    String? nameEN,
+    this.cities,
+  })  : nameAR = nameAR ?? name ?? '',
+        nameEN = nameEN ?? name ?? '';
 
   factory Governorate.fromJson(Map<String, dynamic> json) {
     return Governorate(
-        id: json['id'].toString(),
-        nameEN: json['name_en'],
-        nameAR: json['name_ar'],
-        cities: json['cities'] != null ? getCitiesList(json['cities']) : null
+      id: json['id']?.toString() ?? '',
+      nameEN: json['name_en'] ?? json['nameEn'] ?? json['name'] ?? '',
+      nameAR: json['name_ar'] ?? json['nameAr'] ?? json['name'] ?? '',
+      cities: json['cities'] != null ? getCitiesList(json['cities']) : null,
     );
   }
 
@@ -34,11 +36,10 @@ class Governorate {
       try {
         Governorate modal = Governorate.fromJson(element);
         cities.add(modal);
-      } catch(e) {
+      } catch (e) {
         print(e);
       }
     }
     return cities;
   }
-
 }

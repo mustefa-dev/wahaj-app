@@ -6,17 +6,20 @@ class Stage {
 
   Stage({
     required this.id,
-    required this.nameAR,
-    required this.nameEN,
-    required this.sequence,
-  });
+    String? name,
+    String? nameAR,
+    String? nameEN,
+    String? sequence,
+  })  : nameAR = nameAR ?? name ?? '',
+        nameEN = nameEN ?? name ?? '',
+        sequence = sequence ?? '';
 
   factory Stage.fromJson(Map<String, dynamic> json) {
     return Stage(
-        id: json['id'].toString(),
-        nameAR: json['name_ar'],
-        nameEN: json['name_en'],
-        sequence: json['sequence'].toString(),
+      id: json['id']?.toString() ?? '',
+      nameAR: json['name_ar'] ?? json['nameAr'] ?? json['name'] ?? '',
+      nameEN: json['name_en'] ?? json['nameEn'] ?? json['name'] ?? '',
+      sequence: json['sequence']?.toString() ?? '',
     );
   }
 

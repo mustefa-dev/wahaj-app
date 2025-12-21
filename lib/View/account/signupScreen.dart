@@ -6,7 +6,7 @@ import 'package:wahaj/View/widget/button/primaryButton.dart';
 import 'package:wahaj/View/widget/form/checkboxField.dart';
 import 'package:wahaj/View/widget/form/mobileField.dart';
 import 'package:wahaj/View/widget/form/passwordField.dart';
-import 'package:wahaj/Models/enum.dart';
+import 'package:wahaj/View/widget/form/textField.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -32,6 +32,20 @@ class _SignupScreenState extends State<SignupScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              CustomTextField(
+                controller: authorizationController.fullName,
+                label: "fullName".tr,
+                hint: "fullNameHint".tr,
+                keyboard: TextInputType.name,
+              ),
+              const SizedBox(height: 8),
+              CustomTextField(
+                controller: authorizationController.emailController,
+                label: "email".tr,
+                hint: "emailHint".tr,
+                keyboard: TextInputType.emailAddress,
+              ),
+              const SizedBox(height: 8),
               CustomMobileNumberField(controller: authorizationController.phone),
               CustomPasswordField(
                   controller: authorizationController.password,
@@ -46,9 +60,11 @@ class _SignupScreenState extends State<SignupScreen> {
             Padding(
               padding: const EdgeInsets.only(bottom: 15.0),
               child: Text(
-                message!.tr,
+                message!,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.labelSmall,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: message!.contains("success") ? Colors.green : Colors.red,
+                ),
               ),
             ),
           loading ? const Center(child: CircularProgressIndicator.adaptive(),) : PrimaryButton(title: "signup".tr, onTapFun: () async {
@@ -58,12 +74,12 @@ class _SignupScreenState extends State<SignupScreen> {
                   loading = true;
                   message = null;
                 });
-                await authorizationController.send_whatsapp_otp().then((value) {
+                await authorizationController.register().then((value) {
                   Navigator.of(context, rootNavigator: true)
-                      .pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.signup},);
+                      .pushNamedAndRemoveUntil("/layout", (route) => false);
                 }).catchError((error) {
                   setState(() {
-                    message = error?.toString() ?? "unknownError";
+                    message = error?.toString() ?? "unknownError".tr;
                   });
                 }).whenComplete(() {
                   setState(() {
@@ -72,7 +88,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 });
               } else {
                 setState(() {
-                  message = "approveOnPrivacyPolicy";
+                  message = "approveOnPrivacyPolicy".tr;
                 });
               }
             }
