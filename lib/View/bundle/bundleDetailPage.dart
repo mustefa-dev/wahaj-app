@@ -8,9 +8,7 @@ import 'package:wahaj/Models/BundleMobileDetail.dart';
 import 'package:wahaj/View/bundle/widget/bundleDetailAppBar.dart';
 import 'package:wahaj/View/bundle/widget/paymentOptionsModal.dart';
 import 'package:wahaj/View/lecturer/lecturerPage.dart';
-import 'package:wahaj/View/widget/custom/customTabBar.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
-import 'package:wahaj/View/widget/custom/record.dart';
 
 class BundleDetailPage extends StatefulWidget {
   final String bundleId;
@@ -20,19 +18,22 @@ class BundleDetailPage extends StatefulWidget {
   State<BundleDetailPage> createState() => _BundleDetailPageState();
 }
 
-class _BundleDetailPageState extends State<BundleDetailPage> {
+class _BundleDetailPageState extends State<BundleDetailPage>
+    with SingleTickerProviderStateMixin {
   final BundlesController bundlesController = Get.find();
   final StudentsController studentsController = Get.find();
-  bool favoriteLoading = false;
+  late TabController _tabController;
 
   @override
   void initState() {
     super.initState();
+    _tabController = TabController(length: 4, vsync: this);
     bundlesController.fetchMobileDetail(widget.bundleId);
   }
 
   @override
   void dispose() {
+    _tabController.dispose();
     bundlesController.clearMobileDetail();
     super.dispose();
   }
@@ -50,9 +51,9 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
             if (controller.mobileDetail == null) {
               return Container(
                 height: 170,
-                decoration: const BoxDecoration(
-                  color: Color(0xFF0A9997),
-                  borderRadius: BorderRadius.vertical(bottom: Radius.circular(22)),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).primaryColor,
+                  borderRadius: const BorderRadius.vertical(bottom: Radius.circular(22)),
                 ),
               );
             }
@@ -84,28 +85,65 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
           final bool hasAccess = detail.hasAccess;
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Subscribe/Favorite Row
+                // Subscribe Status Row
                 _buildSubscribeRow(detail, hasAccess),
                 const SizedBox(height: 16),
 
-                // Stats Row
-                _buildStatsRow(detail),
+                // Tab Bar
+                Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).disabledColor,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  padding: const EdgeInsets.all(4),
+                  child: TabBar(
+                    controller: _tabController,
+                    indicator: BoxDecoration(
+                      color: Theme.of(context).cardColor,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: Theme.of(context).primaryColor,
+                        width: 1,
+                      ),
+                    ),
+                    labelColor: Theme.of(context).primaryColor,
+                    unselectedLabelColor: Colors.grey.shade600,
+                    labelStyle: Theme.of(context).textTheme.bodySmall!.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                    unselectedLabelStyle: Theme.of(context).textTheme.bodySmall!.copyWith(
+                      fontWeight: FontWeight.normal,
+                    ),
+                    dividerColor: Colors.transparent,
+                    indicatorSize: TabBarIndicatorSize.tab,
+                    labelPadding: EdgeInsets.zero,
+                    tabs: [
+                      Tab(text: "lectures".tr),
+                      Tab(text: "folders".tr),
+                      Tab(text: "syllabic".tr),
+                      Tab(text: "aboutTeacher".tr),
+                    ],
+                  ),
+                ),
+
                 const SizedBox(height: 16),
 
-                // Tab Bar with 4 tabs
-                CustomTabBar(
-                  height: size.height * 0.6,
-                  tabs: const ["lectures", "folders", "syllabic", "brief"],
-                  children: [
-                    _buildLecturesTab(detail, hasAccess),
-                    _buildFilesTab(detail, hasAccess),
-                    _buildSyllabusTab(detail),
-                    _buildBriefTab(detail),
-                  ],
+                // Tab Content
+                SizedBox(
+                  height: size.height * 0.55,
+                  child: TabBarView(
+                    controller: _tabController,
+                    children: [
+                      _buildLecturesTab(detail, hasAccess),
+                      _buildFilesTab(detail, hasAccess),
+                      _buildSyllabusTab(detail),
+                      _buildBriefTab(detail),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -116,136 +154,34 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
   }
 
   Widget _buildSubscribeRow(BundleMobileDetail detail, bool hasAccess) {
-    return Row(
-      children: [
-        Expanded(
-          child: GestureDetector(
-            onTap: () {
-              if (!hasAccess) {
-                _showPaymentOptions(detail);
-              }
-            },
-            child: Container(
-              alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(36),
-                color: hasAccess ? Colors.green.withOpacity(0.1) : null,
-                border: Border.all(
-                  width: 1,
-                  color: hasAccess ? Colors.green : Theme.of(context).disabledColor,
-                ),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SvgPicture.asset(
-                    "assets/svg/${hasAccess ? 'checkmark' : 'key'}.svg",
-                    color: hasAccess ? Colors.green : Theme.of(context).primaryColor,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    hasAccess ? "subscribedNow".tr : "subscribeWithTeacher".tr,
-                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                      fontSize: 16,
-                      fontWeight: FontWeight.normal,
-                      color: hasAccess ? Colors.green : null,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(width: 10),
-        favoriteLoading
-            ? const SizedBox(
-                width: 44,
-                height: 44,
-                child: Center(child: CircularProgressIndicator.adaptive()),
-              )
-            : GestureDetector(
-                onTap: _toggleFavorite,
-                child: Container(
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    color: const Color(0xFF099997).withOpacity(0.1),
-                  ),
-                  child: SvgPicture.asset(
-                    "assets/svg/${detail.isFavorited ? 'saved' : 'archive'}.svg",
-                    width: 17,
-                    height: 17,
-                  ),
-                ),
-              ),
-      ],
-    );
-  }
-
-  Widget _buildStatsRow(BundleMobileDetail detail) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.grey.shade300),
-      ),
+    return GestureDetector(
+      onTap: () {
+        if (!hasAccess) {
+          _showPaymentOptions(detail);
+        }
+      },
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // Rating
-          if (detail.rating > 0)
-            _buildStatItem(
-              icon: "assets/svg/crown.svg",
-              label: "higherRate".tr,
-              value: detail.rating.toStringAsFixed(1),
+          SvgPicture.asset(
+            "assets/svg/${hasAccess ? 'checkmark' : 'key'}.svg",
+            width: 18,
+            height: 18,
+            colorFilter: ColorFilter.mode(
+              hasAccess ? Colors.green : Theme.of(context).primaryColor,
+              BlendMode.srcIn,
             ),
-          // Videos Count
-          _buildStatItem(
-            icon: "assets/svg/teacher.svg",
-            label: "lectureNumber".tr,
-            value: "${detail.totalVideos}",
           ),
-          // Duration
-          if (detail.formattedDuration.isNotEmpty)
-            _buildStatItem(
-              icon: "assets/svg/clock.svg",
-              label: "duration".tr,
-              value: detail.formattedDuration,
+          const SizedBox(width: 8),
+          Text(
+            hasAccess ? "subscribedNow".tr : "subscribeWithTeacher".tr,
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+              color: hasAccess ? Colors.green : Theme.of(context).primaryColor,
+              fontWeight: FontWeight.w500,
             ),
+          ),
         ],
       ),
-    );
-  }
-
-  Widget _buildStatItem({required String icon, required String label, required String value}) {
-    return Column(
-      children: [
-        Row(
-          children: [
-            SvgPicture.asset(
-              icon,
-              width: 18,
-              height: 18,
-              color: Theme.of(context).primaryColor,
-            ),
-            const SizedBox(width: 6),
-            Text(
-              value,
-              style: Theme.of(context).textTheme.displaySmall!.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        Text(
-          label,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-      ],
     );
   }
 
@@ -259,25 +195,118 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
     return SingleChildScrollView(
       child: Column(
         children: [
-          // Chapters with videos
-          ...detail.chapters.map((chapter) => TabRecord(
-            checkEnable: true,
-            subscribed: hasAccess,
-            title: "${"chapter".tr} ${chapter.sortOrder}",
-            description: chapter.getName(locale),
-            children: [
-              ...chapter.videos.map((video) => _buildVideoItem(video, hasAccess, platform)),
-            ],
-          )),
+          ...detail.chapters.map((chapter) => _buildChapterCard(chapter, hasAccess, platform)),
           const SizedBox(height: 150),
         ],
       ),
     );
   }
 
+  Widget _buildChapterCard(BundleChapterMobile chapter, bool hasAccess, TargetPlatform platform) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(
+              color: Theme.of(context).primaryColor,
+              width: 1.5,
+            ),
+          ),
+          collapsedShape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(
+              color: Colors.grey.shade300,
+              width: 1,
+            ),
+          ),
+          backgroundColor: Theme.of(context).primaryColor.withAlpha(20),
+          collapsedBackgroundColor: Theme.of(context).cardColor,
+          tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          childrenPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+          // Arrow on the left (leading position in RTL)
+          trailing: Icon(
+            Icons.keyboard_arrow_down,
+            color: Colors.grey.shade600,
+            size: 28,
+          ),
+          // Filled teardrop icon on the right (trailing position in RTL)
+          leading: _buildTeardropIcon(hasAccess),
+          title: Text(
+            "${"chapter".tr} ${_getChapterName(chapter.sortOrder)}",
+            style: Theme.of(context).textTheme.displaySmall!.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          subtitle: Text(
+            chapter.getName(locale),
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+              color: Colors.grey.shade600,
+            ),
+          ),
+          children: [
+            ...chapter.videos.map((video) => _buildVideoItem(video, hasAccess, platform)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTeardropIcon(bool hasAccess) {
+    return Container(
+      width: 36,
+      height: 36,
+      decoration: BoxDecoration(
+        color: hasAccess ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(18),
+          topRight: Radius.circular(18),
+          bottomLeft: Radius.circular(18),
+          bottomRight: Radius.circular(4),
+        ),
+      ),
+      child: Center(
+        child: hasAccess
+            ? const Icon(Icons.play_arrow, color: Colors.white, size: 20)
+            : const Icon(Icons.lock, color: Colors.white, size: 16),
+      ),
+    );
+  }
+
+  String _getChapterName(int sortOrder) {
+    if (locale == 'ar') {
+      switch (sortOrder) {
+        case 1:
+          return 'الاول';
+        case 2:
+          return 'الثاني';
+        case 3:
+          return 'الثالث';
+        case 4:
+          return 'الرابع';
+        case 5:
+          return 'الخامس';
+        case 6:
+          return 'السادس';
+        case 7:
+          return 'السابع';
+        case 8:
+          return 'الثامن';
+        case 9:
+          return 'التاسع';
+        case 10:
+          return 'العاشر';
+        default:
+          return sortOrder.toString();
+      }
+    }
+    return sortOrder.toString();
+  }
+
   Widget _buildVideoItem(BundleVideoMobile video, bool hasAccess, TargetPlatform platform) {
     final bool canPlay = video.isFree || hasAccess;
-    final bool isFree = video.isFree;
 
     return GestureDetector(
       onTap: () {
@@ -295,99 +324,67 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
           _showSubscribePrompt();
         }
       },
-      child: Container(
-        width: MediaQuery.of(context).size.width,
-        margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        decoration: BoxDecoration(
-          color: isFree ? const Color(0xFFFFD396).withOpacity(0.3) : Theme.of(context).cardColor,
-          border: Border.all(
-            width: 1,
-            color: isFree ? const Color(0xFFFD8A02) : Colors.grey.shade300,
-          ),
-          borderRadius: const BorderRadius.all(Radius.circular(20)),
-        ),
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 16),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Expanded(
+            // Duration pill on the LEFT
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: Theme.of(context).primaryColor,
+                  width: 1,
+                ),
+              ),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 35,
-                    height: 35,
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        width: 1.2,
-                        color: isFree
-                            ? const Color(0xFFFD8A02)
-                            : (canPlay ? Theme.of(context).primaryColor : Colors.grey),
-                      ),
-                    ),
-                    child: SvgPicture.asset(
-                      "assets/svg/${canPlay ? 'play' : 'lock'}.svg",
-                      color: isFree
-                          ? const Color(0xFFFD8A02)
-                          : (canPlay ? Theme.of(context).primaryColor : Colors.grey),
-                      width: 17,
-                      height: 17,
+                  Text(
+                    video.formattedDuration,
+                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                      color: Colors.grey.shade700,
                     ),
                   ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          video.title,
-                          style: Theme.of(context).textTheme.displaySmall,
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                        ),
-                        Row(
-                          children: [
-                            Text(
-                              video.formattedDuration,
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
-                            if (isFree) ...[
-                              const SizedBox(width: 8),
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                decoration: BoxDecoration(
-                                  color: Colors.green.withOpacity(0.1),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Text(
-                                  'free'.tr,
-                                  style: const TextStyle(
-                                    color: Colors.green,
-                                    fontSize: 10,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ],
-                    ),
+                  const SizedBox(width: 4),
+                  Icon(
+                    Icons.access_time,
+                    size: 16,
+                    color: Theme.of(context).primaryColor,
                   ),
                 ],
               ),
             ),
-            Row(
-              children: [
-                Icon(Icons.visibility_outlined, size: 16, color: Colors.grey),
-                const SizedBox(width: 4),
-                Text(
-                  '${video.viewCount}',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ],
+            const SizedBox(width: 12),
+            // Title and subtitle in the middle (expanded)
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    video.title,
+                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    video.description ?? "videoDuration".tr,
+                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                      color: Colors.grey.shade500,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
             ),
+            const SizedBox(width: 12),
+            // Teardrop icon on the RIGHT
+            _buildTeardropIcon(canPlay),
           ],
         ),
       ),
@@ -416,15 +413,18 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
               child: Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(10),
+                    width: 44,
+                    height: 44,
                     decoration: BoxDecoration(
-                      color: Colors.red.withOpacity(0.1),
+                      color: Colors.red.shade50,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(
-                      Icons.picture_as_pdf,
-                      color: Colors.red,
-                      size: 24,
+                    child: const Center(
+                      child: Icon(
+                        Icons.picture_as_pdf,
+                        color: Colors.red,
+                        size: 24,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -446,7 +446,7 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
                   ),
                   Icon(
                     canAccess ? Icons.download : Icons.lock,
-                    color: canAccess ? Theme.of(context).primaryColor : Colors.grey,
+                    color: canAccess ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
                   ),
                 ],
               ),
@@ -459,7 +459,6 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
   }
 
   Widget _buildSyllabusTab(BundleMobileDetail detail) {
-    // Show chapter structure as syllabus
     if (detail.chapters.isEmpty) {
       return const NoDataErrorException();
     }
@@ -486,7 +485,7 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
                     height: 40,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).primaryColor.withOpacity(0.1),
+                      color: Theme.of(context).primaryColor.withAlpha(26),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
@@ -503,8 +502,10 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "${"chapter".tr} ${chapter.sortOrder}",
-                          style: Theme.of(context).textTheme.bodySmall,
+                          "${"chapter".tr} ${_getChapterName(chapter.sortOrder)}",
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                            color: Theme.of(context).disabledColor,
+                          ),
                         ),
                         Text(
                           chapter.getName(locale),
@@ -535,31 +536,8 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Bundle Description
-          if (description.isNotEmpty) ...[
-            Text(
-              "aboutBundle".tr,
-              style: Theme.of(context).textTheme.displaySmall!.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              description,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 20),
-          ],
-
           // Teacher Info
           if (teacher != null) ...[
-            Text(
-              "aboutTeacher".tr,
-              style: Theme.of(context).textTheme.displaySmall!.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 8),
             Row(
               children: [
                 Container(
@@ -595,16 +573,13 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
                     children: [
                       Text(
                         teacher.fullName,
-                        style: Theme.of(context).textTheme.displaySmall,
+                        style: Theme.of(context).textTheme.displaySmall!.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                       if (teacher.specialization != null)
                         Text(
                           teacher.specialization!,
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      if (teacher.rating > 0)
-                        Text(
-                          "${"higherRate".tr}: ${teacher.rating.toStringAsFixed(1)}",
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                     ],
@@ -612,18 +587,21 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
                 ),
               ],
             ),
+            const SizedBox(height: 20),
+          ],
+
+          // Bundle Description
+          if (description.isNotEmpty) ...[
+            Text(
+              description,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
           ],
 
           const SizedBox(height: 150),
         ],
       ),
     );
-  }
-
-  void _toggleFavorite() async {
-    setState(() => favoriteLoading = true);
-    await bundlesController.toggleMobileDetailFavorite();
-    setState(() => favoriteLoading = false);
   }
 
   void _showPaymentOptions(BundleMobileDetail detail) {

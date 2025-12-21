@@ -108,6 +108,7 @@ final Map<String, String> arIQ = {
   "setting": "الاعدادت",
   "language": "اللغة",
   "video": "الفيديو",
+  "videoDuration": "سوف تتعلمها معي",
   "safety": "الامان",
   "darkTheme": "الوضع الليلي",
   "support": "الدعم",

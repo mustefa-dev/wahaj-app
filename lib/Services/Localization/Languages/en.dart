@@ -109,6 +109,7 @@ final Map<String, String> enUS = {
   "setting": "Setting",
   "language": "Language",
   "video": "Video",
+  "videoDuration": "You will learn it with me",
   "safety": "Safety",
   "darkTheme": "Dark Theme",
   "support": "Support",
