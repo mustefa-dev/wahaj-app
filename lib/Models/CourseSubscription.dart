@@ -10,6 +10,9 @@ class CourseSubscription {
   final String endDate;
   final List<Information> courses;
 
+  // Alias for bundles to maintain compatibility
+  List<Information> get bundles => courses;
+
   CourseSubscription({
     required this.id,
     required this.subscriptionPackageNameEN,
@@ -25,12 +28,19 @@ class CourseSubscription {
     return CourseSubscription(
         id: json['id'].toString(),
         subscriptionPackageID: json['subscription_package_id'].toString(),
-        subscriptionPackageNameAR: json['subscription_package_name_ar'],
-        subscriptionPackageNameEN: json['subscription_package_name_en'],
-        startDate: json['start_date'],
-        endDate: json['end_date'],
+        subscriptionPackageNameAR: json['subscription_package_name_ar'] ?? '',
+        subscriptionPackageNameEN: json['subscription_package_name_en'] ?? '',
+        startDate: json['start_date'] ?? '',
+        endDate: json['end_date'] ?? '',
         status: json['status'].toString(),
-        courses: (json['courses'] as List<dynamic>).map((element) => Information(id: element['id'].toString(), title: element['title'])).toList()
+        courses: json['courses'] != null
+            ? (json['courses'] as List<dynamic>).map((element) => Information(id: element['id'].toString(), title: element['title'])).toList()
+            : []
     );
   }
+}
+
+List<CourseSubscription> getCourseSubscriptionList(dynamic json) {
+  if (json == null) return [];
+  return (json as List<dynamic>).map((e) => CourseSubscription.fromJson(e)).toList();
 }

@@ -83,9 +83,9 @@ class _SavedVideosState extends State<SavedVideos> {
                                 overflow: TextOverflow.ellipsis,
                                 style: Theme.of(context).textTheme.displaySmall,
                               ),
-                              if (item.courseTitle != null)
+                              if (item.bundleTitle != null)
                                 Text(
-                                  item.courseTitle!,
+                                  item.bundleTitle!,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: Theme.of(context).textTheme.bodySmall,

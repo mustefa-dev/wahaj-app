@@ -1,4 +1,5 @@
-import 'package:better_player/better_player.dart';
+import 'package:chewie/chewie.dart';
+import 'package:video_player/video_player.dart';
 import 'package:flutter/material.dart';
 
 class ViewDownloadedVideo extends StatefulWidget {
@@ -12,41 +13,54 @@ class ViewDownloadedVideo extends StatefulWidget {
 }
 
 class _ViewDownloadedVideoState extends State<ViewDownloadedVideo> {
-  late BetterPlayerController _controller;
-
+  VideoPlayerController? _videoPlayerController;
+  ChewieController? _chewieController;
 
   @override
   void initState() {
-    BetterPlayerConfiguration betterPlayerConfiguration =
-    const BetterPlayerConfiguration(
-      aspectRatio: 16 / 9,
-      fit: BoxFit.contain,
-    );
-    BetterPlayerDataSource dataSource = BetterPlayerDataSource(
-      BetterPlayerDataSourceType.network,
-      widget.url,
-    );
-    _controller = BetterPlayerController(betterPlayerConfiguration);
-    _controller.setupDataSource(dataSource);
-    setState(() {});
     super.initState();
+    _initializePlayer();
+  }
+
+  Future<void> _initializePlayer() async {
+    _videoPlayerController = VideoPlayerController.networkUrl(
+      Uri.parse(widget.url),
+    );
+
+    await _videoPlayerController!.initialize();
+
+    _chewieController = ChewieController(
+      videoPlayerController: _videoPlayerController!,
+      aspectRatio: 16 / 9,
+      autoPlay: true,
+      looping: false,
+      allowFullScreen: true,
+      allowMuting: true,
+      showControls: true,
+    );
+
+    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black54,
-        body: Center(
-          child: AspectRatio(
-          aspectRatio:  16 / 9,
-          child: BetterPlayer(controller: _controller),
-              ),
-        ));
+      body: Center(
+        child: AspectRatio(
+          aspectRatio: 16 / 9,
+          child: _chewieController != null && _chewieController!.videoPlayerController.value.isInitialized
+              ? Chewie(controller: _chewieController!)
+              : const Center(child: CircularProgressIndicator()),
+        ),
+      ),
+    );
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _videoPlayerController?.dispose();
+    _chewieController?.dispose();
     super.dispose();
   }
 }

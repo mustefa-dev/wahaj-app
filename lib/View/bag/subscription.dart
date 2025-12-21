@@ -30,7 +30,7 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
         });
       });
 
-  getCourseList(int? id) async => await studentsController.myCourses(id!);
+  getBundleList(int? id) async => await studentsController.myBundles(id!);
 
   @override
   void initState() {
@@ -72,7 +72,7 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
                   },
                 ),
                 FutureBuilder(
-                    future: getCourseList(selected!.id),
+                    future: getBundleList(selected!.id),
                     builder: (ctx, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return const Center(
@@ -85,7 +85,7 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
                         print(snapshot.error);
                         return const NoDataErrorException();
                       }
-                      return studentsController.course.isEmpty
+                      return studentsController.bundles.isEmpty
                           ? const NoDataErrorException()
                           : Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,7 +93,7 @@ class _BagSubscriptionsState extends State<BagSubscriptions> {
                                 const SizedBox(
                                   height: 12,
                                 ),
-                                ...studentsController.course.map((e) =>
+                                ...studentsController.bundles.map((e) =>
                                     GestureDetector(
                                       onTap: () {
                                         Navigator.push(

@@ -1,7 +1,8 @@
 import 'dart:io' show Directory, Platform;
 import 'dart:isolate';
 import 'dart:ui';
-import 'package:better_player/better_player.dart';
+import 'package:chewie/chewie.dart';
+import 'package:video_player/video_player.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
@@ -10,9 +11,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:wahaj/Controller/CoursesController.dart';
+import 'package:wahaj/Controller/BundlesController.dart';
 import 'package:wahaj/Controller/VideoController.dart';
-import 'package:wahaj/Models/CourseVideo.dart';
+import 'package:wahaj/Models/BundleVideo.dart';
 import 'package:wahaj/Models/ItemHolder.dart';
 import 'package:wahaj/View/favorite/widget/favorite.dart';
 import 'package:wahaj/View/favorite/widget/like.dart';
@@ -35,10 +36,11 @@ class LecturerPage extends StatefulWidget with WidgetsBindingObserver {
 
 class _LecturerPageState extends State<LecturerPage> {
   final VideoController videoController = Get.find();
-  final CoursesController coursesController = Get.find();
-  late BetterPlayerController _controller;
+  final BundlesController bundlesController = Get.find();
+  VideoPlayerController? _videoPlayerController;
+  ChewieController? _chewieController;
   Future? _future;
-  CourseVideo? video;
+  BundleVideo? video;
   bool showExam = true;
 
   TaskInfo? _task;
@@ -65,20 +67,25 @@ class _LecturerPageState extends State<LecturerPage> {
       _task!.status == DownloadTaskStatus.enqueued);
 
   getVideoDetails() async =>
-      await videoController.video(widget.id).then((value) {
+      await videoController.video(widget.id).then((value) async {
         video = value;
 
-        BetterPlayerConfiguration betterPlayerConfiguration =
-        const BetterPlayerConfiguration(
+        _videoPlayerController = VideoPlayerController.networkUrl(
+          Uri.parse(video!.url),
+        );
+
+        await _videoPlayerController!.initialize();
+
+        _chewieController = ChewieController(
+          videoPlayerController: _videoPlayerController!,
           aspectRatio: 16 / 9,
-          fit: BoxFit.contain,
+          autoPlay: false,
+          looping: false,
+          allowFullScreen: true,
+          allowMuting: true,
+          showControls: true,
         );
-        BetterPlayerDataSource dataSource = BetterPlayerDataSource(
-          BetterPlayerDataSourceType.network,
-          video!.url,
-        );
-        _controller = BetterPlayerController(betterPlayerConfiguration);
-        _controller.setupDataSource(dataSource);
+
         _bindBackgroundIsolate();
 
         FlutterDownloader.registerCallback(downloadCallback, step: 1);
@@ -99,7 +106,8 @@ class _LecturerPageState extends State<LecturerPage> {
 
   @override
   void dispose() {
-    _controller.dispose();
+    _videoPlayerController?.dispose();
+    _chewieController?.dispose();
     SystemChrome.setPreferredOrientations(
         [DeviceOrientation.portraitDown, DeviceOrientation.portraitUp]);
     _unbindBackgroundIsolate();
@@ -201,7 +209,6 @@ class _LecturerPageState extends State<LecturerPage> {
     _task!.taskId = await FlutterDownloader.enqueue(
       url: _task!.link!,
       fileName: "${video!.title}-${video!.thumbnailPath}",
-      thumbnail: video!.thumbnailPath,
       headers: {'auth': 'test_for_sql_encoding'},
       savedDir: _localPath,
     );
@@ -270,7 +277,6 @@ class _LecturerPageState extends State<LecturerPage> {
         info
           ..taskId = task.taskId
           ..status = task.status
-          ..thumbnail = task.thumbnail
           ..progress = task.progress;
       }
     }
@@ -327,8 +333,10 @@ class _LecturerPageState extends State<LecturerPage> {
                     child: Column(
                       children: [
                        AspectRatio(
-                          aspectRatio:  16 / 9,
-                          child: BetterPlayer(controller: _controller),
+                          aspectRatio: 16 / 9,
+                          child: _chewieController != null
+                              ? Chewie(controller: _chewieController!)
+                              : const Center(child: CircularProgressIndicator()),
                         ),
                         const SizedBox(
                           height: 16,
@@ -442,11 +450,12 @@ class _LecturerPageState extends State<LecturerPage> {
                                                   if (!pending)
                                                     SvgPicture.asset(
                                                       "assets/svg/${completed ? 'checkmark' : isDownloaded ? 'pause' : retry ? 'refresh' : resume ? 'play' : 'arrow_down'}.svg",
-                                                      color: Theme.of(context)
-                                                                  .brightness ==
-                                                              Brightness.light
-                                                          ? Colors.black
-                                                          : Colors.grey,
+                                                      colorFilter: ColorFilter.mode(
+                                                        Theme.of(context).brightness == Brightness.light
+                                                            ? Colors.black
+                                                            : Colors.grey,
+                                                        BlendMode.srcIn,
+                                                      ),
                                                       width: 18,
                                                       height: 18,
                                                     ),
@@ -479,7 +488,7 @@ class _LecturerPageState extends State<LecturerPage> {
                                       )
                                     ],
                                   ),
-                                  if (coursesController.courseDetails != null)
+                                  if (bundlesController.bundleDetails != null)
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 16.0),
@@ -495,10 +504,6 @@ class _LecturerPageState extends State<LecturerPage> {
                                                   .textTheme
                                                   .bodySmall,
                                             ),
-                                            // TextSpan(
-                                            //   text: "more".tr,
-                                            //   style: Theme.of(context).textTheme.displaySmall,
-                                            // ),
                                           ],
                                         ),
                                       ),

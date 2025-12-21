@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
-import 'package:wahaj/View/home/widget/courseStatistics.dart';
+import 'package:wahaj/View/home/widget/bundleStatistics.dart';
 import 'package:wahaj/View/teacher/teacherProfile.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
 
@@ -128,7 +128,7 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                         child: (subjectController.subjects
                                 .firstWhere((element) =>
                                     element.id == subjectController.selected)
-                                .courses
+                                .bundles
                                 .isEmpty)
                             ? const SizedBox(
                                 height: 400,
@@ -138,15 +138,15 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                                     .firstWhere((element) =>
                                         element.id ==
                                         subjectController.selected)
-                                    .courses
-                                    .map((course) => GestureDetector(
+                                    .bundles
+                                    .map((bundle) => GestureDetector(
                                           onTap: () {
                                             Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
                                                     builder: (builder) =>
                                                         TeacherProfile(
-                                                            id: course.id)));
+                                                            id: bundle.id)));
                                           },
                                           child: Container(
                                             width: 247,
@@ -174,7 +174,7 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                                                             .center,
                                                     children: [
                                                       // Teacher information
-                                                      if(course.teacherName != null) Text(course.teacherName!,
+                                                      if(bundle.teacherName != null) Text(bundle.teacherName!,
                                                           style: Theme.of(
                                                                   context)
                                                               .textTheme
@@ -211,7 +211,7 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                                                       ),
 
                                                       Text(
-                                                          "    ${course.teacherName}",
+                                                          "    ${bundle.teacherName}",
                                                           style: Theme.of(
                                                                   context)
                                                               .textTheme
@@ -226,12 +226,12 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                                                       ),
 
                                                       // Lecture information
-                                                      CourseStatistics(
-                                                        favoriteCount: course
+                                                      BundleStatistics(
+                                                        favoriteCount: bundle
                                                             .favoriteCount,
                                                         duration:
-                                                            course.duration,
-                                                        lastUpdateDate: course
+                                                            bundle.duration,
+                                                        lastUpdateDate: bundle
                                                             .lastUpdateDate,
                                                       )
                                                     ],

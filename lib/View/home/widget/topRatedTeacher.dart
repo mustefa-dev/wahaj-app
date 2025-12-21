@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:wahaj/Controller/CoursesController.dart';
+import 'package:wahaj/Controller/BundlesController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/teacher/widget/teacherInfo.dart';
 
@@ -13,23 +13,23 @@ class TopRatedTeacherWidget extends StatefulWidget {
 }
 
 class _TopRatedTeacherWidgetState extends State<TopRatedTeacherWidget> {
-  final CoursesController coursesController = Get.find();
+  final BundlesController bundlesController = Get.find();
   final StudentsController studentsController = Get.find();
 
-  Future? _courseFuture;
+  Future? _bundleFuture;
 
-  getTopRatedCourses() async => await coursesController.topRatedCoursesList();
+  getTopRatedBundles() async => await bundlesController.topRatedBundlesList();
 
   @override
   void initState() {
-    _courseFuture = getTopRatedCourses();
+    _bundleFuture = getTopRatedBundles();
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
-        future: _courseFuture,
+        future: _bundleFuture,
         builder: (ctx, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(
@@ -43,7 +43,7 @@ class _TopRatedTeacherWidgetState extends State<TopRatedTeacherWidget> {
             return const SizedBox();
           }
 
-          return coursesController.courses.isEmpty
+          return bundlesController.bundles.isEmpty
               ? const SizedBox()
               : Column(
                   children: [
@@ -91,7 +91,7 @@ class _TopRatedTeacherWidgetState extends State<TopRatedTeacherWidget> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.start,
                         mainAxisSize: MainAxisSize.max,
-                        children: coursesController.courses
+                        children: bundlesController.bundles
                             .map((item) => TeacherInformationWidget(item: item, topRated: true,))
                             .toList(),
                       ),

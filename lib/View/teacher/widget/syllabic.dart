@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:wahaj/Controller/CoursesController.dart';
+import 'package:wahaj/Controller/BundlesController.dart';
 import 'package:wahaj/Services/utils.dart';
 
 class SyllabicWidget extends StatelessWidget {
@@ -9,7 +9,7 @@ class SyllabicWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final CoursesController coursesController = Get.find();
+    final BundlesController bundlesController = Get.find();
     return Padding(
       padding: const EdgeInsets.only(top: 10.0),
       child: Column(
@@ -31,7 +31,7 @@ class SyllabicWidget extends StatelessWidget {
               const SizedBox(width: 8,),
               Expanded(
                 child: Text(
-                  "${"curriculumTime".tr} ${getLocalizeDuration(coursesController.courseDetails!.courseDuration)}",
+                  "${"curriculumTime".tr} ${getLocalizeDuration(bundlesController.bundleDetails!.bundleDuration)}",
                   maxLines: 2,
                   style: Theme.of(context).textTheme.displaySmall,
                 ),
@@ -56,7 +56,7 @@ class SyllabicWidget extends StatelessWidget {
               const SizedBox(width: 8,),
               Expanded(
                 child: Text(
-                  coursesController.courseDetails!.courseDescription,
+                  bundlesController.bundleDetails!.bundleDescription,
                   maxLines: 2,
                   style: Theme.of(context).textTheme.displaySmall,
                 ),

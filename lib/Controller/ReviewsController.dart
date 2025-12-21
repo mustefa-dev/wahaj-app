@@ -7,8 +7,8 @@ class ReviewsController extends GetxController {
   ReviewAPI reviewAPI = ReviewAPI();
   ReviewListModal? list;
 
-  reviewList(int id) async {
-    await reviewAPI.courses(id).then((response) {
+  reviewList(String bundleId) async {
+    await reviewAPI.bundles(bundleId).then((response) {
       list = ReviewListModal.fromJson(list, response.data);
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();

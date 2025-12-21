@@ -27,7 +27,7 @@ class _ReviewsCoursesScreenState extends State<ReviewsCoursesScreen> {
           selected = subjectController.subjects[0];
         });
       });
-  getCourseList(int? id) async => await studentsController.myCourses(id!);
+  getCourseList(int? id) async => await studentsController.myBundles(id!);
 
   @override
   void initState() {

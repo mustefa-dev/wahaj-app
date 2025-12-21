@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
-import 'package:wahaj/Models/Course.dart';
-import 'package:wahaj/View/home/widget/courseStatistics.dart';
+import 'package:wahaj/Models/Bundle.dart';
+import 'package:wahaj/View/home/widget/bundleStatistics.dart';
 import 'package:wahaj/View/teacher/teacherProfile.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
 
 class TeacherInformationWidget extends StatelessWidget {
-  final Course item;
+  final Bundle item;
   final bool topRated;
   const TeacherInformationWidget({super.key, required this.item, required this.topRated});
 
@@ -99,7 +99,7 @@ class TeacherInformationWidget extends StatelessWidget {
                   ),
 
                   // Lecture information
-                  CourseStatistics(
+                  BundleStatistics(
                     favoriteCount: item.favoriteCount,
                     duration: item.duration,
                     lastUpdateDate: item.lastUpdateDate,

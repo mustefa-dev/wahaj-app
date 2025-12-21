@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:wahaj/Controller/CoursesController.dart';
+import 'package:wahaj/Controller/BundlesController.dart';
 import 'package:wahaj/View/lecturer/lecturerPage.dart';
 import 'package:wahaj/View/teacher/widget/videoRecord.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
@@ -13,21 +13,21 @@ class LecturerExpandedTabBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final CoursesController coursesController = Get.find();
+    final BundlesController bundlesController = Get.find();
     final platform = Theme.of(context).platform;
     return SingleChildScrollView(
-      child: coursesController.courseDetails!.subject.chapters.isEmpty
+      child: bundlesController.bundleDetails!.subject.chapters.isEmpty
           ? const NoDataErrorException()
           : Column(children: [
               // Subject Videos sections
-              ...coursesController.courseDetails!.subject.videos
+              ...bundlesController.bundleDetails!.subject.videos
                   .map((video) => Container(
                         width: MediaQuery.of(context).size.width,
                         margin: EdgeInsets.only(
-                            bottom: (coursesController
-                                        .courseDetails!.subject.videos
+                            bottom: (bundlesController
+                                        .bundleDetails!.subject.videos
                                         .indexOf(video) !=
-                                    coursesController.courseDetails!.subject
+                                    bundlesController.bundleDetails!.subject
                                             .videos.length -
                                         1)
                                 ? 12
@@ -125,7 +125,7 @@ class LecturerExpandedTabBody extends StatelessWidget {
                       )),
 
               // Chapters topics section
-              ...coursesController.courseDetails!.subject.chapters.map(
+              ...bundlesController.bundleDetails!.subject.chapters.map(
                   (chapter) => TabRecord(
                           checkEnable: true,
                           subscribed: subscribed,

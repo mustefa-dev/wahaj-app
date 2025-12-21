@@ -17,7 +17,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
   final ReviewsController reviewsController = Get.find();
   Future? _future;
 
-  getReviewList() async => await reviewsController.reviewList(widget.id);
+  getReviewList() async => await reviewsController.reviewList(widget.id.toString());
 
   @override
   void initState() {

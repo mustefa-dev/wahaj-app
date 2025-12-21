@@ -7,7 +7,7 @@ class SubjectsAPI {
     return await dioClient.dio.get('subjects');
   }
 
-  Future subjectsWithCourses() async {
+  Future subjectsWithBundles() async {
     return await dioClient.dio.get('subjects/with-courses');
   }
 
@@ -19,7 +19,7 @@ class SubjectsAPI {
     return await dioClient.dio.get('subjects/$id/favored-files');
   }
 
-  Future favoredCourses(String id) async {
+  Future favoredBundles(String id) async {
     return await dioClient.dio.get('subjects/$id/favored-courses');
   }
 }

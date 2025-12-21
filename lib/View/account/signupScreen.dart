@@ -63,7 +63,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       .pushNamed("/verifyOTP", arguments: {'status': OTPVerificationStatus.signup},);
                 }).catchError((error) {
                   setState(() {
-                    message = error;
+                    message = error?.toString() ?? "unknownError";
                   });
                 }).whenComplete(() {
                   setState(() {

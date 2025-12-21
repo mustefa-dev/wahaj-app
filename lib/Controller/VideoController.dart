@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:wahaj/Models/CommentList.dart';
-import 'package:wahaj/Models/CourseVideo.dart';
+import 'package:wahaj/Models/BundleVideo.dart';
 import 'package:wahaj/Models/CustomErrorException.dart';
 import 'package:wahaj/Services/API/videos.dart';
 
@@ -14,7 +14,7 @@ class VideoController extends GetxController {
     return await videosAPI.video(id).then((response) async {
       commentList = null;
       await comments(id);
-     return CourseVideo.fromJson(response.data);
+     return BundleVideo.fromJson(response.data);
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });

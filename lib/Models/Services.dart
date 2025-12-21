@@ -2,8 +2,8 @@ import 'package:wahaj/Models/Choice.dart';
 import 'package:wahaj/Models/Chapter.dart';
 import 'package:wahaj/Models/Comment.dart';
 import 'package:wahaj/Models/CommentList.dart';
-import 'package:wahaj/Models/Course.dart';
-import 'package:wahaj/Models/CourseSubscription.dart';
+import 'package:wahaj/Models/Bundle.dart';
+import 'package:wahaj/Models/BundleSubscription.dart';
 import 'package:wahaj/Models/Exam.dart';
 import 'package:wahaj/Models/ExamChoice.dart';
 import 'package:wahaj/Models/ExamQuestion.dart';
@@ -25,14 +25,14 @@ import 'package:wahaj/Models/Topic.dart';
 import 'package:wahaj/Models/Video.dart';
 import 'package:wahaj/Models/File.dart';
 
-List<Course> getCoursesList(List<dynamic> items, String name_EN, String name_AR) {
-  List<Course> list = [];
+List<Bundle> getBundlesList(List<dynamic> items, String name_EN, String name_AR) {
+  List<Bundle> list = [];
   for (var element in items) {
     element['subject_name_ar'] = name_AR;
     element['subject_name_en'] = name_EN;
     element['last_update_date'] = element['last_updated_at'];
     try {
-      Course modal = Course.fromJson(element);
+      Bundle modal = Bundle.fromJson(element);
       list.add(modal);
     } catch (e) {
       print(e);
@@ -237,12 +237,12 @@ List<IBScientificExperiment> getIBScientificExperimentList(
   return list;
 }
 
-List<CourseSubscription> getCourseSubscriptionList(
+List<BundleSubscription> getBundleSubscriptionList(
     List<dynamic> items) {
-  List<CourseSubscription> list = [];
+  List<BundleSubscription> list = [];
   for (var element in items) {
     try {
-      CourseSubscription modal = CourseSubscription.fromJson(element);
+      BundleSubscription modal = BundleSubscription.fromJson(element);
       list.add(modal);
     } catch (e) {
       print(e);

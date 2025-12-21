@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:wahaj/View/bag/bagScreen.dart';
 import 'package:wahaj/View/exams/examScreen.dart';
 import 'package:wahaj/View/home/home.dart';
@@ -49,58 +49,102 @@ class _LayoutScreenState extends State<LayoutScreen> {
   Widget build(BuildContext context) {
     return list.isEmpty
         ? const Center(child: CircularProgressIndicator.adaptive())
-        : PersistentTabView(context,
-        controller: controller,
-        backgroundColor: Theme.of(context).cardColor,
-        padding: const NavBarPadding.only(bottom: 20),
-        navBarHeight: 80,
-        screens: const [
-          HomePage(),
-          ChallengesScreen(),
-          ExamsScreen(),
-          BagScreen(),
-          ProfileScreen(),
-        ],
-        items: list
-            .map(
-              (e) => PersistentBottomNavBarItem(
-            icon: SvgPicture.asset(
-              'assets/svg/${e['icon']}.svg',
-              color: controller.index == list.indexOf(e)
-                  ? Theme.of(context).primaryColor
-                  : null,
+        : PersistentTabView(
+            controller: controller,
+            backgroundColor: Theme.of(context).cardColor,
+            navBarHeight: 80,
+            tabs: [
+              PersistentTabConfig(
+                screen: const HomePage(),
+                item: ItemConfig(
+                  icon: SvgPicture.asset(
+                    'assets/svg/home.svg',
+                    colorFilter: ColorFilter.mode(
+                      controller.index == 0 ? Theme.of(context).primaryColor : Colors.grey,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  title: "home".tr,
+                  activeForegroundColor: Theme.of(context).primaryColor,
+                ),
+              ),
+              PersistentTabConfig(
+                screen: const ChallengesScreen(),
+                item: ItemConfig(
+                  icon: SvgPicture.asset(
+                    'assets/svg/work.svg',
+                    colorFilter: ColorFilter.mode(
+                      controller.index == 1 ? Theme.of(context).primaryColor : Colors.grey,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  title: "bag".tr,
+                  activeForegroundColor: Theme.of(context).primaryColor,
+                ),
+              ),
+              PersistentTabConfig(
+                screen: const ExamsScreen(),
+                item: ItemConfig(
+                  icon: SvgPicture.asset(
+                    'assets/svg/test.svg',
+                    colorFilter: ColorFilter.mode(
+                      controller.index == 2 ? Theme.of(context).primaryColor : Colors.grey,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  title: "exam".tr,
+                  activeForegroundColor: Theme.of(context).primaryColor,
+                ),
+              ),
+              PersistentTabConfig(
+                screen: const BagScreen(),
+                item: ItemConfig(
+                  icon: SvgPicture.asset(
+                    'assets/svg/book.svg',
+                    colorFilter: ColorFilter.mode(
+                      controller.index == 3 ? Theme.of(context).primaryColor : Colors.grey,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  title: "information".tr,
+                  activeForegroundColor: Theme.of(context).primaryColor,
+                ),
+              ),
+              PersistentTabConfig(
+                screen: const ProfileScreen(),
+                item: ItemConfig(
+                  icon: SvgPicture.asset(
+                    'assets/svg/user.svg',
+                    colorFilter: ColorFilter.mode(
+                      controller.index == 4 ? Theme.of(context).primaryColor : Colors.grey,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  title: "profile".tr,
+                  activeForegroundColor: Theme.of(context).primaryColor,
+                ),
+              ),
+            ],
+            navBarBuilder: (navBarConfig) => Style3BottomNavBar(
+              navBarConfig: navBarConfig,
+              navBarDecoration: NavBarDecoration(
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                color: Theme.of(context).cardColor,
+              ),
             ),
-            title: e["title"].toString().tr,
-            activeColorPrimary: Theme.of(context).primaryColor,
-          ),
-        )
-            .toList(),
-        confineInSafeArea: false,
-        bottomScreenMargin: 0, onItemSelected: (v) {
-          if (!mounted) return;
-          setState(() {});
-        },
-        handleAndroidBackButtonPress: true,
-        resizeToAvoidBottomInset: true,
-        stateManagement: true,
-        hideNavigationBarWhenKeyboardShows: true,
-        popAllScreensOnTapAnyTabs: true,
-        popAllScreensOnTapOfSelectedTab: true,
-        decoration: NavBarDecoration(
-          borderRadius:
-          const BorderRadius.vertical(top: Radius.circular(20)),
-          colorBehindNavBar: Theme.of(context).scaffoldBackgroundColor,
-        ),
-        popActionScreens: PopActionScreensType.all,
-        itemAnimationProperties: const ItemAnimationProperties(
-          duration: Duration(milliseconds: 200),
-          curve: Curves.ease,
-        ),
-        screenTransitionAnimation: const ScreenTransitionAnimation(
-          animateTabTransition: true,
-          curve: Curves.ease,
-          duration: Duration(milliseconds: 200),
-        ),
-        navBarStyle: NavBarStyle.style3);
+            onTabChanged: (index) {
+              if (!mounted) return;
+              setState(() {});
+            },
+            handleAndroidBackButtonPress: true,
+            resizeToAvoidBottomInset: true,
+            stateManagement: true,
+            hideNavigationBar: false,
+            popAllScreensOnTapOfSelectedTab: true,
+            screenTransitionAnimation: const ScreenTransitionAnimation(
+              curve: Curves.ease,
+              duration: Duration(milliseconds: 200),
+            ),
+          );
   }
 }

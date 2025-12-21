@@ -22,7 +22,7 @@ class SubjectController extends GetxController {
   getSubjectsList() async {
     if(subjects.isNotEmpty) return;
 
-    await subjectsAPI.subjectsWithCourses().then((response) {
+    await subjectsAPI.subjectsWithBundles().then((response) {
       response.data.forEach((item) {
         subjects.add(Subject.fromJson(item));
       });

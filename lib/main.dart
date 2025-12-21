@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Controller/CommentsController.dart';
-import 'package:wahaj/Controller/CoursesController.dart';
+import 'package:wahaj/Controller/BundlesController.dart';
 import 'package:wahaj/Controller/ExamsController.dart';
 import 'package:wahaj/Controller/FavoriteController.dart';
 import 'package:wahaj/Controller/GovernoratesController.dart';
@@ -75,8 +75,7 @@ class MainApp extends StatelessWidget {
     var provider = Provider.of<LocaleProvider>(context, listen: true);
     var theme = Provider.of<ThemeProvider>(context, listen: true);
     return ShowCaseWidget(
-      builder: Builder(
-          builder: (context) => GetMaterialApp(
+      builder: (context) => GetMaterialApp(
             debugShowCheckedModeBanner: false,
             translationsKeys: AppTranslation.translationsKeys,
             locale: provider.locale,
@@ -88,7 +87,7 @@ class MainApp extends StatelessWidget {
               Get.lazyPut(() => StudentsController());
               Get.lazyPut(() => SettingController());
               Get.lazyPut(() => StagesController());
-              Get.lazyPut(() => CoursesController());
+              Get.lazyPut(() => BundlesController());
               Get.lazyPut(() => UsersController());
               Get.lazyPut(() => SubjectController());
               Get.lazyPut(() => OAPSController());
@@ -114,7 +113,7 @@ class MainApp extends StatelessWidget {
             theme: lightTheme,
             darkTheme: darkTheme,
             home: const SplashScreen(),
-          )),
+          ),
     );
   }
 }

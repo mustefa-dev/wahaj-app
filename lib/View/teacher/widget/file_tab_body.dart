@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:wahaj/Controller/CoursesController.dart';
+import 'package:wahaj/Controller/BundlesController.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
 
 class FileExpandedTabBody extends StatelessWidget {
@@ -9,9 +9,9 @@ class FileExpandedTabBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final CoursesController coursesController = Get.find();
-    return coursesController.courseDetails!.subject.files.isEmpty ? const NoDataErrorException() : Column(
-        children: coursesController.courseDetails!.subject.files.map((file) => Padding(
+    final BundlesController bundlesController = Get.find();
+    return bundlesController.bundleDetails!.subject.files.isEmpty ? const NoDataErrorException() : Column(
+        children: bundlesController.bundleDetails!.subject.files.map((file) => Padding(
             padding: const EdgeInsets.only(top: 10.0),
             child: Row(
               mainAxisAlignment:
@@ -40,7 +40,7 @@ class FileExpandedTabBody extends StatelessWidget {
                                     ? "assets/svg/checkmark.svg"
                                     : "assets/svg/lock.svg"),
                           ),
-                          if(coursesController.courseDetails!.subject.files.indexOf(file) != (coursesController.courseDetails!.subject.files.length - 1)) SizedBox(
+                          if(bundlesController.bundleDetails!.subject.files.indexOf(file) != (bundlesController.bundleDetails!.subject.files.length - 1)) SizedBox(
                             width: 20,
                             height: 31,
                             child: VerticalDivider(

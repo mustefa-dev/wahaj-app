@@ -10,6 +10,14 @@ import 'package:wahaj/View/widget/custom/appbar.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
 
+class DownloadedItem {
+  final DownloadTask task;
+  final String? thumbnail;
+  final String displayName;
+
+  DownloadedItem({required this.task, this.thumbnail, required this.displayName});
+}
+
 class DownloadedScreen extends StatefulWidget {
   const DownloadedScreen({super.key});
 
@@ -18,7 +26,7 @@ class DownloadedScreen extends StatefulWidget {
 }
 
 class _DownloadedScreenState extends State<DownloadedScreen> {
-  final List<DownloadTask> _items = [];
+  final List<DownloadedItem> _items = [];
   bool delete = false;
 
   @override
@@ -55,9 +63,15 @@ class _DownloadedScreenState extends State<DownloadedScreen> {
     }
 
     for (final task in tasks) {
-      task.thumbnail = task.filename!.substring(task.filename!.indexOf('-') + 1, task.filename!.length);
-      task.filename = task.filename!.substring(0, task.filename!.indexOf('-'));
-      _items.add(task);
+      String? thumbnail;
+      String displayName = task.filename ?? '';
+
+      if (task.filename != null && task.filename!.contains('-')) {
+        thumbnail = task.filename!.substring(task.filename!.indexOf('-') + 1, task.filename!.length);
+        displayName = task.filename!.substring(0, task.filename!.indexOf('-'));
+      }
+
+      _items.add(DownloadedItem(task: task, thumbnail: thumbnail, displayName: displayName));
     }
     setState(() {});
   }
@@ -67,7 +81,7 @@ class _DownloadedScreenState extends State<DownloadedScreen> {
       taskId: id!,
       shouldDeleteContent: true,
     );
-    _items.removeWhere((element) => element.taskId == id);
+    _items.removeWhere((element) => element.task.taskId == id);
     setState(() {
       delete = false;
     });
@@ -95,7 +109,7 @@ class _DownloadedScreenState extends State<DownloadedScreen> {
             children: _items
                 .map((item) => GestureDetector(
               onTap: () async {
-                Navigator.push(context, MaterialPageRoute(builder: (builder) => ViewDownloadedVideo(url: item.url, title: item.filename!, thumbnail: item.thumbnail!,)));
+                Navigator.push(context, MaterialPageRoute(builder: (builder) => ViewDownloadedVideo(url: item.task.url, title: item.displayName, thumbnail: item.thumbnail ?? '',)));
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 8),
@@ -124,17 +138,16 @@ class _DownloadedScreenState extends State<DownloadedScreen> {
                                 shape: BoxShape.circle,
                                 image: item.thumbnail!,
                               )),
-                          if (item.filename != null)
-                            Expanded(
-                              child: Text(
-                                item.filename!.replaceAll('_', ' '),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall,
-                              ),
+                          Expanded(
+                            child: Text(
+                              item.displayName.replaceAll('_', ' '),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall,
                             ),
+                          ),
                         ],
                       ),
                     ),
@@ -143,7 +156,7 @@ class _DownloadedScreenState extends State<DownloadedScreen> {
                         setState(() {
                           delete = true;
                         });
-                        await _delete(item.taskId);
+                        await _delete(item.task.taskId);
                       },
                       child: delete
                           ? const Center(

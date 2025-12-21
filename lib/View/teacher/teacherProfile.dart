@@ -2,7 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:wahaj/Controller/CoursesController.dart';
+import 'package:wahaj/Controller/BundlesController.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/View/teacher/widget/appbar.dart';
 import 'package:wahaj/View/teacher/widget/brief.dart';
@@ -22,19 +22,19 @@ class TeacherProfile extends StatefulWidget {
 }
 
 class _TeacherProfileState extends State<TeacherProfile> {
-  final CoursesController coursesController = Get.find();
+  final BundlesController bundlesController = Get.find();
   final StudentsController studentsController = Get.find();
   Future? _future;
   bool loading = false;
 
-  getCoursesDetails() async =>
-      await coursesController.courseWithDetails(widget.id).whenComplete(() {
+  getBundleDetails() async =>
+      await bundlesController.bundleWithDetails(widget.id).whenComplete(() {
         setState(() {});
       });
 
   @override
   void initState() {
-    _future = getCoursesDetails();
+    _future = getBundleDetails();
     super.initState();
   }
 
@@ -44,15 +44,15 @@ class _TeacherProfileState extends State<TeacherProfile> {
     return Scaffold(
       appBar: PreferredSize(
           preferredSize: const Size.fromHeight(170), // Set this height
-          child: coursesController.courseDetails == null
+          child: bundlesController.bundleDetails == null
               ? const SizedBox()
               : TeacherProfileAppBar(
-                  name: coursesController.courseDetails!.teacherName,
-                  subject: coursesController.courseDetails!.courseDescription,
+                  name: bundlesController.bundleDetails!.teacherName,
+                  subject: bundlesController.bundleDetails!.bundleDescription,
                   stage: Get.locale!.languageCode == 'ar'
-                      ? coursesController.courseDetails!.studentStageAR
-                      : coursesController.courseDetails!.studentStageEN,
-                  image: coursesController.courseDetails!.teacherImage,
+                      ? bundlesController.bundleDetails!.studentStageAR
+                      : bundlesController.bundleDetails!.studentStageEN,
+                  image: bundlesController.bundleDetails!.teacherImage,
                 )),
       body: FutureBuilder(
         future: _future,
@@ -205,11 +205,11 @@ class _TeacherProfileState extends State<TeacherProfile> {
                               setState(() {
                                 loading = true;
                               });
-                              coursesController
-                                  .addCourseToFavorite(widget.id)
+                              bundlesController
+                                  .addBundleToFavorite(widget.id)
                                   .then((value) {
                                     setState(() {
-                                      coursesController.courseDetails!.isFavored = value;
+                                      bundlesController.bundleDetails!.isFavored = value;
                                     });
                                   })
                                   .catchError((e) {})
@@ -228,7 +228,7 @@ class _TeacherProfileState extends State<TeacherProfile> {
                                 color: const Color(0xFF099997).withOpacity(0.1),
                               ),
                               child: SvgPicture.asset(
-                                "assets/svg/${coursesController.courseDetails!.isFavored == "1" ? 'saved' : 'archive'}.svg",
+                                "assets/svg/${bundlesController.bundleDetails!.isFavored == "1" ? 'saved' : 'archive'}.svg",
                                 width: 17,
                                 height: 17,
                               ),

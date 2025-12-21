@@ -58,7 +58,7 @@ class _OurTeachersScreenState extends State<OurTeachersScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: subjectController.subjects
-                                .where((element) => element.courses.isNotEmpty)
+                                .where((element) => element.bundles.isNotEmpty)
                                 .map((subject) => Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
@@ -87,7 +87,7 @@ class _OurTeachersScreenState extends State<OurTeachersScreen> {
                                                 CrossAxisAlignment.start,
                                             mainAxisAlignment:
                                                 MainAxisAlignment.start,
-                                            children: subject.courses
+                                            children: subject.bundles
                                                 .map((item) => TeacherInformationWidget(item: item, topRated: false,))
                                                 .toList(),
                                           ),
