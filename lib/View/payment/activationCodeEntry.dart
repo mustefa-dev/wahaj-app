@@ -256,14 +256,11 @@ class _ActivationCodeEntryState extends State<ActivationCodeEntry> {
                             MaterialPageRoute(
                               builder: (builder) => PaymentStatus(
                                 code: controller.text.trim(),
+                                bundleId: widget.bundleId,
+                                onSuccess: widget.onSuccess,
                               ),
                             ),
-                          ).then((value) {
-                            // If payment was successful, call the callback
-                            if (widget.onSuccess != null) {
-                              widget.onSuccess!();
-                            }
-                          });
+                          );
                         },
                       ),
 

@@ -491,6 +491,18 @@ final Map<String, String> arIQ = {
   "subscribeNow": "اشترك الان",
   "successDesc": "يمكنك الآن الوصول إلى جميع محتويات الحزمة",
   "backToPayment": "العودة الى عملية الدفع",
+  // WebView Payment
+  "payment": "الدفع",
+  "paymentSuccess": "تم الدفع بنجاح",
+  "securePayment": "عملية دفع آمنة ومشفرة",
+  "cancelPayment": "إلغاء الدفع",
+  "cancelPaymentConfirm": "هل أنت متأكد من إلغاء عملية الدفع؟",
+  "confirmPayment": "تأكيد الدفع",
+  "didYouCompletePayment": "هل أتممت عملية الدفع؟",
+  "paymentDone": "أتممت الدفع",
+  "yes": "نعم",
+  "no": "لا",
+  "noDescription": "لا يوجد وصف",
 };
 
 

@@ -25,6 +25,30 @@ class CourseSubscription {
   });
 
   factory CourseSubscription.fromJson(Map<String, dynamic> json) {
+    // Check if it's the new C# backend format (has bundle_id directly)
+    final isNewFormat = json.containsKey('bundle_id') && !json.containsKey('courses');
+
+    if (isNewFormat) {
+      // New backend format: bundle_id is directly in the subscription
+      final bundleId = json['bundle_id']?.toString() ?? '';
+      final bundleName = json['bundle_name']?.toString() ?? '';
+
+      return CourseSubscription(
+        id: json['id']?.toString() ?? '',
+        subscriptionPackageID: bundleId, // Use bundle_id as package ID
+        subscriptionPackageNameAR: bundleName,
+        subscriptionPackageNameEN: bundleName,
+        startDate: json['start_date']?.toString() ?? '',
+        endDate: json['end_date']?.toString() ?? '',
+        status: (json['is_active'] == true) ? '1' : '0',
+        // Create a single-item courses list with the bundle
+        courses: bundleId.isNotEmpty
+            ? [Information(id: bundleId, title: bundleName)]
+            : [],
+      );
+    }
+
+    // Old format (snake_case with courses array)
     return CourseSubscription(
         id: json['id'].toString(),
         subscriptionPackageID: json['subscription_package_id'].toString(),

@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wahaj/Controller/StudentsController.dart';
 import 'package:wahaj/Models/Bundle.dart';
-import 'package:wahaj/View/home/widget/bundleStatistics.dart';
 import 'package:wahaj/View/bundle/bundleDetailPage.dart';
 import 'package:wahaj/View/widget/custom/image.dart';
 
 class TeacherInformationWidget extends StatelessWidget {
   final Bundle item;
   final bool topRated;
-  const TeacherInformationWidget({super.key, required this.item, required this.topRated});
+  const TeacherInformationWidget(
+      {super.key, required this.item, required this.topRated});
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +47,7 @@ class TeacherInformationWidget extends StatelessWidget {
                     height: 157.029,
                     radius: 30,
                     image: item.teacherImage ?? item.thumbnailUrl ?? '',
+                    fit: BoxFit.cover,
                   ),
 
                   // Teacher information
@@ -72,7 +73,6 @@ class TeacherInformationWidget extends StatelessWidget {
                                         .displaySmall!
                                         .copyWith(fontSize: 11))
                               ] else ...[
-                                // Show title if no valid teacher name
                                 Text(item.getTitle(Get.locale?.languageCode ?? 'ar'),
                                     style: Theme.of(context)
                                         .textTheme
@@ -105,14 +105,6 @@ class TeacherInformationWidget extends StatelessWidget {
                     ),
                   ),
 
-                  // Lecture information
-                  BundleStatistics(
-                    favoriteCount: item.favoriteCount,
-                    duration: item.duration,
-                    lastUpdateDate: item.lastUpdateDate,
-                  ),
-
-                  // Subscribe Button
                   if (!studentsController.subscribed(item.id))
                     GestureDetector(
                       onTap: () {
@@ -123,11 +115,11 @@ class TeacherInformationWidget extends StatelessWidget {
                         alignment: Alignment.center,
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 6),
-                        margin: const EdgeInsets.symmetric(vertical: 16),
+                        margin: const EdgeInsets.only(bottom: 8),
                         decoration: BoxDecoration(
                             color: Theme.of(context)
                                 .primaryColor
-                                .withOpacity(0.05),
+                                .withValues(alpha: 0.05),
                             borderRadius: BorderRadius.circular(18),
                             border: Border.all(
                                 width: 1,
@@ -150,28 +142,30 @@ class TeacherInformationWidget extends StatelessWidget {
             ),
 
             // Highest rate container
-            if(topRated) Positioned(
-              top: 0,
-              left: 0,
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
-                decoration: BoxDecoration(
-                    border: Border.all(
-                        width: 1, color: Theme.of(context).colorScheme.onError),
-                    color: Theme.of(context).colorScheme.onError,
-                    borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(32),
-                        bottomRight: Radius.circular(32))),
-                child: Text(
-                  "higherRate".tr,
-                  style: Theme.of(context)
-                      .textTheme
-                      .labelLarge!
-                      .copyWith(fontSize: 10),
+            if (topRated)
+              Positioned(
+                top: 0,
+                left: 0,
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
+                  decoration: BoxDecoration(
+                      border: Border.all(
+                          width: 1,
+                          color: Theme.of(context).colorScheme.onError),
+                      color: Theme.of(context).colorScheme.onError,
+                      borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(32),
+                          bottomRight: Radius.circular(32))),
+                  child: Text(
+                    "focusedReview".tr,
+                    style: Theme.of(context)
+                        .textTheme
+                        .labelLarge!
+                        .copyWith(fontSize: 10),
+                  ),
                 ),
               ),
-            ),
           ],
         ),
       ),

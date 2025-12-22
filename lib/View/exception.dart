@@ -27,9 +27,10 @@ class ExceptionScreen extends StatelessWidget {
               ],
             ),
 
-            if(status == Exceptions.notFound) PrimaryButton(title: 'done', onTapFun: () {
-               Navigator.pop(context);
-            }) else const SizedBox()
+            PrimaryButton(title: 'done', onTapFun: () {
+              // Navigate to home/layout instead of pop (since Get.offAll removes all routes)
+              Navigator.of(context).pushNamedAndRemoveUntil('/layout', (route) => false);
+            })
           ],
         ),
       ),

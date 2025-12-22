@@ -37,6 +37,7 @@ import 'package:wahaj/View/reviews/reviewCourses.dart';
 import 'package:wahaj/View/splashScreen.dart';
 import 'package:wahaj/View/profile/pages/account/subscriptions.dart';
 import 'package:wahaj/View/teacher/teachers.dart';
+import 'package:wahaj/View/teacher/focusedReviewTeachers.dart';
 
 class AppRoutes {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -101,6 +102,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const StudyPlanScreen());
       case '/ourTeachersScreen':
         return MaterialPageRoute(builder: (_) => const OurTeachersScreen());
+      case '/focusedReviewTeachers':
+        return MaterialPageRoute(builder: (_) => const FocusedReviewTeacher());
       case '/studentsRanking':
         return MaterialPageRoute(builder: (_) => const StudentsRanking());
       case '/reviewsCoursesScreen':

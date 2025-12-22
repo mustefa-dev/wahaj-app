@@ -51,8 +51,13 @@ class StudentsController extends GetxController {
     if(student == null) return false;
 
     for(CourseSubscription item in student!.subscriptions) {
+      // New backend format: bundle_id is stored in subscriptionPackageID
+      if(item.subscriptionPackageID == id.toString()) {
+        return true;
+      }
+      // Old format: check bundles/courses array
       for(Information bundle in item.bundles) {
-        if(bundle.id == id) {
+        if(bundle.id == id.toString()) {
           return true;
         }
       }

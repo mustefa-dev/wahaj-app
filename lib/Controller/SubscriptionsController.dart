@@ -20,8 +20,8 @@ class SubscriptionsController extends GetxController {
     });
   }
 
-  subscribe(String code) async {
-    await subscriptionsAPI.subscribe(code).then((response) {
+  subscribe(String code, {String? bundleId}) async {
+    await subscriptionsAPI.subscribe(code, bundleId: bundleId).then((response) {
     }).catchError((onError) {
       throw CustomErrorException(onError).toString();
     });

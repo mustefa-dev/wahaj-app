@@ -9,7 +9,15 @@ import 'package:wahaj/Models/enum.dart';
 
 class PaymentStatus extends StatefulWidget {
   final String code;
-  const PaymentStatus({super.key, required this.code});
+  final String? bundleId;
+  final VoidCallback? onSuccess;
+
+  const PaymentStatus({
+    super.key,
+    required this.code,
+    this.bundleId,
+    this.onSuccess,
+  });
 
   @override
   State<PaymentStatus> createState() => _PaymentStatusState();
@@ -17,11 +25,14 @@ class PaymentStatus extends StatefulWidget {
 
 class _PaymentStatusState extends State<PaymentStatus> {
   final SubscriptionsController subscriptionsController = Get.find();
+  final StudentsController studentsController = Get.find();
   PaymentProcessStatus status = PaymentProcessStatus.inProgress;
   String? message;
 
   requestSubscription() async {
-    await subscriptionsController.subscribe(widget.code).then((value) {
+    await subscriptionsController.subscribe(widget.code, bundleId: widget.bundleId).then((value) async {
+      // Refresh student data to get updated subscriptions
+      await studentsController.fullDetails(true);
       setState(() {
         status = PaymentProcessStatus.success;
       });
@@ -176,6 +187,26 @@ class _PaymentStatusState extends State<PaymentStatus> {
     }
   }
 
+  void _goToHome() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        Navigator.of(context).pushNamedAndRemoveUntil("/layout", (r) => false);
+      }
+    });
+  }
+
+  void _handleSuccess() {
+    if (widget.onSuccess != null) {
+      // Pop back and call the success callback
+      Navigator.pop(context);
+      // Callback will handle remaining navigation and refresh
+      widget.onSuccess!();
+    } else {
+      // No callback, go to home
+      _goToHome();
+    }
+  }
+
   Widget _buildActionButtons() {
     if (status == PaymentProcessStatus.inProgress) {
       return const SizedBox();
@@ -193,19 +224,12 @@ class _PaymentStatusState extends State<PaymentStatus> {
           const SizedBox(height: 12),
           SecondaryButton(
             title: 'backToHome',
-            onTapFun: () async {
-              Navigator.of(context).pushNamedAndRemoveUntil("/layout", (r) => false);
-            },
+            onTapFun: _goToHome,
           ),
         ] else ...[
           PrimaryButton(
-            title: 'backToHome',
-            onTapFun: () async {
-              final StudentsController studentController = Get.find();
-              await studentController.fullDetails(true).then((value) {
-                Navigator.of(context).pushNamedAndRemoveUntil("/layout", (r) => false);
-              });
-            },
+            title: 'done',
+            onTapFun: _handleSuccess,
           ),
         ],
       ],
