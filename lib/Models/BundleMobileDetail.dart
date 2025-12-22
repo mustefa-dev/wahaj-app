@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 
-/// Complete bundle detail model for mobile app (matches new API)
+/// Complete bundle detail model for mobile app (matches API response)
 class BundleMobileDetail {
   final String id;
   final String titleAr;
@@ -12,11 +12,12 @@ class BundleMobileDetail {
   final double price;
   final double? originalPrice;
   final bool isFree;
+  final bool isFeatured;
   final double rating;
   final int reviewsCount;
   final int studentsCount;
   final int favoriteCount;
-  final bool isFavorited;
+  bool isFavorited;
   final bool isSubscribed;
   final String? subscriptionEndDate;
   final List<BundleTeacherMobile> teachers;
@@ -25,11 +26,14 @@ class BundleMobileDetail {
   final int totalDurationMinutes;
   final int totalPdfs;
   final int totalExams;
+  final String subjectId;
   final String subjectNameAr;
   final String subjectNameEn;
+  final String stageId;
   final String stageNameAr;
   final String stageNameEn;
-  final String lastUpdateDate;
+  final int status;
+  final String? lastUpdateDate;
 
   BundleMobileDetail({
     required this.id,
@@ -42,6 +46,7 @@ class BundleMobileDetail {
     required this.price,
     this.originalPrice,
     required this.isFree,
+    required this.isFeatured,
     required this.rating,
     required this.reviewsCount,
     required this.studentsCount,
@@ -55,11 +60,14 @@ class BundleMobileDetail {
     required this.totalDurationMinutes,
     required this.totalPdfs,
     required this.totalExams,
+    required this.subjectId,
     required this.subjectNameAr,
     required this.subjectNameEn,
+    required this.stageId,
     required this.stageNameAr,
     required this.stageNameEn,
-    required this.lastUpdateDate,
+    required this.status,
+    this.lastUpdateDate,
   });
 
   /// Get title based on locale
@@ -123,10 +131,10 @@ class BundleMobileDetail {
     return '${minutes}m';
   }
 
-  /// Get primary teacher (first in the list marked as primary, or just first)
+  /// Get primary teacher (first in the list)
   BundleTeacherMobile? get primaryTeacher {
     if (teachers.isEmpty) return null;
-    return teachers.firstWhere((t) => t.isPrimary, orElse: () => teachers.first);
+    return teachers.first;
   }
 
   /// Check if content is accessible (free or subscribed)
@@ -135,22 +143,23 @@ class BundleMobileDetail {
   factory BundleMobileDetail.fromJson(Map<String, dynamic> json) {
     return BundleMobileDetail(
       id: json['id']?.toString() ?? '',
-      titleAr: json['title_ar'] ?? '',
-      titleEn: json['title_en'] ?? '',
-      descriptionAr: json['description_ar'],
-      descriptionEn: json['description_en'],
-      thumbnailUrl: json['thumbnail_url'],
-      promoVideoUrl: json['promo_video_url'],
+      titleAr: json['titleAr'] ?? json['title_ar'] ?? '',
+      titleEn: json['titleEn'] ?? json['title_en'] ?? '',
+      descriptionAr: json['descriptionAr'] ?? json['description_ar'],
+      descriptionEn: json['descriptionEn'] ?? json['description_en'],
+      thumbnailUrl: json['thumbnailUrl'] ?? json['thumbnail_url'],
+      promoVideoUrl: json['promoVideoUrl'] ?? json['promo_video_url'],
       price: (json['price'] ?? 0).toDouble(),
-      originalPrice: json['original_price']?.toDouble(),
-      isFree: json['is_free'] ?? false,
+      originalPrice: json['originalPrice']?.toDouble() ?? json['original_price']?.toDouble(),
+      isFree: json['isFree'] ?? json['is_free'] ?? false,
+      isFeatured: json['isFeatured'] ?? json['is_featured'] ?? false,
       rating: (json['rating'] ?? 0).toDouble(),
-      reviewsCount: json['reviews_count'] ?? 0,
-      studentsCount: json['students_count'] ?? 0,
-      favoriteCount: json['favorite_count'] ?? 0,
-      isFavorited: json['is_favorited'] ?? false,
-      isSubscribed: json['is_subscribed'] ?? false,
-      subscriptionEndDate: json['subscription_end_date'],
+      reviewsCount: json['reviewsCount'] ?? json['reviews_count'] ?? 0,
+      studentsCount: json['studentsCount'] ?? json['students_count'] ?? 0,
+      favoriteCount: json['favoriteCount'] ?? json['favorite_count'] ?? 0,
+      isFavorited: json['isFavorited'] ?? json['is_favorited'] ?? false,
+      isSubscribed: json['isSubscribed'] ?? json['is_subscribed'] ?? false,
+      subscriptionEndDate: json['subscriptionEndDate'] ?? json['subscription_end_date'],
       teachers: (json['teachers'] as List<dynamic>?)
               ?.map((t) => BundleTeacherMobile.fromJson(t))
               .toList() ??
@@ -159,15 +168,18 @@ class BundleMobileDetail {
               ?.map((c) => BundleChapterMobile.fromJson(c))
               .toList() ??
           [],
-      totalVideos: json['total_videos'] ?? 0,
-      totalDurationMinutes: json['total_duration_minutes'] ?? 0,
-      totalPdfs: json['total_pdfs'] ?? 0,
-      totalExams: json['total_exams'] ?? 0,
-      subjectNameAr: json['subject_name_ar'] ?? '',
-      subjectNameEn: json['subject_name_en'] ?? '',
-      stageNameAr: json['stage_name_ar'] ?? '',
-      stageNameEn: json['stage_name_en'] ?? '',
-      lastUpdateDate: json['last_update_date'] ?? '',
+      totalVideos: json['totalVideos'] ?? json['total_videos'] ?? 0,
+      totalDurationMinutes: json['totalDurationMinutes'] ?? json['total_duration_minutes'] ?? 0,
+      totalPdfs: json['totalPdfs'] ?? json['total_pdfs'] ?? 0,
+      totalExams: json['totalExams'] ?? json['total_exams'] ?? 0,
+      subjectId: json['subjectId']?.toString() ?? json['subject_id']?.toString() ?? '',
+      subjectNameAr: json['subjectNameAr'] ?? json['subject_name_ar'] ?? '',
+      subjectNameEn: json['subjectNameEn'] ?? json['subject_name_en'] ?? '',
+      stageId: json['stageId']?.toString() ?? json['stage_id']?.toString() ?? '',
+      stageNameAr: json['stageNameAr'] ?? json['stage_name_ar'] ?? '',
+      stageNameEn: json['stageNameEn'] ?? json['stage_name_en'] ?? '',
+      status: json['status'] ?? 1,
+      lastUpdateDate: json['lastUpdateDate'] ?? json['last_update_date'],
     );
   }
 }
@@ -193,11 +205,11 @@ class BundleTeacherMobile {
   factory BundleTeacherMobile.fromJson(Map<String, dynamic> json) {
     return BundleTeacherMobile(
       id: json['id']?.toString() ?? '',
-      fullName: json['full_name'] ?? '',
-      imageUrl: json['image_url'],
+      fullName: json['fullName'] ?? json['full_name'] ?? '',
+      imageUrl: json['imageUrl'] ?? json['image_url'],
       specialization: json['specialization'],
       rating: (json['rating'] ?? 0).toDouble(),
-      isPrimary: json['is_primary'] ?? false,
+      isPrimary: json['isPrimary'] ?? json['is_primary'] ?? false,
     );
   }
 }
@@ -238,12 +250,12 @@ class BundleChapterMobile {
   factory BundleChapterMobile.fromJson(Map<String, dynamic> json) {
     return BundleChapterMobile(
       id: json['id']?.toString() ?? '',
-      nameAr: json['name_ar'] ?? '',
-      nameEn: json['name_en'] ?? '',
-      sortOrder: json['sort_order'] ?? 0,
-      videosCount: json['videos_count'] ?? 0,
-      pdfsCount: json['pdfs_count'] ?? 0,
-      examsCount: json['exams_count'] ?? 0,
+      nameAr: json['nameAr'] ?? json['name_ar'] ?? '',
+      nameEn: json['nameEn'] ?? json['name_en'] ?? '',
+      sortOrder: json['sortOrder'] ?? json['sort_order'] ?? 0,
+      videosCount: json['videoCount'] ?? json['videos_count'] ?? 0,
+      pdfsCount: json['pdfCount'] ?? json['pdfs_count'] ?? 0,
+      examsCount: json['examCount'] ?? json['exams_count'] ?? 0,
       videos: (json['videos'] as List<dynamic>?)
               ?.map((v) => BundleVideoMobile.fromJson(v))
               .toList() ??
@@ -301,13 +313,13 @@ class BundleVideoMobile {
       id: json['id']?.toString() ?? '',
       title: json['title'] ?? '',
       description: json['description'],
-      videoUrl: json['video_url'] ?? '',
-      thumbnailUrl: json['thumbnail_url'],
-      durationSeconds: json['duration_seconds'] ?? 0,
-      sortOrder: json['sort_order'] ?? 0,
-      isFree: json['is_free'] ?? false,
-      viewCount: json['view_count'] ?? 0,
-      likeCount: json['like_count'] ?? 0,
+      videoUrl: json['videoUrl'] ?? json['video_url'] ?? '',
+      thumbnailUrl: json['thumbnailUrl'] ?? json['thumbnail_url'],
+      durationSeconds: json['durationSeconds'] ?? json['duration_seconds'] ?? 0,
+      sortOrder: json['sortOrder'] ?? json['sort_order'] ?? 0,
+      isFree: json['isFree'] ?? json['is_free'] ?? false,
+      viewCount: json['viewCount'] ?? json['view_count'] ?? 0,
+      likeCount: json['likeCount'] ?? json['like_count'] ?? 0,
     );
   }
 }
@@ -348,10 +360,10 @@ class BundlePdfMobile {
       id: json['id']?.toString() ?? '',
       title: json['title'] ?? '',
       description: json['description'],
-      fileUrl: json['file_url'] ?? '',
-      fileSize: json['file_size'],
-      sortOrder: json['sort_order'] ?? 0,
-      isFree: json['is_free'] ?? false,
+      fileUrl: json['fileUrl'] ?? json['file_url'] ?? '',
+      fileSize: json['fileSize'] ?? json['file_size'],
+      sortOrder: json['sortOrder'] ?? json['sort_order'] ?? 0,
+      isFree: json['isFree'] ?? json['is_free'] ?? false,
     );
   }
 }
@@ -386,12 +398,12 @@ class BundleExamMobile {
   factory BundleExamMobile.fromJson(Map<String, dynamic> json) {
     return BundleExamMobile(
       id: json['id']?.toString() ?? '',
-      titleAr: json['title_ar'] ?? '',
-      titleEn: json['title_en'] ?? '',
+      titleAr: json['titleAr'] ?? json['title_ar'] ?? '',
+      titleEn: json['titleEn'] ?? json['title_en'] ?? '',
       description: json['description'],
-      durationMinutes: json['duration_minutes'] ?? 0,
-      questionsCount: json['questions_count'] ?? 0,
-      isFree: json['is_free'] ?? false,
+      durationMinutes: json['durationMinutes'] ?? json['duration_minutes'] ?? 0,
+      questionsCount: json['questionsCount'] ?? json['questions_count'] ?? 0,
+      isFree: json['isFree'] ?? json['is_free'] ?? false,
     );
   }
 }

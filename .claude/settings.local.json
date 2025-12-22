@@ -65,7 +65,8 @@
       "Bash(powershell.exe -Command \"Get-ChildItem -Path ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj\\\\lib\\\\View'' -Directory | ForEach-Object { $_Name }\")",
       "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj''; C:\\\\flutter\\\\bin\\\\flutter.bat analyze lib\\\\View\\\\bundle 2>&1 | Select-Object -First 50\")",
       "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj''; C:\\\\flutter\\\\bin\\\\flutter.bat analyze lib\\\\View\\\\bundle 2>&1 | Select-String -Pattern ''error'' -CaseSensitive\")",
-      "Bash(powershell.exe:*)"
+      "Bash(powershell.exe:*)",
+      "WebFetch(domain:almawsua.taco5k.site)"
     ]
   }
 }

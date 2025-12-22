@@ -81,39 +81,9 @@ class BundlesController extends GetxController {
     try {
       final response = await bundlesAPI.bundleFavorite(mobileDetail!.id);
       final isFavorite = response.data['IsFavorite'] ?? response.data['isFavorite'] ?? false;
-      final favoriteCount = response.data['FavoriteCount'] ?? response.data['favoriteCount'] ?? 0;
 
-      // Update local state
-      mobileDetail = BundleMobileDetail(
-        id: mobileDetail!.id,
-        titleAr: mobileDetail!.titleAr,
-        titleEn: mobileDetail!.titleEn,
-        descriptionAr: mobileDetail!.descriptionAr,
-        descriptionEn: mobileDetail!.descriptionEn,
-        thumbnailUrl: mobileDetail!.thumbnailUrl,
-        promoVideoUrl: mobileDetail!.promoVideoUrl,
-        price: mobileDetail!.price,
-        originalPrice: mobileDetail!.originalPrice,
-        isFree: mobileDetail!.isFree,
-        rating: mobileDetail!.rating,
-        reviewsCount: mobileDetail!.reviewsCount,
-        studentsCount: mobileDetail!.studentsCount,
-        favoriteCount: favoriteCount is int ? favoriteCount : int.tryParse(favoriteCount.toString()) ?? 0,
-        isFavorited: isFavorite,
-        isSubscribed: mobileDetail!.isSubscribed,
-        subscriptionEndDate: mobileDetail!.subscriptionEndDate,
-        teachers: mobileDetail!.teachers,
-        chapters: mobileDetail!.chapters,
-        totalVideos: mobileDetail!.totalVideos,
-        totalDurationMinutes: mobileDetail!.totalDurationMinutes,
-        totalPdfs: mobileDetail!.totalPdfs,
-        totalExams: mobileDetail!.totalExams,
-        subjectNameAr: mobileDetail!.subjectNameAr,
-        subjectNameEn: mobileDetail!.subjectNameEn,
-        stageNameAr: mobileDetail!.stageNameAr,
-        stageNameEn: mobileDetail!.stageNameEn,
-        lastUpdateDate: mobileDetail!.lastUpdateDate,
-      );
+      // Update local state - isFavorited is mutable
+      mobileDetail!.isFavorited = isFavorite;
       update();
     } catch (e) {
       print('toggleMobileDetailFavorite error: $e');
