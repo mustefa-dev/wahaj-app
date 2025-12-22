@@ -463,6 +463,12 @@ final Map<String, String> arIQ = {
   "sadadInstructions": "ادفع هذه الفاتورة في أي كشك سداد أو من خلال تطبيق سداد",
   "subscriptionActivated": "تم تفعيل الاشتراك بنجاح!",
   "paymentFailed": "فشل الدفع. يرجى المحاولة مرة أخرى.",
+  "phoneNumberRequired": "رقم الهاتف مطلوب",
+  "paymentInProgress": "الدفع قيد التنفيذ",
+  "paymentRedirectMessage": "تم فتح صفحة الدفع. بعد إتمام الدفع، اضغط على تم للعودة.",
+  "cannotOpenPaymentPage": "تعذر فتح صفحة الدفع",
+  "activationCodeDesc": "مفتاح الاشتراك عبارة عن رمز لتفعيل الإشتراك",
+  "done": "تم",
   "minutes": "دقائق",
   // New Bundle Detail & Payment Keys
   "enterActivationKey": "ادخل مفتاح التفعيل",

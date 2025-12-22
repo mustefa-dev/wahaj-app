@@ -66,7 +66,15 @@
       "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj''; C:\\\\flutter\\\\bin\\\\flutter.bat analyze lib\\\\View\\\\bundle 2>&1 | Select-Object -First 50\")",
       "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj''; C:\\\\flutter\\\\bin\\\\flutter.bat analyze lib\\\\View\\\\bundle 2>&1 | Select-String -Pattern ''error'' -CaseSensitive\")",
       "Bash(powershell.exe:*)",
-      "WebFetch(domain:almawsua.taco5k.site)"
+      "WebFetch(domain:almawsua.taco5k.site)",
+      "Bash(git -C \"C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj\" checkout -- lib/View/bundle/bundleDetailPage.dart)",
+      "Bash(git -C \"C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj\" log --oneline --before=\"2025-10-18\" --all -- \"lib/View/\")",
+      "Bash(git -C \"C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj\" log --oneline --before=\"2025-10-18\" --all -- \"**/course*\" \"**/teacher*\" \"**/lecturer*\")",
+      "Bash(git -C \"C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj\" show 9ae1dc1:lib/View/teacher/teacherProfile.dart)",
+      "Bash(git -C \"C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj\" show 9ae1dc1:lib/View/teacher/widget/lecturer_tab_body.dart)",
+      "Bash(git -C \"C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj\" show 9ae1dc1:lib/View/widget/custom/record.dart)",
+      "Bash(git -C \"C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj\" show:*)",
+      "Bash(git -C:*)"
     ]
   }
 }
