@@ -63,7 +63,7 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
               name: teacher?.fullName ?? detail.getTitle(locale),
               subject: detail.getSubjectName(locale),
               stage: detail.getStageName(locale),
-              image: teacher?.imageUrl,
+              image: detail.thumbnailUrl ?? teacher?.imageUrl,
             );
           },
         ),

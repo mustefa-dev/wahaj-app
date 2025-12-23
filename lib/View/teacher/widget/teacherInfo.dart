@@ -47,7 +47,7 @@ class TeacherInformationWidget extends StatelessWidget {
                     width: 235.603,
                     height: 157.029,
                     radius: 30,
-                    image: item.teacherImage ?? item.thumbnailUrl ?? '',
+                    image: item.thumbnailUrl ?? item.teacherImage ?? '',
                     fit: BoxFit.cover,
                   ),
 

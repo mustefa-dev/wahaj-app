@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:wahaj/Controller/SubjectController.dart';
 import 'package:wahaj/View/home/widget/bundleStatistics.dart';
 import 'package:wahaj/View/bundle/bundleDetailPage.dart';
+import 'package:wahaj/View/widget/custom/image.dart';
 import 'package:wahaj/View/widget/shimmer/shimmerWidgets.dart';
 
 class SubjectWidget extends StatefulWidget {
@@ -210,96 +211,84 @@ class _SubjectWidgetState extends State<SubjectWidget> {
                                                     width: 1,
                                                     color: Theme.of(context).brightness == Brightness.light ? const Color(
                                                         0xFFF4F4F4) : Colors.grey.shade700 )),
-                                            child: Stack(
-                                              children: [
-                                                Padding(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                      horizontal: 12,
-                                                      vertical: 45),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      // Teacher information
-                                                      if(bundle.teacherName != null) Text(bundle.teacherName!,
-                                                          style: Theme.of(
-                                                                  context)
-                                                              .textTheme
-                                                              .displaySmall!
-                                                              .copyWith(
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600)) else const SizedBox(height: 10,),
+                                            child: Padding(
+                                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.center,
+                                                children: [
+                                                  // Bundle/Teacher image
+                                                  ImageWidget(
+                                                    width: 231,
+                                                    height: 157,
+                                                    radius: 30,
+                                                    image: bundle.thumbnailUrl ?? bundle.teacherImage ?? '',
+                                                    fit: BoxFit.cover,
+                                                  ),
 
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .symmetric(
-                                                                vertical: 8.0),
-                                                        child: Row(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .center,
-                                                          children: [
-                                                            SvgPicture.asset(
-                                                                "assets/svg/graduated.svg"),
-                                                            const SizedBox(
-                                                              width: 5,
-                                                            ),
-                                                            Text(
-                                                                "lectureTeacher"
-                                                                    .tr,
-                                                                style: Theme.of(
-                                                                        context)
-                                                                    .textTheme
-                                                                    .bodySmall),
-                                                          ],
+                                                  // Teacher information
+                                                  Padding(
+                                                    padding: const EdgeInsets.only(top: 10.0, bottom: 8),
+                                                    child: Row(
+                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                                      children: [
+                                                        Expanded(
+                                                          child: Column(
+                                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                                            children: [
+                                                              if (bundle.teacherName != null && bundle.teacherName!.isNotEmpty && bundle.teacherName!.toLowerCase() != 'null') ...[
+                                                                Text("lectureTeacher".tr,
+                                                                    style: Theme.of(context)
+                                                                        .textTheme
+                                                                        .bodySmall!
+                                                                        .copyWith(fontSize: 11)),
+                                                                Text(bundle.teacherName!,
+                                                                    style: Theme.of(context)
+                                                                        .textTheme
+                                                                        .displaySmall!
+                                                                        .copyWith(fontSize: 11))
+                                                              ] else ...[
+                                                                Text(Get.locale?.languageCode == 'ar' ? (bundle.titleAR ?? bundle.titleEN ?? '') : (bundle.titleEN ?? bundle.titleAR ?? ''),
+                                                                    style: Theme.of(context)
+                                                                        .textTheme
+                                                                        .displaySmall!
+                                                                        .copyWith(fontSize: 11))
+                                                              ]
+                                                            ],
+                                                          ),
                                                         ),
-                                                      ),
-
-                                                      Text(
-                                                          "    ${bundle.teacherName}",
-                                                          style: Theme.of(
-                                                                  context)
-                                                              .textTheme
-                                                              .displaySmall!
-                                                              .copyWith(
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600)),
-
-                                                      const SizedBox(
-                                                        height: 30,
-                                                      ),
-
-                                                      // Lecture information
-                                                      BundleStatistics(
-                                                        favoriteCount: bundle
-                                                            .favoriteCount,
-                                                        duration:
-                                                            bundle.duration,
-                                                        lastUpdateDate: bundle
-                                                            .lastUpdateDate,
-                                                      )
-                                                    ],
+                                                        Container(
+                                                          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                                                          decoration: BoxDecoration(
+                                                              borderRadius: BorderRadius.circular(32),
+                                                              color: const Color.fromRGBO(253, 138, 2, 0.08)),
+                                                          child: Text(
+                                                            Get.locale!.languageCode == "ar"
+                                                                ? bundle.subjectNameAR
+                                                                : bundle.subjectNameEN,
+                                                            textAlign: TextAlign.center,
+                                                            maxLines: 2,
+                                                            overflow: TextOverflow.ellipsis,
+                                                            style: Theme.of(context)
+                                                                .textTheme
+                                                                .bodyLarge!
+                                                                .copyWith(fontSize: 10),
+                                                          ),
+                                                        )
+                                                      ],
+                                                    ),
                                                   ),
-                                                ),
 
-                                                // Highest rate container
-                                                Positioned(
-                                                  top: 0,
-                                                  left: 30,
-                                                  child: SvgPicture.asset(
-                                                    "assets/svg/achievement.svg",
-                                                    height: 25,
+                                                  // Statistics
+                                                  BundleStatistics(
+                                                    favoriteCount: bundle.favoriteCount,
+                                                    duration: bundle.duration,
+                                                    lastUpdateDate: bundle.lastUpdateDate,
                                                   ),
-                                                ),
-                                              ],
+
+                                                  const SizedBox(height: 8),
+                                                ],
+                                              ),
                                             ),
                                           ),
                                         ))
