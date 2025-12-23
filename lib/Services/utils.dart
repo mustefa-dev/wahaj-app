@@ -99,5 +99,5 @@ String getLocalizeLastDate(String lastDate) {
   return localized;
 }
 
-String getFormattedPrice(int price) =>
+String getFormattedPrice(num price) =>
     _priceFormat.format(price);

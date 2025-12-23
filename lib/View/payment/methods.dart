@@ -103,7 +103,7 @@ class _PaymentMethodsState extends State<PaymentMethods> {
                                         Theme.of(context).textTheme.bodySmall,
                                     children: <TextSpan>[
                                       TextSpan(
-                                          text: getFormattedPrice(int.parse(widget.subscription.price)),
+                                          text: getFormattedPrice(double.parse(widget.subscription.price)),
                                           style: Theme.of(context)
                                               .textTheme
                                               .displaySmall),

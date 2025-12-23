@@ -34,8 +34,8 @@ class _SingleChoiceQuestionState extends State<SingleChoiceQuestion> {
             setState(() {
               answer = option;
               studentExamController.result.add({
-                "exam_question_id": studentExamController.studentExam!.questions.multiChoice[widget.index].id,
-                "choice_id": answer!.id,
+                "question_id": studentExamController.studentExam!.questions.multiChoice[widget.index].id,
+                "selected_choice": answer!.id,
               });
             });
 
@@ -58,7 +58,7 @@ class _SingleChoiceQuestionState extends State<SingleChoiceQuestion> {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(width: 1.6, color: (answer == option) ? ( (answer!.isTrue == "1") ? Theme.of(context).primaryColor : Theme.of(context).colorScheme.error ) : Theme.of(context).disabledColor)
             ),
-            child: Text(option.answer, textAlign: TextAlign.center, style: Theme.of(context).textTheme.displaySmall,),
+            child: Text(option.answer, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium,),
           ),
         )),
 

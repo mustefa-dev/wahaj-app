@@ -300,7 +300,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                                           children: <TextSpan>[
                                                             TextSpan(
                                                                 text:
-                                                                    "${getFormattedPrice(int.parse(item.price))} ",
+                                                                    "${getFormattedPrice(double.parse(item.price))} ",
                                                                 style: Theme.of(
                                                                         context)
                                                                     .textTheme
