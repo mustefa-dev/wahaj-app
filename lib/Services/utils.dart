@@ -6,27 +6,46 @@ final _priceFormat = NumberFormat("#,##0", "en_US");
 Duration parseDuration(String s) {
   int hours = 0;
   int minutes = 0;
-  int micros;
+  int micros = 0;
+
+  // Handle "Xh Ym" format (e.g., "0h 0m", "2h 30m")
+  if (s.contains('h') || s.contains('m')) {
+    final hourMatch = RegExp(r'(\d+)h').firstMatch(s);
+    final minMatch = RegExp(r'(\d+)m').firstMatch(s);
+    if (hourMatch != null) {
+      hours = int.tryParse(hourMatch.group(1) ?? '0') ?? 0;
+    }
+    if (minMatch != null) {
+      minutes = int.tryParse(minMatch.group(1) ?? '0') ?? 0;
+    }
+    return Duration(hours: hours, minutes: minutes);
+  }
+
+  // Handle "HH:MM:SS" format
   List<String> parts = s.split(':');
   if (parts.length > 2) {
-    hours = int.parse(parts[parts.length - 3]);
+    hours = int.tryParse(parts[parts.length - 3]) ?? 0;
   }
   if (parts.length > 1) {
-    minutes = int.parse(parts[parts.length - 2]);
+    minutes = int.tryParse(parts[parts.length - 2]) ?? 0;
   }
-  micros = (double.parse(parts[parts.length - 1]) * 1000000).round();
+  if (parts.isNotEmpty) {
+    micros = ((double.tryParse(parts[parts.length - 1]) ?? 0) * 1000000).round();
+  }
   return Duration(hours: hours, minutes: minutes, microseconds: micros);
 }
 
 String getLocalizeDuration(String durationST) {
+  if (durationST.isEmpty) return '';
+
   Duration duration = parseDuration(durationST);
   String localized = "";
 
   if(duration.inHours > 0) {
     localized += duration.inHours.toString() + (Get.locale!.languageCode == "ar" ? "س" : "h");
   }
-  if(duration.inMinutes > 0) {
-    localized += " ${duration.inHours}${Get.locale!.languageCode == "ar" ? "د" : "m"}";
+  if(duration.inMinutes.remainder(60) > 0 || duration.inHours == 0) {
+    localized += " ${duration.inMinutes.remainder(60)}${Get.locale!.languageCode == "ar" ? "د" : "m"}";
   }
 
   return localized.trim();

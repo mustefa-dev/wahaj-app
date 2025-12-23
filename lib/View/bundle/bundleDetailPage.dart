@@ -9,6 +9,7 @@ import 'package:wahaj/View/bundle/widget/bundleDetailAppBar.dart';
 import 'package:wahaj/View/bundle/widget/bundlePaymentPage.dart';
 import 'package:wahaj/View/lecturer/lecturerPage.dart';
 import 'package:wahaj/View/widget/custom/customTabBar.dart';
+import 'package:wahaj/View/widget/custom/image.dart';
 import 'package:wahaj/View/widget/custom/noData.dart';
 import 'package:wahaj/View/widget/custom/record.dart';
 
@@ -24,6 +25,7 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
   final BundlesController bundlesController = Get.find();
   final StudentsController studentsController = Get.find();
   bool loading = false;
+  String? selectedTeacherId; // null = show all teachers' content
 
   @override
   void initState() {
@@ -163,6 +165,12 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
                 ),
                 const SizedBox(height: 16),
 
+                // Teachers section (only show if multiple teachers)
+                if (detail.teachers.length > 1) ...[
+                  _buildTeachersSection(detail.teachers),
+                  const SizedBox(height: 16),
+                ],
+
                 // CustomTabBar (old style)
                 CustomTabBar(
                   height: double.maxFinite,
@@ -187,11 +195,20 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
       return const NoDataErrorException();
     }
 
+    // Filter chapters by selected teacher
+    final chapters = selectedTeacherId == null
+        ? detail.chapters
+        : detail.chapters.where((c) => c.teacherId == selectedTeacherId).toList();
+
+    if (chapters.isEmpty) {
+      return const NoDataErrorException();
+    }
+
     return SingleChildScrollView(
       child: Column(
         children: [
           // Chapters with TabRecord (old style)
-          ...detail.chapters.map((chapter) => TabRecord(
+          ...chapters.map((chapter) => TabRecord(
             checkEnable: true,
             subscribed: hasAccess,
             title: chapter.getName(locale),
@@ -300,7 +317,11 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
   }
 
   Widget _buildFilesTab(BundleMobileDetail detail, bool hasAccess) {
-    final allPdfs = detail.chapters.expand((c) => c.pdfs).toList();
+    // Filter PDFs by selected teacher
+    final chapters = selectedTeacherId == null
+        ? detail.chapters
+        : detail.chapters.where((c) => c.teacherId == selectedTeacherId).toList();
+    final allPdfs = chapters.expand((c) => c.pdfs).toList();
     if (allPdfs.isEmpty) {
       return const NoDataErrorException();
     }
@@ -493,6 +514,157 @@ class _BundleDetailPageState extends State<BundleDetailPage> {
       child: Text(
         description.isNotEmpty ? description : "noDescription".tr,
         style: Theme.of(context).textTheme.displaySmall,
+      ),
+    );
+  }
+
+  Widget _buildTeachersSection(List<BundleTeacherMobile> teachers) {
+    return SizedBox(
+      height: 100,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: teachers.length + 1, // +1 for "All" option
+        separatorBuilder: (context, index) => const SizedBox(width: 12),
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            // "All" option
+            final isSelected = selectedTeacherId == null;
+            return GestureDetector(
+              onTap: () {
+                setState(() {
+                  selectedTeacherId = null;
+                });
+              },
+              child: Container(
+                width: 75,
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    width: 2,
+                    color: isSelected
+                        ? Theme.of(context).primaryColor
+                        : Theme.of(context).disabledColor,
+                  ),
+                  color: isSelected
+                      ? Theme.of(context).primaryColor.withValues(alpha: 0.1)
+                      : null,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 45,
+                      height: 45,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: isSelected
+                            ? Theme.of(context).primaryColor.withValues(alpha: 0.2)
+                            : Theme.of(context).disabledColor,
+                      ),
+                      child: Icon(
+                        Icons.people,
+                        size: 24,
+                        color: isSelected
+                            ? Theme.of(context).primaryColor
+                            : Colors.grey.shade600,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'all'.tr,
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                        fontSize: 11,
+                        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                        color: isSelected
+                            ? Theme.of(context).primaryColor
+                            : Colors.grey.shade600,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+
+          // Teacher card
+          final teacher = teachers[index - 1];
+          final isSelected = selectedTeacherId == teacher.id;
+          return GestureDetector(
+            onTap: () {
+              setState(() {
+                selectedTeacherId = teacher.id;
+              });
+            },
+            child: Container(
+              width: 75,
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  width: 2,
+                  color: isSelected
+                      ? Theme.of(context).primaryColor
+                      : Theme.of(context).disabledColor,
+                ),
+                color: isSelected
+                    ? Theme.of(context).primaryColor.withValues(alpha: 0.1)
+                    : null,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 45,
+                    height: 45,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        width: 2,
+                        color: isSelected
+                            ? Theme.of(context).primaryColor
+                            : Colors.grey.shade300,
+                      ),
+                    ),
+                    child: ClipOval(
+                      child: teacher.imageUrl != null
+                          ? ImageWidget(
+                              width: 41,
+                              height: 41,
+                              image: teacher.imageUrl!,
+                              fit: BoxFit.cover,
+                            )
+                          : Container(
+                              color: Theme.of(context).primaryColor.withValues(alpha: 0.2),
+                              child: Icon(
+                                Icons.person,
+                                size: 24,
+                                color: Theme.of(context).primaryColor,
+                              ),
+                            ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    teacher.fullName.split(' ').first,
+                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                      fontSize: 11,
+                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                      color: isSelected
+                          ? Theme.of(context).primaryColor
+                          : Colors.grey.shade600,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }

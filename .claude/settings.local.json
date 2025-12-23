@@ -74,7 +74,10 @@
       "Bash(git -C \"C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj\" show 9ae1dc1:lib/View/teacher/widget/lecturer_tab_body.dart)",
       "Bash(git -C \"C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj\" show 9ae1dc1:lib/View/widget/custom/record.dart)",
       "Bash(git -C \"C:\\\\Users\\\\musta\\\\StudioProjects\\\\wahaj\" show:*)",
-      "Bash(git -C:*)"
+      "Bash(git -C:*)",
+      "Bash(find:*)",
+      "Bash(Select-String -Pattern \"video|player|lecture|record\" -CaseSensitive:$false)",
+      "Bash(C:flutterbinflutter.bat clean)"
     ]
   }
 }

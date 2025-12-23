@@ -204,10 +204,10 @@ class BundleTeacherMobile {
 
   factory BundleTeacherMobile.fromJson(Map<String, dynamic> json) {
     return BundleTeacherMobile(
-      id: json['id']?.toString() ?? '',
+      id: json['teacherId']?.toString() ?? json['id']?.toString() ?? '',
       fullName: json['fullName'] ?? json['full_name'] ?? '',
       imageUrl: json['imageUrl'] ?? json['image_url'],
-      specialization: json['specialization'],
+      specialization: json['subjectName'] ?? json['specialization'],
       rating: (json['rating'] ?? 0).toDouble(),
       isPrimary: json['isPrimary'] ?? json['is_primary'] ?? false,
     );
@@ -219,10 +219,13 @@ class BundleChapterMobile {
   final String id;
   final String nameAr;
   final String nameEn;
+  final String? description;
   final int sortOrder;
   final int videosCount;
   final int pdfsCount;
   final int examsCount;
+  final String? teacherId;
+  final String? teacherName;
   final List<BundleVideoMobile> videos;
   final List<BundlePdfMobile> pdfs;
   final List<BundleExamMobile> exams;
@@ -231,10 +234,13 @@ class BundleChapterMobile {
     required this.id,
     required this.nameAr,
     required this.nameEn,
+    this.description,
     required this.sortOrder,
     required this.videosCount,
     required this.pdfsCount,
     required this.examsCount,
+    this.teacherId,
+    this.teacherName,
     required this.videos,
     required this.pdfs,
     required this.exams,
@@ -252,10 +258,13 @@ class BundleChapterMobile {
       id: json['id']?.toString() ?? '',
       nameAr: json['nameAr'] ?? json['name_ar'] ?? '',
       nameEn: json['nameEn'] ?? json['name_en'] ?? '',
+      description: json['description'],
       sortOrder: json['sortOrder'] ?? json['sort_order'] ?? 0,
       videosCount: json['videoCount'] ?? json['videos_count'] ?? 0,
       pdfsCount: json['pdfCount'] ?? json['pdfs_count'] ?? 0,
       examsCount: json['examCount'] ?? json['exams_count'] ?? 0,
+      teacherId: json['teacherId']?.toString() ?? json['teacher_id']?.toString(),
+      teacherName: json['teacherName'] ?? json['teacher_name'],
       videos: (json['videos'] as List<dynamic>?)
               ?.map((v) => BundleVideoMobile.fromJson(v))
               .toList() ??
@@ -284,6 +293,10 @@ class BundleVideoMobile {
   final bool isFree;
   final int viewCount;
   final int likeCount;
+  final String? chapterId;
+  final String? chapterName;
+  final String? teacherId;
+  final String? teacherName;
 
   BundleVideoMobile({
     required this.id,
@@ -296,6 +309,10 @@ class BundleVideoMobile {
     required this.isFree,
     required this.viewCount,
     required this.likeCount,
+    this.chapterId,
+    this.chapterName,
+    this.teacherId,
+    this.teacherName,
   });
 
   /// Get formatted duration
@@ -320,6 +337,10 @@ class BundleVideoMobile {
       isFree: json['isFree'] ?? json['is_free'] ?? false,
       viewCount: json['viewCount'] ?? json['view_count'] ?? 0,
       likeCount: json['likeCount'] ?? json['like_count'] ?? 0,
+      chapterId: json['chapterId']?.toString() ?? json['chapter_id']?.toString(),
+      chapterName: json['chapterName'] ?? json['chapter_name'],
+      teacherId: json['teacherId']?.toString() ?? json['teacher_id']?.toString(),
+      teacherName: json['teacherName'] ?? json['teacher_name'],
     );
   }
 }
@@ -330,18 +351,28 @@ class BundlePdfMobile {
   final String title;
   final String? description;
   final String fileUrl;
+  final String? fileType;
   final int? fileSize;
   final int sortOrder;
   final bool isFree;
+  final String? chapterId;
+  final String? chapterName;
+  final String? teacherId;
+  final String? teacherName;
 
   BundlePdfMobile({
     required this.id,
     required this.title,
     this.description,
     required this.fileUrl,
+    this.fileType,
     this.fileSize,
     required this.sortOrder,
     required this.isFree,
+    this.chapterId,
+    this.chapterName,
+    this.teacherId,
+    this.teacherName,
   });
 
   /// Check if PDF is locked
@@ -361,9 +392,14 @@ class BundlePdfMobile {
       title: json['title'] ?? '',
       description: json['description'],
       fileUrl: json['fileUrl'] ?? json['file_url'] ?? '',
+      fileType: json['fileType'] ?? json['file_type'],
       fileSize: json['fileSize'] ?? json['file_size'],
       sortOrder: json['sortOrder'] ?? json['sort_order'] ?? 0,
       isFree: json['isFree'] ?? json['is_free'] ?? false,
+      chapterId: json['chapterId']?.toString() ?? json['chapter_id']?.toString(),
+      chapterName: json['chapterName'] ?? json['chapter_name'],
+      teacherId: json['teacherId']?.toString() ?? json['teacher_id']?.toString(),
+      teacherName: json['teacherName'] ?? json['teacher_name'],
     );
   }
 }

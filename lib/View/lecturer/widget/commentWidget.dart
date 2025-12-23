@@ -72,7 +72,9 @@ class _CommentRowWidgetState extends State<CommentRowWidget> {
                       ),
                     ),
                     Text(
-                      Jiffy.parse(widget.comment.updatedAt).fromNow(),
+                      widget.comment.updatedAt.isNotEmpty
+                          ? Jiffy.parse(widget.comment.updatedAt).fromNow()
+                          : '',
                       style: Theme.of(context).textTheme.bodySmall!.copyWith(
                         color: Colors.grey,
                       ),

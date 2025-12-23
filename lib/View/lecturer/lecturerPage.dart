@@ -66,35 +66,47 @@ class _LecturerPageState extends State<LecturerPage> with SingleTickerProviderSt
       _task!.status != null &&
       _task!.status == DownloadTaskStatus.enqueued);
 
-  getVideoDetails() async =>
-      await videoController.video(widget.id).then((value) async {
-        video = value;
+  getVideoDetails() async {
+    video = await videoController.video(widget.id);
 
-        _videoPlayerController = VideoPlayerController.networkUrl(
-          Uri.parse(video!.url),
-        );
+    _showContent = true;
+    _permissionReady = true;
 
-        await _videoPlayerController!.initialize();
+    // All of these run in background - don't block
+    _initVideoPlayer();
+    _initDownloader();
+  }
 
-        _chewieController = ChewieController(
-          videoPlayerController: _videoPlayerController!,
-          aspectRatio: 16 / 9,
-          autoPlay: false,
-          looping: false,
-          allowFullScreen: true,
-          allowMuting: true,
-          showControls: true,
-        );
+  Future<void> _initDownloader() async {
+    try {
+      _bindBackgroundIsolate();
+      FlutterDownloader.registerCallback(downloadCallback, step: 1);
+      await _prepare();
+    } catch (e) {
+      debugPrint('Downloader init error: $e');
+    }
+  }
 
-        _bindBackgroundIsolate();
-
-        FlutterDownloader.registerCallback(downloadCallback, step: 1);
-
-        _showContent = false;
-        _permissionReady = false;
-
-        _prepare();
-      });
+  Future<void> _initVideoPlayer() async {
+    try {
+      _videoPlayerController = VideoPlayerController.networkUrl(
+        Uri.parse(video!.url),
+      );
+      await _videoPlayerController!.initialize();
+      _chewieController = ChewieController(
+        videoPlayerController: _videoPlayerController!,
+        aspectRatio: 16 / 9,
+        autoPlay: false,
+        looping: false,
+        allowFullScreen: true,
+        allowMuting: true,
+        showControls: true,
+      );
+      if (mounted) setState(() {});
+    } catch (e) {
+      debugPrint('Video init error: $e');
+    }
+  }
 
   @override
   void initState() {
@@ -251,33 +263,38 @@ class _LecturerPageState extends State<LecturerPage> with SingleTickerProviderSt
   }
 
   Future<void> _prepare() async {
-    final tasks = await FlutterDownloader.loadTasks();
+    try {
+      final tasks = await FlutterDownloader.loadTasks();
 
-    if (tasks == null) {
-      return;
-    }
+      _task = TaskInfo(
+          name: video!.title, link: video!.url, thumbnail: video!.thumbnailPath);
 
-    _task = TaskInfo(
-        name: video!.title, link: video!.url, thumbnail: video!.thumbnailPath);
-
-    for (final task in tasks) {
-      final info = _task;
-      if (info!.link == task.url) {
-        info
-          ..taskId = task.taskId
-          ..status = task.status
-          ..progress = task.progress;
+      if (tasks != null) {
+        for (final task in tasks) {
+          final info = _task;
+          if (info!.link == task.url) {
+            info
+              ..taskId = task.taskId
+              ..status = task.status
+              ..progress = task.progress;
+          }
+        }
       }
+
+      _permissionReady = await _checkPermission();
+      if (_permissionReady) {
+        await _prepareSaveDir();
+      }
+    } catch (e) {
+      debugPrint('Prepare error: $e');
+      _permissionReady = true; // Allow content to show
     }
 
-    _permissionReady = await _checkPermission();
-    if (_permissionReady) {
-      await _prepareSaveDir();
+    if (mounted) {
+      setState(() {
+        _showContent = true;
+      });
     }
-
-    setState(() {
-      _showContent = true;
-    });
   }
 
   Future<void> _prepareSaveDir() async {
@@ -370,9 +387,11 @@ class _LecturerPageState extends State<LecturerPage> with SingleTickerProviderSt
                         LikeVideoWidget(
                           id: video!.id,
                           likeCount: video!.likeCount,
+                          isLiked: video!.isLiked == "true",
                           update: (value) {
                             setState(() {
                               video!.likeCount = value['likeCount'].toString();
+                              video!.isLiked = (value['isLiked'] ?? false).toString();
                             });
                           },
                         ),

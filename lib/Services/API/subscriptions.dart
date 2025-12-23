@@ -7,19 +7,17 @@ class SubscriptionsAPI {
     return await dioClient.dio.get('subscriptions');
   }
 
+  /// Get subscription packages (paginated)
   Future subscriptionsDetails(int? page) async {
-    return await dioClient.dio.get('subscription-packages?status=1&page=$page');
+    return await dioClient.dio.get('SubscriptionPackages?status=1&page=$page');
   }
 
+  /// Redeem activation code
   Future subscribe(String code, {String? bundleId}) async {
     return await dioClient.dio.post('orders/activation-codes/redeem', data: {
       'code': code.replaceAll('-', '').replaceAll(' ', ''),
       if (bundleId != null) 'bundleId': bundleId,
     });
   }
-
-
-
-
 }
 

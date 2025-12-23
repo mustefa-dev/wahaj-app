@@ -32,17 +32,17 @@ class SubscriptionModal {
   factory SubscriptionModal.fromJson(Map<String, dynamic> json) {
     return SubscriptionModal(
       id: json['id'].toString(),
-      nameEN: json['name_en'],
-      nameAR: json['name_ar'],
-      descriptionEN: json['description_en'],
-      descriptionAR: json['description_ar'],
-      featuresAR: json['features']['ar'],
-      featuresEN: json['features']['en'],
+      nameEN: json['name_en'] ?? '',
+      nameAR: json['name_ar'] ?? '',
+      descriptionEN: json['description_en'] ?? '',
+      descriptionAR: json['description_ar'] ?? '',
+      featuresAR: json['features']?['ar'] ?? [],
+      featuresEN: json['features']?['en'] ?? [],
       price: json['price'].toString(),
-      discountAmount: json['discount_amount'].toString(),
-      isDiscounted: json['name_ar'].toString(),
-      expirationDate: json['expiration_date'],
-      image: json['image'],
+      discountAmount: json['discount_amount']?.toString() ?? '0',
+      isDiscounted: (json['discount_amount'] != null && json['discount_amount'] > 0) ? 'true' : 'false',
+      expirationDate: json['expiration_date'] ?? '',
+      image: json['image'] ?? '',
       status: json['status'].toString(),
     );
   }

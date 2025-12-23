@@ -58,7 +58,7 @@ class _LecturerAttachmentsWidgetState extends State<LecturerAttachmentsWidget> {
           final file = entry.value;
           final isFirst = index == 0;
           final isLast = index == widget.files.length - 1;
-          final isAccessible = file.isFree == "null" || file.isFree == "1";
+          final isAccessible = file.isFree == "null" || file.isFree == "1" || file.isFree == "true";
 
           return GestureDetector(
             onTap: () {

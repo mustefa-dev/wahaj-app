@@ -6,8 +6,9 @@ import 'package:wahaj/Controller/FavoriteController.dart';
 class LikeVideoWidget extends StatefulWidget {
   final String id;
   final String likeCount;
+  final bool isLiked;
   final Function(dynamic) update;
-  const LikeVideoWidget({Key? key, required this.id, required this.update, required this.likeCount}) : super(key: key);
+  const LikeVideoWidget({Key? key, required this.id, required this.update, required this.likeCount, required this.isLiked}) : super(key: key);
 
   @override
   State<LikeVideoWidget> createState() => _LikeVideoWidgetState();
@@ -16,6 +17,13 @@ class LikeVideoWidget extends StatefulWidget {
 class _LikeVideoWidgetState extends State<LikeVideoWidget> {
   final FavoriteController favoriteController = Get.find();
   bool loading = false;
+  late bool _isLiked;
+
+  @override
+  void initState() {
+    super.initState();
+    _isLiked = widget.isLiked;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +36,9 @@ class _LikeVideoWidgetState extends State<LikeVideoWidget> {
         await favoriteController
             .likeVideo(widget.id)
             .then((value) {
+              setState(() {
+                _isLiked = value['isLiked'] ?? !_isLiked;
+              });
               widget.update(value);
         })
             .catchError((e) {})
@@ -61,7 +72,7 @@ class _LikeVideoWidgetState extends State<LikeVideoWidget> {
           children: [
             SvgPicture.asset(
               "assets/svg/heart2.svg",
-              color:  Theme.of(context).brightness == Brightness.light ? Colors.black : Colors.grey,
+              color: _isLiked ? Colors.red : (Theme.of(context).brightness == Brightness.light ? Colors.black : Colors.grey),
               width: 18,
               height: 18,
             ),

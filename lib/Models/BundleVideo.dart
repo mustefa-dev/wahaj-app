@@ -15,6 +15,7 @@ class BundleVideo {
   final String viewCount;
   final List<File> files;
   String isFavorite;
+  String isLiked;
 
   BundleVideo(
       {required this.id,
@@ -29,23 +30,25 @@ class BundleVideo {
       required this.viewCount,
       required this.favoriteCount,
       required this.files,
-      required this.isFavorite});
+      required this.isFavorite,
+      required this.isLiked});
 
   factory BundleVideo.fromJson(Map<String, dynamic> json) {
     return BundleVideo(
       id: json['id'].toString(),
-      url: json['url'],
-      title: json['title'],
-      thumbnailPath: json['thumbnail_path'],
-      duration: json['duration'],
-      descriptionAR: json['description_ar'],
-      descriptionEN: json['description_en'],
+      url: json['url'] ?? '',
+      title: json['title'] ?? '',
+      thumbnailPath: json['thumbnail_path'] ?? '',
+      duration: json['duration'] ?? '00:00',
+      descriptionAR: json['description_ar'] ?? '',
+      descriptionEN: json['description_en'] ?? '',
       isFree: json['is_free'].toString(),
       likeCount: json['like_count'].toString(),
       favoriteCount: json['favorite_count'].toString(),
       viewCount: json['view_count'].toString(),
-      files: getFilesList(json['files']),
-      isFavorite: json['is_favorite'].toString()
+      files: getFilesList(json['files'] ?? []),
+      isFavorite: json['is_favorite'].toString(),
+      isLiked: json['is_liked'].toString()
     );
   }
 }

@@ -9,6 +9,15 @@ class BundleStatistics extends StatelessWidget {
   final String lastUpdateDate;
   const BundleStatistics({super.key, required this.favoriteCount, required this.duration, required this.lastUpdateDate});
 
+  String _formatDate(String date) {
+    if (date.isEmpty) return '';
+    try {
+      return getLocalizeLastDate(Jiffy.parse(date).fromNow());
+    } catch (e) {
+      return date;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -55,7 +64,7 @@ class BundleStatistics extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Text(getLocalizeLastDate(Jiffy.parse(lastUpdateDate).fromNow()),
+            Text(_formatDate(lastUpdateDate),
                 style: Theme.of(context).textTheme.bodySmall!.copyWith(
                     fontSize: 12
                 )),

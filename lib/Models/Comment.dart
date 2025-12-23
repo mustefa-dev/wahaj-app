@@ -23,13 +23,13 @@ class Comment {
   factory Comment.fromJson(Map<String, dynamic> json) {
     return Comment(
         id: json['id'].toString(),
-        userId: json['user_id'].toString(),
-        userName: json['user_name'],
-        userImage: json['user_image'],
-        videoId: json['video_id'].toString(),
+        userId: json['user_id']?.toString() ?? '',
+        userName: json['user_name'] ?? '',
+        userImage: json['user_image'] ?? '',
+        videoId: json['video_id']?.toString() ?? '',
         repliesCount: json['replies_count'] == null ? "0" : json['replies_count'].toString(),
-        text: json['text'],
-        videoTitle: json['video_title'],
-        updatedAt: json['updated_at']);
+        text: json['text'] ?? '',
+        videoTitle: json['video_title'] ?? '',
+        updatedAt: json['updated_at'] ?? '');
   }
 }
