@@ -12,7 +12,7 @@ class StudentExamAPI {
   }
 
   Future startExam(int id, String subject, String exam) async {
-    return await dioClient.dio.get('student-exam/start-exam', data: {
+    return await dioClient.dio.post('student-exam/start-exam', data: {
       "exam_type": id,
       "subject_id": subject,
       "exam_id": exam

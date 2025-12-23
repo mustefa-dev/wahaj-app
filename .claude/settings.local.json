@@ -77,7 +77,8 @@
       "Bash(git -C:*)",
       "Bash(find:*)",
       "Bash(Select-String -Pattern \"video|player|lecture|record\" -CaseSensitive:$false)",
-      "Bash(C:flutterbinflutter.bat clean)"
+      "Bash(C:flutterbinflutter.bat clean)",
+      "Bash(dir \"C:\\\\Users\\\\musta\\\\RiderProjects\\\\JudeerApi\\\\DTOs\" /b)"
     ]
   }
 }

@@ -20,6 +20,7 @@ class AuthorizationController extends GetxController {
   String? name;
   String? _phone;
   String? image;
+  String? stageId;
 
   String get mobile {
     String data = phone.text.isEmpty ? (_phone ?? '') : phone.text;
@@ -41,6 +42,8 @@ class AuthorizationController extends GetxController {
       email = prefs.getString('email', defaultValue: '').getValue();
       id = prefs.getString('id', defaultValue: "").getValue();
       image = prefs.getString('image', defaultValue: '').getValue();
+      stageId = prefs.getString('stage_id', defaultValue: '').getValue();
+      if (stageId?.isEmpty ?? true) stageId = null;
     });
   }
 
@@ -74,6 +77,7 @@ class AuthorizationController extends GetxController {
       prefs.setString("phone_number", user["phoneNumber"] ?? '');
       prefs.setString("email", user["email"] ?? '');
       prefs.setString("image", user["imageUrl"] ?? '');
+      prefs.setString("stage_id", user["stageId"]?.toString() ?? '');
       prefs.setString("token", data["accessToken"]);
       prefs.setString("refresh_token", data["refreshToken"]);
 
@@ -84,6 +88,7 @@ class AuthorizationController extends GetxController {
       email = user["email"];
       id = user["id"].toString();
       image = user["imageUrl"];
+      stageId = user["stageId"]?.toString();
     });
   }
 

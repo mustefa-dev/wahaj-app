@@ -11,6 +11,14 @@ class SubjectsAPI {
     return await dioClient.dio.get('subjects/with-courses');
   }
 
+  /// Get subjects by stage ID. If stageId is null, returns all subjects.
+  Future subjectsByStage(String? stageId) async {
+    if (stageId == null || stageId.isEmpty) {
+      return await dioClient.dio.get('subjects/with-courses');
+    }
+    return await dioClient.dio.get('stages/$stageId/subjects');
+  }
+
   Future favoredVideos(String id) async {
     return await dioClient.dio.get('subjects/$id/favored-videos');
   }

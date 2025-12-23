@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:wahaj/Controller/AuthorizationController.dart';
 import 'package:wahaj/Models/FavoriteFileList.dart';
 import 'package:wahaj/Models/FavoriteList.dart';
 import 'package:wahaj/Services/API/subjects.dart';
@@ -19,11 +20,18 @@ class SubjectController extends GetxController {
 
   String selected = '';
 
+  /// Get subjects list filtered by student's stage.
+  /// If student has no stage, returns all subjects.
   getSubjectsList() async {
     if (subjects.isNotEmpty) return;
 
     try {
-      final response = await subjectsAPI.subjectsWithBundles();
+      // Get student's stageId from AuthorizationController
+      final AuthorizationController authController = Get.find();
+      final stageId = authController.stageId;
+
+      // Fetch subjects by stage (or all if stageId is null)
+      final response = await subjectsAPI.subjectsByStage(stageId);
       if (response.data != null) {
         for (var item in response.data) {
           subjects.add(Subject.fromJson(item));
@@ -33,6 +41,13 @@ class SubjectController extends GetxController {
     } catch (e) {
       print('SubjectController error: $e');
     }
+  }
+
+  /// Force refresh subjects list (clears cache and refetches)
+  refreshSubjectsList() async {
+    subjects.clear();
+    selected = '';
+    await getSubjectsList();
   }
 
   getFavoriteFiles(String id) async {
